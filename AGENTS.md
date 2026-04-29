@@ -1,0 +1,97 @@
+# AGENTS.md
+
+Project orientation for any AI coding assistant (Codex, Claude, Cursor, etc.) picking up work in this repo. Read this first; it's a short pointer to the docs that hold the real detail.
+
+> **Note:** This file mirrors [`CLAUDE.md`](CLAUDE.md). Keep them in sync — when you update one, update the other in the same commit.
+
+## Project
+
+**The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: two personas at launch, Software Developer and Product Manager.
+
+> Tagline: Ten minutes a day to build a real AI practice.
+
+## Status
+
+Pre-implementation. All decisions are settled. No code has been written yet. v1 target is the app running cleanly on localhost; deploy is a separate post-v1 step.
+
+## Where to read
+
+| If you need… | Read |
+|---|---|
+| What's settled and non-negotiable | [`docs/00-decisions.md`](docs/00-decisions.md) |
+| Why this exists, the personas, the reference materials | [`docs/01-concept.md`](docs/01-concept.md) |
+| Tech stack, file structure, routes, stores, content pipeline | [`docs/02-architecture.md`](docs/02-architecture.md) |
+| Visual layout, accordion behaviour, theming, mobile, a11y | [`docs/03-ui-spec.md`](docs/03-ui-spec.md) |
+| How to write or update a day | [`docs/04-content-authoring.md`](docs/04-content-authoring.md) |
+| Build order, verification checklist, post-build commands | [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) |
+| What's out of v1, what's coming next, what's deferred | [`docs/06-roadmap.md`](docs/06-roadmap.md) |
+| The original interview questions and answers | [`docs/07-interview-agenda.md`](docs/07-interview-agenda.md) |
+| Reference content (Days 0–30) | [`example-tips/`](example-tips/) |
+| Visual reference (block styles, copy buttons, takeaways) | [`screenshots/`](screenshots/) |
+
+## Coding standards (non-negotiable)
+
+These apply to every file written in this project. Full detail in [`docs/00-decisions.md`](docs/00-decisions.md#coding-standards--architecture-quality).
+
+- **TypeScript everywhere.** All source + most config files. No untyped JS. `strict: true` + `noUncheckedIndexedAccess: true`.
+- **No `any`** without an inline comment justifying it.
+- **Components are presentation.** Business logic lives in composables (`src/composables/`) or stores (`src/stores/`). Pure functions live in `src/lib/`.
+- **Typed prop/emit contracts** — every component declares its surface with TS interfaces. No untyped `defineProps`.
+- **Named exports preferred** over default exports. No barrel `index.ts` files unless they serve a clear purpose.
+- **No magic strings/numbers** — persona ids, route names, storage keys, etc. live in `src/constants.ts` or per-module constants.
+- **Single accent per persona** — UI stays neutral; persona accent colour is used only on progress bar fill, active week pill, mark-complete CTA, and accordion focus ring.
+- **Imports** — absolute via `@/` alias inside `src/`. Sort: external → `@/` → relative.
+
+## Tech stack
+
+- Vue 3 + Vite + TypeScript (SPA, not Nuxt)
+- Tailwind v4 (CSS-first config via `@theme`)
+- Pinia + `@vueuse/core` `useStorage` for reactive localStorage
+- vue-router (history mode)
+- `reka-ui` for accessible primitives (accordion, etc.)
+- `markdown-it` + `markdown-it-container` for content
+- `lucide-vue-next` for icons
+- oxlint + Prettier + simple-git-hooks + lint-staged
+- Vitest for unit tests on utilities (markdown parser, frontmatter parser, progress store, route resolver)
+- Package manager: `pnpm`
+
+## Post-build workflow ("done means commit-ready")
+
+After any non-trivial change, run as standalone Bash calls (do NOT chain with `&&`, do NOT prefix with `cd`):
+
+1. `pnpm format --write <changed files>`
+2. `pnpm lint --fix <changed files>`
+3. `pnpm vue-tsc --noEmit`
+4. `pnpm test`
+5. `pnpm knip`
+
+All five must pass. If `vue-tsc` runs out of memory, retry with `NODE_OPTIONS="--max-old-space-size=8192" npx vue-tsc --noEmit`.
+
+Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs format + lint on staged files automatically.
+
+## Common tasks
+
+| Task | Where to start |
+|---|---|
+| Add a new persona | `src/content/personas.ts` (registry), then create `src/content/<id>/` with `meta.ts` + `day-*.md` files |
+| Add a new day | Drop a new `day-NN.md` into the persona folder; update `meta.ts` `sections` if the new day belongs in a section |
+| Add a new content block type (e.g. `::: figure`) | Register the directive in `src/lib/markdown.ts`; create the corresponding component in `src/components/`; document it in `docs/04-content-authoring.md` |
+| Change accent colours | `src/content/personas.ts` `accent` field |
+| Add a new route | `src/router.ts` + a view in `src/views/`; add a name constant to `src/constants.ts` |
+
+## What NOT to do
+
+- Don't add SSR/SSG. The decision was made: Vue + Vite SPA is the shape.
+- Don't add a CSS-in-JS solution. Tailwind + CSS variables is enough.
+- Don't ship analytics in v1.
+- Don't add a credit / "inspired by" link. Decision was made: content will diverge enough that the link isn't material.
+- Don't add a backend, accounts, or sign-in. localStorage is enough for v1.
+- Don't deploy to Vercel until v1 is signed off as running cleanly on localhost.
+- Don't write content prose in step 9–13. That's deliberate. Use placeholder bodies; real authoring is post-v1.
+- Don't introduce ESLint or Biome. We chose oxlint + Prettier; stay consistent.
+
+## When you're stuck or unsure
+
+- The decisions are in [`docs/00-decisions.md`](docs/00-decisions.md). If something contradicts them, the decisions doc wins.
+- If a decision is genuinely ambiguous, raise it instead of silently picking. Add a question to a new "open follow-ups" section in `docs/00-decisions.md` and surface it to Steve.
+- The reference material in `example-tips/` is for **structure inspiration only** — never copy prose verbatim.
