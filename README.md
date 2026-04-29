@@ -28,20 +28,21 @@ They mirror each other; keep them in sync when updating either.
 
 ## Doc index
 
-| Doc | Purpose |
-|---|---|
-| [00 — Decisions](docs/00-decisions.md) | Settled decisions from the interview pass — read first |
-| [01 — Concept](docs/01-concept.md) | Vision, personas, reference materials |
-| [02 — Architecture](docs/02-architecture.md) | Tech stack, file structure, routes, stores, content pipeline |
-| [03 — UI spec](docs/03-ui-spec.md) | Layout, header, week pills, accordion, theming, mobile, accessibility |
-| [04 — Content authoring](docs/04-content-authoring.md) | Markdown directives, frontmatter, inline placeholders, day-file template |
-| [05 — Implementation plan](docs/05-implementation-plan.md) | Build order, verification, post-build commands |
-| [06 — Roadmap](docs/06-roadmap.md) | Out-of-scope for v1, prioritised future enhancements |
-| [07 — Interview agenda](docs/07-interview-agenda.md) | Original interview questions (now answered in 00-decisions.md) |
+| Doc                                                        | Purpose                                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [00 — Decisions](docs/00-decisions.md)                     | Settled decisions from the interview pass — read first                   |
+| [01 — Concept](docs/01-concept.md)                         | Vision, personas, reference materials                                    |
+| [02 — Architecture](docs/02-architecture.md)               | Tech stack, file structure, routes, stores, content pipeline             |
+| [03 — UI spec](docs/03-ui-spec.md)                         | Layout, header, week pills, accordion, theming, mobile, accessibility    |
+| [04 — Content authoring](docs/04-content-authoring.md)     | Markdown directives, frontmatter, inline placeholders, day-file template |
+| [05 — Implementation plan](docs/05-implementation-plan.md) | Build order, verification, post-build commands                           |
+| [06 — Roadmap](docs/06-roadmap.md)                         | Out-of-scope for v1, prioritised future enhancements                     |
+| [07 — Interview agenda](docs/07-interview-agenda.md)       | Original interview questions (now answered in 00-decisions.md)           |
 
 ## Reference materials in this repo
 
 - [`example-tips/`](example-tips/) — reference content for Days 0–30 across four week files (`week-1.md` … `week-4.md`)
+- [`example-tips/new-tips-wip/`](example-tips/new-tips-wip/) — draft persona content for review only. Do **not** wire this folder into the app or use it as build input until the drafts are explicitly promoted to `src/content/<persona>/`.
 - [`screenshots/`](screenshots/) — visual reference for the per-day block styles (prompt panels, takeaway boxes, tab dividers, copy buttons)
 
 These inform the **structure and visual treatment** of the app. The content we ship will be substantially rewritten — different phrasing, persona-tailored examples, and freedom to reorder, merge, or add days. The reference is a starting point, not a template to follow line-by-line.

@@ -53,3 +53,7 @@ coverage/
 # Claude Code local state (per-user, not committed)
 .claude/settings.local.json
 
+# Project planning/reference material
+docs/
+example-tips/
+screenshots/

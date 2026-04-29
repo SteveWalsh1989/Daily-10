@@ -16,18 +16,18 @@ Pre-implementation. All decisions are settled. No code has been written yet. v1 
 
 ## Where to read
 
-| If you need… | Read |
-|---|---|
-| What's settled and non-negotiable | [`docs/00-decisions.md`](docs/00-decisions.md) |
-| Why this exists, the personas, the reference materials | [`docs/01-concept.md`](docs/01-concept.md) |
-| Tech stack, file structure, routes, stores, content pipeline | [`docs/02-architecture.md`](docs/02-architecture.md) |
-| Visual layout, accordion behaviour, theming, mobile, a11y | [`docs/03-ui-spec.md`](docs/03-ui-spec.md) |
-| How to write or update a day | [`docs/04-content-authoring.md`](docs/04-content-authoring.md) |
-| Build order, verification checklist, post-build commands | [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) |
-| What's out of v1, what's coming next, what's deferred | [`docs/06-roadmap.md`](docs/06-roadmap.md) |
-| The original interview questions and answers | [`docs/07-interview-agenda.md`](docs/07-interview-agenda.md) |
-| Reference content (Days 0–30) | [`example-tips/`](example-tips/) |
-| Visual reference (block styles, copy buttons, takeaways) | [`screenshots/`](screenshots/) |
+| If you need…                                                 | Read                                                               |
+| ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| What's settled and non-negotiable                            | [`docs/00-decisions.md`](docs/00-decisions.md)                     |
+| Why this exists, the personas, the reference materials       | [`docs/01-concept.md`](docs/01-concept.md)                         |
+| Tech stack, file structure, routes, stores, content pipeline | [`docs/02-architecture.md`](docs/02-architecture.md)               |
+| Visual layout, accordion behaviour, theming, mobile, a11y    | [`docs/03-ui-spec.md`](docs/03-ui-spec.md)                         |
+| How to write or update a day                                 | [`docs/04-content-authoring.md`](docs/04-content-authoring.md)     |
+| Build order, verification checklist, post-build commands     | [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) |
+| What's out of v1, what's coming next, what's deferred        | [`docs/06-roadmap.md`](docs/06-roadmap.md)                         |
+| The original interview questions and answers                 | [`docs/07-interview-agenda.md`](docs/07-interview-agenda.md)       |
+| Reference content (Days 0–30)                                | [`example-tips/`](example-tips/)                                   |
+| Visual reference (block styles, copy buttons, takeaways)     | [`screenshots/`](screenshots/)                                     |
 
 ## Coding standards (non-negotiable)
 
@@ -71,13 +71,13 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs format + lint on stage
 
 ## Common tasks
 
-| Task | Where to start |
-|---|---|
-| Add a new persona | `src/content/personas.ts` (registry), then create `src/content/<id>/` with `meta.ts` + `day-*.md` files |
-| Add a new day | Drop a new `day-NN.md` into the persona folder; update `meta.ts` `sections` if the new day belongs in a section |
+| Task                                             | Where to start                                                                                                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a new persona                                | `src/content/personas.ts` (registry), then create `src/content/<id>/` with `meta.ts` + `day-*.md` files                                                 |
+| Add a new day                                    | Drop a new `day-NN.md` into the persona folder; update `meta.ts` `sections` if the new day belongs in a section                                         |
 | Add a new content block type (e.g. `::: figure`) | Register the directive in `src/lib/markdown.ts`; create the corresponding component in `src/components/`; document it in `docs/04-content-authoring.md` |
-| Change accent colours | `src/content/personas.ts` `accent` field |
-| Add a new route | `src/router.ts` + a view in `src/views/`; add a name constant to `src/constants.ts` |
+| Change accent colours                            | `src/content/personas.ts` `accent` field                                                                                                                |
+| Add a new route                                  | `src/router.ts` + a view in `src/views/`; add a name constant to `src/constants.ts`                                                                     |
 
 ## What NOT to do
 
@@ -88,6 +88,7 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs format + lint on stage
 - Don't add a backend, accounts, or sign-in. localStorage is enough for v1.
 - Don't deploy to Vercel until v1 is signed off as running cleanly on localhost.
 - Don't write content prose in step 9–13. That's deliberate. Use placeholder bodies; real authoring is post-v1.
+- Don't wire `example-tips/new-tips-wip/` into the app. It is draft review material only until explicitly promoted to `src/content/<persona>/`.
 - Don't introduce ESLint or Biome. We chose oxlint + Prettier; stay consistent.
 
 ## When you're stuck or unsure
