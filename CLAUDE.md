@@ -12,7 +12,22 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 ## Status
 
-Pre-implementation. All decisions are settled. No code has been written yet. v1 target is the app running cleanly on localhost; deploy is a separate post-v1 step.
+**Phase A complete.** Scaffold, toolchain, and theming foundation are in place. Dev server runs at `http://localhost:5173/`, build passes, type-check passes, lint passes, smoke test passes. App.vue is a placeholder; no real app surface yet.
+
+**Next: Phase B** — theme store, `ThemeToggle.vue`, `AppHeader.vue` shell, persona switcher placeholder. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
+
+Sanity-check commands before resuming:
+
+```bash
+pnpm install
+pnpm dev
+pnpm type-check
+pnpm test
+pnpm build
+pnpm lint
+```
+
+All five must pass before adding new code.
 
 ## Where to read
 

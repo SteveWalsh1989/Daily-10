@@ -8,7 +8,20 @@ Two personas at launch: **Software Developer** and **Product Manager**.
 
 ## Status
 
-Pre-implementation. The project is fully designed and decisions are committed (see [`docs/00-decisions.md`](docs/00-decisions.md)). No code yet. v1 target is the app running cleanly on localhost; deployment is a separate post-v1 step.
+**Phase A complete** — scaffold, toolchain, and theming foundation are in place. Dev server runs, build passes, type-check passes, lint passes, smoke test passes. No real app surface yet (App.vue is a placeholder).
+
+Next: Phase B (theme store + ThemeToggle + header shell). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
+
+To verify locally:
+
+```bash
+pnpm install
+pnpm dev          # starts Vite at http://localhost:5173/
+pnpm test         # Vitest smoke test
+pnpm type-check   # vue-tsc --noEmit
+pnpm build        # production build into dist/
+pnpm lint         # oxlint
+```
 
 ## How to pick this up later
 
