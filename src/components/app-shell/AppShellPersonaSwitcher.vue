@@ -60,7 +60,7 @@ function goToPersona(id: PersonaId): void {
         class="size-2 rounded-full"
         :style="{ backgroundColor: `var(${activePersona.accentVar})` }"
       />
-      <span>{{ triggerLabel }}</span>
+      <span class="max-w-[10rem] truncate sm:max-w-none">{{ triggerLabel }}</span>
       <ChevronDown
         :size="14"
         aria-hidden="true"
@@ -87,6 +87,7 @@ function goToPersona(id: PersonaId): void {
         <DropdownMenuItem
           v-for="persona in PERSONAS"
           :key="persona.id"
+          :aria-current="persona.id === activePersonaId ? 'page' : undefined"
           class="text-fg data-[highlighted]:bg-surface flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none"
           @select="goToPersona(persona.id)"
         >

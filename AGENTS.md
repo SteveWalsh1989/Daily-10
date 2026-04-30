@@ -12,9 +12,9 @@ Project orientation for any AI coding assistant (Codex, Claude, Cursor, etc.) pi
 
 ## Status
 
-**Phases A → F complete.** Seed content (31 days × 3 personas = 93 markdown files) is in `src/content/` and renders real bodies through the accordion. Per-persona `meta.ts` files declare `sections` + `intro`. A leaf `section-defaults.ts` module breaks what would otherwise be a circular module graph. 72/72 tests pass (12 new seed-content integration tests), type-check ✅, lint ✅, build ✅.
+**Phases A → F complete; Phase G in progress.** App is functional end-to-end with all 93 seed days rendered. Most polish landed iteratively after Phase F: design tokens extracted to `src/assets/tokens.css`, dark-mode block palette shifted to cool slate/purple/teal, persona switcher rebuilt as a custom dropdown, real day titles wired up, tooltip system on every icon-only button, ProgressBar with motivational message + reset, accordion chevron upgraded to a proper Lucide icon. 72/72 tests pass.
 
-**Next: Phase G** — polish pass. HomeView refinement, mobile pass (week-pill scroll behaviour at 375px, accordion full-width, header tagline collapse), a11y pass (focus rings, ARIA on accordion, keyboard navigation, AA contrast in both themes). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). After Phase G, v1 ships to localhost; Vercel deploy is Phase H.
+**Phase G remaining**: HomeView review, explicit 375px mobile pass, formal a11y sweep. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). After Phase G, v1 ships to localhost; Vercel deploy is Phase H.
 
 Sanity-check commands before resuming:
 

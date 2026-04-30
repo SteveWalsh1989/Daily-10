@@ -121,7 +121,7 @@ function resetPersonaProgress(): void {
 </script>
 
 <template>
-  <section v-if="persona" class="mx-auto w-full max-w-3xl px-6 py-12">
+  <section v-if="persona" class="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-wrap items-center gap-3">
       <span
         aria-hidden="true"
