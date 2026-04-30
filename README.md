@@ -8,9 +8,9 @@ Three personas at launch: **Software Developer**, **Product Manager**, and **QA*
 
 ## Status
 
-**Phases A & B complete** — scaffold, toolchain, theming foundation, theme store, and header/footer shell are in place. Dev server runs, build passes, type-check passes, lint passes (0/0), tests pass (8/8). Body content is still a placeholder; routing + persona pages land in Phase C.
+**Phases A, B, C complete** — scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, real PersonaSwitcher, HomeView (persona picker), and ProgramView (Phase C placeholder). 21/21 tests pass, type-check ✅, lint ✅, build ✅. Dev server serves `/`, `/:persona`, and `/:persona/week/:weekNum` correctly.
 
-Next: Phase C (persona registry + vue-router + real `PersonaSwitcher`). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
+Next: Phase D (markdown pipeline + content loader). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
 
 To verify locally:
 

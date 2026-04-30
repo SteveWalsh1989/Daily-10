@@ -16,7 +16,11 @@
     "no-magic-numbers": "off",
     "sort-imports": "off",
     "import/no-unassigned-import": "off",
-    "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }]
+    "unicorn/no-array-sort": "off",
+    "unicorn/filename-case": [
+      "error",
+      { "cases": { "kebabCase": true, "pascalCase": true, "camelCase": true } }
+    ]
   },
   "ignorePatterns": [
     "dist/",

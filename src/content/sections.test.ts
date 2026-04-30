@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest'
+
+import { PERSONA_IDS } from '@/content/personas'
+import {
+  DEFAULT_SECTIONS,
+  getSectionByIndex,
+  getSectionCount,
+  getSections,
+} from '@/content/sections'
+
+describe('sections', () => {
+  it('default sections cover days 0–30 with no gaps or duplicates', () => {
+    const allDays = DEFAULT_SECTIONS.flatMap((s) => s.days)
+    const expected = Array.from({ length: 31 }, (_, i) => i)
+    expect([...allDays].sort((a, b) => a - b)).toEqual(expected)
+    expect(new Set(allDays).size).toBe(allDays.length)
+  })
+
+  it('every persona uses the default sections in Phase C', () => {
+    for (const id of PERSONA_IDS) {
+      expect(getSections(id)).toBe(DEFAULT_SECTIONS)
+      expect(getSectionCount(id)).toBe(DEFAULT_SECTIONS.length)
+    }
+  })
+
+  it('getSectionByIndex returns the right section or null', () => {
+    expect(getSectionByIndex('developer', 0)?.id).toBe('setup')
+    expect(getSectionByIndex('developer', 1)?.id).toBe('week-1')
+    expect(getSectionByIndex('developer', 99)).toBeNull()
+    expect(getSectionByIndex('developer', -1)).toBeNull()
+  })
+})

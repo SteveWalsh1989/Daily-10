@@ -12,9 +12,9 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 ## Status
 
-**Phases A & B complete.** Scaffold, toolchain, theming foundation, theme store, and header/footer shell are in place. Dev server runs at `http://localhost:5173/`, build passes, type-check passes, lint passes (0/0), tests pass (8/8). Body content is still a placeholder; routing + persona pages land in Phase C.
+**Phases A, B, C complete.** Scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, real PersonaSwitcher, HomeView (persona picker), and ProgramView (Phase C placeholder showing routing works). 21/21 tests pass, type-check ✅, lint ✅, build ✅.
 
-**Next: Phase C** — `personas.ts` typed registry (developer / product-manager / qa), vue-router setup, persona/week guards, `useDefaultWeek` composable, real `PersonaSwitcher.vue`. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
+**Next: Phase D** — markdown pipeline. `src/lib/markdown.ts` with `markdown-it` + six `markdown-it-container` directives (`prompt`/`followup`/`takeaway`/`tab`/`note`/`bonus`), inline placeholder rule for `[...]` spans, Vue components for each block type, then `src/lib/content.ts` content loader. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
 Sanity-check commands before resuming:
 
