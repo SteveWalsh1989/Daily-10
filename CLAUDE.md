@@ -8,13 +8,13 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 **The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: three personas at launch, Software Developer, Product Manager, and QA.
 
-> Tagline: Ten minutes a day to build a real AI practice.
+> Tagline: Ten minutes a day to do better work with AI.
 
 ## Status
 
-**Phases A → F complete; Phase G in progress.** App is functional end-to-end with all 93 seed days rendered. Most polish landed iteratively after Phase F: design tokens extracted to `src/assets/tokens.css`, dark-mode block palette shifted to cool slate/purple/teal, persona switcher rebuilt as a custom dropdown, real day titles wired up, tooltip system on every icon-only button, ProgressBar with motivational message + reset, accordion chevron upgraded to a proper Lucide icon. 72/72 tests pass.
+**Phases A → G complete. v1 ships here.** Full app + 93 seed days + polished UI: design tokens in `tokens.css`, cool dark-mode palette, custom persona dropdown (Home + tracks), real day titles, tooltip system on every icon-only button, ProgressBar with motivational message, accordion chevron, HomeView with per-track progress badges + Continue/Start CTAs, 375px mobile pass, skip-to-content link + `aria-current` for the active dropdown item. 72/72 tests pass, type-check ✅, lint ✅, build ✅.
 
-**Phase G remaining**: HomeView review, explicit 375px mobile pass, formal a11y sweep. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). After Phase G, v1 ships to localhost; Vercel deploy is Phase H.
+**Next: Phase H** — Vercel deploy + content polish (day-by-day refinement of the seed content). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
 Sanity-check commands before resuming:
 

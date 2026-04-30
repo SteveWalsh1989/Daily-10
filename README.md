@@ -1,6 +1,6 @@
 # The Daily 10
 
-> Ten minutes a day to build a real AI practice.
+> Ten minutes a day to do better work with AI.
 
 A short daily program that takes someone from "I chat with AI sometimes" to "AI is a real, daily part of how I do my job." The format is **role-tailored** — daily examples, prompts, and exercises are written for a specific persona rather than a generic audience.
 
@@ -8,11 +8,11 @@ Three personas at launch: **Software Developer**, **Product Manager**, and **QA*
 
 ## Status
 
-**Phases A → F complete** — full app + seed content. 31 days × 3 personas (93 markdown files) live in `src/content/` and render real bodies through the accordion. Per-persona `meta.ts` declares each persona's section grouping.
+**Phases A → G complete. v1 ready on localhost.** Full app + seed content + polish pass. 31 days × 3 personas (93 markdown files) render through the accordion. Polished UI: design tokens, cool dark-mode palette, custom persona dropdown, motivational progress bar, tooltips on every icon button, mobile-friendly at 375px, skip-to-content link.
 
 72/72 tests pass, type-check ✅, lint ✅, build ✅.
 
-Next: Phase G (polish — HomeView refinement, mobile pass, a11y pass). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). v1 ships after Phase G; Vercel deploy is Phase H.
+Next: Phase H — Vercel deploy + content polish. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
 To verify locally:
 
@@ -69,7 +69,7 @@ The original week files inform the **structure and visual treatment** of the app
 - **Light + dark mode** with a `system` default.
 - **Persona model**: each persona is a content folder + an entry in a small registry (id, label, tagline, accent). No per-persona UI tweaks in v1 — content + accent only.
 - **Progress tracking**: `localStorage` via Pinia (no backend, no accounts in v1).
-- **App name**: The Daily 10. **Tagline**: Ten minutes a day to build a real AI practice.
+- **App name**: The Daily 10. **Tagline**: Ten minutes a day to do better work with AI.
 - **Build philosophy**: infrastructure first, then promote seeded content from `example-tips/new-tips-wip/`. Day-by-day content polish can happen against the working app.
 
 See [`docs/00-decisions.md`](docs/00-decisions.md) for the full set of decisions and [`docs/02-architecture.md`](docs/02-architecture.md) for rationale.
