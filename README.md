@@ -8,11 +8,11 @@ Three personas at launch: **Software Developer**, **Product Manager**, and **QA*
 
 ## Status
 
-**Phases A → E complete** — full app wired end-to-end: scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, HomeView (persona picker), ProgramView with `WeekPills` + accordion (built on `reka-ui`, URL hash sync), progress store + `ProgressBar` + `CompleteButton`, content pipeline. Days render a "Coming soon" panel until Phase F promotes the seed markdown.
+**Phases A → F complete** — full app + seed content. 31 days × 3 personas (93 markdown files) live in `src/content/` and render real bodies through the accordion. Per-persona `meta.ts` declares each persona's section grouping.
 
-60/60 tests pass, type-check ✅, lint ✅, build ✅.
+72/72 tests pass, type-check ✅, lint ✅, build ✅.
 
-Next: Phase F (promote `example-tips/new-tips-wip/` into `src/content/<persona>/`). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
+Next: Phase G (polish — HomeView refinement, mobile pass, a11y pass). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). v1 ships after Phase G; Vercel deploy is Phase H.
 
 To verify locally:
 

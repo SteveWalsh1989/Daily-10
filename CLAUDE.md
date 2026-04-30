@@ -12,9 +12,9 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 ## Status
 
-**Phases A → E complete.** The full app is wired end-to-end: scaffold, toolchain, theming, header/footer shell, persona registry, vue-router with guards, HomeView (persona picker), ProgramView with `WeekPills` + `DayAccordion` (built on `reka-ui`, single-open, URL hash sync, animated open/close), `ProgressBar` and `CompleteButton`, progress store persisted via `useStorage`, content pipeline (markdown lib + content loader + `DayContent`). Days currently render a "Coming soon" panel because `src/content/<persona>/` is empty — Phase F promotes the seed markdown. 60/60 tests pass, type-check ✅, lint ✅, build ✅.
+**Phases A → F complete.** Seed content (31 days × 3 personas = 93 markdown files) is in `src/content/` and renders real bodies through the accordion. Per-persona `meta.ts` files declare `sections` + `intro`. A leaf `section-defaults.ts` module breaks what would otherwise be a circular module graph. 72/72 tests pass (12 new seed-content integration tests), type-check ✅, lint ✅, build ✅.
 
-**Next: Phase F** — copy `example-tips/new-tips-wip/{developer,product-manager,qa}/day-{00..30}.md` into `src/content/{developer,product-manager,qa}/`. Add per-persona `meta.ts` with the section grouping. The accordion already lazy-loads via `loadDay`, so dropping the files in lights up the day bodies automatically. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
+**Next: Phase G** — polish pass. HomeView refinement, mobile pass (week-pill scroll behaviour at 375px, accordion full-width, header tagline collapse), a11y pass (focus rings, ARIA on accordion, keyboard navigation, AA contrast in both themes). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). After Phase G, v1 ships to localhost; Vercel deploy is Phase H.
 
 Sanity-check commands before resuming:
 

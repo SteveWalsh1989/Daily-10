@@ -1,40 +1,29 @@
+import { sections as developerSections } from '@/content/developer/meta'
 import type { PersonaId } from '@/content/personas'
+import { sections as productManagerSections } from '@/content/product-manager/meta'
+import { sections as qaSections } from '@/content/qa/meta'
+import { DEFAULT_SECTIONS, type Section } from '@/content/section-defaults'
+
+export { DEFAULT_SECTIONS, type Section }
 
 /**
  * Section grouping for the week pills.
  *
- * In Phase C this is shared across all personas. Phase D will move it into
- * each persona's `meta.ts` so a persona can declare its own arc — see
- * `docs/02-architecture.md` § Content pipeline.
+ * Each persona's `meta.ts` declares its own `sections` array. Today they
+ * all reuse `DEFAULT_SECTIONS`, but a persona can diverge (different week
+ * count, different titles, additional sections) without touching this
+ * module or any consumer.
  */
-export interface Section {
-  readonly id: string
-  readonly title: string
-  readonly days: readonly number[]
+const PERSONA_SECTIONS: Record<PersonaId, readonly Section[]> = {
+  developer: developerSections,
+  'product-manager': productManagerSections,
+  qa: qaSections,
 }
 
-export const DEFAULT_SECTIONS: readonly Section[] = [
-  { id: 'setup', title: 'Setup', days: [0] },
-  { id: 'week-1', title: 'Week 1', days: [1, 2, 3, 4, 5, 6, 7] },
-  { id: 'week-2', title: 'Week 2', days: [8, 9, 10, 11, 12, 13, 14] },
-  { id: 'week-3', title: 'Week 3', days: [15, 16, 17, 18, 19, 20, 21] },
-  { id: 'week-4', title: 'Week 4', days: [22, 23, 24, 25, 26, 27, 28] },
-  { id: 'week-5', title: 'Week 5', days: [29, 30] },
-] as const
-
-/**
- * Returns the sections for a given persona. Until per-persona meta.ts
- * lands in Phase D, every persona uses `DEFAULT_SECTIONS`.
- */
-export function getSections(_personaId: PersonaId): readonly Section[] {
-  return DEFAULT_SECTIONS
+export function getSections(personaId: PersonaId): readonly Section[] {
+  return PERSONA_SECTIONS[personaId]
 }
 
-/**
- * Index (0-based) of a section in `getSections(persona)`. Returns null if
- * `weekNum` is out of range. `weekNum` 0 maps to the first section
- * (typically `setup`), 1 to `week-1`, etc.
- */
 export function getSectionByIndex(personaId: PersonaId, weekNum: number): Section | null {
   const sections = getSections(personaId)
   return sections[weekNum] ?? null

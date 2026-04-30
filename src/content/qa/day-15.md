@@ -1,0 +1,47 @@
+---
+day: 15
+title: 'Triage bugs with evidence'
+estimatedMinutes: 10
+focus: 'Bugs'
+---
+
+Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. AI can help separate them.
+
+Today you will use AI to prepare a bug for triage.
+
+1. Pick one bug report.
+2. Paste it into AI.
+
+::: prompt Paste this prompt and hit Enter
+Help me triage this bug report:
+
+[paste bug report]
+
+Separate:
+
+- Confirmed facts
+- Missing evidence
+- Reproducibility
+- User impact
+- Severity
+- Priority factors
+- Release risk
+- Questions for Product, Engineering, or Support
+
+Do not decide priority for me. Give me a recommendation with reasoning.
+:::
+
+3. Add any missing context.
+4. Ask AI to draft a triage comment.
+
+::: followup Follow up with this
+Draft a concise triage comment I can add to the ticket. Include evidence, impact, recommendation, and open questions.
+:::
+
+5. Edit before posting.
+
+You're done for the day. Tomorrow: choosing a regression set.
+
+::: takeaway
+Good triage separates evidence, impact, severity, priority, and open questions instead of blending them into one opinion.
+:::
