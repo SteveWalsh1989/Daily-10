@@ -78,7 +78,9 @@ function goToPersona(id: PersonaId): void {
           class="text-fg data-[highlighted]:bg-surface flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none"
           @select="goHome"
         >
-          <Home :size="14" aria-hidden="true" class="text-fg-muted" />
+          <span class="flex w-3.5 shrink-0 items-center justify-center">
+            <Home :size="14" aria-hidden="true" class="text-fg-muted" />
+          </span>
           <span>Home</span>
         </DropdownMenuItem>
 
@@ -91,11 +93,13 @@ function goToPersona(id: PersonaId): void {
           class="text-fg data-[highlighted]:bg-surface flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none"
           @select="goToPersona(persona.id)"
         >
-          <span
-            aria-hidden="true"
-            class="size-2 shrink-0 rounded-full"
-            :style="{ backgroundColor: `var(${persona.accentVar})` }"
-          />
+          <span class="flex w-3.5 shrink-0 items-center justify-center">
+            <span
+              aria-hidden="true"
+              class="size-2 rounded-full"
+              :style="{ backgroundColor: `var(${persona.accentVar})` }"
+            />
+          </span>
           <span class="flex-1">{{ persona.label }}</span>
           <Check
             v-if="persona.id === activePersonaId"

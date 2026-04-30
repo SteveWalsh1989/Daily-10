@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Ten minutes a day to do better work with AI. A persona-tailored daily AI program.",
+  "description": "Ten minutes a day to do better work with Claude. A persona-tailored daily Claude program.",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",

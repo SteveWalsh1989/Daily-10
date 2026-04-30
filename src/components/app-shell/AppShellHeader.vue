@@ -17,7 +17,7 @@ import { ROUTE_NAMES } from '@/constants'
           The Daily 10
         </RouterLink>
         <p class="text-fg-muted hidden text-sm sm:block">
-          Ten minutes a day to do better work with AI.
+          Ten minutes a day to do better work with Claude.
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-1">

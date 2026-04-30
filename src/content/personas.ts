@@ -25,25 +25,25 @@ export const PERSONAS: readonly Persona[] = [
   {
     id: 'developer',
     label: 'Software Developer',
-    tagline: 'From chatting with AI to shipping with Claude Code.',
+    tagline: 'From chatting with Claude to shipping with Claude Code.',
     accentVar: '--color-accent-developer',
   },
   {
     id: 'product-manager',
     label: 'Product Manager',
-    tagline: 'AI for research, specs, and the work behind the work.',
+    tagline: 'Claude for research, specs, and the work behind the work.',
     accentVar: '--color-accent-pm',
   },
   {
     id: 'product-designer',
     label: 'Product Designer',
-    tagline: 'AI for research, critique, prototypes, and handoff.',
+    tagline: 'Claude for research, critique, prototypes, and handoff.',
     accentVar: '--color-accent-designer',
   },
   {
     id: 'qa',
     label: 'QA',
-    tagline: 'AI-augmented testing — verify, observe, automate.',
+    tagline: 'Claude-augmented testing — verify, observe, automate.',
     accentVar: '--color-accent-qa',
   },
 ] as const

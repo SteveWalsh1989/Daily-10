@@ -53,4 +53,5 @@ export const sections = [
   },
 ] as const satisfies readonly Section[]
 
-export const intro = 'From chatting with AI to shipping with Claude Code — for working developers.'
+export const intro =
+  'From chatting with Claude to shipping with Claude Code — for working developers.'

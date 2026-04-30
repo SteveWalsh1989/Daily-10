@@ -53,7 +53,12 @@ coverage/
 # Claude Code local state (per-user, not committed)
 .claude/settings.local.json
 
-# Project planning/reference material
+# Project planning/reference material — local only
 docs/
 example-tips/
 screenshots/
+
+# AI assistant context — local only
+CLAUDE.md
+AGENTS.md
+.claude/
