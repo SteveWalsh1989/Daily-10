@@ -113,6 +113,11 @@ const accordionDays = computed(() => {
     }
   })
 })
+
+function resetPersonaProgress(): void {
+  if (!personaId.value) return
+  progress.reset(personaId.value)
+}
 </script>
 
 <template>
@@ -134,6 +139,7 @@ const accordionDays = computed(() => {
       :persona="persona"
       :completed="completedTotal"
       :total="totalDays"
+      @reset="resetPersonaProgress"
     />
 
     <ProgramWeekNav

@@ -22,6 +22,16 @@ const filledStyle = computed(() => ({
   borderColor: `var(${props.persona.accentVar})`,
 }))
 
+/**
+ * Day 0 is the prerequisite, so it's labelled "setup" rather than
+ * "day 0". Day 1+ uses lowercase "day N" — reads as a normal sentence.
+ */
+const dayLabel = computed<string>(() => (props.day === 0 ? 'setup' : `day ${props.day}`))
+
+const buttonText = computed<string>(() =>
+  props.isComplete ? `Mark ${dayLabel.value} as incomplete` : `Mark ${dayLabel.value} as complete`,
+)
+
 function onClick(): void {
   emit('toggle')
 }
@@ -36,7 +46,6 @@ function onClick(): void {
     @click="onClick"
   >
     <component :is="isComplete ? RotateCcw : Check" :size="14" aria-hidden="true" />
-    <span v-if="isComplete">Mark Day {{ day }} incomplete</span>
-    <span v-else>Mark Day {{ day }} complete</span>
+    <span>{{ buttonText }}</span>
   </button>
 </template>

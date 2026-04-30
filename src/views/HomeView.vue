@@ -37,7 +37,5 @@ import { ROUTE_NAMES } from '@/constants'
         </RouterLink>
       </li>
     </ul>
-
-    <p class="text-fg-subtle mt-10 text-sm">Your progress is stored only in this browser.</p>
   </section>
 </template>

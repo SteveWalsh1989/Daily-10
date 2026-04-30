@@ -1,10 +1,29 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next'
+import { Check, ChevronDown, Home } from 'lucide-vue-next'
+import {
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuRoot,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from 'reka-ui'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { PERSONAS, isPersonaId, type PersonaId, getPersona } from '@/content/personas'
+import { PERSONAS, getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { ROUTE_NAMES } from '@/constants'
+
+/**
+ * Persona / track switcher.
+ *
+ * Built on `reka-ui`'s `DropdownMenu` primitives — handles keyboard nav,
+ * focus trap, escape, click-outside, and ARIA wiring for free.
+ *
+ * Trigger is a flat text button (no pill border) with the active track's
+ * accent dot, label, and a chevron. Menu lists "Home" + a separator +
+ * every persona with the active one marked.
+ */
 
 const route = useRoute()
 const router = useRouter()
@@ -18,38 +37,73 @@ const activePersona = computed(() =>
   activePersonaId.value ? getPersona(activePersonaId.value) : null,
 )
 
-function onChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  const value = target.value
-  if (!isPersonaId(value)) return
-  router.push({ name: ROUTE_NAMES.program, params: { persona: value } })
+const triggerLabel = computed<string>(() => activePersona.value?.label ?? 'Tracks')
+
+function goHome(): void {
+  void router.push({ name: ROUTE_NAMES.home })
+}
+
+function goToPersona(id: PersonaId): void {
+  if (id === activePersonaId.value) return
+  void router.push({ name: ROUTE_NAMES.program, params: { persona: id } })
 }
 </script>
 
 <template>
-  <label
-    class="border-border bg-surface text-fg hover:bg-surface-2 relative inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1 text-sm"
-  >
-    <span
-      v-if="activePersona"
-      aria-hidden="true"
-      class="size-2 rounded-full"
-      :style="{ backgroundColor: `var(${activePersona.accentVar})` }"
-    />
-    <span aria-hidden="true" v-else class="bg-fg-subtle size-2 rounded-full" />
-
-    <span class="sr-only">Choose persona</span>
-    <select
-      :value="activePersonaId ?? ''"
-      class="cursor-pointer appearance-none bg-transparent pr-4 outline-none"
-      aria-label="Persona"
-      @change="onChange"
+  <DropdownMenuRoot>
+    <DropdownMenuTrigger
+      class="text-fg hover:bg-surface data-[state=open]:bg-surface inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none"
     >
-      <option value="" disabled>Pick a persona</option>
-      <option v-for="persona in PERSONAS" :key="persona.id" :value="persona.id">
-        {{ persona.label }}
-      </option>
-    </select>
-    <ChevronDown :size="14" aria-hidden="true" class="text-fg-muted pointer-events-none -ml-3" />
-  </label>
+      <span
+        v-if="activePersona"
+        aria-hidden="true"
+        class="size-2 rounded-full"
+        :style="{ backgroundColor: `var(${activePersona.accentVar})` }"
+      />
+      <span>{{ triggerLabel }}</span>
+      <ChevronDown
+        :size="14"
+        aria-hidden="true"
+        class="text-fg-muted transition-transform duration-150 data-[state=open]:rotate-180"
+      />
+    </DropdownMenuTrigger>
+
+    <DropdownMenuPortal>
+      <DropdownMenuContent
+        :side-offset="8"
+        align="end"
+        class="border-border bg-surface-2 data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out z-50 min-w-[12rem] origin-top-right rounded-lg border p-1 shadow-lg"
+      >
+        <DropdownMenuItem
+          class="text-fg data-[highlighted]:bg-surface flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none"
+          @select="goHome"
+        >
+          <Home :size="14" aria-hidden="true" class="text-fg-muted" />
+          <span>Home</span>
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator class="bg-border my-1 h-px" />
+
+        <DropdownMenuItem
+          v-for="persona in PERSONAS"
+          :key="persona.id"
+          class="text-fg data-[highlighted]:bg-surface flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none"
+          @select="goToPersona(persona.id)"
+        >
+          <span
+            aria-hidden="true"
+            class="size-2 shrink-0 rounded-full"
+            :style="{ backgroundColor: `var(${persona.accentVar})` }"
+          />
+          <span class="flex-1">{{ persona.label }}</span>
+          <Check
+            v-if="persona.id === activePersonaId"
+            :size="14"
+            aria-hidden="true"
+            class="text-fg-muted"
+          />
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenuPortal>
+  </DropdownMenuRoot>
 </template>

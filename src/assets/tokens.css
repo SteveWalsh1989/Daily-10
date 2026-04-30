@@ -74,6 +74,13 @@
    */
   --animate-accordion-down: accordion-down 200ms ease-out;
   --animate-accordion-up: accordion-up 180ms ease-in;
+
+  /*
+   * Popover open / close (used by the persona-switcher dropdown). Subtle
+   * fade + small scale from the trigger origin.
+   */
+  --animate-popover-in: popover-in 120ms ease-out;
+  --animate-popover-out: popover-out 100ms ease-in forwards;
 }
 
 /*
