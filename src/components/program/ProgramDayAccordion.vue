@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check } from 'lucide-vue-next'
+import { Check, ChevronDown } from 'lucide-vue-next'
 import {
   AccordionContent,
   AccordionHeader,
@@ -128,12 +128,11 @@ function onValueChange(value: string | string[]): void {
                 {{ day.focus }} · ~{{ day.estimatedMinutes }} min
               </span>
             </span>
-            <span
-              class="text-fg-muted text-xs transition-transform group-[&[data-state=open]]:rotate-180"
+            <ChevronDown
+              :size="20"
               aria-hidden="true"
-            >
-              ▾
-            </span>
+              class="text-fg-muted shrink-0 transition-transform duration-200 group-[&[data-state=open]]:rotate-180"
+            />
           </AccordionTrigger>
         </h3>
       </AccordionHeader>
