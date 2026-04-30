@@ -44,11 +44,16 @@
   --color-border: oklch(0.92 0.005 270);
   --color-border-strong: oklch(0.84 0.008 270);
 
-  /* Persona accents (one per persona — see docs/03-ui-spec.md) */
-  --color-accent-developer: oklch(0.62 0.13 245); /* calm blue */
-  --color-accent-pm: oklch(0.74 0.13 70); /* warm amber */
-  --color-accent-qa: oklch(0.66 0.12 165); /* calm teal */
-  --color-accent-designer: oklch(0.68 0.15 25); /* focused coral */
+  /*
+   * Persona accents — Radix scales, hand-toned down from step-9 to feel
+   * less saturated and more deliberate (chroma trimmed ~25–35%).
+   *
+   * developer → crimson · pm → amber · qa → jade · designer → indigo
+   */
+  --color-accent-developer: oklch(0.62 0.15 6); /* muted crimson */
+  --color-accent-pm: oklch(0.78 0.14 72); /* muted amber */
+  --color-accent-qa: oklch(0.62 0.1 168); /* muted jade */
+  --color-accent-designer: oklch(0.58 0.15 268); /* muted indigo */
 
   /*
    * Block backgrounds.

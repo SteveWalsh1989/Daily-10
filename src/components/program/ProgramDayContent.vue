@@ -198,17 +198,37 @@ async function onClick(event: MouseEvent): Promise<void> {
   padding: 0.25rem 0.6rem;
   cursor: pointer;
   transition:
+    opacity 0.15s,
+    transform 0.15s,
     color 0.15s,
     border-color 0.15s,
     background-color 0.15s;
+}
+.prose-day :deep(.block-copy:focus-visible) {
+  color: var(--color-fg);
+  border-color: var(--color-border-strong);
 }
 .prose-day :deep(.block-copy:hover) {
   color: var(--color-fg);
   border-color: var(--color-border-strong);
 }
+.prose-day :deep([data-block]:hover .block-copy),
+.prose-day :deep([data-block]:focus-within .block-copy) {
+  opacity: 1;
+  transform: translateY(0);
+}
 .prose-day :deep(.block-copy[data-copied='true']) {
+  opacity: 1;
+  transform: translateY(0);
   color: var(--color-fg);
   border-color: var(--color-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prose-day :deep(.block-copy) {
+    opacity: 0;
+    transform: translateY(-0.2rem);
+  }
 }
 
 /* Tab divider */
