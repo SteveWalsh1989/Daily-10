@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Safety'
 ---
 
-Local coding agents are useful because they can inspect files, run commands, and make edits. That is also why they need boundaries.
+Claude Code is useful because it can inspect files, run commands, and make edits. That is also why it needs boundaries.
 
-Today you will define what the tool can do without interrupting you, and what requires explicit approval.
+Today you will define what Claude Code can do without interrupting you, and what requires explicit approval.
 
-1. Open Claude Code, Codex, Cursor, Gemini CLI, or your approved local coding agent in the safe repo from Day 0.
+1. Open Claude Code in the safe repo from Day 0.
 2. Ask it to propose repo-specific boundaries before doing any task.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Before we do any coding work in this repo, help me define safe operating rules.
 
 Inspect the repo only if needed. Do not edit files yet.

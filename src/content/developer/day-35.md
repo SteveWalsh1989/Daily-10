@@ -5,15 +5,15 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-AI sessions get long. Context windows fill up. Agents restart. A good handoff note keeps the next session from rediscovering the same facts or repeating the same mistakes.
+Claude sessions get long. Context windows fill up. Agents restart. A good handoff note keeps the next session from rediscovering the same facts or repeating the same mistakes.
 
-Today you will write a context handoff for future-you or a fresh agent.
+Today you will write a context handoff for future-you or a fresh Claude session.
 
-1. Open a recent AI-assisted task, branch, debugging note, or tool you built.
-2. Ask AI to create a handoff note.
+1. Open a recent Claude-assisted task, branch, debugging note, or tool you built.
+2. Ask Claude to create a handoff note.
 
 ::: prompt Paste this prompt and hit Enter
-Create a context handoff note for the next AI coding session.
+Create a context handoff note for the next Claude coding session.
 
 Current work:
 
@@ -37,7 +37,7 @@ Keep it factual. Do not invent progress.
 4. Ask for the shortest useful version.
 
 ::: followup Follow up with this
-Compress this into a handoff note I could paste at the start of a new Claude Code, Codex, Cursor, or browser-chat session. Keep only what would prevent wasted time or mistakes.
+Compress this into a handoff note I could paste at the start of a new Claude Code or claude.ai session. Keep only what would prevent wasted time or mistakes.
 :::
 
 5. Save it somewhere useful if the task will continue.
