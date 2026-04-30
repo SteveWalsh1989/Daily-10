@@ -17,6 +17,7 @@ beforeEach(() => {
 async function mountWithDays(
   initialPath: string,
   days: readonly number[],
+  options?: { isCompleted?: (day: number) => boolean },
 ): Promise<{
   router: Router
   result: ReturnType<typeof useDayAccordion>
@@ -26,7 +27,7 @@ async function mountWithDays(
 
   const Probe = defineComponent({
     setup() {
-      captured = useDayAccordion(daysRef)
+      captured = useDayAccordion(daysRef, options)
       return () => h('div')
     },
   })
@@ -110,5 +111,57 @@ describe('useDayAccordion', () => {
     await router.isReady()
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(router.currentRoute.value.hash).toBe('')
+  })
+
+  it('stays closed after the user collapses — does not auto-reopen the first day', async () => {
+    const {
+      router,
+      result: { open, setOpen },
+    } = await mountWithDays('/developer#day-2', [1, 2, 3])
+    expect(open.value).toBe('day-2')
+    setOpen('')
+    await router.isReady()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(open.value).toBe('')
+  })
+
+  it('opens the next uncompleted day when isCompleted is provided', async () => {
+    const {
+      result: { open },
+    } = await mountWithDays('/developer', [0, 1, 2, 3], {
+      isCompleted: (day) => day < 2,
+    })
+    expect(open.value).toBe('day-2')
+  })
+
+  it('opens the first gap when progress is non-contiguous (1,2,3,6,12 example)', async () => {
+    // User has completed days 1,2,3,6,12 across the whole program.
+    // Active week is week 1 (days 1–7). The first day NOT completed in the
+    // active week is day 4 — the gap right after the contiguous run of 1,2,3.
+    const completedAcrossProgram = new Set([1, 2, 3, 6, 12])
+    const {
+      result: { open },
+    } = await mountWithDays('/developer', [1, 2, 3, 4, 5, 6, 7], {
+      isCompleted: (day) => completedAcrossProgram.has(day),
+    })
+    expect(open.value).toBe('day-4')
+  })
+
+  it('opens the first day when every day is complete', async () => {
+    const {
+      result: { open },
+    } = await mountWithDays('/developer', [1, 2, 3], {
+      isCompleted: () => true,
+    })
+    expect(open.value).toBe('day-1')
+  })
+
+  it('honours the URL hash even when an earlier day is uncompleted', async () => {
+    const {
+      result: { open },
+    } = await mountWithDays('/developer#day-3', [1, 2, 3], {
+      isCompleted: () => false,
+    })
+    expect(open.value).toBe('day-3')
   })
 })

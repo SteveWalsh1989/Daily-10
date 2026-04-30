@@ -3,10 +3,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 const HASH_RE = /^#day-(\d+)$/
 
-/**
- * Builds an accordion-value string for a given day. Keeps URL hash and
- * accordion state aligned via a single canonical format.
- */
 export function dayAccordionValue(day: number): string {
   return `day-${day}`
 }
@@ -18,45 +14,78 @@ function dayFromHash(hash: string): number | null {
 }
 
 interface UseDayAccordionResult {
-  /** Currently-open accordion value (`day-3`) or empty string for none. */
   open: Ref<string>
-  /** Update both the accordion state and the URL hash. */
   setOpen: (value: string) => void
+}
+
+interface UseDayAccordionOptions {
+  /**
+   * Returns true if a given day is already marked complete.
+   * On initial open / week-change the accordion picks the first day
+   * for which this returns false (the user's "next uncompleted day").
+   * Falls back to the first day if every day is already complete.
+   */
+  isCompleted?: (day: number) => boolean
 }
 
 /**
  * Single-open accordion state synced with the URL hash.
  *
- * - On mount and when `availableDays` changes, reads `#day-N` from the URL
- *   if it points to one of the available days; otherwise opens the first
- *   day. Pass `availableDays = []` to start fully collapsed.
- * - Calling `setOpen(value)` updates both the open state and the URL hash
- *   via `router.replace` (no history entry — back/forward works as
- *   expected). Pass an empty string to collapse.
+ * - On mount and when `availableDays` changes (week / persona swap):
+ *   honour `#day-N` in the URL if it points to a valid day; otherwise
+ *   open the first uncompleted day. If every day is complete, open the
+ *   first day. Pass `availableDays = []` to start fully collapsed.
+ *
+ * - When `setOpen('')` is called (user closes the open day) the
+ *   accordion stays closed. Hash changes alone do **not** re-trigger
+ *   the default-open logic.
+ *
+ * - `setOpen(value)` updates both the open state and the URL hash via
+ *   `router.replace` (no history entry).
  */
 export function useDayAccordion(
   availableDays: Readonly<Ref<readonly number[]>>,
+  options: UseDayAccordionOptions = {},
 ): UseDayAccordionResult {
   const route = useRoute()
   const router = useRouter()
   const open = ref('')
 
-  const sync = (): void => {
-    const days = availableDays.value
-    if (days.length === 0) {
-      open.value = ''
-      return
-    }
+  function pickInitialDay(days: readonly number[]): string {
+    if (days.length === 0) return ''
+
     const hashDay = dayFromHash(route.hash)
     if (hashDay !== null && days.includes(hashDay)) {
-      open.value = dayAccordionValue(hashDay)
-      return
+      return dayAccordionValue(hashDay)
     }
-    const first = days[0]
-    open.value = first === undefined ? '' : dayAccordionValue(first)
+
+    const isCompleted = options.isCompleted ?? (() => false)
+    const next = days.find((d) => !isCompleted(d)) ?? days[0]
+    return next === undefined ? '' : dayAccordionValue(next)
   }
 
-  watch([() => route.hash, availableDays], sync, { immediate: true })
+  // Reset to the next-uncompleted (or hash-targeted) day whenever the
+  // available day set changes — i.e. the user changed week or persona.
+  watch(
+    availableDays,
+    (days) => {
+      open.value = pickInitialDay(days)
+    },
+    { immediate: true },
+  )
+
+  // Hash watcher only opens a day when the hash *points to one*. An empty
+  // hash (caused by the user closing the open day) is a no-op so the
+  // accordion stays closed.
+  watch(
+    () => route.hash,
+    (hash) => {
+      const hashDay = dayFromHash(hash)
+      if (hashDay === null) return
+      if (!availableDays.value.includes(hashDay)) return
+      open.value = dayAccordionValue(hashDay)
+    },
+  )
 
   function setOpen(value: string): void {
     open.value = value

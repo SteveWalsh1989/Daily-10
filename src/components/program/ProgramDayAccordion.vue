@@ -34,7 +34,9 @@ const props = defineProps<Props>()
 const progress = useProgressStore()
 
 const dayNumbers = computed<readonly number[]>(() => props.days.map((d) => d.day))
-const { open, setOpen } = useDayAccordion(toRef(dayNumbers))
+const { open, setOpen } = useDayAccordion(toRef(dayNumbers), {
+  isCompleted: (day) => progress.isComplete(props.persona.id, day),
+})
 
 /**
  * Cache of loaded day content. `null` means the file does not exist
