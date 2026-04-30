@@ -36,12 +36,8 @@ const persona = computed(() => (personaId.value ? getPersona(personaId.value) : 
 
 const sections = computed(() => (personaId.value ? getSections(personaId.value) : []))
 
-const totalDays = computed<number>(() =>
-  sections.value.reduce((sum, section) => sum + section.days.length, 0),
-)
-
-const completedTotal = computed<number>(() =>
-  personaId.value ? progress.countComplete(personaId.value) : 0,
+const completedDays = computed<readonly number[]>(() =>
+  personaId.value ? progress.getDays(personaId.value) : [],
 )
 
 const activeWeekIndex = computed<number>(() => {
@@ -137,8 +133,9 @@ function resetPersonaProgress(): void {
     <ProgramProgressBar
       class="mt-6"
       :persona="persona"
-      :completed="completedTotal"
-      :total="totalDays"
+      :completed-days="completedDays"
+      :sections="sections"
+      :active-section-index="activeWeekIndex"
       @reset="resetPersonaProgress"
     />
 

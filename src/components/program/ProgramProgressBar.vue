@@ -4,11 +4,14 @@ import { computed } from 'vue'
 
 import UiTooltip from '@/components/ui/UiTooltip.vue'
 import type { Persona } from '@/content/personas'
+import type { Section } from '@/content/sections'
+import { getProgressMessage } from '@/lib/progress-message'
 
 interface Props {
   persona: Persona
-  completed: number
-  total: number
+  completedDays: readonly number[]
+  sections: readonly Section[]
+  activeSectionIndex: number
 }
 
 const props = defineProps<Props>()
@@ -17,9 +20,21 @@ const emit = defineEmits<{
   reset: []
 }>()
 
+const sectionDays = computed<readonly number[]>(() =>
+  props.sections.flatMap((section) => section.days),
+)
+
+const completedSet = computed<ReadonlySet<number>>(() => new Set(props.completedDays))
+
+const completed = computed<number>(() =>
+  sectionDays.value.reduce((sum, day) => (completedSet.value.has(day) ? sum + 1 : sum), 0),
+)
+
+const total = computed<number>(() => sectionDays.value.length)
+
 const pct = computed<number>(() => {
-  if (props.total <= 0) return 0
-  return Math.min(100, Math.max(0, (props.completed / props.total) * 100))
+  if (total.value <= 0) return 0
+  return Math.min(100, Math.max(0, (completed.value / total.value) * 100))
 })
 
 const fillStyle = computed(() => ({
@@ -27,29 +42,14 @@ const fillStyle = computed(() => ({
   backgroundColor: `var(${props.persona.accentVar})`,
 }))
 
-const progressMessage = computed<string>(() => {
-  if (props.completed === 0) {
-    return 'Start with Day 0. Ten minutes is enough.'
-  }
-
-  if (pct.value >= 100) {
-    return 'Program complete. Now take the practice into your week.'
-  }
-
-  if (pct.value >= 75) {
-    return 'Close now. Finish the run and keep the useful rituals.'
-  }
-
-  if (pct.value >= 50) {
-    return 'Halfway momentum. Keep applying it to real work.'
-  }
-
-  if (pct.value >= 25) {
-    return 'A few days in. The habit is the point.'
-  }
-
-  return 'You have started. Keep the next session small.'
-})
+const progressMessage = computed<string>(() =>
+  getProgressMessage({
+    persona: props.persona,
+    sections: props.sections,
+    completedDays: props.completedDays,
+    activeSectionIndex: props.activeSectionIndex,
+  }),
+)
 </script>
 
 <template>
