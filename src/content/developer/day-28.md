@@ -1,42 +1,51 @@
 ---
 day: 28
-title: 'Teach a teammate your workflow'
+title: 'Scope a developer workflow tool'
 estimatedMinutes: 10
-focus: 'Communication'
+focus: 'Automation'
 ---
 
-Teaching forces clarity. If you cannot explain your AI workflow to another developer, it is probably too fuzzy or too dependent on hidden context.
+Last week you made a backlog. Today you will pick one idea and scope the smallest useful version.
 
-Today you will prepare a five-minute walkthrough and show it to one person.
+The trap is asking AI to build the ideal system first. Start with the version you could use tomorrow.
 
-1. Open your notes, repo brief, or local tool.
+1. Open the backlog from yesterday.
+2. Choose one automation or coaching tool.
 
 ::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough for another developer.
+I want to build this developer workflow tool:
 
-I want to show:
+[paste the idea]
 
-- How I use AI to scope tasks before editing
-- How I use tests and verification as guardrails
-- How I use AI review before opening a PR
-- One concrete tool or workflow I built
+Let's scope it before building.
 
-Draft a talk track that is clear, technical, and honest about limitations.
+Tell me:
+
+- The ideal version
+- The simplest useful version
+- What the user flow looks like
+- What input it needs
+- What output it produces
+- What could go wrong
+- Why the simple version is or is not enough
+
+Do not write code yet.
 :::
 
-2. Choose the most concrete demo. Avoid showing everything.
-3. Ask for likely questions.
+3. Push for a smaller first version if the plan feels heavy.
 
 ::: followup Follow up with this
-What questions or objections might a senior developer raise after seeing this? Give me direct answers that do not oversell the workflow.
+Cut this down to a first version I can build and test in under an hour. What should be excluded for now?
 :::
 
-4. Walk one teammate, friend, or past-you through the workflow.
-5. Ask what felt useful and what felt unsafe or unclear.
-6. Save the feedback.
+4. Save the scope.
 
-You're done for the day. Tomorrow: preparing a clean final demo.
+::: followup Follow up with this
+Write a short build brief I can give to an AI coding tool tomorrow. Include goal, non-goals, inputs, outputs, files likely involved, and verification.
+:::
+
+You're done for the day. Tomorrow: building the first version.
 
 ::: takeaway
-If another developer can understand the workflow quickly, you have built something more durable than a private prompt collection.
+Scope the workflow before the implementation. A small useful tool beats an ambitious unfinished one.
 :::

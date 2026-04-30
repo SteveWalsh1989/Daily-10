@@ -1,44 +1,49 @@
 ---
 day: 1
-title: 'Define good before asking for code'
-estimatedMinutes: 8
-focus: 'Prompting'
+title: 'Choose the right model for the job'
+estimatedMinutes: 10
+focus: 'Models'
 ---
 
-This week is about getting better software work out of AI than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask the AI to define the quality bar.
+The best model is not always the biggest one. Stronger models can reason through ambiguity, but they are often slower, more expensive, and more likely to over-plan simple work.
 
-You will compare a direct coding request against the same request after the AI has named what a strong solution should do.
+Today you will create a simple model-selection rule for developer tasks.
 
-1. Open your AI tool in two browser tabs. Use the strongest model available to you.
-
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your job title] working in a [language and framework] codebase. Write a helper function that validates whether a user can access a project. The inputs are a user object, a project object, and a list of roles. Do not ask follow-up questions.
-:::
-
-2. Do not read the output yet. Switch to the second tab.
-
-::: tab Tab 2
+1. Open your approved AI tool and look at the model choices available to you. You do not need to understand every benchmark.
+2. Ask for a practical guide.
 
 ::: prompt Paste this prompt and hit Enter
-I'm a [your job title] working in a [language and framework] codebase. Before writing code, define what a high-quality helper function for checking whether a user can access a project should handle. Cover correctness, naming, edge cases, testability, and readability.
+I want to choose the right AI model for developer work.
+
+My available model options are:
+
+[model names or tiers]
+
+Help me build a practical model-selection guide for these task types:
+
+- Quick explanation or summary
+- Naming, comments, or copy cleanup
+- Small test generation
+- Routine implementation in familiar code
+- Debugging an unfamiliar failure
+- Architecture or library tradeoff
+- Security, auth, payments, migrations, data loss, or production risk
+- Large refactor or broad branch review
+
+For each task type, recommend fast, balanced, or strongest/deep-reasoning model. Explain the tradeoff in plain language.
 :::
+
+3. Reduce the answer to a rule you can actually remember.
 
 ::: followup Follow up with this
-Now write the helper function using that quality bar. Keep the implementation small and explain any assumptions you made.
+Turn this into five short rules I can keep in my AI coding notes. Include when to escalate to a stronger model and when to de-escalate back to a faster one.
 :::
 
-3. Read both outputs side by side.
-4. Notice what changed. The second answer should usually have clearer assumptions, better naming, and fewer hidden edge cases.
-5. Save the quality-bar part of the better answer somewhere. You will reuse this move often.
+4. Save the rules near your program notes from Day 0.
+5. Use these rules for the rest of the track. Do not default to the strongest model just because it exists.
 
-You're done for the day. Tomorrow: giving AI the context it needs before it guesses.
+You're done for the day. Tomorrow: choosing the right surface for the task.
 
 ::: takeaway
-AI writes better code when it first has to state the quality bar it is trying to meet.
-:::
-
-::: bonus Take this further
-Run the same exercise on a real small helper from your repo. Ask the AI to critique the existing version against the quality bar before it suggests changes.
+Use the cheapest, fastest model that can reliably do the job. Escalate for risk, ambiguity, and unfamiliar code, then de-escalate once the path is clear.
 :::

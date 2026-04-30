@@ -1,49 +1,46 @@
 ---
 day: 24
-title: 'Improve it with a self-review'
+title: 'Turn the fix into a note'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Debugging'
 ---
 
-The first version of a tool is a draft. Today you will make the AI critique its own work, then you will add your own judgment.
+Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note that future you or a teammate can use.
 
-This is where the tool starts becoming yours instead of a generic output.
+This is especially useful for flaky tests, confusing framework behavior, production incidents, and "we should remember this" moments.
 
-1. Open the tool from yesterday.
-2. Run it on a real example.
-3. Paste the result into your AI tool.
+1. Open the chat or terminal history from a recent debugging session.
+2. Paste the important parts into your AI tool.
 
 ::: prompt Paste this prompt and hit Enter
-Here is the tool we built and a real result from using it:
+Turn this debugging session into a short engineering note.
 
-[paste tool description and output]
+Raw notes:
+[paste logs, commands, failed hypotheses, and final fix]
 
-Review it critically:
+Write:
 
-- What did it do well?
-- What is confusing?
-- What would make the output more useful?
-- What edge cases are likely to fail?
-- What should stay out of scope?
+- Symptom
+- Root cause
+- What we tried that did not work
+- Final fix
+- How to verify it
+- What to watch for next time
 
-Then suggest the one highest-value improvement.
+Keep it factual and concise.
 :::
 
-4. Add your own feedback. Be specific about what felt off.
+3. Read the note. Correct any overconfident wording.
+4. Ask where it should live.
 
 ::: followup Follow up with this
-My feedback is:
-
-[paste your feedback]
-
-Update the improvement recommendation. Keep it to one change unless two are tightly connected.
+Where should this note live so it is useful later? Give me the best option for a repo doc, an issue comment, a PR comment, or a team note. Explain the tradeoff.
 :::
 
-5. If the improvement is worth it, ask your local coding tool to make only that change.
-6. Try the tool again.
+5. Save it in the appropriate place if it is useful.
 
-You're done for the day. Tomorrow: teaching AI to draft review feedback in your voice.
+You're done for the day. Tomorrow: generating edge cases before writing tests.
 
 ::: takeaway
-Iterate from real usage. AI self-review is useful, but your judgment decides which improvement matters.
+AI can turn messy debugging into durable team knowledge, but you must keep the note grounded in confirmed facts.
 :::

@@ -1,42 +1,37 @@
 ---
 day: 16
-title: 'Review your branch before others do'
+title: 'Write the failing test first'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Testing'
 ---
 
-Today you will use yesterday's review lens on your own work. The point is not to make the AI approve the branch. The point is to find the thing you missed before another developer has to spend attention on it.
+AI is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want.
 
-1. Open a branch with a small diff.
+Today you will ask AI to propose the test before the implementation.
+
+1. Use the reproduction from yesterday or pick a small behavior in your repo.
 2. Open the local coding tool.
 
 ::: prompt Paste this in the local coding tool
-Review the current branch diff using this review lens:
+I want to fix this behavior:
 
-[paste your checklist from yesterday]
+[paste the reproduction or expected behavior]
 
-Start with findings only. For each finding, include:
-
-- The file and line if you can identify it
-- The risk
-- Why it matters
-- A suggested fix
-
-If there are no findings, say that and list remaining test gaps.
+Do not implement the fix yet. Inspect the existing test patterns and propose the smallest failing test that would prove the bug exists. Tell me which test file should change and why.
 :::
 
-3. Read the findings like a reviewer, not like a defendant. Decide what is real.
-4. For one real issue, ask for a focused fix.
+3. Review the proposed test. Make sure it tests behavior, not implementation details.
+4. Let it add only the test.
 
 ::: followup Follow up with this
-Fix only the first real issue. Keep the change scoped to the affected files and preserve the rest of the branch.
+Add only the failing test. Do not change production code. Then run the relevant test command and show me the failure.
 :::
 
-5. Run the relevant verification.
-6. Ask AI to update the PR description if the fix changes the story.
+5. If the test passes unexpectedly, ask why. The test may be wrong, or the bug may not be reproducible.
+6. Stop once you have a meaningful red test.
 
-You're done for the day. Tomorrow: debugging with hypotheses instead of guesses.
+You're done for the day. Tomorrow: making the smallest fix that turns the test green.
 
 ::: takeaway
-AI review is most useful before human review, when it catches avoidable issues and tightens the branch story.
+A failing test gives AI a precise target and gives you a guardrail against accidental behavior changes.
 :::

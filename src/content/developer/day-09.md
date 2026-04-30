@@ -1,42 +1,37 @@
 ---
 day: 9
-title: 'Slice the task before editing'
+title: 'Set permissions and boundaries'
 estimatedMinutes: 10
-focus: 'Context'
+focus: 'Safety'
 ---
 
-Developers often ask AI to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans.
+Local coding agents are useful because they can inspect files, run commands, and make edits. That is also why they need boundaries.
 
-Today you will practice asking AI to identify the smallest useful set of files before it writes code.
+Today you will define what the tool can do without interrupting you, and what requires explicit approval.
 
-1. Pick a small issue or improvement in your repo.
-2. Open the local coding tool in the repo.
+1. Open Claude Code, Codex, Cursor, Gemini CLI, or your approved local coding agent in the safe repo from Day 0.
+2. Ask it to propose repo-specific boundaries before doing any task.
 
 ::: prompt Paste this in the local coding tool
-I want to work on this task:
+Before we do any coding work in this repo, help me define safe operating rules.
 
-[describe the task or paste the issue]
+Inspect the repo only if needed. Do not edit files yet.
 
-Do not edit files yet. First, identify the smallest slice of the repo you need to inspect. For each file or directory, explain why it matters. Then tell me what you can ignore.
+Create three lists:
+
+- Safe without asking: low-risk inspection or read-only actions
+- Ask first: commands or edits that change files, install packages, touch generated files, or affect a broad area
+- Stop and require explicit approval: deletes, migrations, secrets, credentials, production data, deployments, destructive git commands, or changes outside the task scope
+
+Also tell me what you need to know about my team or repo before these rules are reliable.
 :::
 
-3. Review the file list. If it includes too much, push back.
+3. Read the rules. Tighten anything too broad.
+4. Add your own forbidden areas from Day 0.
+5. Keep this as a temporary rule for the rest of the track. Later you may put a refined version in the repo instruction file.
 
-::: followup Follow up with this
-That scope is too broad. Narrow it to the fewest files needed to make a safe first change. Separate "must inspect" from "only inspect if needed."
-:::
-
-4. Let it inspect the agreed files.
-5. Ask for a plan that names exactly which files would change.
-
-::: followup Follow up with this
-Based on that slice, propose the smallest safe implementation plan. List the files you would edit and the verification command you would run. Do not edit yet.
-:::
-
-6. Stop there. Today is about scoping, not implementation.
-
-You're done for the day. Tomorrow: turning a messy issue into a reproduction.
+You're done for the day. Tomorrow: using branches and worktrees so AI edits stay isolated.
 
 ::: takeaway
-Before AI edits code, make it name the slice. Tight scope is one of the best controls you have.
+A useful local agent needs permission to work, but not unlimited permission. Define the boundary before the first real edit.
 :::

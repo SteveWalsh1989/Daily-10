@@ -1,50 +1,49 @@
 ---
 day: 30
-title: 'Map your next 30 days'
+title: 'Improve it with a self-review'
 estimatedMinutes: 10
-focus: 'Delivery'
+focus: 'Iteration'
 ---
 
-You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools.
+The first version of a tool is a draft. Today you will make the AI critique its own work, then you will add your own judgment.
 
-Today is not the end. It is where you decide how AI fits into your normal engineering practice.
+This is where the tool starts becoming yours instead of a generic output.
 
-1. Open your notes, repo brief, tool backlog, and anything you built during the program.
-2. Ask for an honest before-and-after view.
+1. Open the tool from yesterday.
+2. Run it on a real example.
+3. Paste the result into your AI tool.
 
 ::: prompt Paste this prompt and hit Enter
-Based on what I built during this 30-day developer AI program, write two lists:
+Here is the tool we built and a real result from using it:
 
-1. Before AI - how my developer workflow worked before this program
-2. After AI - how my developer workflow can work now when AI is integrated responsibly
+[paste tool description and output]
 
-Be specific about scoping, implementation, tests, debugging, review, communication, and automation.
+Review it critically:
 
-Then write a practical 30-day roadmap for continuing from here. Include:
+- What did it do well?
+- What is confusing?
+- What would make the output more useful?
+- What edge cases are likely to fail?
+- What should stay out of scope?
 
-- What to keep doing daily
-- What to practice weekly
-- What to automate next
-- What boundaries I should keep
-- What would prove this is actually improving my work
-  :::
+Then suggest the one highest-value improvement.
+:::
 
-3. Edit the roadmap. Remove anything unrealistic.
-4. Pick one habit for tomorrow and one project for the next week.
+4. Add your own feedback. Be specific about what felt off.
 
 ::: followup Follow up with this
-Turn this into a simple commitment:
+My feedback is:
 
-- Tomorrow I will...
-- This week I will...
-- I will stop doing...
-- I will measure progress by...
-  :::
+[paste your feedback]
 
-5. Add the commitment somewhere you will see it.
+Update the improvement recommendation. Keep it to one change unless two are tightly connected.
+:::
 
-Everything you built should keep getting clearer as you use it. Keep the loop tight: context, small scope, verification, review, improvement.
+5. If the improvement is worth it, ask your local coding tool to make only that change.
+6. Try the tool again.
+
+You're done for the day. Tomorrow: teaching AI to draft review feedback in your voice.
 
 ::: takeaway
-The goal is not to use AI everywhere. The goal is to build a developer workflow where AI increases clarity, speed, and quality without replacing your judgment.
+Iterate from real usage. AI self-review is useful, but your judgment decides which improvement matters.
 :::

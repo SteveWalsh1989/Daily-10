@@ -1,37 +1,44 @@
 ---
 day: 11
-title: 'Write the failing test first'
+title: 'Run the local agent loop'
 estimatedMinutes: 10
-focus: 'Testing'
+focus: 'Workflow'
 ---
 
-AI is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want.
+The safest local AI workflow is a loop: inspect, plan, approve, edit, diff, verify. Skipping steps is how small tasks turn into confusing branches.
 
-Today you will ask AI to propose the test before the implementation.
+Today you will practice the loop without asking for a risky change.
 
-1. Use the reproduction from yesterday or pick a small behavior in your repo.
-2. Open the local coding tool.
+1. Open your local coding tool in the safe repo.
+2. Give it a tiny task, but require the loop.
 
 ::: prompt Paste this in the local coding tool
-I want to fix this behavior:
+I want to make this small improvement:
 
-[paste the reproduction or expected behavior]
+[small docs, test-name, copy, or low-risk cleanup task]
 
-Do not implement the fix yet. Inspect the existing test patterns and propose the smallest failing test that would prove the bug exists. Tell me which test file should change and why.
+Use this workflow:
+
+1. Inspect only the files needed.
+2. Explain the smallest plan.
+3. Wait for my approval before editing.
+4. Make the edit.
+5. Show me the diff in plain language.
+6. Run the smallest relevant verification command.
+
+Start with inspection and the plan only.
 :::
 
-3. Review the proposed test. Make sure it tests behavior, not implementation details.
-4. Let it add only the test.
+3. Read the plan. If it is too broad, narrow it before approving.
+4. Let it make the edit only if the plan is small and reversible.
+5. Ask what verification proves the change.
 
 ::: followup Follow up with this
-Add only the failing test. Do not change production code. Then run the relevant test command and show me the failure.
+Before we call this done, tell me exactly what changed, why it was needed, and what command or manual check proves it still works.
 :::
 
-5. If the test passes unexpectedly, ask why. The test may be wrong, or the bug may not be reproducible.
-6. Stop once you have a meaningful red test.
-
-You're done for the day. Tomorrow: making the smallest fix that turns the test green.
+You're done for the day. Tomorrow: making one deliberately tiny local edit.
 
 ::: takeaway
-A failing test gives AI a precise target and gives you a guardrail against accidental behavior changes.
+The local agent loop keeps you in control: inspect, plan, approve, edit, diff, verify.
 :::

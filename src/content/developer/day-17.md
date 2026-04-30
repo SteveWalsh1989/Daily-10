@@ -1,48 +1,48 @@
 ---
 day: 17
-title: 'Debug with hypotheses'
+title: 'Make the narrow fix'
 estimatedMinutes: 10
-focus: 'Debugging'
+focus: 'Implementation'
 ---
 
-When something breaks, AI can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence.
+Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass.
 
-Today you will ask AI to explain what could be happening before it edits anything.
+The discipline matters: do not let the fix become a refactor, cleanup, or redesign unless the test proves that is necessary.
 
-1. Pick a bug, failing test, console error, or log line.
-2. Open your local coding tool.
+1. Open the repo with yesterday's failing test.
+2. Ask for a constrained implementation.
 
 ::: prompt Paste this in the local coding tool
-I am debugging this problem:
+We have a failing test for this behavior:
 
-[paste error, failing test, log, or symptom]
+[paste test name or failure summary]
 
-Do not suggest code changes yet. Build a ranked hypothesis list.
+Make the smallest production-code change that makes this test pass.
 
-For each hypothesis, include:
+Rules:
 
-- Why it could explain the symptom
-- What evidence would confirm it
-- What evidence would rule it out
-- The smallest command, log, or file inspection to check it
+- Do not change the test unless it is clearly wrong.
+- Do not refactor unrelated code.
+- Keep the public API stable unless the test requires otherwise.
+- After editing, run the targeted test first.
   :::
 
-3. Pick the top hypothesis and run the smallest check.
+3. Review the diff.
+4. If the diff is larger than expected, push back.
 
 ::: followup Follow up with this
-Let's test hypothesis 1 only. Tell me the smallest thing to inspect or run. Do not edit files.
+This diff is larger than I expected. Explain which changes are strictly required for the failing test and which are cleanup. Remove any cleanup that is not required.
 :::
 
-4. Paste back the result.
-5. Continue until one hypothesis is clearly supported.
-6. Only then ask for a fix plan.
+5. Once the targeted test passes, run the nearest broader check the repo supports.
+6. Ask for a concise explanation you could paste into a PR.
 
 ::: followup Follow up with this
-Based on the evidence, propose the smallest fix plan. Separate confirmed facts from assumptions.
+Explain the fix in three bullets: root cause, what changed, and how it was verified.
 :::
 
-You're done for the day. Tomorrow: turning debugging notes into durable knowledge.
+You're done for the day. Tomorrow: refactoring safely.
 
 ::: takeaway
-Debugging with AI works best when you make it gather evidence for a hypothesis before it reaches for a fix.
+Use the failing test as a boundary. The best AI fix is usually the smallest one that changes the observed behavior.
 :::

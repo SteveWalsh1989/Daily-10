@@ -1,46 +1,45 @@
 ---
 day: 18
-title: 'Turn the fix into a note'
+title: 'Refactor with guardrails'
 estimatedMinutes: 10
-focus: 'Debugging'
+focus: 'Refactoring'
 ---
 
-Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note that future you or a teammate can use.
+AI is good at refactoring, but it is also good at changing behavior while calling it cleanup. Today you will set guardrails before asking for a refactor.
 
-This is especially useful for flaky tests, confusing framework behavior, production incidents, and "we should remember this" moments.
+Pick a small file with duplication, unclear names, or a function that has grown too large.
 
-1. Open the chat or terminal history from a recent debugging session.
-2. Paste the important parts into your AI tool.
+1. Open the local coding tool in your repo.
+2. Ask for a refactor plan only.
 
-::: prompt Paste this prompt and hit Enter
-Turn this debugging session into a short engineering note.
+::: prompt Paste this in the local coding tool
+I want to refactor [file or function].
 
-Raw notes:
-[paste logs, commands, failed hypotheses, and final fix]
+Do not edit yet. First:
 
-Write:
+- Explain what behavior must stay exactly the same
+- Identify the smallest refactor that improves readability
+- List what tests or checks protect this behavior
+- Tell me what you will not change
+  :::
 
-- Symptom
-- Root cause
-- What we tried that did not work
-- Final fix
-- How to verify it
-- What to watch for next time
-
-Keep it factual and concise.
-:::
-
-3. Read the note. Correct any overconfident wording.
-4. Ask where it should live.
+3. Review the plan. Make it smaller if needed.
 
 ::: followup Follow up with this
-Where should this note live so it is useful later? Give me the best option for a repo doc, an issue comment, a PR comment, or a team note. Explain the tradeoff.
+Make the refactor smaller. Limit it to naming, extraction, or local control-flow cleanup. Do not introduce a new abstraction unless the existing code already points to one.
 :::
 
-5. Save it in the appropriate place if it is useful.
+4. Let it edit.
+5. Ask it to verify and explain the diff.
 
-You're done for the day. Tomorrow: generating edge cases before writing tests.
+::: followup Follow up with this
+Run the relevant verification. Then explain the diff in terms of behavior-preserving changes only.
+:::
+
+6. Read the diff yourself. If you cannot explain it, it is not ready.
+
+You're done for the day. Tomorrow: reviewing commands before you let the agent run them.
 
 ::: takeaway
-AI can turn messy debugging into durable team knowledge, but you must keep the note grounded in confirmed facts.
+A refactor prompt should name what must not change as clearly as what should improve.
 :::

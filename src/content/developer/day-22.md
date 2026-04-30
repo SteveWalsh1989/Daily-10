@@ -1,51 +1,42 @@
 ---
 day: 22
-title: 'Scope a developer workflow tool'
+title: 'Review your branch before others do'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Review'
 ---
 
-Last week you made a backlog. Today you will pick one idea and scope the smallest useful version.
+Today you will use yesterday's review lens on your own work. The point is not to make the AI approve the branch. The point is to find the thing you missed before another developer has to spend attention on it.
 
-The trap is asking AI to build the ideal system first. Start with the version you could use tomorrow.
+1. Open a branch with a small diff.
+2. Open the local coding tool.
 
-1. Open the backlog from yesterday.
-2. Choose one automation or coaching tool.
+::: prompt Paste this in the local coding tool
+Review the current branch diff using this review lens:
 
-::: prompt Paste this prompt and hit Enter
-I want to build this developer workflow tool:
+[paste your checklist from yesterday]
 
-[paste the idea]
+Start with findings only. For each finding, include:
 
-Let's scope it before building.
+- The file and line if you can identify it
+- The risk
+- Why it matters
+- A suggested fix
 
-Tell me:
-
-- The ideal version
-- The simplest useful version
-- What the user flow looks like
-- What input it needs
-- What output it produces
-- What could go wrong
-- Why the simple version is or is not enough
-
-Do not write code yet.
+If there are no findings, say that and list remaining test gaps.
 :::
 
-3. Push for a smaller first version if the plan feels heavy.
+3. Read the findings like a reviewer, not like a defendant. Decide what is real.
+4. For one real issue, ask for a focused fix.
 
 ::: followup Follow up with this
-Cut this down to a first version I can build and test in under an hour. What should be excluded for now?
+Fix only the first real issue. Keep the change scoped to the affected files and preserve the rest of the branch.
 :::
 
-4. Save the scope.
+5. Run the relevant verification.
+6. Ask AI to update the PR description if the fix changes the story.
 
-::: followup Follow up with this
-Write a short build brief I can give to an AI coding tool tomorrow. Include goal, non-goals, inputs, outputs, files likely involved, and verification.
-:::
-
-You're done for the day. Tomorrow: building the first version.
+You're done for the day. Tomorrow: debugging with hypotheses instead of guesses.
 
 ::: takeaway
-Scope the workflow before the implementation. A small useful tool beats an ambitious unfinished one.
+AI review is most useful before human review, when it catches avoidable issues and tightens the branch story.
 :::

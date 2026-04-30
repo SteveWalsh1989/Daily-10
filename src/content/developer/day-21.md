@@ -1,49 +1,45 @@
 ---
 day: 21
-title: 'Choose what to automate'
+title: 'Build a code review lens'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Review'
 ---
 
-Not every developer task should be automated. If getting better at the task would make you a much stronger engineer, use AI as a coach. If the task is repetitive and low-leverage, automate it.
+AI can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal.
 
-Today you will build a backlog of both kinds.
+Today you will build a reusable review lens for your repo.
 
-1. Open your AI tool with your repo brief, recent notes, or a description of your work.
+1. Gather two or three examples of useful review comments. Use your own comments, team comments, or comments you wish someone had left.
+2. Open a new chat.
 
 ::: prompt Paste this prompt and hit Enter
-Based on my developer work, suggest two lists:
+I want to build a code review lens for my repo.
 
-1. Automations - repetitive tasks where being 10x better at the task would not meaningfully improve me as an engineer. AI should reduce or remove the work.
+Here are examples of review comments I consider useful:
 
-2. Coaching tools - skills where getting 10x better would make me a stronger engineer. AI should help me practice, review, or raise my bar rather than doing the work for me.
+Example 1:
+[paste review comment]
 
-For each idea, include:
+Example 2:
+[paste review comment]
 
-- What it would do
-- What context it needs
-- What risk it creates
-- The simplest first version
+Example 3:
+[paste review comment]
 
-My work context:
-[describe your role, stack, and common tasks]
+Extract the review principles behind these comments. Focus on what risks the reviewer is looking for, how they phrase concerns, and what makes the feedback actionable.
 :::
 
-2. Read both lists. Mark the ones that would genuinely save attention or improve your craft.
-3. Pick one automation and one coaching tool.
+3. Correct anything too broad or too harsh.
+4. Turn it into a checklist.
 
 ::: followup Follow up with this
-For my two picks, what context do you already have and what context would you still need? Do not build anything yet.
+Rewrite this as a practical checklist for reviewing a branch. Group it by correctness, maintainability, user impact, tests, and communication. Keep it short enough to reuse.
 :::
 
-4. Save the ideas somewhere you can revisit.
+5. Save the checklist in your notes or repo brief if appropriate.
 
-::: followup Follow up with this
-Turn this into a backlog note with columns for idea, type, value, risk, needed context, and first version.
-:::
-
-You're done for the day. Next week, you will build and improve one of these tools.
+You're done for the day. Tomorrow: using that lens on your own branch.
 
 ::: takeaway
-Automate low-leverage repetition. Use AI to coach the skills that make you a better developer.
+AI review gets much better when it knows what your team considers a useful review, not just what generic best practices say.
 :::

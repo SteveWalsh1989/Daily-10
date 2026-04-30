@@ -1,49 +1,48 @@
 ---
 day: 19
-title: 'Generate edge cases before tests'
+title: 'Review commands before they run'
 estimatedMinutes: 10
-focus: 'Testing'
+focus: 'Verification'
 ---
 
-Developers often write the obvious test and miss the boundary case. AI is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered.
+Local AI tools can run commands, but you still own the consequences. A test command and a destructive cleanup command should not feel the same.
 
-Today you will ask for edge cases before asking for test code.
+Today you will make the agent explain commands before it runs them.
 
-1. Pick a function, component, route, or workflow with real behavior.
-2. Open a chat with enough context to understand it.
+1. Open a repo where you know at least one test, lint, type-check, or build command.
+2. Ask your local coding tool to classify commands before running anything.
 
-::: prompt Paste this prompt and hit Enter
-I want to test this behavior:
+::: prompt Paste this in the local coding tool
+For this repo, propose the commands you would run to verify a small code change.
 
-[describe behavior or paste code]
+Do not run anything yet.
 
-Before writing tests, list the edge cases. Group them by:
+For each command, tell me:
 
-- Input shape
-- User state
-- Timing or async behavior
-- Permissions or ownership
-- Empty, loading, and error states
-- Regression risks from nearby code
+- What it checks
+- Whether it changes files
+- Whether it needs network access
+- How long it usually takes if you can infer that
+- What success looks like
+- What failure would mean
 
-For each edge case, tell me whether it deserves a unit test, integration/component test, manual check, or no test.
+Flag anything that installs packages, deletes files, runs migrations, deploys, changes generated files, or touches production-like data.
 :::
 
-3. Remove cases that are not real for your app.
-4. Ask for the smallest test set.
+3. Pick one safe verification command.
+4. Let the tool run only that command.
+5. If it fails, ask for diagnosis before fixes.
 
 ::: followup Follow up with this
-Reduce this to the smallest meaningful test set. I want coverage of the highest-risk behavior without testing every permutation.
+This command failed:
+
+[paste failure]
+
+Diagnose the failure first. Separate likely causes from confirmed facts. Do not edit files yet.
 :::
 
-5. If you are in a repo, ask AI to implement one test from that set.
-
-::: followup Follow up with this
-Add the highest-value test only, matching the existing test style. Do not change production code.
-:::
-
-You're done for the day. Tomorrow: capturing technical decisions.
+You're done for the day. Tomorrow: preparing a PR before opening it.
 
 ::: takeaway
-Ask for edge cases before test code. The value is in choosing what deserves a test, not generating the most tests.
+Command execution is part of the code review surface. Know what a command can change before you let an agent run it.
 :::

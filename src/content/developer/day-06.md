@@ -1,43 +1,44 @@
 ---
 day: 6
-title: 'Install the local coding workflow'
+title: 'Run a code-risk check'
 estimatedMinutes: 10
-focus: 'Tools'
+focus: 'Validation'
 ---
 
-So far, you have been using AI as an advisor in a browser. That is useful, but it has limits. To become part of your development workflow, AI needs to inspect files, run commands, and make edits in a local folder.
+AI is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through.
 
-Today is about setup and troubleshooting. If something unexpected appears, do not burn time guessing. Screenshot it and ask the AI to explain what you are seeing.
+Use this on any AI-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.
 
-1. Install or open your preferred local AI coding tool. For this track, Claude Code is the assumed path.
-2. Sign in with the same account you used in the browser.
-3. Open your safe repo or scratch repo from Day 0.
-4. Confirm the tool can see the files in that folder.
-5. If you hit an unfamiliar installer, permission prompt, terminal error, or setup page, use this move:
+1. Ask your AI tool for a small implementation related to your stack.
 
-::: prompt Paste this with a screenshot
-I'm setting up an AI coding tool for a local development repo. I hit this screen/error and I do not want to guess.
-
-First, tell me what I am looking at.
-Then tell me what decision I need to make.
-Then walk me through the safest next step.
-
-Assume I am a developer, but I have not seen this specific setup flow before.
+::: prompt Paste this prompt and hit Enter
+I'm working in a [language and framework] repo. Write a small implementation plan and code example for [feature]. Assume this will go through production code review.
 :::
 
-6. Once setup is complete, ask the tool to inspect the repo without editing anything.
+2. Read the answer once. Do not accept it yet.
+3. Run these checks one at a time.
 
-::: prompt Paste this in the local coding tool
-Inspect this repo without changing files. Tell me:
+::: followup Check 1: assumptions
+List every assumption your answer depends on. Which assumptions would be dangerous if they were wrong?
+:::
 
-- The main framework and language
-- How the app appears to run
-- How tests, lint, or type checks appear to run
-- The first files you would read before making a small UI or utility change
-  :::
+::: followup Check 2: failure modes
+Under what conditions would this implementation fail, cause a regression, or create confusing behavior for users?
+:::
 
-You're done for the day. Tomorrow: letting the tool make its first tiny edit.
+::: followup Check 3: local fit
+What repo patterns would you inspect before editing code so this does not introduce an inconsistent approach?
+:::
+
+::: followup Check 4: verification
+What exact tests, type checks, manual checks, or logs would prove this change is working and did not break nearby behavior?
+:::
+
+4. Compare the original answer with the risks it found.
+5. Save the four checks. They are useful any time an AI answer feels good but unverified.
+
+You're done for the day. Tomorrow: teaching AI your code standards.
 
 ::: takeaway
-The durable skill is not knowing every setup screen. It is knowing how to stop, show the AI what you see, and ask for the safest next step.
+No single validation step catches everything. Stack assumption, failure-mode, local-fit, and verification checks before trusting AI code.
 :::

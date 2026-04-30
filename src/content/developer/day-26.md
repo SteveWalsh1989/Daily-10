@@ -1,48 +1,54 @@
 ---
 day: 26
-title: 'Create a PR readiness command'
+title: 'Write a tiny decision record'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Communication'
 ---
 
-You have now used AI for scope, tests, implementation, review, and PR writing. Today you will make that pre-PR routine repeatable.
+Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided.
 
-Depending on your tool, this might become a slash command, a saved prompt, a repo note, or a script. The form does not matter. The repeatable checklist does.
+Today you will write a tiny decision record with AI's help.
 
-1. Open your local coding tool in a repo with a branch diff.
+1. Pick a decision from recent work. It can be small.
+2. Open a chat.
 
-::: prompt Paste this in the local coding tool
-Create a reusable PR readiness workflow for this repo.
+::: prompt Paste this prompt and hit Enter
+Help me write a tiny engineering decision record.
 
-The workflow should:
+Decision:
+[what was decided]
 
-- Review the current branch diff against the base branch
-- Identify correctness risks first
-- Check for unrelated changes
-- Check whether tests or type checks are missing
-- Suggest the smallest fixes only
-- Draft a concise PR description after issues are addressed
+Context:
+[why this came up]
 
-First, propose the workflow. Do not create files yet.
-:::
+Options considered:
+[option 1]
+[option 2]
+[option 3]
 
-2. Review the proposed workflow. Remove anything that feels like process theater.
-3. Ask it to save the workflow in the most appropriate place.
+Constraints:
+[technical, product, team, or time constraints]
+
+Write a concise note with:
+
+- Decision
+- Why
+- Alternatives considered
+- Consequences and tradeoffs
+- When to revisit
+  :::
+
+3. Edit the note so it sounds like your team, not a formal committee.
+4. Ask if the decision is important enough to commit.
 
 ::: followup Follow up with this
-Save this as a reusable command or prompt for this repo, using the convention this tool supports. Keep it short. Show me the file or note you create.
+Challenge whether this is worth documenting. If yes, where should it live? If no, compress it into a PR comment instead.
 :::
 
-4. Try it on the current branch.
+5. Save it only if it will prevent real confusion later.
 
-::: followup Follow up with this
-Run the PR readiness workflow on this branch now.
-:::
-
-5. Update it if the output is too broad or too soft.
-
-You're done for the day. Tomorrow: making the system suggest improvements.
+You're done for the day. Tomorrow: deciding what to automate and what to practice.
 
 ::: takeaway
-Repeatable AI workflows are most useful when they encode your real review habits, not a bloated checklist.
+Decision notes are useful when they preserve tradeoffs. AI can draft them, but you decide whether the decision deserves permanence.
 :::

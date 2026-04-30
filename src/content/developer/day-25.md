@@ -1,55 +1,49 @@
 ---
 day: 25
-title: 'Draft code review feedback in your voice'
+title: 'Generate edge cases before tests'
 estimatedMinutes: 10
-focus: 'Communication'
+focus: 'Testing'
 ---
 
-Code review is one of the highest-leverage places to use AI carefully. The goal is not to outsource judgment. The goal is to turn your judgment into clearer, faster feedback.
+Developers often write the obvious test and miss the boundary case. AI is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered.
 
-Today you will teach AI how you want review comments to sound.
+Today you will ask for edge cases before asking for test code.
 
-1. Find two or three review comments you have written or would be willing to send.
-2. Paste them into a new chat.
+1. Pick a function, component, route, or workflow with real behavior.
+2. Open a chat with enough context to understand it.
 
 ::: prompt Paste this prompt and hit Enter
-I want help drafting code review feedback in my voice.
+I want to test this behavior:
 
-Here are examples of review comments I would send:
+[describe behavior or paste code]
 
-Example 1:
-[paste comment]
+Before writing tests, list the edge cases. Group them by:
 
-Example 2:
-[paste comment]
+- Input shape
+- User state
+- Timing or async behavior
+- Permissions or ownership
+- Empty, loading, and error states
+- Regression risks from nearby code
 
-Example 3:
-[paste comment]
-
-Extract my review style. Cover tone, directness, structure, when I ask questions, when I make recommendations, and how I explain risk.
+For each edge case, tell me whether it deserves a unit test, integration/component test, manual check, or no test.
 :::
 
-3. Correct anything that is not how you want to show up in review.
-4. Try it on a real diff or small code excerpt.
+3. Remove cases that are not real for your app.
+4. Ask for the smallest test set.
 
 ::: followup Follow up with this
-Using that style, draft review feedback on this code. Separate true blockers from suggestions.
-
-[paste code or diff]
+Reduce this to the smallest meaningful test set. I want coverage of the highest-risk behavior without testing every permutation.
 :::
 
-5. Edit the draft before you send anything. If you rewrite it heavily, feed that back.
+5. If you are in a repo, ask AI to implement one test from that set.
 
 ::: followup Follow up with this
-I rewrote your draft like this:
-
-[paste rewrite]
-
-What should you change about the review style guide to get closer next time?
+Add the highest-value test only, matching the existing test style. Do not change production code.
 :::
 
-You're done for the day. Tomorrow: making PR readiness repeatable.
+You're done for the day. Tomorrow: capturing technical decisions.
 
 ::: takeaway
-AI can draft review comments faster, but your engineering judgment and accountability stay in the loop.
+Ask for edge cases before test code. The value is in choosing what deserves a test, not generating the most tests.
 :::

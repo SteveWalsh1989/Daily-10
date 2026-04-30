@@ -1,48 +1,42 @@
 ---
 day: 14
-title: 'Write the PR before opening it'
+title: 'Slice the task before editing'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Context'
 ---
 
-A good PR is not just a diff. It is a clear explanation of the problem, the approach, the risk, and the verification. AI can help you find gaps before a reviewer does.
+Developers often ask AI to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans.
 
-Today you will ask AI to review your branch as if it is preparing the PR.
+Today you will practice asking AI to identify the smallest useful set of files before it writes code.
 
-1. Open your local coding tool on a branch with a small change. If you do not have one, use the test/fix from Days 11 and 12.
-2. Ask for a pre-PR pass.
+1. Pick a small issue or improvement in your repo.
+2. Open the local coding tool in the repo.
 
 ::: prompt Paste this in the local coding tool
-Review the current branch diff against the base branch.
+I want to work on this task:
 
-Do not edit yet. I want:
+[describe the task or paste the issue]
 
-- A one-paragraph PR summary
-- The user-visible or developer-visible behavior change
-- The riskiest part of the diff
-- Tests/checks already run
-- Tests/checks still missing
-- Any unrelated changes that should be split out
-  :::
-
-3. Read the risks and missing checks. Run or add what is reasonable.
-4. Ask for the final PR description.
-
-::: followup Follow up with this
-Write a concise PR description with these sections:
-
-Problem
-Solution
-Validation
-Risks
-
-Keep it factual and avoid hype.
+Do not edit files yet. First, identify the smallest slice of the repo you need to inspect. For each file or directory, explain why it matters. Then tell me what you can ignore.
 :::
 
-5. Compare the description to the diff. If it overclaims, correct it.
+3. Review the file list. If it includes too much, push back.
 
-You're done for the day. Next week, you will use AI for review, debugging, and ongoing engineering judgment.
+::: followup Follow up with this
+That scope is too broad. Narrow it to the fewest files needed to make a safe first change. Separate "must inspect" from "only inspect if needed."
+:::
+
+4. Let it inspect the agreed files.
+5. Ask for a plan that names exactly which files would change.
+
+::: followup Follow up with this
+Based on that slice, propose the smallest safe implementation plan. List the files you would edit and the verification command you would run. Do not edit yet.
+:::
+
+6. Stop there. Today is about scoping, not implementation.
+
+You're done for the day. Tomorrow: turning a messy issue into a reproduction.
 
 ::: takeaway
-Before asking humans to review your work, use AI to make the diff easier to understand and easier to challenge.
+Before AI edits code, make it name the slice. Tight scope is one of the best controls you have.
 :::

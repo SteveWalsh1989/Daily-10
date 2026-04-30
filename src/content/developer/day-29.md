@@ -1,48 +1,46 @@
 ---
 day: 29
-title: 'Prepare a clean demo'
+title: 'Build the first version'
 estimatedMinutes: 10
-focus: 'Delivery'
+focus: 'Tools'
 ---
 
-Tomorrow you will wrap the program. Today you will prepare a demo that shows the workflow without exposing private code, secrets, customer names, or internal strategy.
+Today you will build the simplest version of the workflow tool you scoped yesterday.
 
-Good demos are specific and safe. Do the cleanup now.
+Keep the build constrained. If the tool is useful only as a script, build a script. If it is useful as a markdown command, build that. If it needs UI, make the first UI plain.
 
-1. Choose what you will demo. Good options: PR readiness, bug reproduction, failing-test-first, code review feedback, or the small tool you built.
-2. Ask AI to help choose the clearest path.
+1. Open your local coding tool in the repo or folder where this tool should live.
+2. Paste the build brief from yesterday.
 
-::: prompt Paste this prompt and hit Enter
-I need to demo my AI-assisted developer workflow without exposing private information.
+::: prompt Paste this in the local coding tool
+Build the first version of this developer workflow tool:
 
-Here are the workflows I could show:
-[list options]
+[paste build brief]
 
-Recommend the best demo. Consider clarity, safety, technical credibility, and whether the audience can understand it in five minutes.
-:::
+Rules:
 
-3. Prepare sanitized inputs.
-
-::: followup Follow up with this
-For the demo you recommended, list every piece of information I should sanitize: file names, customer names, secrets, URLs, issue titles, branch names, screenshots, and data values. Then suggest safe replacements.
-:::
-
-4. Draft the talk track.
-
-::: followup Follow up with this
-Draft a short talk track:
-
-- What problem I was solving
-- How AI helped
-- Where I kept human review in the loop
-- What verification proved
-- What I would not trust AI to do alone
+- Start by inspecting the repo and naming the files you expect to edit.
+- Keep the implementation to the simplest useful version.
+- Do not add dependencies unless you explain why the standard library or existing dependencies are not enough.
+- Add a small usage note.
+- Run the relevant verification.
   :::
 
-5. Rehearse once. Remove anything that feels like a magic trick and keep the engineering decisions visible.
+3. Review the plan before edits.
+4. Let it build.
+5. Try the tool yourself with a real input.
+6. If something fails, paste the exact error back.
 
-You're done for the day. Tomorrow: deciding what your developer workflow looks like after this program.
+::: followup Follow up with this
+This is what happened when I tried it:
+
+[paste output, error, or what felt wrong]
+
+Diagnose the issue first, then make the smallest fix.
+:::
+
+You're done for the day. Tomorrow: improving it with feedback.
 
 ::: takeaway
-A strong AI workflow demo shows judgment, verification, and boundaries. It should not rely on surprise.
+The first version should prove the workflow, not the architecture. Build the smallest thing you can actually try.
 :::

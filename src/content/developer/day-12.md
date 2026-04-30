@@ -1,48 +1,42 @@
 ---
 day: 12
-title: 'Make the narrow fix'
+title: 'Make one tiny local edit'
 estimatedMinutes: 10
-focus: 'Implementation'
+focus: 'Repo'
 ---
 
-Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass.
+Today you move from "AI gives advice" to "AI changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify.
 
-The discipline matters: do not let the fix become a refactor, cleanup, or redesign unless the test proves that is necessary.
+Use a scratch repo or branch. Avoid sensitive code until the process feels boring.
 
-1. Open the repo with yesterday's failing test.
-2. Ask for a constrained implementation.
+1. Open your local AI coding tool in the repo from Day 0.
+2. Ask it to make a harmless documentation or copy edit.
 
 ::: prompt Paste this in the local coding tool
-We have a failing test for this behavior:
-
-[paste test name or failure summary]
-
-Make the smallest production-code change that makes this test pass.
+Make one tiny, low-risk improvement in this repo.
 
 Rules:
 
-- Do not change the test unless it is clearly wrong.
-- Do not refactor unrelated code.
-- Keep the public API stable unless the test requires otherwise.
-- After editing, run the targeted test first.
+- Inspect first and tell me what file you plan to edit.
+- Prefer documentation, comments, copy, or a test name.
+- Do not change behavior.
+- Do not edit more than one file.
+- Show me the diff before you consider the task complete.
   :::
 
-3. Review the diff.
-4. If the diff is larger than expected, push back.
+3. Review the plan before allowing edits.
+4. Let it make the edit.
+5. Ask it to show the diff in plain language.
 
 ::: followup Follow up with this
-This diff is larger than I expected. Explain which changes are strictly required for the failing test and which are cleanup. Remove any cleanup that is not required.
+Explain the diff you made. What changed, why is it low-risk, and how would I revert it if I wanted to?
 :::
 
-5. Once the targeted test passes, run the nearest broader check the repo supports.
-6. Ask for a concise explanation you could paste into a PR.
+6. Run the relevant verification command if the repo has one. If it is only a docs edit, a formatting check is enough.
+7. Decide whether to keep or discard the change.
 
-::: followup Follow up with this
-Explain the fix in three bullets: root cause, what changed, and how it was verified.
-:::
-
-You're done for the day. Tomorrow: refactoring safely.
+You're done for the day. Tomorrow: building a repo context file so the AI starts every task with better local knowledge.
 
 ::: takeaway
-Use the failing test as a boundary. The best AI fix is usually the smallest one that changes the observed behavior.
+The first local edit should be boring. You are learning the review loop, not proving the tool can do something big.
 :::

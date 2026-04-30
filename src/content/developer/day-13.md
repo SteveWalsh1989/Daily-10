@@ -1,45 +1,42 @@
 ---
 day: 13
-title: 'Refactor with guardrails'
+title: 'Create a repo brief'
 estimatedMinutes: 10
-focus: 'Refactoring'
+focus: 'Context'
 ---
 
-AI is good at refactoring, but it is also good at changing behavior while calling it cleanup. Today you will set guardrails before asking for a refactor.
+Yesterday you let AI make one tiny edit. Today you will give it a standing source of context so it does not have to rediscover the repo from scratch every time.
 
-Pick a small file with duplication, unclear names, or a function that has grown too large.
+For many tools this file is `CLAUDE.md`, `AGENTS.md`, or a project-specific instructions file. The exact name matters less than the habit: write down how the repo works, what commands matter, and what boundaries the AI must respect.
 
-1. Open the local coding tool in your repo.
-2. Ask for a refactor plan only.
+1. Open your local AI coding tool in the repo.
+2. Ask it to inspect without editing.
 
 ::: prompt Paste this in the local coding tool
-I want to refactor [file or function].
+Inspect this repo and propose a short repo brief for future AI coding sessions.
 
-Do not edit yet. First:
+Include:
 
-- Explain what behavior must stay exactly the same
-- Identify the smallest refactor that improves readability
-- List what tests or checks protect this behavior
-- Tell me what you will not change
-  :::
+- What this project does
+- Main framework, language, and package manager
+- Important commands for dev, format, lint, typecheck, and test
+- Code style or architecture patterns that are obvious from the files
+- Areas that should not be touched without explicit permission
 
-3. Review the plan. Make it smaller if needed.
-
-::: followup Follow up with this
-Make the refactor smaller. Limit it to naming, extraction, or local control-flow cleanup. Do not introduce a new abstraction unless the existing code already points to one.
+Do not edit files yet. Show me the proposed brief first.
 :::
 
-4. Let it edit.
-5. Ask it to verify and explain the diff.
+3. Read the proposed brief carefully. Correct anything it guessed.
+4. Ask it to save the brief in the repo's existing AI instruction file if one exists. If none exists, ask what file name best matches your tool and repo conventions.
 
 ::: followup Follow up with this
-Run the relevant verification. Then explain the diff in terms of behavior-preserving changes only.
+Save the approved brief in the appropriate repo instruction file. If the file already exists, preserve the existing instructions and add only what is useful. Show me the diff.
 :::
 
-6. Read the diff yourself. If you cannot explain it, it is not ready.
+5. Keep the brief short. If it becomes a dumping ground, the tool will stop using it well.
 
-You're done for the day. Tomorrow: turning the last few days into a clean PR story.
+You're done for the day. Tomorrow: giving AI a small slice of code instead of the whole repo.
 
 ::: takeaway
-A refactor prompt should name what must not change as clearly as what should improve.
+A repo brief turns local context into reusable context. It helps AI start from the same assumptions your team already has.
 :::

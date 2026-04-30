@@ -1,44 +1,54 @@
 ---
 day: 4
-title: 'Run a code-risk check'
+title: 'Give the smallest useful context'
 estimatedMinutes: 10
-focus: 'Validation'
+focus: 'Context'
 ---
 
-AI is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through.
+AI can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy.
 
-Use this on any AI-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.
+Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works.
 
-1. Ask your AI tool for a small implementation related to your stack.
+1. Open two browser tabs.
+
+::: tab Tab 1
 
 ::: prompt Paste this prompt and hit Enter
-I'm working in a [language and framework] repo. Write a small implementation plan and code example for [feature]. Assume this will go through production code review.
+I need to add loading and error states to a data-fetching component in a Vue app. How should I do it? Do not ask follow-up questions.
 :::
 
-2. Read the answer once. Do not accept it yet.
-3. Run these checks one at a time.
+2. Do not read the output yet. In your repo, identify one small component, composable, or utility that has a nearby pattern you could reference.
+3. Copy the relevant file or a short excerpt. Do not include secrets.
 
-::: followup Check 1: assumptions
-List every assumption your answer depends on. Which assumptions would be dangerous if they were wrong?
+::: tab Tab 2
+
+::: prompt Paste this prompt and hit Enter
+I need to add loading and error states to [component or feature]. Here is the relevant context:
+
+Goal:
+
+- [what should change]
+
+Existing pattern:
+[paste a short nearby example]
+
+Current file:
+[paste the current file or relevant excerpt]
+
+Constraints:
+
+- Keep the existing component API unless there is a strong reason to change it.
+- Match the local naming and state-management pattern.
+- The change should pass [test or typecheck command].
+
+Before suggesting code, tell me what context is missing, if any. If the context is enough, propose the smallest safe change.
 :::
 
-::: followup Check 2: failure modes
-Under what conditions would this implementation fail, cause a regression, or create confusing behavior for users?
-:::
+4. Compare the two answers.
+5. Keep a note of what context made the second answer better.
 
-::: followup Check 3: local fit
-What repo patterns would you inspect before editing code so this does not introduce an inconsistent approach?
-:::
-
-::: followup Check 4: verification
-What exact tests, type checks, manual checks, or logs would prove this change is working and did not break nearby behavior?
-:::
-
-4. Compare the original answer with the risks it found.
-5. Save the four checks. They are useful any time an AI answer feels good but unverified.
-
-You're done for the day. Tomorrow: teaching AI your code standards.
+You're done for the day. Tomorrow: asking AI to research patterns before recommending an approach.
 
 ::: takeaway
-No single validation step catches everything. Stack assumption, failure-mode, local-fit, and verification checks before trusting AI code.
+Good context is not more context. It is the smallest set of details that lets the AI make repo-specific decisions.
 :::

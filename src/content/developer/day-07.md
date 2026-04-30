@@ -1,42 +1,48 @@
 ---
 day: 7
-title: 'Make one tiny local edit'
+title: 'Teach your code standards with examples'
 estimatedMinutes: 10
-focus: 'Repo'
+focus: 'Standards'
 ---
 
-Today you move from "AI gives advice" to "AI changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify.
+Sometimes the problem is not that AI writes broken code. It writes code that is technically fine but not how your team writes software. The fastest way to fix that is to give it examples and make it extract the standard.
 
-Use a scratch repo or branch. Avoid sensitive code until the process feels boring.
+Today you will teach the AI a small slice of your team's taste.
 
-1. Open your local AI coding tool in the repo from Day 0.
-2. Ask it to make a harmless documentation or copy edit.
+1. Pick three examples from your repo that you think are good. Use small files or short excerpts.
+2. Open a new chat.
 
-::: prompt Paste this in the local coding tool
-Make one tiny, low-risk improvement in this repo.
+::: prompt Paste this prompt and hit Enter
+Here are three examples of code from my repo that I think are good. Read them and extract the standards they imply.
 
-Rules:
+For each standard, be specific. Cover naming, function size, error handling, state shape, test style, and how dependencies are introduced.
 
-- Inspect first and tell me what file you plan to edit.
-- Prefer documentation, comments, copy, or a test name.
-- Do not change behavior.
-- Do not edit more than one file.
-- Show me the diff before you consider the task complete.
-  :::
+Example 1:
+[paste excerpt]
 
-3. Review the plan before allowing edits.
-4. Let it make the edit.
-5. Ask it to show the diff in plain language.
+Example 2:
+[paste excerpt]
 
-::: followup Follow up with this
-Explain the diff you made. What changed, why is it low-risk, and how would I revert it if I wanted to?
+Example 3:
+[paste excerpt]
 :::
 
-6. Run the relevant verification command if the repo has one. If it is only a docs edit, a formatting check is enough.
-7. Decide whether to keep or discard the change.
+3. Read the standards it extracts. Correct anything that is wrong or too vague.
 
-You're done for the day. Next week, you will build a repo context file so the AI starts every task with better local knowledge.
+::: followup Follow up with this
+Rewrite the standards as a short checklist I can paste into future AI coding prompts. Keep it practical and specific to this repo.
+:::
+
+4. Now test it on a small task.
+
+::: followup Follow up with this
+Using that checklist, propose a small implementation for [feature or refactor]. Before writing code, tell me which checklist items matter most for this task.
+:::
+
+5. Save the checklist in your notes or in a repo-safe draft file.
+
+You're done for the day. Tomorrow: installing the local coding workflow.
 
 ::: takeaway
-The first local edit should be boring. You are learning the review loop, not proving the tool can do something big.
+Examples turn vague taste into explicit standards. Once standards are explicit, AI can follow them.
 :::

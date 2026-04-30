@@ -1,45 +1,50 @@
 ---
 day: 15
-title: 'Build a code review lens'
+title: 'Turn an issue into a repro'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Debugging'
 ---
 
-AI can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal.
+Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." AI can help you turn that into a concrete reproduction before you chase fixes.
 
-Today you will build a reusable review lens for your repo.
+Today you will use AI as a triage partner, not an implementer.
 
-1. Gather two or three examples of useful review comments. Use your own comments, team comments, or comments you wish someone had left.
-2. Open a new chat.
+1. Find a real or fictional bug report.
+2. Open your AI tool in the browser or local repo.
 
 ::: prompt Paste this prompt and hit Enter
-I want to build a code review lens for my repo.
+Here is a bug report:
 
-Here are examples of review comments I consider useful:
+[paste issue, support note, or rough symptom]
 
-Example 1:
-[paste review comment]
+Help me turn it into a useful developer reproduction. I want:
 
-Example 2:
-[paste review comment]
+- A clarified expected behavior
+- A clarified actual behavior
+- The smallest set of steps to reproduce
+- Likely affected surfaces
+- Questions I should ask before coding
+- Logs, screenshots, or data that would be useful
 
-Example 3:
-[paste review comment]
-
-Extract the review principles behind these comments. Focus on what risks the reviewer is looking for, how they phrase concerns, and what makes the feedback actionable.
+Do not suggest a fix yet.
 :::
 
-3. Correct anything too broad or too harsh.
-4. Turn it into a checklist.
+3. Read the result. Add any missing context you know.
 
 ::: followup Follow up with this
-Rewrite this as a practical checklist for reviewing a branch. Group it by correctness, maintainability, user impact, tests, and communication. Keep it short enough to reuse.
+Given the extra context, rewrite this as a concise issue comment a developer could act on. Keep fix ideas separate from confirmed facts.
 :::
 
-5. Save the checklist in your notes or repo brief if appropriate.
+4. If you are in a real repo, ask what files it would inspect first.
 
-You're done for the day. Tomorrow: using that lens on your own branch.
+::: followup Follow up with this
+If you were debugging this in the repo, what files would you inspect first and why? Do not edit anything.
+:::
+
+5. Save the refined reproduction somewhere useful.
+
+You're done for the day. Tomorrow: writing the failing test before asking for the fix.
 
 ::: takeaway
-AI review gets much better when it knows what your team considers a useful review, not just what generic best practices say.
+A good reproduction is often half the fix. Use AI to separate symptoms, facts, assumptions, and next evidence.
 :::

@@ -1,42 +1,49 @@
 ---
 day: 27
-title: 'Add a weekly improvement loop'
+title: 'Choose what to automate'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Automation'
 ---
 
-Your AI workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked.
+Not every developer task should be automated. If getting better at the task would make you a much stronger engineer, use AI as a coach. If the task is repetitive and low-leverage, automate it.
 
-Keep this modest. One useful improvement beats ten vague ideas.
+Today you will build a backlog of both kinds.
 
-1. Open the repo or notes folder where your AI instructions live.
+1. Open your AI tool with your repo brief, recent notes, or a description of your work.
 
-::: prompt Paste this in the local coding tool
-Add a weekly improvement workflow to my AI coding instructions.
+::: prompt Paste this prompt and hit Enter
+Based on my developer work, suggest two lists:
 
-When I ask for a weekly improvement review, do this:
+1. Automations - repetitive tasks where being 10x better at the task would not meaningfully improve me as an engineer. AI should reduce or remove the work.
 
-1. Review recent PR notes, debugging notes, reusable prompts, and repo instructions that are available in this folder.
-2. Identify one workflow that is stale, repetitive, confusing, or not strict enough.
-3. Recommend one concrete improvement.
-4. Explain why it matters.
-5. Wait for my approval before editing anything.
+2. Coaching tools - skills where getting 10x better would make me a stronger engineer. AI should help me practice, review, or raise my bar rather than doing the work for me.
 
-First show me the exact instruction you would add. Do not edit yet.
+For each idea, include:
+
+- What it would do
+- What context it needs
+- What risk it creates
+- The simplest first version
+
+My work context:
+[describe your role, stack, and common tasks]
 :::
 
-2. Review the instruction. Make sure it waits for approval before changing files.
-3. Save it.
-4. Try it immediately.
+2. Read both lists. Mark the ones that would genuinely save attention or improve your craft.
+3. Pick one automation and one coaching tool.
 
 ::: followup Follow up with this
-Run the weekly improvement review now. Recommend one improvement only.
+For my two picks, what context do you already have and what context would you still need? Do not build anything yet.
 :::
 
-5. Accept, reject, or refine the recommendation.
+4. Save the ideas somewhere you can revisit.
 
-You're done for the day. Tomorrow: teaching another developer what you built.
+::: followup Follow up with this
+Turn this into a backlog note with columns for idea, type, value, risk, needed context, and first version.
+:::
+
+You're done for the day. Next week, you will build and improve one of these tools.
 
 ::: takeaway
-The best AI systems improve from real usage, but they still need human approval before changing the rules.
+Automate low-leverage repetition. Use AI to coach the skills that make you a better developer.
 :::

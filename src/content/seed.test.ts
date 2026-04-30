@@ -5,9 +5,8 @@ import { PERSONA_IDS, type PersonaId } from '@/content/personas'
 import { intro as productDesignerIntro } from '@/content/product-designer/meta'
 import { intro as productManagerIntro } from '@/content/product-manager/meta'
 import { intro as qaIntro } from '@/content/qa/meta'
+import { getSections } from '@/content/sections'
 import { listDays, loadDay } from '@/lib/content'
-
-const EXPECTED_DAYS_PER_PERSONA = 31 // Day 0 + Days 1–30
 
 const PERSONA_INTROS = {
   developer: developerIntro,
@@ -16,6 +15,12 @@ const PERSONA_INTROS = {
   qa: qaIntro,
 } satisfies Record<PersonaId, string>
 
+function expectedDaysFor(personaId: PersonaId): number[] {
+  return getSections(personaId)
+    .flatMap((section) => section.days)
+    .sort((a, b) => a - b)
+}
+
 describe('seed content (Phase F)', () => {
   for (const personaId of PERSONA_IDS) {
     describe(personaId, () => {
@@ -23,12 +28,11 @@ describe('seed content (Phase F)', () => {
         expect(PERSONA_INTROS[personaId].length).toBeGreaterThan(0)
       })
 
-      it('exposes a complete day-0 → day-30 listing', async () => {
+      it('exposes every day declared by the persona sections', async () => {
+        const expectedDays = expectedDaysFor(personaId)
         const days = await listDays(personaId)
-        expect(days).toHaveLength(EXPECTED_DAYS_PER_PERSONA)
-        expect(days.map((d) => d.day)).toEqual(
-          Array.from({ length: EXPECTED_DAYS_PER_PERSONA }, (_, i) => i),
-        )
+        expect(days).toHaveLength(expectedDays.length)
+        expect(days.map((d) => d.day)).toEqual(expectedDays)
       })
 
       it('every day has the four required frontmatter fields', async () => {
@@ -47,8 +51,12 @@ describe('seed content (Phase F)', () => {
         expect(content?.bodyHtml.length).toBeGreaterThan(0)
       })
 
-      it('day 30 loads and renders without throwing', async () => {
-        const content = await loadDay(personaId as PersonaId, 30)
+      it('the final declared day loads and renders without throwing', async () => {
+        const expectedDays = expectedDaysFor(personaId)
+        const finalDay = expectedDays.at(-1)
+        expect(finalDay).toBeDefined()
+
+        const content = await loadDay(personaId as PersonaId, finalDay ?? 0)
         expect(content).not.toBeNull()
         expect(content?.bodyHtml.length).toBeGreaterThan(0)
       })

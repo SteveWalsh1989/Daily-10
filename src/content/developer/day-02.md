@@ -1,54 +1,45 @@
 ---
 day: 2
-title: 'Give the smallest useful context'
+title: 'Choose the right tool surface'
 estimatedMinutes: 10
-focus: 'Context'
+focus: 'Tools'
 ---
 
-AI can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy.
+AI coding is not one tool. Browser chat, Claude Code, Codex, Cursor, terminal agents, and IDE assistants are different surfaces for different jobs.
 
-Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works.
+Today you will decide which surface to use before you ask for help.
 
-1. Open two browser tabs.
-
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I need to add loading and error states to a data-fetching component in a Vue app. How should I do it? Do not ask follow-up questions.
-:::
-
-2. Do not read the output yet. In your repo, identify one small component, composable, or utility that has a nearby pattern you could reference.
-3. Copy the relevant file or a short excerpt. Do not include secrets.
-
-::: tab Tab 2
+1. List the AI surfaces you are allowed to use. Include browser chat, local coding agents, IDE tools, and terminal tools if your company approves them.
+2. Ask AI to classify the surfaces by job.
 
 ::: prompt Paste this prompt and hit Enter
-I need to add loading and error states to [component or feature]. Here is the relevant context:
+I want to choose the right AI surface for developer work.
 
-Goal:
+The tools I can use are:
 
-- [what should change]
+[approved tools]
 
-Existing pattern:
-[paste a short nearby example]
+Build a practical guide for when to use:
 
-Current file:
-[paste the current file or relevant excerpt]
+- Browser chat
+- Claude Code, Codex, Gemini CLI, or another terminal coding agent
+- Cursor, Copilot, or another IDE assistant
+- A saved prompt, slash command, script, or workflow file
 
-Constraints:
-
-- Keep the existing component API unless there is a strong reason to change it.
-- Match the local naming and state-management pattern.
-- The change should pass [test or typecheck command].
-
-Before suggesting code, tell me what context is missing, if any. If the context is enough, propose the smallest safe change.
+Cover which surface is best for thinking, comparing outputs, inspecting repo files, running commands, editing code, reviewing diffs, and building repeatable workflows.
 :::
 
-4. Compare the two answers.
-5. Keep a note of what context made the second answer better.
+3. Ask for a short decision rule.
 
-You're done for the day. Tomorrow: asking AI to research patterns before recommending an approach.
+::: followup Follow up with this
+Reduce this to a decision tree I can use before starting a task. Keep it short and developer-specific.
+:::
+
+4. Save the decision tree.
+5. Pick one task from your normal work and decide which surface you would use.
+
+You're done for the day. Tomorrow: asking AI to define good before asking for code.
 
 ::: takeaway
-Good context is not more context. It is the smallest set of details that lets the AI make repo-specific decisions.
+Choose the surface based on what the task needs. Browser chat is good for thinking; local agents are better when the work needs files, commands, diffs, and verification.
 :::

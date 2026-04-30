@@ -1,54 +1,48 @@
 ---
 day: 20
-title: 'Write a tiny decision record'
+title: 'Write the PR before opening it'
 estimatedMinutes: 10
-focus: 'Communication'
+focus: 'Review'
 ---
 
-Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided.
+A good PR is not just a diff. It is a clear explanation of the problem, the approach, the risk, and the verification. AI can help you find gaps before a reviewer does.
 
-Today you will write a tiny decision record with AI's help.
+Today you will ask AI to review your branch as if it is preparing the PR.
 
-1. Pick a decision from recent work. It can be small.
-2. Open a chat.
+1. Open your local coding tool on a branch with a small change. If you do not have one, use the test/fix from Days 11 and 12.
+2. Ask for a pre-PR pass.
 
-::: prompt Paste this prompt and hit Enter
-Help me write a tiny engineering decision record.
+::: prompt Paste this in the local coding tool
+Review the current branch diff against the base branch.
 
-Decision:
-[what was decided]
+Do not edit yet. I want:
 
-Context:
-[why this came up]
-
-Options considered:
-[option 1]
-[option 2]
-[option 3]
-
-Constraints:
-[technical, product, team, or time constraints]
-
-Write a concise note with:
-
-- Decision
-- Why
-- Alternatives considered
-- Consequences and tradeoffs
-- When to revisit
+- A one-paragraph PR summary
+- The user-visible or developer-visible behavior change
+- The riskiest part of the diff
+- Tests/checks already run
+- Tests/checks still missing
+- Any unrelated changes that should be split out
   :::
 
-3. Edit the note so it sounds like your team, not a formal committee.
-4. Ask if the decision is important enough to commit.
+3. Read the risks and missing checks. Run or add what is reasonable.
+4. Ask for the final PR description.
 
 ::: followup Follow up with this
-Challenge whether this is worth documenting. If yes, where should it live? If no, compress it into a PR comment instead.
+Write a concise PR description with these sections:
+
+Problem
+Solution
+Validation
+Risks
+
+Keep it factual and avoid hype.
 :::
 
-5. Save it only if it will prevent real confusion later.
+5. Compare the description to the diff. If it overclaims, correct it.
 
-You're done for the day. Tomorrow: deciding what to automate and what to practice.
+You're done for the day. Next week, you will use AI for review, debugging, and ongoing engineering judgment.
 
 ::: takeaway
-Decision notes are useful when they preserve tradeoffs. AI can draft them, but you decide whether the decision deserves permanence.
+Before asking humans to review your work, use AI to make the diff easier to understand and easier to challenge.
 :::

@@ -1,48 +1,48 @@
 ---
 day: 5
-title: 'Teach your code standards with examples'
+title: 'Research before choosing an approach'
 estimatedMinutes: 10
-focus: 'Standards'
+focus: 'Research'
 ---
 
-Sometimes the problem is not that AI writes broken code. It writes code that is technically fine but not how your team writes software. The fastest way to fix that is to give it examples and make it extract the standard.
+When you ask AI for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs.
 
-Today you will teach the AI a small slice of your team's taste.
+Today you will ask it to research the decision space first, then recommend an approach.
 
-1. Pick three examples from your repo that you think are good. Use small files or short excerpts.
-2. Open a new chat.
+1. Pick a small technical decision in your repo. Good examples: form validation, state persistence, route guards, markdown parsing, date handling, or test setup.
+2. Open two browser tabs.
+
+::: tab Tab 1
 
 ::: prompt Paste this prompt and hit Enter
-Here are three examples of code from my repo that I think are good. Read them and extract the standards they imply.
-
-For each standard, be specific. Cover naming, function size, error handling, state shape, test style, and how dependencies are introduced.
-
-Example 1:
-[paste excerpt]
-
-Example 2:
-[paste excerpt]
-
-Example 3:
-[paste excerpt]
+I need to add [feature] to a [language and framework] app. What approach should I use? Give me the implementation plan. Do not ask follow-up questions.
 :::
 
-3. Read the standards it extracts. Correct anything that is wrong or too vague.
+3. Do not read the output yet. Switch to Tab 2.
+
+::: tab Tab 2
+
+::: prompt Paste this prompt and hit Enter
+I need to add [feature] to a [language and framework] app. Before recommending an approach, help me research the decision.
+
+Compare:
+
+- The common framework-native approach
+- A small library approach
+- A custom implementation
+
+For each one, cover maintainability, testability, bundle/runtime cost, and how easy it is for another developer to understand. Then recommend the simplest approach that is likely to hold up.
+:::
 
 ::: followup Follow up with this
-Rewrite the standards as a short checklist I can paste into future AI coding prompts. Keep it practical and specific to this repo.
+Now turn that recommendation into a short implementation plan for my repo. Include what files you would inspect before editing anything.
 :::
 
-4. Now test it on a small task.
+4. Compare both plans.
+5. Decide which one you would actually trust more in a code review.
 
-::: followup Follow up with this
-Using that checklist, propose a small implementation for [feature or refactor]. Before writing code, tell me which checklist items matter most for this task.
-:::
-
-5. Save the checklist in your notes or in a repo-safe draft file.
-
-You're done for the day. Tomorrow: installing the local coding workflow.
+You're done for the day. Tomorrow: checking AI's work when you are outside your comfort zone.
 
 ::: takeaway
-Examples turn vague taste into explicit standards. Once standards are explicit, AI can follow them.
+Ask AI to investigate the options before it recommends one. Better decisions come from grounded tradeoffs, not confident guesses.
 :::

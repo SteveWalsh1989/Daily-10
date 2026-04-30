@@ -1,46 +1,48 @@
 ---
 day: 23
-title: 'Build the first version'
+title: 'Debug with hypotheses'
 estimatedMinutes: 10
-focus: 'Tools'
+focus: 'Debugging'
 ---
 
-Today you will build the simplest version of the workflow tool you scoped yesterday.
+When something breaks, AI can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence.
 
-Keep the build constrained. If the tool is useful only as a script, build a script. If it is useful as a markdown command, build that. If it needs UI, make the first UI plain.
+Today you will ask AI to explain what could be happening before it edits anything.
 
-1. Open your local coding tool in the repo or folder where this tool should live.
-2. Paste the build brief from yesterday.
+1. Pick a bug, failing test, console error, or log line.
+2. Open your local coding tool.
 
 ::: prompt Paste this in the local coding tool
-Build the first version of this developer workflow tool:
+I am debugging this problem:
 
-[paste build brief]
+[paste error, failing test, log, or symptom]
 
-Rules:
+Do not suggest code changes yet. Build a ranked hypothesis list.
 
-- Start by inspecting the repo and naming the files you expect to edit.
-- Keep the implementation to the simplest useful version.
-- Do not add dependencies unless you explain why the standard library or existing dependencies are not enough.
-- Add a small usage note.
-- Run the relevant verification.
+For each hypothesis, include:
+
+- Why it could explain the symptom
+- What evidence would confirm it
+- What evidence would rule it out
+- The smallest command, log, or file inspection to check it
   :::
 
-3. Review the plan before edits.
-4. Let it build.
-5. Try the tool yourself with a real input.
-6. If something fails, paste the exact error back.
+3. Pick the top hypothesis and run the smallest check.
 
 ::: followup Follow up with this
-This is what happened when I tried it:
-
-[paste output, error, or what felt wrong]
-
-Diagnose the issue first, then make the smallest fix.
+Let's test hypothesis 1 only. Tell me the smallest thing to inspect or run. Do not edit files.
 :::
 
-You're done for the day. Tomorrow: improving it with feedback.
+4. Paste back the result.
+5. Continue until one hypothesis is clearly supported.
+6. Only then ask for a fix plan.
+
+::: followup Follow up with this
+Based on the evidence, propose the smallest fix plan. Separate confirmed facts from assumptions.
+:::
+
+You're done for the day. Tomorrow: turning debugging notes into durable knowledge.
 
 ::: takeaway
-The first version should prove the workflow, not the architecture. Build the smallest thing you can actually try.
+Debugging with AI works best when you make it gather evidence for a hypothesis before it reaches for a fix.
 :::
