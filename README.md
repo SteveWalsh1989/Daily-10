@@ -8,9 +8,9 @@ Three personas at launch: **Software Developer**, **Product Manager**, and **QA*
 
 ## Status
 
-**Phases A, B, C complete** — scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, real PersonaSwitcher, HomeView (persona picker), and ProgramView (Phase C placeholder). 21/21 tests pass, type-check ✅, lint ✅, build ✅. Dev server serves `/`, `/:persona`, and `/:persona/week/:weekNum` correctly.
+**Phases A → D complete** — scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, HomeView (persona picker), the markdown pipeline (5 containers + tab divider + placeholder rule), the content loader, and `DayContent.vue`. 45/45 tests pass, type-check ✅, lint ✅, build ✅.
 
-Next: Phase D (markdown pipeline + content loader). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
+Next: Phase E (week pills + day accordion + progress store). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
 
 To verify locally:
 

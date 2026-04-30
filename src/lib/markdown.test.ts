@@ -1,0 +1,152 @@
+import { describe, expect, it } from 'vitest'
+
+import { renderMarkdown } from '@/lib/markdown'
+
+describe('markdown — base behaviour', () => {
+  it('renders paragraphs', () => {
+    const html = renderMarkdown('Hello there.')
+    expect(html).toContain('<p>Hello there.</p>')
+  })
+
+  it('renders ordered lists', () => {
+    const html = renderMarkdown('1. one\n2. two')
+    expect(html).toContain('<ol>')
+    expect(html).toContain('<li>one</li>')
+  })
+
+  it('autolinks URLs', () => {
+    const html = renderMarkdown('See https://example.com for details.')
+    expect(html).toContain('<a href="https://example.com"')
+  })
+
+  it('opens external links in a new tab', () => {
+    const html = renderMarkdown('[link](https://example.com)')
+    expect(html).toContain('target="_blank"')
+    expect(html).toContain('rel="noopener noreferrer"')
+  })
+})
+
+describe('markdown — prompt container', () => {
+  it('renders prompt block with label, body, and copy button', () => {
+    const html = renderMarkdown(
+      ['::: prompt Paste this prompt and hit Enter', 'I am a [your job title].', ':::'].join('\n'),
+    )
+    expect(html).toContain('data-block="prompt"')
+    expect(html).toContain('<header class="block-label">Paste this prompt and hit Enter</header>')
+    expect(html).toContain('<div class="block-body">')
+    expect(html).toContain('class="block-copy"')
+    // Inline placeholder rendered inside
+    expect(html).toContain('<span class="placeholder">[your job title]</span>')
+  })
+
+  it('renders followup block with copy button', () => {
+    const html = renderMarkdown(
+      ['::: followup Follow up with this', 'Now write it.', ':::'].join('\n'),
+    )
+    expect(html).toContain('data-block="followup"')
+    expect(html).toContain('class="block-copy"')
+  })
+})
+
+describe('markdown — takeaway / note / bonus', () => {
+  it('takeaway renders without a copy button and label is optional', () => {
+    const html = renderMarkdown(['::: takeaway', 'Context beats instruction.', ':::'].join('\n'))
+    expect(html).toContain('data-block="takeaway"')
+    expect(html).toContain('Context beats instruction.')
+    expect(html).not.toContain('class="block-copy"')
+  })
+
+  it('note renders branching aside content', () => {
+    const html = renderMarkdown(['::: note Heads up', 'Remember to commit.', ':::'].join('\n'))
+    expect(html).toContain('data-block="note"')
+    expect(html).toContain('<header class="block-label">Heads up</header>')
+  })
+
+  it('bonus renders optional aside', () => {
+    const html = renderMarkdown(
+      ['::: bonus Take this further', 'Try it on a real repo.', ':::'].join('\n'),
+    )
+    expect(html).toContain('data-block="bonus"')
+    expect(html).toContain('Try it on a real repo.')
+  })
+})
+
+describe('markdown — tab divider', () => {
+  it('renders ::: tab as a single-line divider with the label', () => {
+    const html = renderMarkdown('::: tab Tab 1')
+    expect(html).toContain('data-block="tab"')
+    expect(html).toContain('role="separator"')
+    expect(html).toContain('Tab 1</div>')
+    // Should not introduce an opening container that swallows following content
+    expect(html).not.toContain('<aside class="block-tab"')
+  })
+
+  it('does not consume content after the divider', () => {
+    const html = renderMarkdown(['::: tab Tab 1', '', 'Some prose follows here.'].join('\n'))
+    expect(html).toContain('<p>Some prose follows here.</p>')
+  })
+})
+
+describe('markdown — inline placeholders', () => {
+  it('highlights `[lowercase placeholder]` spans', () => {
+    const html = renderMarkdown('Tell me about [your job title].')
+    expect(html).toContain('<span class="placeholder">[your job title]</span>')
+  })
+
+  it('does not highlight capitalised brackets', () => {
+    const html = renderMarkdown('See section [Appendix A].')
+    expect(html).not.toContain('class="placeholder"')
+  })
+
+  it('does not interfere with markdown links', () => {
+    const html = renderMarkdown('[click here](https://example.com)')
+    expect(html).toContain('<a href="https://example.com"')
+  })
+
+  it('escapes html in placeholder content', () => {
+    const html = renderMarkdown('[your <bad> input]')
+    // The match is lowercase-only and stops at `<`, so this should fall
+    // back to literal text rather than being treated as a placeholder.
+    expect(html).not.toContain('<bad>')
+  })
+})
+
+describe('markdown — full sample day', () => {
+  it('renders a complete day fixture without throwing', () => {
+    const sample = [
+      'This week is about prompting.',
+      '',
+      '1. Open two browser tabs.',
+      '2. Pick the model.',
+      '',
+      '::: tab Tab 1',
+      '',
+      '::: prompt Paste this prompt and hit Enter',
+      'I am a [your job title].',
+      ':::',
+      '',
+      '::: tab Tab 2',
+      '',
+      '::: prompt Paste this prompt and hit Enter',
+      'I am a [your job title]. Define quality first.',
+      ':::',
+      '',
+      '::: followup Follow up with this',
+      'Now produce the work.',
+      ':::',
+      '',
+      "You're done for the day. Tomorrow: context.",
+      '',
+      '::: takeaway',
+      'Quality bars improve results.',
+      ':::',
+    ].join('\n')
+
+    const html = renderMarkdown(sample)
+    expect(html).toContain('data-block="prompt"')
+    expect(html).toContain('data-block="followup"')
+    expect(html).toContain('data-block="takeaway"')
+    expect(html).toContain('data-block="tab"')
+    expect(html).toContain('class="placeholder"')
+  })
+})

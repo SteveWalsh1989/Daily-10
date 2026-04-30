@@ -12,9 +12,9 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 ## Status
 
-**Phases A, B, C complete.** Scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, real PersonaSwitcher, HomeView (persona picker), and ProgramView (Phase C placeholder showing routing works). 21/21 tests pass, type-check ✅, lint ✅, build ✅.
+**Phases A → D complete.** Scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, HomeView (persona picker), ProgramView (Phase D placeholder), the markdown pipeline (5 containers + tab divider + placeholder rule), the content loader (`parseDay`, `loadDay`, `listDays`), and `DayContent.vue` (renders HTML with delegated copy handling) are all in. 45/45 tests pass, type-check ✅, lint ✅, build ✅.
 
-**Next: Phase D** — markdown pipeline. `src/lib/markdown.ts` with `markdown-it` + six `markdown-it-container` directives (`prompt`/`followup`/`takeaway`/`tab`/`note`/`bonus`), inline placeholder rule for `[...]` spans, Vue components for each block type, then `src/lib/content.ts` content loader. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
+**Next: Phase E** — `WeekPills.vue` (horizontal pill nav), `DayAccordion.vue` (single-open behaviour, hash deep-link, built on `reka-ui`), `useAccordion.ts` composable, `progress.ts` Pinia store with `@vueuse/core` `useStorage`, `ProgressBar.vue`, completion checkmarks. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). Note: actual day content is still empty — Phase F promotes `example-tips/new-tips-wip/` into `src/content/`.
 
 Sanity-check commands before resuming:
 
