@@ -17,11 +17,11 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
   <section class="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
     <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Pick your track</h1>
     <p class="text-fg-muted mt-3 max-w-prose text-base sm:text-lg">
-      A 30-day, ~10-minute-a-day practice for getting real value out of AI — written for what you
-      actually do.
+      Build a practical AI workflow one focused lesson at a time. Daily 10 turns ten-minute practice
+      sessions into better prompts, sharper judgment, and repeatable habits for your actual role.
     </p>
 
-    <ul role="list" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul role="list" class="mt-10 grid gap-4 sm:grid-cols-2">
       <li v-for="persona in PERSONAS" :key="persona.id">
         <RouterLink
           :to="{ name: ROUTE_NAMES.program, params: { persona: persona.id } }"
@@ -59,7 +59,5 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
         </RouterLink>
       </li>
     </ul>
-
-    <p class="text-fg-subtle mt-12 text-sm">Your progress is stored only in this browser.</p>
   </section>
 </template>

@@ -6,13 +6,13 @@ Project orientation for any AI coding assistant (Codex, Claude, Cursor, etc.) pi
 
 ## Project
 
-**The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: three personas at launch, Software Developer, Product Manager, and QA.
+**The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: four personas at launch, Software Developer, Product Manager, Product Designer, and QA.
 
 > Tagline: Ten minutes a day to do better work with AI.
 
 ## Status
 
-**Phases A → G complete. v1 ships here.** Full app + 93 seed days + polished UI: design tokens in `tokens.css`, cool dark-mode palette, custom persona dropdown (Home + tracks), real day titles, tooltip system on every icon-only button, ProgressBar with motivational message, accordion chevron, HomeView with per-track progress badges + Continue/Start CTAs, 375px mobile pass, skip-to-content link + `aria-current` for the active dropdown item. 72/72 tests pass, type-check ✅, lint ✅, build ✅.
+**Phases A → G complete. v1 ships here.** Full app + 124 seed days + polished UI: design tokens in `tokens.css`, cool dark-mode palette, custom persona dropdown (Home + tracks), real day titles, tooltip system on every icon-only button, ProgressBar with motivational message, accordion chevron, HomeView with per-track progress badges + Continue/Start CTAs in a balanced 2×2 desktop/tablet grid, 375px mobile pass, skip-to-content link + `aria-current` for the active dropdown item.
 
 **Next: Phase H** — Vercel deploy + content polish (day-by-day refinement of the seed content). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
@@ -104,7 +104,7 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs format + lint on stage
 - Don't add a credit / "inspired by" link. Decision was made: content will diverge enough that the link isn't material.
 - Don't add a backend, accounts, or sign-in. localStorage is enough for v1.
 - Don't deploy to Vercel until v1 is signed off as running cleanly on localhost.
-- Don't generate placeholder content for the launch personas. Promote the approved seed markdown from `example-tips/new-tips-wip/{developer,product-manager,qa}/` into `src/content/<persona>/` during the content phase.
+- Don't generate placeholder content for the launch personas. Promote the approved seed markdown from `example-tips/new-tips-wip/{developer,product-manager,product-designer,qa}/` into `src/content/<persona>/` during the content phase.
 - Don't introduce ESLint or Biome. We chose oxlint + Prettier; stay consistent.
 
 ## When you're stuck or unsure
