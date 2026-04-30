@@ -9,7 +9,7 @@
  * Tailwind v4's `@theme` block in `src/assets/main.css`.
  */
 
-export const PERSONA_IDS = ['developer', 'product-manager', 'qa', 'product-designer'] as const
+export const PERSONA_IDS = ['developer', 'product-manager', 'product-designer', 'qa'] as const
 
 export type PersonaId = (typeof PERSONA_IDS)[number]
 
@@ -35,16 +35,16 @@ export const PERSONAS: readonly Persona[] = [
     accentVar: '--color-accent-pm',
   },
   {
-    id: 'qa',
-    label: 'QA',
-    tagline: 'AI-augmented testing — verify, observe, automate.',
-    accentVar: '--color-accent-qa',
-  },
-  {
     id: 'product-designer',
     label: 'Product Designer',
     tagline: 'AI for research, critique, prototypes, and handoff.',
     accentVar: '--color-accent-designer',
+  },
+  {
+    id: 'qa',
+    label: 'QA',
+    tagline: 'AI-augmented testing — verify, observe, automate.',
+    accentVar: '--color-accent-qa',
   },
 ] as const
 

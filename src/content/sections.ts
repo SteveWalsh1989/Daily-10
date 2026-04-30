@@ -18,8 +18,8 @@ export { DEFAULT_SECTIONS, type Section }
 const PERSONA_SECTIONS: Record<PersonaId, readonly Section[]> = {
   developer: developerSections,
   'product-manager': productManagerSections,
-  qa: qaSections,
   'product-designer': productDesignerSections,
+  qa: qaSections,
 }
 
 export function getSections(personaId: PersonaId): readonly Section[] {
