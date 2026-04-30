@@ -1,0 +1,103 @@
+/*
+ * The Daily 10 — design tokens
+ *
+ * Single source of truth for every colour, persona accent, and block
+ * background in the app. To change a colour, edit it here and don't touch
+ * anything else — every component reads via `var(--color-*)` or via the
+ * Tailwind utilities that Tailwind v4 generates from the `@theme` block.
+ *
+ * Naming convention:
+ *   --color-page          full-page background
+ *   --color-surface       cards / raised panels
+ *   --color-surface-2     elevated surface (popovers etc.)
+ *   --color-fg            primary text colour
+ *   --color-fg-muted      secondary text
+ *   --color-fg-subtle     tertiary text (timestamps, metadata)
+ *   --color-border        default border
+ *   --color-border-strong stronger border (separators, focus rings)
+ *   --color-accent-*      one accent per persona
+ *   --color-prompt        prompt block background
+ *   --color-followup      follow-up prompt block background
+ *   --color-takeaway      "Key Takeaway" block background
+ *   --color-note          branching / troubleshooting note background
+ *   --color-placeholder   inline `[user-fillable]` highlight
+ *
+ * Light + dark themes use the same token names; the dark variant overrides
+ * via the `.dark` class on `<html>` (toggled by the theme store).
+ *
+ * Tailwind v4 turns `--color-*` tokens into utilities automatically, so
+ * `--color-page` becomes `bg-page` / `text-page` / `border-page`, etc.
+ */
+
+@theme {
+  /* Surfaces */
+  --color-page: oklch(0.99 0 0);
+  --color-surface: oklch(0.97 0 0);
+  --color-surface-2: oklch(1 0 0);
+
+  /* Foreground (text) */
+  --color-fg: oklch(0.21 0.015 270);
+  --color-fg-muted: oklch(0.5 0.015 270);
+  --color-fg-subtle: oklch(0.65 0.012 270);
+
+  /* Borders */
+  --color-border: oklch(0.92 0.005 270);
+  --color-border-strong: oklch(0.84 0.008 270);
+
+  /* Persona accents (one per persona — see docs/03-ui-spec.md) */
+  --color-accent-developer: oklch(0.62 0.13 245); /* calm blue */
+  --color-accent-pm: oklch(0.74 0.13 70); /* warm amber */
+  --color-accent-qa: oklch(0.66 0.12 165); /* calm teal */
+
+  /*
+   * Block backgrounds.
+   *
+   * Light mode keeps a pale warm/cream palette 
+   * Dark mode (below) uses cool slate / purple / teal
+   */
+  --color-prompt: oklch(0.96 0.025 70);
+  --color-followup: oklch(0.97 0.018 50);
+  --color-takeaway: oklch(0.96 0.05 95);
+  --color-note: oklch(0.97 0.005 270);
+  --color-placeholder: oklch(0.96 0.04 70);
+
+  /* Type stack */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /*
+   * Accordion animations — Tailwind v4 maps these to `animate-accordion-down`
+   * / `animate-accordion-up` utilities. `--reka-accordion-content-height` is
+   * exposed by reka-ui on AccordionContent so we can animate to/from the
+   * measured intrinsic height.
+   */
+  --animate-accordion-down: accordion-down 200ms ease-out;
+  --animate-accordion-up: accordion-up 180ms ease-in;
+}
+
+/*
+ * Dark theme — same token names, different values.
+ *
+ * Block backgrounds intentionally shift from warm to cool here. A warm
+ * tint at low lightness reads as muddy brown; cool slate / purple /
+ * teal stay legible against the near-black page.
+ */
+:where(.dark) {
+  --color-page: oklch(0.18 0.012 270);
+  --color-surface: oklch(0.22 0.014 270);
+  --color-surface-2: oklch(0.26 0.014 270);
+
+  --color-fg: oklch(0.96 0.005 270);
+  --color-fg-muted: oklch(0.7 0.012 270);
+  --color-fg-subtle: oklch(0.55 0.012 270);
+
+  --color-border: oklch(0.32 0.012 270);
+  --color-border-strong: oklch(0.42 0.014 270);
+
+  --color-prompt: oklch(0.28 0.04 260); /* slate blue */
+  --color-followup: oklch(0.3 0.04 290); /* muted purple */
+  --color-takeaway: oklch(0.32 0.05 200); /* cool teal — still feels like a highlight */
+  --color-note: oklch(0.25 0.008 270);
+  --color-placeholder: oklch(0.4 0.04 260); /* lighter slate — visible inside prompt block */
+}

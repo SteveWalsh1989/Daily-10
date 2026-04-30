@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
@@ -8,6 +8,7 @@ import ProgramWeekNav from '@/components/program/ProgramWeekNav.vue'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { getSections } from '@/content/sections'
+import { listDays, type DayMeta } from '@/lib/content'
 import { useProgressStore } from '@/stores/progress'
 
 /**
@@ -60,15 +61,57 @@ const activeSection = computed(() => sections.value[activeWeekIndex.value] ?? nu
  * frontmatter from `loadDay()` and falls back to "Coming soon" if the
  * file doesn't exist yet.
  */
+/*
+ * Real day metadata (title, focus, estimatedMinutes) loaded from each
+ * persona's frontmatter via `listDays`. Without this, the accordion
+ * falls back to "Day N" stubs — which is fine on first paint but means
+ * the user never sees the actual catchy titles ("Define good before
+ * asking for code", "Profile a key stakeholder", etc.).
+ *
+ * Bodies still load lazily inside the accordion on first open (Phase E).
+ * This only fetches frontmatter — small + cheap.
+ */
+const dayMetas = ref<readonly DayMeta[]>([])
+
+watch(
+  personaId,
+  async (id) => {
+    if (id === null) {
+      dayMetas.value = []
+      return
+    }
+    dayMetas.value = await listDays(id)
+  },
+  { immediate: true },
+)
+
+const dayMetaIndex = computed<ReadonlyMap<number, DayMeta>>(() => {
+  const map = new Map<number, DayMeta>()
+  for (const meta of dayMetas.value) map.set(meta.day, meta)
+  return map
+})
+
 const accordionDays = computed(() => {
   const section = activeSection.value
   if (!section) return []
-  return section.days.map((day) => ({
-    day,
-    title: day === 0 ? 'Setup' : `Day ${day}`,
-    estimatedMinutes: 10,
-    focus: section.title,
-  }))
+  return section.days.map((day) => {
+    const meta = dayMetaIndex.value.get(day)
+    if (meta) {
+      return {
+        day: meta.day,
+        title: meta.title,
+        estimatedMinutes: meta.estimatedMinutes,
+        focus: meta.focus,
+      }
+    }
+    // Pre-load fallback — flashes briefly until listDays resolves.
+    return {
+      day,
+      title: day === 0 ? 'Setup' : `Day ${day}`,
+      estimatedMinutes: 10,
+      focus: section.title,
+    }
+  })
 })
 </script>
 

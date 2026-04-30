@@ -116,12 +116,16 @@ async function onClick(event: MouseEvent): Promise<void> {
   padding: 0.05em 0.35em;
 }
 
-/* Inline placeholder span */
+/*
+ * Inline placeholder span ("[your job title]" inside a prompt body).
+ * Uses its own token so dark mode can keep it visible against the (cool)
+ * prompt block — see `--color-placeholder` in src/assets/main.css.
+ */
 .prose-day :deep(.placeholder) {
   font-family: var(--font-mono);
   font-size: 0.92em;
   color: var(--color-fg);
-  background-color: var(--color-prompt);
+  background-color: var(--color-placeholder);
   border: 1px solid color-mix(in oklch, var(--color-fg-muted) 25%, transparent);
   border-radius: 4px;
   padding: 0 0.25em;
