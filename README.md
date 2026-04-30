@@ -25,6 +25,35 @@ pnpm build        # production build into dist/
 pnpm lint         # oxlint
 ```
 
+## Deploying to Vercel
+
+`vercel.json` is committed at repo root (SPA rewrite for deep links — `/qa/week/2#day-10` survives a hard refresh).
+
+**One-time setup** (web dashboard):
+
+1. Go to <https://vercel.com/new>.
+2. Import the GitHub repo `SteveWalsh1989/Daily-10`.
+3. Framework auto-detects as Vite. Leave defaults.
+4. Click **Deploy**.
+
+**Or via CLI:**
+
+```bash
+pnpm dlx vercel login
+pnpm dlx vercel --prod
+```
+
+Every push to `main` auto-deploys after that. PRs get preview URLs.
+
+## CI / Release
+
+`.github/workflows/ci.yml` runs on every push and PR targeting `main`:
+
+- format / lint / type-check / test / build (Node 22, pnpm 10, cached pnpm store)
+- on push to `main` only: a `release` job tags + creates a GitHub Release with auto-generated notes
+
+Branch flow: feature branches → `develop` → `main`. Merging to `main` is the "release event" — Vercel re-deploys, GitHub Actions creates the tagged release. See [`docs/02-architecture.md`](docs/02-architecture.md#ci--release-pipeline) for branch-protection setup.
+
 ## How to pick this up later
 
 1. Read [`docs/00-decisions.md`](docs/00-decisions.md) first — what's settled and what isn't.
