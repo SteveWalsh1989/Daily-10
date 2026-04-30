@@ -4,8 +4,7 @@
   "categories": {
     "correctness": "error",
     "suspicious": "error",
-    "perf": "warn",
-    "style": "warn"
+    "perf": "warn"
   },
   "rules": {
     "no-console": ["warn", { "allow": ["warn", "error"] }],

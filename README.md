@@ -4,13 +4,13 @@
 
 A short daily program that takes someone from "I chat with AI sometimes" to "AI is a real, daily part of how I do my job." The format is **role-tailored** — daily examples, prompts, and exercises are written for a specific persona rather than a generic audience.
 
-Two personas at launch: **Software Developer** and **Product Manager**.
+Three personas at launch: **Software Developer**, **Product Manager**, and **QA**.
 
 ## Status
 
-**Phase A complete** — scaffold, toolchain, and theming foundation are in place. Dev server runs, build passes, type-check passes, lint passes, smoke test passes. No real app surface yet (App.vue is a placeholder).
+**Phases A & B complete** — scaffold, toolchain, theming foundation, theme store, and header/footer shell are in place. Dev server runs, build passes, type-check passes, lint passes (0/0), tests pass (8/8). Body content is still a placeholder; routing + persona pages land in Phase C.
 
-Next: Phase B (theme store + ThemeToggle + header shell). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
+Next: Phase C (persona registry + vue-router + real `PersonaSwitcher`). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
 
 To verify locally:
 
@@ -54,11 +54,11 @@ They mirror each other; keep them in sync when updating either.
 
 ## Reference materials in this repo
 
-- [`example-tips/`](example-tips/) — reference content for Days 0–30 across four week files (`week-1.md` … `week-4.md`)
-- [`example-tips/new-tips-wip/`](example-tips/new-tips-wip/) — draft persona content for review only. Do **not** wire this folder into the app or use it as build input until the drafts are explicitly promoted to `src/content/<persona>/`.
+- [`example-tips/`](example-tips/) — original reference content for Days 0–30 across four week files (`week-1.md` … `week-4.md`)
+- [`example-tips/new-tips-wip/`](example-tips/new-tips-wip/) — approved seed content for the app: `developer/`, `product-manager/`, and `qa/`, each with `day-00.md` through `day-30.md`
 - [`screenshots/`](screenshots/) — visual reference for the per-day block styles (prompt panels, takeaway boxes, tab dividers, copy buttons)
 
-These inform the **structure and visual treatment** of the app. The content we ship will be substantially rewritten — different phrasing, persona-tailored examples, and freedom to reorder, merge, or add days. The reference is a starting point, not a template to follow line-by-line.
+The original week files inform the **structure and visual treatment** of the app. The `new-tips-wip` folders are the current working content source; promote them into `src/content/<persona>/` when building the content layer.
 
 ## Key decisions
 
@@ -68,6 +68,6 @@ These inform the **structure and visual treatment** of the app. The content we s
 - **Persona model**: each persona is a content folder + an entry in a small registry (id, label, tagline, accent). No per-persona UI tweaks in v1 — content + accent only.
 - **Progress tracking**: `localStorage` via Pinia (no backend, no accounts in v1).
 - **App name**: The Daily 10. **Tagline**: Ten minutes a day to build a real AI practice.
-- **Build philosophy**: infrastructure first, content last. Day-by-day content polish is a separate phase done one day at a time.
+- **Build philosophy**: infrastructure first, then promote seeded content from `example-tips/new-tips-wip/`. Day-by-day content polish can happen against the working app.
 
 See [`docs/00-decisions.md`](docs/00-decisions.md) for the full set of decisions and [`docs/02-architecture.md`](docs/02-architecture.md) for rationale.

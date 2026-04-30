@@ -6,15 +6,15 @@ Project orientation for any AI coding assistant (Codex, Claude, Cursor, etc.) pi
 
 ## Project
 
-**The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: two personas at launch, Software Developer and Product Manager.
+**The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: three personas at launch, Software Developer, Product Manager, and QA.
 
 > Tagline: Ten minutes a day to build a real AI practice.
 
 ## Status
 
-**Phase A complete.** Scaffold, toolchain, and theming foundation are in place. Dev server runs at `http://localhost:5173/`, build passes, type-check passes, lint passes, smoke test passes. App.vue is a placeholder; no real app surface yet.
+**Phases A & B complete.** Scaffold, toolchain, theming foundation, theme store, and header/footer shell are in place. Dev server runs at `http://localhost:5173/`, build passes, type-check passes, lint passes (0/0), tests pass (8/8). Body content is still a placeholder; routing + persona pages land in Phase C.
 
-**Next: Phase B** — theme store, `ThemeToggle.vue`, `AppHeader.vue` shell, persona switcher placeholder. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
+**Next: Phase C** — `personas.ts` typed registry (developer / product-manager / qa), vue-router setup, persona/week guards, `useDefaultWeek` composable, real `PersonaSwitcher.vue`. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
 Sanity-check commands before resuming:
 
@@ -41,7 +41,8 @@ All five must pass before adding new code.
 | Build order, verification checklist, post-build commands     | [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) |
 | What's out of v1, what's coming next, what's deferred        | [`docs/06-roadmap.md`](docs/06-roadmap.md)                         |
 | The original interview questions and answers                 | [`docs/07-interview-agenda.md`](docs/07-interview-agenda.md)       |
-| Reference content (Days 0–30)                                | [`example-tips/`](example-tips/)                                   |
+| Original reference content (Days 0–30)                       | [`example-tips/`](example-tips/)                                   |
+| Approved seed content for the app                            | [`example-tips/new-tips-wip/`](example-tips/new-tips-wip/)         |
 | Visual reference (block styles, copy buttons, takeaways)     | [`screenshots/`](screenshots/)                                     |
 
 ## Coding standards (non-negotiable)
@@ -102,12 +103,12 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs format + lint on stage
 - Don't add a credit / "inspired by" link. Decision was made: content will diverge enough that the link isn't material.
 - Don't add a backend, accounts, or sign-in. localStorage is enough for v1.
 - Don't deploy to Vercel until v1 is signed off as running cleanly on localhost.
-- Don't write content prose in step 9–13. That's deliberate. Use placeholder bodies; real authoring is post-v1.
-- Don't wire `example-tips/new-tips-wip/` into the app. It is draft review material only until explicitly promoted to `src/content/<persona>/`.
+- Don't generate placeholder content for the launch personas. Promote the approved seed markdown from `example-tips/new-tips-wip/{developer,product-manager,qa}/` into `src/content/<persona>/` during the content phase.
 - Don't introduce ESLint or Biome. We chose oxlint + Prettier; stay consistent.
 
 ## When you're stuck or unsure
 
 - The decisions are in [`docs/00-decisions.md`](docs/00-decisions.md). If something contradicts them, the decisions doc wins.
 - If a decision is genuinely ambiguous, raise it instead of silently picking. Add a question to a new "open follow-ups" section in `docs/00-decisions.md` and surface it to Steve.
-- The reference material in `example-tips/` is for **structure inspiration only** — never copy prose verbatim.
+- The original week files in `example-tips/` are for **structure inspiration only** — never copy prose verbatim.
+- The files in `example-tips/new-tips-wip/` are approved seed content for implementation. Preserve their filenames, frontmatter, and markdown directives when promoting them into `src/content/<persona>/`.

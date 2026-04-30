@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import PersonaSwitcher from '@/components/PersonaSwitcher.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
+</script>
+
+<template>
+  <header class="border-border bg-page/85 sticky top-0 z-50 border-b backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
+      <div class="flex min-w-0 items-baseline gap-3">
+        <a href="/" class="text-lg font-semibold tracking-tight whitespace-nowrap">
+          The Daily 10
+        </a>
+        <p class="text-fg-muted hidden text-sm sm:block">
+          Ten minutes a day to build a real AI practice.
+        </p>
+      </div>
+      <div class="flex shrink-0 items-center gap-3">
+        <PersonaSwitcher />
+        <ThemeToggle />
+      </div>
+    </div>
+  </header>
+</template>

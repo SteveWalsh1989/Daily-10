@@ -9,6 +9,33 @@
       content="Ten minutes a day to build a real AI practice. A persona-tailored daily AI program."
     />
     <title>The Daily 10</title>
+    <script>
+      // Pre-mount theme bootstrap — prevents flash of incorrect theme.
+      // Reads the same storage key as src/constants.ts STORAGE_KEYS.theme.
+      // Kept tiny and side-effect-only; the Pinia theme store takes over
+      // after Vue mounts.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('the-daily-10:theme')
+          // useStorage stores raw strings or JSON; normalise both.
+          var pref =
+            stored === '"dark"' || stored === 'dark'
+              ? 'dark'
+              : stored === '"light"' || stored === 'light'
+                ? 'light'
+                : 'system'
+          var systemDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          var dark = pref === 'dark' || (pref === 'system' && systemDark)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (_) {
+          // localStorage unavailable (private mode etc.) — fall back to system.
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark')
+          }
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

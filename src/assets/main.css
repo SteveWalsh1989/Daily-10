@@ -29,9 +29,10 @@
   --color-border: oklch(0.92 0.005 270);
   --color-border-strong: oklch(0.84 0.008 270);
 
-  /* Persona accents */
-  --color-accent-developer: oklch(0.62 0.13 245);
-  --color-accent-pm: oklch(0.74 0.13 70);
+  /* Persona accents (one per persona — see docs/03-ui-spec.md) */
+  --color-accent-developer: oklch(0.62 0.13 245); /* calm blue */
+  --color-accent-pm: oklch(0.74 0.13 70); /* warm amber */
+  --color-accent-qa: oklch(0.66 0.12 165); /* calm teal */
 
   /* Block backgrounds */
   --color-prompt: oklch(0.96 0.025 70);
