@@ -14,7 +14,7 @@ export type ThemePreference = 'light' | 'dark' | 'system'
  * The actual theme applied to the DOM after resolving `'system'` against
  * the OS preference.
  */
-export type ResolvedTheme = 'light' | 'dark'
+type ResolvedTheme = 'light' | 'dark'
 
 const DEFAULT_PREFERENCE: ThemePreference = 'system'
 

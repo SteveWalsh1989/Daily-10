@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { renderMarkdown } from '@/lib/markdown'
+import { createMarkdown, renderMarkdown } from '@/lib/markdown'
 
 describe('markdown — base behaviour', () => {
+  it('creates a fresh renderer instance', () => {
+    const markdown = createMarkdown()
+    expect(markdown.render('Hello there.')).toContain('<p>Hello there.</p>')
+  })
+
   it('renders paragraphs', () => {
     const html = renderMarkdown('Hello there.')
     expect(html).toContain('<p>Hello there.</p>')

@@ -5,7 +5,7 @@ import { computed } from 'vue'
 import { PERSONA_IDS, type PersonaId } from '@/content/personas'
 import { STORAGE_KEYS } from '@/constants'
 
-export type ProgressMap = Record<PersonaId, readonly number[]>
+type ProgressMap = Record<PersonaId, readonly number[]>
 
 function emptyProgress(): ProgressMap {
   const map = {} as Record<PersonaId, readonly number[]>
