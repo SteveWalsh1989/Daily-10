@@ -41,7 +41,7 @@ Keep it factual and avoid hype.
 
 5. Compare the description to the diff. If it overclaims, correct it.
 
-You're done for the day. Next week, you will use AI for review, debugging, and ongoing engineering judgment.
+You're done for the day. Tomorrow: building a repo-specific review lens.
 
 ::: takeaway
 Before asking humans to review your work, use AI to make the diff easier to understand and easier to challenge.

@@ -35,7 +35,7 @@ describe('sections', () => {
 
   it('getSectionByIndex returns the right section or null', () => {
     expect(getSectionByIndex('developer', 0)?.id).toBe('setup')
-    expect(getSectionByIndex('developer', 1)?.id).toBe('foundations')
+    expect(getSectionByIndex('developer', 1)?.id).toBe('week-1')
     expect(getSectionByIndex('developer', 99)).toBeNull()
     expect(getSectionByIndex('developer', -1)).toBeNull()
   })

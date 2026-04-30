@@ -12,6 +12,7 @@
 export interface Section {
   readonly id: string
   readonly title: string
+  readonly theme?: string
   readonly days: readonly number[]
 }
 

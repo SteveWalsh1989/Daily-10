@@ -6,13 +6,13 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 ## Project
 
-**The Daily 10** — a 30-day, ~10-minute-a-day program that takes someone from chatting with AI to using it as a real part of their job. Content is **role-tailored**: four personas at launch, Software Developer, Product Manager, Product Designer, and QA.
+**The Daily 10** — a role-tailored, ~10-minute-a-day lesson program that takes someone from chatting with AI to using it as a real part of their job. Content is written for four personas at launch: Software Developer, Product Manager, Product Designer, and QA.
 
 > Tagline: Ten minutes a day to do better work with AI.
 
 ## Status
 
-**Phases A → G complete. v1 ships here.** Full app + 124 seed days + polished UI: design tokens in `tokens.css`, cool dark-mode palette, custom persona dropdown (Home + tracks), real day titles, tooltip system on every icon-only button, ProgressBar with motivational message, accordion chevron, HomeView with per-track progress badges + Continue/Start CTAs in a balanced 2×2 desktop/tablet grid, 375px mobile pass, skip-to-content link + `aria-current` for the active dropdown item.
+**Phases A → G complete. v1 ships here.** Full app + 135 current lessons + polished UI: design tokens in `tokens.css`, cool dark-mode palette, custom persona dropdown (Home + tracks), real day titles, tooltip system on every icon-only button, ProgressBar with motivational message, accordion chevron, HomeView with per-track progress badges + Continue/Start CTAs in a balanced 2×2 desktop/tablet grid, 375px mobile pass, skip-to-content link + `aria-current` for the active dropdown item.
 
 **Next: Phase H** — Vercel deploy + content polish (day-by-day refinement of the seed content). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 

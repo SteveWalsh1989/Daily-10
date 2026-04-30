@@ -42,7 +42,7 @@ For my two picks, what context do you already have and what context would you st
 Turn this into a backlog note with columns for idea, type, value, risk, needed context, and first version.
 :::
 
-You're done for the day. Next week, you will build and improve one of these tools.
+You're done for the day. Tomorrow: scoping one of these tools.
 
 ::: takeaway
 Automate low-leverage repetition. Use AI to coach the skills that make you a better developer.

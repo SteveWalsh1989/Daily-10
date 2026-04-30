@@ -149,6 +149,14 @@ function resetPersonaProgress(): void {
       :active-index="activeWeekIndex"
     />
 
+    <p
+      v-if="activeSection?.theme"
+      class="border-border text-fg-muted mt-4 border-l-2 pl-3 text-sm leading-6"
+    >
+      <span class="text-fg font-medium">Week focus:</span>
+      {{ activeSection.theme }}
+    </p>
+
     <ProgramDayAccordion
       v-if="accordionDays.length > 0"
       class="mt-6"
