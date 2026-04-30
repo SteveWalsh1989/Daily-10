@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PersonaSwitcher from '@/components/PersonaSwitcher.vue'
-import ThemeToggle from '@/components/ThemeToggle.vue'
+import AppShellPersonaSwitcher from '@/components/app-shell/AppShellPersonaSwitcher.vue'
+import AppShellThemeToggle from '@/components/app-shell/AppShellThemeToggle.vue'
 </script>
 
 <template>
@@ -15,8 +15,8 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-3">
-        <PersonaSwitcher />
-        <ThemeToggle />
+        <AppShellPersonaSwitcher />
+        <AppShellThemeToggle />
       </div>
     </div>
   </header>

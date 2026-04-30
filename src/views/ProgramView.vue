@@ -2,9 +2,9 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
-import DayAccordion from '@/components/DayAccordion.vue'
-import ProgressBar from '@/components/ProgressBar.vue'
-import WeekPills from '@/components/WeekPills.vue'
+import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
+import ProgramProgressBar from '@/components/program/ProgramProgressBar.vue'
+import ProgramWeekNav from '@/components/program/ProgramWeekNav.vue'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { getSections } from '@/content/sections'
@@ -14,8 +14,8 @@ import { useProgressStore } from '@/stores/progress'
  * Phase E: real ProgramView.
  *
  * - Reads `:persona` and optional `:weekNum` from the route.
- * - Renders `WeekPills` (week tabs) + `ProgressBar` + `DayAccordion`.
- * - Day content is loaded on demand by `DayAccordion`.
+ * - Renders `ProgramWeekNav` + `ProgramProgressBar` + `ProgramDayAccordion`.
+ * - Day content is loaded on demand by the accordion.
  *
  * In Phase E, `src/content/<persona>/day-NN.md` files do not exist yet;
  * `DayContent` shows a "Coming soon" panel for each day. Phase F populates
@@ -54,7 +54,7 @@ const activeWeekIndex = computed<number>(() => {
 const activeSection = computed(() => sections.value[activeWeekIndex.value] ?? null)
 
 /**
- * The DayAccordion expects a list of placeholder metadata. Until Phase D's
+ * The ProgramDayAccordion expects a list of placeholder metadata. Until Phase D's
  * `meta.ts` per persona exists, we synthesise minimal metadata from the
  * day numbers in the active week. The accordion lazy-loads the real
  * frontmatter from `loadDay()` and falls back to "Coming soon" if the
@@ -86,16 +86,21 @@ const accordionDays = computed(() => {
     </div>
     <p class="text-fg-muted mt-2">{{ persona.tagline }}</p>
 
-    <ProgressBar class="mt-6" :persona="persona" :completed="completedTotal" :total="totalDays" />
+    <ProgramProgressBar
+      class="mt-6"
+      :persona="persona"
+      :completed="completedTotal"
+      :total="totalDays"
+    />
 
-    <WeekPills
+    <ProgramWeekNav
       class="mt-6"
       :persona="persona"
       :sections="sections"
       :active-index="activeWeekIndex"
     />
 
-    <DayAccordion
+    <ProgramDayAccordion
       v-if="accordionDays.length > 0"
       class="mt-6"
       :persona="persona"

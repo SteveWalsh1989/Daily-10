@@ -57,6 +57,7 @@ These apply to every file written in this project. Full detail in [`docs/00-deci
 - **No magic strings/numbers** — persona ids, route names, storage keys, etc. live in `src/constants.ts` or per-module constants.
 - **Single accent per persona** — UI stays neutral; persona accent colour is used only on progress bar fill, active week pill, mark-complete CTA, and accordion focus ring.
 - **Imports** — absolute via `@/` alias inside `src/`. Sort: external → `@/` → relative.
+- **Component layout** — components live under `src/components/<domain>/` (e.g. `app-shell/`, `program/`) and are filename-prefixed with the domain (`AppShellHeader.vue`, `ProgramDayAccordion.vue`). New components pick the matching domain folder; if none fits, create a new one and prefix accordingly.
 
 ## Tech stack
 
@@ -87,13 +88,13 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs format + lint on stage
 
 ## Common tasks
 
-| Task                                             | Where to start                                                                                                                                          |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add a new persona                                | `src/content/personas.ts` (registry), then create `src/content/<id>/` with `meta.ts` + `day-*.md` files                                                 |
-| Add a new day                                    | Drop a new `day-NN.md` into the persona folder; update `meta.ts` `sections` if the new day belongs in a section                                         |
-| Add a new content block type (e.g. `::: figure`) | Register the directive in `src/lib/markdown.ts`; create the corresponding component in `src/components/`; document it in `docs/04-content-authoring.md` |
-| Change accent colours                            | `src/content/personas.ts` `accent` field                                                                                                                |
-| Add a new route                                  | `src/router.ts` + a view in `src/views/`; add a name constant to `src/constants.ts`                                                                     |
+| Task                                             | Where to start                                                                                                                                                                                    |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a new persona                                | `src/content/personas.ts` (registry), then create `src/content/<id>/` with `meta.ts` + `day-*.md` files                                                                                           |
+| Add a new day                                    | Drop a new `day-NN.md` into the persona folder; update `meta.ts` `sections` if the new day belongs in a section                                                                                   |
+| Add a new content block type (e.g. `::: figure`) | Register the directive in `src/lib/markdown.ts`; create the corresponding component in `src/components/program/` (or pick the right domain folder); document it in `docs/04-content-authoring.md` |
+| Change accent colours                            | `src/content/personas.ts` `accent` field                                                                                                                                                          |
+| Add a new route                                  | `src/router.ts` + a view in `src/views/`; add a name constant to `src/constants.ts`                                                                                                               |
 
 ## What NOT to do
 

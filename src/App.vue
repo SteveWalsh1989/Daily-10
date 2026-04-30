@@ -5,16 +5,16 @@
  * Phase C: header + footer + <router-view />. The router resolves to
  * HomeView at `/` and ProgramView at `/:persona` and `/:persona/week/:n`.
  */
-import AppFooter from '@/components/AppFooter.vue'
-import AppHeader from '@/components/AppHeader.vue'
+import AppShellFooter from '@/components/app-shell/AppShellFooter.vue'
+import AppShellHeader from '@/components/app-shell/AppShellHeader.vue'
 </script>
 
 <template>
   <div class="bg-page text-fg flex min-h-screen flex-col">
-    <AppHeader />
+    <AppShellHeader />
     <main class="w-full flex-1">
       <RouterView />
     </main>
-    <AppFooter />
+    <AppShellFooter />
   </div>
 </template>

@@ -9,8 +9,8 @@ import {
 } from 'reka-ui'
 import { computed, ref, shallowRef, toRef, watch } from 'vue'
 
-import CompleteButton from '@/components/CompleteButton.vue'
-import DayContent from '@/components/DayContent.vue'
+import ProgramDayCompleteButton from '@/components/program/ProgramDayCompleteButton.vue'
+import ProgramDayContent from '@/components/program/ProgramDayContent.vue'
 import { dayAccordionValue, useDayAccordion } from '@/composables/useAccordion'
 import type { Persona } from '@/content/personas'
 import { loadDay, type DayContent as DayContentType } from '@/lib/content'
@@ -157,14 +157,14 @@ function onValueChange(value: string | string[]): void {
             </div>
           </template>
           <template v-else>
-            <DayContent
+            <ProgramDayContent
               v-if="loadedContent(day.day)"
               :html="loadedContent(day.day)?.bodyHtml ?? ''"
             />
           </template>
 
           <div class="mt-6 flex justify-end">
-            <CompleteButton
+            <ProgramDayCompleteButton
               :persona="persona"
               :day="day.day"
               :is-complete="progress.isComplete(persona.id, day.day)"
