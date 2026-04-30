@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { PERSONA_IDS, PERSONAS, getPersona, isPersonaId } from '@/content/personas'
 
 describe('persona registry', () => {
-  it('exposes the three launch personas in a stable order', () => {
-    expect(PERSONA_IDS).toEqual(['developer', 'product-manager', 'qa'])
+  it('exposes the personas in a stable order', () => {
+    expect(PERSONA_IDS).toEqual(['developer', 'product-manager', 'qa', 'product-designer'])
     expect(PERSONAS.map((p) => p.id)).toEqual([...PERSONA_IDS])
   })
 
@@ -21,6 +21,7 @@ describe('persona registry', () => {
     expect(isPersonaId('developer')).toBe(true)
     expect(isPersonaId('product-manager')).toBe(true)
     expect(isPersonaId('qa')).toBe(true)
+    expect(isPersonaId('product-designer')).toBe(true)
     expect(isPersonaId('unknown')).toBe(false)
     expect(isPersonaId('')).toBe(false)
   })

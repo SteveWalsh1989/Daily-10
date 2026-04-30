@@ -1,5 +1,6 @@
 import { sections as developerSections } from '@/content/developer/meta'
 import type { PersonaId } from '@/content/personas'
+import { sections as productDesignerSections } from '@/content/product-designer/meta'
 import { sections as productManagerSections } from '@/content/product-manager/meta'
 import { sections as qaSections } from '@/content/qa/meta'
 import { DEFAULT_SECTIONS, type Section } from '@/content/section-defaults'
@@ -18,6 +19,7 @@ const PERSONA_SECTIONS: Record<PersonaId, readonly Section[]> = {
   developer: developerSections,
   'product-manager': productManagerSections,
   qa: qaSections,
+  'product-designer': productDesignerSections,
 }
 
 export function getSections(personaId: PersonaId): readonly Section[] {

@@ -48,6 +48,7 @@
   --color-accent-developer: oklch(0.62 0.13 245); /* calm blue */
   --color-accent-pm: oklch(0.74 0.13 70); /* warm amber */
   --color-accent-qa: oklch(0.66 0.12 165); /* calm teal */
+  --color-accent-designer: oklch(0.68 0.15 25); /* focused coral */
 
   /*
    * Block backgrounds.
