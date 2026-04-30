@@ -2,17 +2,28 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
+import DayAccordion from '@/components/DayAccordion.vue'
+import ProgressBar from '@/components/ProgressBar.vue'
+import WeekPills from '@/components/WeekPills.vue'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { getSections } from '@/content/sections'
+import { useProgressStore } from '@/stores/progress'
 
 /**
- * Phase C placeholder. Renders the resolved persona + week so we can verify
- * routing/guards work end-to-end. Phase E will replace the body with
- * `WeekPills` + `DayAccordion`.
+ * Phase E: real ProgramView.
+ *
+ * - Reads `:persona` and optional `:weekNum` from the route.
+ * - Renders `WeekPills` (week tabs) + `ProgressBar` + `DayAccordion`.
+ * - Day content is loaded on demand by `DayAccordion`.
+ *
+ * In Phase E, `src/content/<persona>/day-NN.md` files do not exist yet;
+ * `DayContent` shows a "Coming soon" panel for each day. Phase F populates
+ * the files and the same UI lights up automatically.
  */
 
 const route = useRoute()
+const progress = useProgressStore()
 
 const personaId = computed<PersonaId | null>(() => {
   const param = route.params['persona']
@@ -24,7 +35,15 @@ const persona = computed(() => (personaId.value ? getPersona(personaId.value) : 
 
 const sections = computed(() => (personaId.value ? getSections(personaId.value) : []))
 
-const weekNum = computed<number>(() => {
+const totalDays = computed<number>(() =>
+  sections.value.reduce((sum, section) => sum + section.days.length, 0),
+)
+
+const completedTotal = computed<number>(() =>
+  personaId.value ? progress.countComplete(personaId.value) : 0,
+)
+
+const activeWeekIndex = computed<number>(() => {
   const param = route.params['weekNum']
   if (typeof param === 'string' && /^\d+$/.test(param)) {
     return Number.parseInt(param, 10)
@@ -32,12 +51,30 @@ const weekNum = computed<number>(() => {
   return personaId.value ? resolveDefaultWeek(personaId.value) : 0
 })
 
-const activeSection = computed(() => sections.value[weekNum.value] ?? null)
+const activeSection = computed(() => sections.value[activeWeekIndex.value] ?? null)
+
+/**
+ * The DayAccordion expects a list of placeholder metadata. Until Phase D's
+ * `meta.ts` per persona exists, we synthesise minimal metadata from the
+ * day numbers in the active week. The accordion lazy-loads the real
+ * frontmatter from `loadDay()` and falls back to "Coming soon" if the
+ * file doesn't exist yet.
+ */
+const accordionDays = computed(() => {
+  const section = activeSection.value
+  if (!section) return []
+  return section.days.map((day) => ({
+    day,
+    title: day === 0 ? 'Setup' : `Day ${day}`,
+    estimatedMinutes: 10,
+    focus: section.title,
+  }))
+})
 </script>
 
 <template>
   <section v-if="persona" class="mx-auto w-full max-w-3xl px-6 py-12">
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3">
       <span
         aria-hidden="true"
         class="size-3 rounded-full"
@@ -49,30 +86,21 @@ const activeSection = computed(() => sections.value[weekNum.value] ?? null)
     </div>
     <p class="text-fg-muted mt-2">{{ persona.tagline }}</p>
 
-    <nav aria-label="Weeks" class="mt-8 flex flex-wrap gap-2">
-      <RouterLink
-        v-for="(section, index) in sections"
-        :key="section.id"
-        :to="{
-          name: 'program-week',
-          params: { persona: persona.id, weekNum: String(index) },
-        }"
-        class="border-border text-fg-muted hover:border-border-strong hover:text-fg rounded-full border px-3 py-1 text-sm"
-        :class="{
-          'bg-surface-2 text-fg shadow-sm': index === weekNum,
-        }"
-        :style="index === weekNum ? { borderColor: `var(${persona.accentVar})` } : undefined"
-      >
-        {{ section.title }}
-      </RouterLink>
-    </nav>
+    <ProgressBar class="mt-6" :persona="persona" :completed="completedTotal" :total="totalDays" />
 
-    <div v-if="activeSection" class="border-border bg-surface mt-8 rounded-xl border p-6">
-      <p class="text-fg-muted text-sm">
-        Active week: <strong class="text-fg">{{ activeSection.title }}</strong> —
-        {{ activeSection.days.length }} day(s)
-      </p>
-      <p class="text-fg-subtle mt-3 text-sm">Phase E will render the day accordion here.</p>
-    </div>
+    <WeekPills
+      class="mt-6"
+      :persona="persona"
+      :sections="sections"
+      :active-index="activeWeekIndex"
+    />
+
+    <DayAccordion
+      v-if="accordionDays.length > 0"
+      class="mt-6"
+      :persona="persona"
+      :days="accordionDays"
+    />
+    <p v-else class="text-fg-subtle mt-6 text-sm">No days in this week yet.</p>
   </section>
 </template>

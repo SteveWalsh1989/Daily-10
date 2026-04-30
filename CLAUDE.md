@@ -12,9 +12,9 @@ Project orientation for Claude picking up work in this repo. Read this first; it
 
 ## Status
 
-**Phases A → D complete.** Scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, HomeView (persona picker), ProgramView (Phase D placeholder), the markdown pipeline (5 containers + tab divider + placeholder rule), the content loader (`parseDay`, `loadDay`, `listDays`), and `DayContent.vue` (renders HTML with delegated copy handling) are all in. 45/45 tests pass, type-check ✅, lint ✅, build ✅.
+**Phases A → E complete.** The full app is wired end-to-end: scaffold, toolchain, theming, header/footer shell, persona registry, vue-router with guards, HomeView (persona picker), ProgramView with `WeekPills` + `DayAccordion` (built on `reka-ui`, single-open, URL hash sync, animated open/close), `ProgressBar` and `CompleteButton`, progress store persisted via `useStorage`, content pipeline (markdown lib + content loader + `DayContent`). Days currently render a "Coming soon" panel because `src/content/<persona>/` is empty — Phase F promotes the seed markdown. 60/60 tests pass, type-check ✅, lint ✅, build ✅.
 
-**Next: Phase E** — `WeekPills.vue` (horizontal pill nav), `DayAccordion.vue` (single-open behaviour, hash deep-link, built on `reka-ui`), `useAccordion.ts` composable, `progress.ts` Pinia store with `@vueuse/core` `useStorage`, `ProgressBar.vue`, completion checkmarks. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md). Note: actual day content is still empty — Phase F promotes `example-tips/new-tips-wip/` into `src/content/`.
+**Next: Phase F** — copy `example-tips/new-tips-wip/{developer,product-manager,qa}/day-{00..30}.md` into `src/content/{developer,product-manager,qa}/`. Add per-persona `meta.ts` with the section grouping. The accordion already lazy-loads via `loadDay`, so dropping the files in lights up the day bodies automatically. See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
 Sanity-check commands before resuming:
 

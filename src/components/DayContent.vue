@@ -4,13 +4,25 @@ import { computed, ref } from 'vue'
 import { renderMarkdown } from '@/lib/markdown'
 
 interface Props {
-  /** Raw markdown body (no frontmatter). */
-  source: string
+  /**
+   * Pre-rendered HTML (preferred — produced by `parseDay()` via the
+   * content loader). Use this when you have already rendered the body.
+   */
+  html?: string
+  /**
+   * Raw markdown source. Rendered on demand. Use this for one-off bodies
+   * that aren't going through the content loader (e.g. previews, tests).
+   */
+  source?: string
 }
 
 const props = defineProps<Props>()
 
-const html = computed(() => renderMarkdown(props.source))
+const renderedHtml = computed<string>(() => {
+  if (typeof props.html === 'string') return props.html
+  if (typeof props.source === 'string') return renderMarkdown(props.source)
+  return ''
+})
 
 /**
  * Tracks the most recently-clicked copy button so we can show transient
@@ -63,7 +75,7 @@ async function onClick(event: MouseEvent): Promise<void> {
 </script>
 
 <template>
-  <article class="day-content prose-day" @click="onClick" v-html="html" />
+  <article class="day-content prose-day" @click="onClick" v-html="renderedHtml" />
 </template>
 
 <style scoped>

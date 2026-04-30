@@ -8,9 +8,11 @@ Three personas at launch: **Software Developer**, **Product Manager**, and **QA*
 
 ## Status
 
-**Phases A → D complete** — scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, HomeView (persona picker), the markdown pipeline (5 containers + tab divider + placeholder rule), the content loader, and `DayContent.vue`. 45/45 tests pass, type-check ✅, lint ✅, build ✅.
+**Phases A → E complete** — full app wired end-to-end: scaffold, toolchain, theming, header/footer shell, persona registry (developer / product-manager / qa), vue-router with guards, HomeView (persona picker), ProgramView with `WeekPills` + accordion (built on `reka-ui`, URL hash sync), progress store + `ProgressBar` + `CompleteButton`, content pipeline. Days render a "Coming soon" panel until Phase F promotes the seed markdown.
 
-Next: Phase E (week pills + day accordion + progress store). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md) for the full phase breakdown.
+60/60 tests pass, type-check ✅, lint ✅, build ✅.
+
+Next: Phase F (promote `example-tips/new-tips-wip/` into `src/content/<persona>/`). See [`docs/05-implementation-plan.md`](docs/05-implementation-plan.md).
 
 To verify locally:
 
