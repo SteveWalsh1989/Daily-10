@@ -7,10 +7,10 @@ focus: 'Communication'
 
 QA feedback needs to be precise and constructive. You are often communicating risk, not just reporting defects.
 
-Today you will teach AI your style for bug comments, release notes, and test feedback.
+Today you will teach Claude your style for bug comments, release notes, and test feedback.
 
 1. Gather two or three examples of QA feedback you would send.
-2. Paste them into AI.
+2. Paste them into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 I want help drafting QA feedback in my voice.
@@ -45,5 +45,5 @@ Separate blocker, risk, evidence, and recommended next step.
 You're done for the day. Tomorrow: building a small QA utility.
 
 ::: takeaway
-AI can help QA communication land better when it understands your tone and how you frame evidence.
+Claude can help QA communication land better when it understands your tone and how you frame evidence.
 :::
