@@ -5,11 +5,11 @@ estimatedMinutes: 8
 focus: 'Prompting'
 ---
 
-This week is about getting better software work out of AI than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask the AI to define the quality bar.
+This week is about getting better software work out of Claude than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask Claude to define the quality bar.
 
-You will compare a direct coding request against the same request after the AI has named what a strong solution should do.
+You will compare a direct coding request against the same request after Claude has named what a strong solution should do.
 
-1. Open your AI tool in two browser tabs. Use the same model in both tabs so you are comparing prompt quality, not model strength.
+1. Open claude.ai in two browser tabs. Use the same model in both tabs so you are comparing prompt quality, not model strength.
 
 ::: tab Tab 1
 
@@ -33,12 +33,12 @@ Now write the helper function using that quality bar. Keep the implementation sm
 4. Notice what changed. The second answer should usually have clearer assumptions, better naming, and fewer hidden edge cases.
 5. Save the quality-bar part of the better answer somewhere. You will reuse this move often.
 
-You're done for the day. Tomorrow: giving AI the context it needs before it guesses.
+You're done for the day. Tomorrow: giving Claude the context it needs before it guesses.
 
 ::: takeaway
-AI writes better code when it first has to state the quality bar it is trying to meet.
+Claude writes better code when it first has to state the quality bar it is trying to meet.
 :::
 
 ::: bonus Take this further
-Run the same exercise on a real small helper from your repo. Ask the AI to critique the existing version against the quality bar before it suggests changes.
+Run the same exercise on a real small helper from your repo. Ask Claude to critique the existing version against the quality bar before it suggests changes.
 :::

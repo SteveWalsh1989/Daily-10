@@ -9,15 +9,15 @@ The best model is not always the biggest one. Stronger models can reason through
 
 Today you will create a simple model-selection rule for developer tasks.
 
-1. Open your approved AI tool and look at the model choices available to you. You do not need to understand every benchmark.
+1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically Haiku, Sonnet, and — depending on plan — Opus). You do not need to understand every benchmark.
 2. Ask for a practical guide.
 
 ::: prompt Paste this prompt and hit Enter
-I want to choose the right AI model for developer work.
+I want to choose the right Claude model for developer work.
 
 My available model options are:
 
-[model names or tiers]
+[Claude model names from your plan]
 
 Help me build a practical model-selection guide for these task types:
 
@@ -36,7 +36,7 @@ For each task type, recommend fast, balanced, or strongest/deep-reasoning model.
 3. Reduce the answer to a rule you can actually remember.
 
 ::: followup Follow up with this
-Turn this into five short rules I can keep in my AI coding notes. Include when to escalate to a stronger model and when to de-escalate back to a faster one.
+Turn this into five short rules I can keep in my Claude coding notes. Include when to escalate to a stronger model and when to de-escalate back to a faster one.
 :::
 
 4. Save the rules near your program notes from Day 0.

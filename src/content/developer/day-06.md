@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Validation'
 ---
 
-AI is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through.
+Claude is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through.
 
-Use this on any AI-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.
+Use this on any Claude-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.
 
-1. Ask your AI tool for a small implementation related to your stack.
+1. Ask Claude for a small implementation related to your stack.
 
 ::: prompt Paste this prompt and hit Enter
 I'm working in a [language and framework] repo. Write a small implementation plan and code example for [feature]. Assume this will go through production code review.
@@ -35,10 +35,10 @@ What exact tests, type checks, manual checks, or logs would prove this change is
 :::
 
 4. Compare the original answer with the risks it found.
-5. Save the four checks. They are useful any time an AI answer feels good but unverified.
+5. Save the four checks. They are useful any time a Claude answer feels good but unverified.
 
-You're done for the day. Tomorrow: teaching AI your code standards.
+You're done for the day. Tomorrow: teaching Claude your code standards.
 
 ::: takeaway
-No single validation step catches everything. Stack assumption, failure-mode, local-fit, and verification checks before trusting AI code.
+No single validation step catches everything. Stack assumption, failure-mode, local-fit, and verification checks before trusting Claude's code.
 :::
