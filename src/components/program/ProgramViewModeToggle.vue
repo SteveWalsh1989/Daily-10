@@ -44,7 +44,7 @@ function onKeydown(event: KeyboardEvent, currentValue: ViewMode): void {
   <div
     role="tablist"
     aria-label="View mode"
-    class="border-border bg-surface inline-flex rounded-full border p-0.5 text-sm"
+    class="border-border bg-surface grid w-full grid-cols-2 gap-1 rounded-lg border p-1 text-sm"
   >
     <button
       v-for="option in OPTIONS"
@@ -53,7 +53,7 @@ function onKeydown(event: KeyboardEvent, currentValue: ViewMode): void {
       role="tab"
       :aria-selected="option.value === modelValue"
       :tabindex="option.value === modelValue ? 0 : -1"
-      class="text-fg-muted hover:text-fg focus-visible:ring-border-strong inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      class="text-fg-muted hover:text-fg focus-visible:ring-border-strong inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
       :class="option.value === modelValue ? 'bg-surface-2 text-fg shadow-sm' : undefined"
       @click="select(option.value)"
       @keydown="onKeydown($event, option.value)"

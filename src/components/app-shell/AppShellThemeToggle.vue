@@ -35,7 +35,7 @@ const theme = useThemeStore()
   <div
     role="radiogroup"
     aria-label="Theme"
-    class="border-border bg-surface inline-flex items-center gap-0.5 rounded-full border p-0.5"
+    class="border-border bg-surface grid w-full grid-cols-3 gap-1 rounded-lg border p-1 text-xs"
   >
     <UiTooltip v-for="option in OPTIONS" :key="option.value" :text="option.hint">
       <button
@@ -43,10 +43,11 @@ const theme = useThemeStore()
         role="radio"
         :aria-checked="theme.preference === option.value"
         :aria-label="option.label"
-        class="text-fg-muted hover:text-fg aria-checked:bg-surface-2 aria-checked:text-fg grid size-7 cursor-pointer place-items-center rounded-full transition-colors aria-checked:shadow-sm"
+        class="text-fg-muted hover:text-fg aria-checked:bg-surface-2 aria-checked:text-fg focus-visible:ring-border-strong inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none aria-checked:shadow-sm"
         @click="theme.setPreference(option.value)"
       >
-        <component :is="option.icon" :size="14" aria-hidden="true" />
+        <component :is="option.icon" :size="13" aria-hidden="true" />
+        <span>{{ option.label }}</span>
       </button>
     </UiTooltip>
   </div>

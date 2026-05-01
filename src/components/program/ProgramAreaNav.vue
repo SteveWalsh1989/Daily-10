@@ -14,16 +14,14 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const accentStyle = computed(() => ({
-  borderColor: `var(${props.persona.accentVar})`,
+const activeStyle = computed(() => ({
+  backgroundColor: `color-mix(in oklch, var(${props.persona.accentVar}) 14%, var(--color-surface))`,
+  borderColor: `color-mix(in oklch, var(${props.persona.accentVar}) 58%, var(--color-border))`,
 }))
 </script>
 
 <template>
-  <nav
-    aria-label="Areas"
-    class="-mx-6 flex scroll-pt-6 gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-  >
+  <nav aria-label="Areas" class="flex flex-wrap gap-2">
     <RouterLink
       v-for="area in areas"
       :key="area.id"
@@ -31,13 +29,13 @@ const accentStyle = computed(() => ({
         name: ROUTE_NAMES.programArea,
         params: { persona: persona.id, areaSlug: area.id },
       }"
-      class="border-border text-fg-muted hover:border-border-strong hover:text-fg snap-start rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors"
-      :class="area.id === activeId ? 'bg-surface-2 text-fg shadow-sm' : undefined"
-      :style="area.id === activeId ? accentStyle : undefined"
+      class="border-border bg-surface/60 text-fg-muted hover:border-border-strong hover:bg-surface-2 hover:text-fg rounded-lg border px-3 py-2 text-sm leading-none whitespace-nowrap transition-colors"
+      :class="area.id === activeId ? 'text-fg shadow-sm' : undefined"
+      :style="area.id === activeId ? activeStyle : undefined"
       :aria-current="area.id === activeId ? 'page' : undefined"
     >
       {{ area.title }}
-      <span class="text-fg-subtle ml-1 text-xs tabular-nums">· {{ area.days.length }}</span>
+      <span class="text-fg-subtle ml-1 text-xs tabular-nums">{{ area.days.length }}</span>
     </RouterLink>
   </nav>
 </template>

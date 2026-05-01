@@ -13,16 +13,14 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const accentStyle = computed(() => ({
-  borderColor: `var(${props.persona.accentVar})`,
+const activeStyle = computed(() => ({
+  backgroundColor: `color-mix(in oklch, var(${props.persona.accentVar}) 14%, var(--color-surface))`,
+  borderColor: `color-mix(in oklch, var(${props.persona.accentVar}) 58%, var(--color-border))`,
 }))
 </script>
 
 <template>
-  <nav
-    aria-label="Weeks"
-    class="-mx-6 flex scroll-pt-6 gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-  >
+  <nav aria-label="Weeks" class="flex flex-wrap gap-2">
     <RouterLink
       v-for="(section, index) in sections"
       :key="section.id"
@@ -30,12 +28,13 @@ const accentStyle = computed(() => ({
         name: ROUTE_NAMES.programWeek,
         params: { persona: persona.id, weekNum: String(index) },
       }"
-      class="border-border text-fg-muted hover:border-border-strong hover:text-fg snap-start rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors"
-      :class="index === activeIndex ? 'bg-surface-2 text-fg shadow-sm' : undefined"
-      :style="index === activeIndex ? accentStyle : undefined"
+      class="border-border bg-surface/60 text-fg-muted hover:border-border-strong hover:bg-surface-2 hover:text-fg rounded-lg border px-3 py-2 text-sm leading-none whitespace-nowrap transition-colors"
+      :class="index === activeIndex ? 'text-fg shadow-sm' : undefined"
+      :style="index === activeIndex ? activeStyle : undefined"
       :aria-current="index === activeIndex ? 'page' : undefined"
     >
-      {{ section.title }}
+      <span>{{ section.title }}</span>
+      <span class="text-fg-subtle ml-1 text-xs tabular-nums">{{ section.days.length }}</span>
     </RouterLink>
   </nav>
 </template>
