@@ -10,7 +10,7 @@ Today you will build the first version of the QA workflow you scoped yesterday. 
 1. Open the relevant repo or QA workspace.
 2. Paste the build brief.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Build the first version of this QA workflow:
 
 [paste build brief]
@@ -25,7 +25,7 @@ Rules:
   :::
 
 3. Review the plan before edits.
-4. Let AI build it.
+4. Let Claude build it.
 5. Run it on a real or safe target.
 6. Paste back the result.
 

@@ -10,7 +10,7 @@ Fixes disappear into git history unless you write down what you learned. Today y
 This is especially useful for flaky tests, confusing framework behavior, production incidents, and "we should remember this" moments.
 
 1. Open the chat or terminal history from a recent debugging session.
-2. Paste the important parts into your AI tool.
+2. Paste the important parts into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 Turn this debugging session into a short engineering note.
@@ -42,5 +42,5 @@ Where should this note live so it is useful later? Give me the best option for a
 You're done for the day. Tomorrow: generating edge cases before writing tests.
 
 ::: takeaway
-AI can turn messy debugging into durable team knowledge, but you must keep the note grounded in confirmed facts.
+Claude can turn messy debugging into durable team knowledge, but you must keep the note grounded in confirmed facts.
 :::

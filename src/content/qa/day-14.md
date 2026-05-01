@@ -11,7 +11,7 @@ Today you will build a lightweight release-risk tracker.
 
 1. Open your QA operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Create a release-risk tracker for [release or feature].
 
 Include sections for:
@@ -30,7 +30,7 @@ Ask me for missing context before saving.
 :::
 
 2. Fill in the missing context.
-3. Ask AI to turn it into a concise status update.
+3. Ask Claude to turn it into a concise status update.
 
 ::: followup Follow up with this
 Turn this into a concise QA release status update for Product and Engineering. Be clear about what is tested, what is not tested, known risks, and recommendation.
@@ -38,7 +38,7 @@ Turn this into a concise QA release status update for Product and Engineering. B
 
 4. Save the tracker and update.
 
-You're done for the day. Next week: using AI for triage, regression strategy, and automation judgment.
+You're done for the day. Next week: using Claude for triage, regression strategy, and automation judgment.
 
 ::: takeaway
 Release confidence is a claim backed by evidence. Track scope, risks, bugs, and automation status explicitly.

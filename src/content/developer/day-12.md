@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Repo'
 ---
 
-Today you move from "AI gives advice" to "AI changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify.
+Today you move from "Claude gives advice" to "Claude changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify.
 
 Use a scratch repo or branch. Avoid sensitive code until the process feels boring.
 
-1. Open your local AI coding tool in the repo from Day 0.
+1. Open Claude Code in the repo from Day 0.
 2. Ask it to make a harmless documentation or copy edit.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Make one tiny, low-risk improvement in this repo.
 
 Rules:
@@ -35,7 +35,7 @@ Explain the diff you made. What changed, why is it low-risk, and how would I rev
 6. Run the relevant verification command if the repo has one. If it is only a docs edit, a formatting check is enough.
 7. Decide whether to keep or discard the change.
 
-You're done for the day. Tomorrow: building a repo context file so the AI starts every task with better local knowledge.
+You're done for the day. Tomorrow: building a repo context file so Claude starts every task with better local knowledge.
 
 ::: takeaway
 The first local edit should be boring. You are learning the review loop, not proving the tool can do something big.

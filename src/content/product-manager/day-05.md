@@ -11,7 +11,7 @@ The fastest way to teach that is with examples.
 
 1. Find three examples of PM work you respect: a crisp spec, a good decision memo, a strong launch note, or a useful roadmap update.
 2. Remove sensitive details.
-3. Paste the examples into AI.
+3. Paste the examples into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 Here are three examples of product work I think are strong. Extract the standards they imply.
@@ -42,8 +42,8 @@ Turn those principles into a short PM writing and decision checklist I can reuse
 
 5. Save the checklist.
 
-You're done for the day. Tomorrow: setting up a local AI workspace.
+You're done for the day. Tomorrow: setting up a local Claude workspace.
 
 ::: takeaway
-Examples make your standards explicit. Once the AI can name them, it can draft closer to them.
+Examples make your standards explicit. Once Claude can name them, it can draft closer to them.
 :::

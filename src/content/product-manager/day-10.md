@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-PM work creates open loops everywhere: follow-ups, unanswered questions, stakeholder asks, research gaps, launch risks. Today you will give AI one place to track them.
+PM work creates open loops everywhere: follow-ups, unanswered questions, stakeholder asks, research gaps, launch risks. Today you will give Claude one place to track them.
 
 1. Open your PM operating folder.
-2. Ask AI to create an open-loops file.
+2. Ask Claude to create an open-loops file.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Create a file called open-loops.md.
 
 I am going to dump everything currently on my plate. Organize it into useful PM categories such as:

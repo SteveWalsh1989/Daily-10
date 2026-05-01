@@ -7,7 +7,7 @@ focus: 'Data'
 
 Weak test data creates weak testing. QA often needs users, accounts, permissions, feature flags, empty states, edge values, and realistic messy data.
 
-Today you will ask AI to design a test data matrix.
+Today you will ask Claude to design a test data matrix.
 
 1. Pick a feature.
 
@@ -43,7 +43,7 @@ Given these constraints, reduce the matrix to the smallest useful set:
 Which of these data states should become stable automated fixtures for Playwright, and which should stay manual or exploratory?
 :::
 
-You're done for the day. Tomorrow: using AI for accessibility checks.
+You're done for the day. Tomorrow: using Claude for accessibility checks.
 
 ::: takeaway
 Good test data makes both manual testing and automation more meaningful.

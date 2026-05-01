@@ -5,9 +5,9 @@ estimatedMinutes: 8
 focus: 'Prompting'
 ---
 
-AI can generate many test cases quickly. That is not the same as generating good tests. Today's technique is to ask AI to define the quality bar before it writes any test cases.
+Claude can generate many test cases quickly. That is not the same as generating good tests. Today's technique is to ask Claude to define the quality bar before it writes any test cases.
 
-1. Open your AI tool in two browser tabs.
+1. Open claude.ai in two browser tabs.
 
 ::: tab Tab 1
 
@@ -30,8 +30,8 @@ Now write the test cases using that quality bar. Keep them grouped by risk and m
 3. Compare the two outputs.
 4. Notice whether the second version is better organized by risk and automation value.
 
-You're done for the day. Tomorrow: giving AI the product context it needs.
+You're done for the day. Tomorrow: giving Claude the product context it needs.
 
 ::: takeaway
-AI test generation improves when it first has to name what good coverage means.
+Claude's test generation improves when it first has to name what good coverage means.
 :::

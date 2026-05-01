@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Review'
 ---
 
-AI can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal.
+Claude can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal.
 
 Today you will build a reusable review lens for your repo.
 
@@ -41,5 +41,5 @@ Rewrite this as a practical checklist for reviewing a branch. Group it by correc
 You're done for the day. Tomorrow: using that lens on your own branch.
 
 ::: takeaway
-AI review gets much better when it knows what your team considers a useful review, not just what generic best practices say.
+Claude's review gets much better when it knows what your team considers a useful review, not just what generic best practices say.
 :::

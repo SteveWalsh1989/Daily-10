@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Stakeholders'
 ---
 
-AI can help you prepare for conversations, but only if it knows who the person is and what they care about.
+Claude can help you prepare for conversations, but only if it knows who the person is and what they care about.
 
 Today you will create a profile for one stakeholder you work with often.
 
@@ -13,7 +13,7 @@ Today you will create a profile for one stakeholder you work with often.
 2. Gather safe context: recent meeting notes, public docs, or your own observations.
 3. Open your PM operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Create a stakeholder profile for [name] in stakeholders/.
 
 Use the context I provide and ask me five questions that would help you coach me on working with them.
@@ -39,5 +39,5 @@ I have [a meeting / a decision / a message] with [name] about [topic]. Using the
 You're done for the day. Tomorrow: profiling your manager or senior decision-maker.
 
 ::: takeaway
-Stakeholder context helps AI move from generic advice to communication that fits the person in front of you.
+Stakeholder context helps Claude move from generic advice to communication that fits the person in front of you.
 :::

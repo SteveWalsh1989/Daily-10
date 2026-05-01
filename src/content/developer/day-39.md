@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Teaching forces clarity. If you cannot explain your AI workflow to another developer, it is probably too fuzzy or too dependent on hidden context.
+Teaching forces clarity. If you cannot explain your Claude workflow to another developer, it is probably too fuzzy or too dependent on hidden context.
 
 Today you will prepare a five-minute walkthrough and show it to one person.
 
@@ -16,9 +16,9 @@ Help me prepare a five-minute walkthrough for another developer.
 
 I want to show:
 
-- How I use AI to scope tasks before editing
+- How I use Claude to scope tasks before editing
 - How I use tests and verification as guardrails
-- How I use AI review before opening a PR
+- How I use Claude review before opening a PR
 - One concrete tool or workflow I built
 
 Draft a talk track that is clear, technical, and honest about limitations.

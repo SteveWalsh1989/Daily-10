@@ -46,5 +46,5 @@ Identify:
 You're done for the day. Tomorrow: drafting design feedback in your voice.
 
 ::: takeaway
-Improve AI workflows from real failures, not hypothetical future use cases.
+Improve Claude workflows from real failures, not hypothetical future use cases.
 :::

@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Bugs'
 ---
 
-Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. AI can help separate them.
+Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. Claude can help separate them.
 
-Today you will use AI to prepare a bug for triage.
+Today you will use Claude to prepare a bug for triage.
 
 1. Pick one bug report.
-2. Paste it into AI.
+2. Paste it into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 Help me triage this bug report:
@@ -32,7 +32,7 @@ Do not decide priority for me. Give me a recommendation with reasoning.
 :::
 
 3. Add any missing context.
-4. Ask AI to draft a triage comment.
+4. Ask Claude to draft a triage comment.
 
 ::: followup Follow up with this
 Draft a concise triage comment I can add to the ticket. Include evidence, impact, recommendation, and open questions.

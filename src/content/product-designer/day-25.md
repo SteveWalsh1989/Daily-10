@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Feedback'
 ---
 
-Design feedback should be specific, useful, and honest. AI can help turn rough notes into clearer critique, but it should not flatten your judgment or make everything sound nice.
+Design feedback should be specific, useful, and honest. Claude can help turn rough notes into clearer critique, but it should not flatten your judgment or make everything sound nice.
 
 Today you will teach Claude to draft feedback in your voice.
 
@@ -40,5 +40,5 @@ Rules:
 You're done for the day. Tomorrow: building a small design utility.
 
 ::: takeaway
-AI can help structure critique, but the designer still owns the judgment and the tone.
+Claude can help structure critique, but the designer still owns the judgment and the tone.
 :::

@@ -7,7 +7,7 @@ focus: 'Context'
 
 Flows break in the spaces between screens: unclear transitions, missing empty states, weak recovery paths, or assumptions about what the user already knows.
 
-Today you will use AI to inspect a user journey for gaps.
+Today you will use Claude to inspect a user journey for gaps.
 
 1. Pick a journey or flow.
 2. List the steps from the user's point of view.
@@ -44,5 +44,5 @@ Turn the top gap into a small design brief. Include the user problem, proposed c
 You're done for the day. Tomorrow: planning a focused design day.
 
 ::: takeaway
-Journey review helps AI find missing states and transitions that are easy to miss on individual screens.
+Journey review helps Claude find missing states and transitions that are easy to miss on individual screens.
 :::

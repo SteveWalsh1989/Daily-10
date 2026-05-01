@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Testing'
 ---
 
-Developers often write the obvious test and miss the boundary case. AI is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered.
+Developers often write the obvious test and miss the boundary case. Claude is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered.
 
 Today you will ask for edge cases before asking for test code.
 
@@ -36,7 +36,7 @@ For each edge case, tell me whether it deserves a unit test, integration/compone
 Reduce this to the smallest meaningful test set. I want coverage of the highest-risk behavior without testing every permutation.
 :::
 
-5. If you are in a repo, ask AI to implement one test from that set.
+5. If you are in a repo, ask Claude to implement one test from that set.
 
 ::: followup Follow up with this
 Add the highest-value test only, matching the existing test style. Do not change production code.

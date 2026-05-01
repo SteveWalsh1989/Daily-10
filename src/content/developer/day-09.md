@@ -30,7 +30,7 @@ Also tell me what you need to know about my team or repo before these rules are 
 4. Add your own forbidden areas from Day 0.
 5. Keep this as a temporary rule for the rest of the track. Later you may put a refined version in the repo instruction file.
 
-You're done for the day. Tomorrow: using branches and worktrees so AI edits stay isolated.
+You're done for the day. Tomorrow: using branches and worktrees so Claude's edits stay isolated.
 
 ::: takeaway
 A useful local agent needs permission to work, but not unlimited permission. Define the boundary before the first real edit.

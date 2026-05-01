@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Research'
 ---
 
-Design recommendations improve when they are grounded in patterns, failure modes, and comparable products. Today you will ask AI to research the decision space before it recommends a direction.
+Design recommendations improve when they are grounded in patterns, failure modes, and comparable products. Today you will ask Claude to research the decision space before it recommends a direction.
 
 1. Pick a design decision. Use a real one if safe, or this example: whether a signup flow should ask for team details before showing the product.
 2. Open two browser tabs.
@@ -45,5 +45,5 @@ Now recommend a design direction. Include the recommendation, tradeoffs, rollout
 You're done for the day. Tomorrow: checking design risk early.
 
 ::: takeaway
-Ask AI to widen the design space before it narrows to a recommendation.
+Ask Claude to widen the design space before it narrows to a recommendation.
 :::

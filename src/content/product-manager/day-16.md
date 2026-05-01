@@ -10,7 +10,7 @@ Most PM work eventually has to land with someone who can approve, block, or resh
 1. Gather one or two safe examples: feedback they gave, a decision memo they liked, a meeting note, or your own observations.
 2. Open your PM operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Create a profile for my main product decision-maker in stakeholders/decision-maker.md.
 
 Based on the context I provide, write a profile that covers:
@@ -35,5 +35,5 @@ Based on this profile, how should I adapt roadmap updates, decision memos, and e
 You're done for the day. Tomorrow: building your weekly product update flow.
 
 ::: takeaway
-The better AI understands the decision-maker, the better it can help you shape updates, asks, and tradeoff conversations.
+The better Claude understands the decision-maker, the better it can help you shape updates, asks, and tradeoff conversations.
 :::

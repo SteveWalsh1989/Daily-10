@@ -5,15 +5,15 @@ estimatedMinutes: 10
 focus: 'Automation'
 ---
 
-Not every design task should become an automation. If the task builds judgment, AI should coach you. If the task is repetitive and low-risk, AI can help create a reusable workflow.
+Not every design task should become an automation. If the task builds judgment, Claude should coach you. If the task is repetitive and low-risk, Claude can help create a reusable workflow.
 
-Today you will split your AI ideas into automation and coaching.
+Today you will split your Claude ideas into automation and coaching.
 
 1. Open yesterday's pattern list.
 2. Ask Claude to sort the ideas.
 
 ::: prompt Paste this prompt and hit Enter
-Sort these product-design AI workflow ideas.
+Sort these product-design Claude workflow ideas.
 
 Ideas:
 
@@ -39,5 +39,5 @@ For each item, include:
 You're done for the day. Tomorrow: scoping a design workflow tool.
 
 ::: takeaway
-Use AI automation for low-risk repetition and AI coaching for design judgment.
+Use Claude for automation in low-risk repetition and for coaching in design judgment.
 :::

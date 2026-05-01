@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Automation'
 ---
 
-A useful design AI workflow starts as a small, clear tool: a critique template, audit checklist, prototype prompt, research synthesis format, presentation outline, or handoff note generator.
+A useful design Claude workflow starts as a small, clear tool: a critique template, audit checklist, prototype prompt, research synthesis format, presentation outline, or handoff note generator.
 
 Today you will scope one workflow before trying to build it.
 
@@ -45,5 +45,5 @@ Keep it practical for a product designer. Do not over-engineer it.
 You're done for the day. Tomorrow: building the workflow.
 
 ::: takeaway
-Small workflow briefs keep AI from turning a useful design helper into a vague product idea.
+Small workflow briefs keep Claude from turning a useful design helper into a vague product idea.
 :::

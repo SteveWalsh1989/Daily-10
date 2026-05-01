@@ -19,7 +19,7 @@ Role: [your job title]
 Company/context: [where you work]
 Current priorities: [top 2-3 priorities]
 Recurring PM work: [roadmap, customer research, specs, stakeholder updates, launches]
-Information I should not paste into AI: [sensitive data boundaries]
+Information I should not paste into Claude: [sensitive data boundaries]
 :::
 
 You're done for setup. Tomorrow: asking Claude to define what good PM work looks like before it writes anything.

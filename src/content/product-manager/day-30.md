@@ -11,11 +11,11 @@ Today you will decide what continues.
 
 1. Open your PM operating folder.
 
-::: prompt Paste this in the local workspace
-Based on what I built during this 30-day PM AI program, write two lists:
+::: prompt Paste this in your local Claude workspace
+Based on what I built during this 30-day PM Claude program, write two lists:
 
-1. Before AI - how my PM workflow worked before this program
-2. After AI - how my PM workflow can work now when AI is integrated responsibly
+1. Before Claude - how my PM workflow worked before this program
+2. After Claude - how my PM workflow can work now when Claude is integrated responsibly
 
 Be specific about planning, stakeholder communication, product decisions, research, writing, open loops, and workflows.
 

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Calendar'
 ---
 
-Your calendar is a map of where your attention actually goes. When AI can reason from it, planning gets more grounded.
+Your calendar is a map of where your attention actually goes. When Claude can reason from it, planning gets more grounded.
 
 Today you will either connect an approved calendar integration or paste a manual calendar summary.
 

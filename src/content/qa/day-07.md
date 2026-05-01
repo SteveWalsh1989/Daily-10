@@ -7,10 +7,10 @@ focus: 'Playwright'
 
 Today you will write the smallest useful Playwright test. The goal is not broad coverage. The goal is to learn the loop: inspect, write, run, review trace or failure, adjust.
 
-1. Open your local AI coding tool in the Playwright-enabled repo.
+1. Open Claude Code in the Playwright-enabled repo.
 2. Ask for a tiny smoke test.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Add one tiny Playwright smoke test for [page or flow].
 
 Rules:

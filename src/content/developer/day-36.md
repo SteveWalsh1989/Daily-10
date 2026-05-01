@@ -5,13 +5,13 @@ estimatedMinutes: 10
 focus: 'Models'
 ---
 
-Model comparisons are easy to do badly. The answer that sounds more confident is not always better. Today you will compare models against a rubric instead of vibes.
+Model comparisons are easy to do badly. The answer that sounds more confident is not always better. Today you will compare two Claude tiers (for example Sonnet vs Opus, or Haiku vs Sonnet) against a rubric instead of vibes.
 
-1. Choose two approved models or model tiers.
+1. Choose two Claude tiers your plan supports.
 2. Pick one small developer task that can be judged without touching sensitive code.
-3. Send the same prompt to both models.
+3. Send the same prompt to both tiers — easiest in two browser tabs on claude.ai with the model selector set differently in each.
 
-::: prompt Paste the same prompt into both models
+::: prompt Paste the same prompt into both tabs
 I need help with this developer task:
 
 [task]
@@ -40,5 +40,5 @@ Do not choose the more confident answer by default. Choose the answer I should t
 You're done for the day. Tomorrow: splitting work across agents only when it is worth it.
 
 ::: takeaway
-Judge models by task fit, assumptions, risk handling, and verification. Confidence is not evidence.
+Judge Claude tiers by task fit, assumptions, risk handling, and verification. Confidence is not evidence.
 :::

@@ -7,16 +7,16 @@ focus: 'Delivery'
 
 You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools.
 
-Today is not the end. It is where you decide how AI fits into your normal engineering practice.
+Today is not the end. It is where you decide how Claude fits into your normal engineering practice.
 
 1. Open your notes, repo brief, tool backlog, and anything you built during the program.
 2. Ask for an honest before-and-after view.
 
 ::: prompt Paste this prompt and hit Enter
-Based on what I built during this developer AI program, write two lists:
+Based on what I built during this developer Claude program, write two lists:
 
-1. Before AI - how my developer workflow worked before this program
-2. After AI - how my developer workflow can work now when AI is integrated responsibly
+1. Before Claude - how my developer workflow worked before this program
+2. After Claude - how my developer workflow can work now when Claude is integrated responsibly
 
 Be specific about scoping, implementation, tests, debugging, review, communication, and automation.
 
@@ -46,5 +46,5 @@ Turn this into a simple commitment:
 Everything you built should keep getting clearer as you use it. Keep the loop tight: context, small scope, verification, review, improvement.
 
 ::: takeaway
-The goal is not to use AI everywhere. The goal is to build a developer workflow where AI increases clarity, speed, and quality without replacing your judgment.
+The goal is not to use Claude everywhere. The goal is to build a developer workflow where Claude increases clarity, speed, and quality without replacing your judgment.
 :::

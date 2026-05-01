@@ -5,15 +5,15 @@ estimatedMinutes: 10
 focus: 'Workspace'
 ---
 
-Today you will let AI create and edit a real file in your safe workspace. Keep the task small. The goal is to learn the loop: ask, review, allow, inspect, refine.
+Today you will let Claude create and edit a real file in your safe workspace. Keep the task small. The goal is to learn the loop: ask, review, allow, inspect, refine.
 
-1. Open your local AI workspace in the folder from Day 0.
+1. Open your local Claude workspace in the folder from Day 0.
 2. Ask it to create a short product-practice note.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Create a file called day-7-product-practice.md in this folder.
 
-Write a short note explaining how I want to use AI as a product manager: to clarify thinking, draft faster, pressure-test decisions, and keep better working notes. Keep it practical and not hype-driven.
+Write a short note explaining how I want to use Claude as a product manager: to clarify thinking, draft faster, pressure-test decisions, and keep better working notes. Keep it practical and not hype-driven.
 
 Show me what you plan to create before writing the file.
 :::
@@ -34,5 +34,5 @@ Main recurring work: [research, roadmap, specs, launches, stakeholder updates]
 You're done for the day. Next week, you will turn this folder into a lightweight PM operating system.
 
 ::: takeaway
-The first file edit is where AI starts becoming a working system instead of a chat window.
+The first file edit is where Claude starts becoming a working system instead of a chat window.
 :::

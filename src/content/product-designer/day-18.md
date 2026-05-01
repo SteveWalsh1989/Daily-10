@@ -5,17 +5,17 @@ estimatedMinutes: 10
 focus: 'Iteration'
 ---
 
-Your edits are the best way to teach AI your communication style. Today you will compare Claude's draft with your revised version and extract reusable guidance.
+Your edits are the best way to teach Claude your communication style. Today you will compare Claude's draft with your revised version and extract reusable guidance.
 
-1. Open yesterday's AI draft and your edited final update.
+1. Open yesterday's Claude draft and your edited final update.
 2. Paste both into Claude.
 
 ::: prompt Paste this prompt and hit Enter
-Compare this AI-drafted design update with my edited version.
+Compare this Claude-drafted design update with my edited version.
 
-AI draft:
+Claude draft:
 
-[paste AI draft]
+[paste Claude draft]
 
 My edited version:
 
@@ -43,8 +43,8 @@ Use this style guidance to draft a new design update from these rough notes:
 [paste rough notes]
 :::
 
-You're done for the day. Tomorrow: disclosing AI use responsibly.
+You're done for the day. Tomorrow: disclosing Claude use responsibly.
 
 ::: takeaway
-Treat your edits as feedback data so AI learns your design communication style.
+Treat your edits as feedback data so Claude learns your design communication style.
 :::

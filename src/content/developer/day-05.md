@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Research'
 ---
 
-When you ask AI for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs.
+When you ask Claude for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs.
 
 Today you will ask it to research the decision space first, then recommend an approach.
 
@@ -41,8 +41,8 @@ Now turn that recommendation into a short implementation plan for my repo. Inclu
 4. Compare both plans.
 5. Decide which one you would actually trust more in a code review.
 
-You're done for the day. Tomorrow: checking AI's work when you are outside your comfort zone.
+You're done for the day. Tomorrow: checking Claude's work when you are outside your comfort zone.
 
 ::: takeaway
-Ask AI to investigate the options before it recommends one. Better decisions come from grounded tradeoffs, not confident guesses.
+Ask Claude to investigate the options before it recommends one. Better decisions come from grounded tradeoffs, not confident guesses.
 :::

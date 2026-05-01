@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Developers often ask AI to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans.
+Developers often ask Claude to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans.
 
-Today you will practice asking AI to identify the smallest useful set of files before it writes code.
+Today you will practice asking Claude to identify the smallest useful set of files before it writes code.
 
 1. Pick a small issue or improvement in your repo.
-2. Open the local coding tool in the repo.
+2. Open Claude Code in the repo.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 I want to work on this task:
 
 [describe the task or paste the issue]
@@ -38,5 +38,5 @@ Based on that slice, propose the smallest safe implementation plan. List the fil
 You're done for the day. Tomorrow: turning a messy issue into a reproduction.
 
 ::: takeaway
-Before AI edits code, make it name the slice. Tight scope is one of the best controls you have.
+Before Claude edits code, make it name the slice. Tight scope is one of the best controls you have.
 :::

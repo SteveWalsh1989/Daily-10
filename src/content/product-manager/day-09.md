@@ -7,9 +7,9 @@ focus: 'Capture'
 
 Typing polished notes is slow. PM context is often messy: what a customer said, what engineering pushed back on, what leadership cares about, what you are worried about.
 
-Today you will use dictation or voice input to capture raw context, then have AI organize it.
+Today you will use dictation or voice input to capture raw context, then have Claude organize it.
 
-1. Open your local AI workspace in the PM operating folder.
+1. Open your local Claude workspace in the PM operating folder.
 2. Start voice input if your tool supports it. If not, type rough bullets.
 3. Use this prompt:
 
@@ -30,7 +30,7 @@ After I finish, show me what you plan to save before writing files.
 :::
 
 4. Talk for two minutes about your current product area.
-5. Review what AI wants to save.
+5. Review what Claude wants to save.
 6. Let it write only the notes that feel useful.
 
 You're done for the day. Tomorrow: building a reminders and open-loops list.

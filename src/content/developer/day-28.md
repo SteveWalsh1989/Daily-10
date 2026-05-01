@@ -7,7 +7,7 @@ focus: 'Automation'
 
 Last week you made a backlog. Today you will pick one idea and scope the smallest useful version.
 
-The trap is asking AI to build the ideal system first. Start with the version you could use tomorrow.
+The trap is asking Claude to build the ideal system first. Start with the version you could use tomorrow.
 
 1. Open the backlog from yesterday.
 2. Choose one automation or coaching tool.
@@ -41,7 +41,7 @@ Cut this down to a first version I can build and test in under an hour. What sho
 4. Save the scope.
 
 ::: followup Follow up with this
-Write a short build brief I can give to an AI coding tool tomorrow. Include goal, non-goals, inputs, outputs, files likely involved, and verification.
+Write a short build brief I can give to Claude Code tomorrow. Include goal, non-goals, inputs, outputs, files likely involved, and verification.
 :::
 
 You're done for the day. Tomorrow: building the first version.

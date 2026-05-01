@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Workflow'
 ---
 
-The safest local AI workflow is a loop: inspect, plan, approve, edit, diff, verify. Skipping steps is how small tasks turn into confusing branches.
+The safest Claude Code workflow is a loop: inspect, plan, approve, edit, diff, verify. Skipping steps is how small tasks turn into confusing branches.
 
 Today you will practice the loop without asking for a risky change.
 
-1. Open your local coding tool in the safe repo.
+1. Open Claude Code in the safe repo.
 2. Give it a tiny task, but require the loop.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 I want to make this small improvement:
 
 [small docs, test-name, copy, or low-risk cleanup task]
@@ -40,5 +40,5 @@ Before we call this done, tell me exactly what changed, why it was needed, and w
 You're done for the day. Tomorrow: making one deliberately tiny local edit.
 
 ::: takeaway
-The local agent loop keeps you in control: inspect, plan, approve, edit, diff, verify.
+The Claude Code loop keeps you in control: inspect, plan, approve, edit, diff, verify.
 :::

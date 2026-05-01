@@ -7,7 +7,7 @@ focus: 'Communication'
 
 Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided.
 
-Today you will write a tiny decision record with AI's help.
+Today you will write a tiny decision record with Claude's help.
 
 1. Pick a decision from recent work. It can be small.
 2. Open a chat.
@@ -50,5 +50,5 @@ Challenge whether this is worth documenting. If yes, where should it live? If no
 You're done for the day. Tomorrow: deciding what to automate and what to practice.
 
 ::: takeaway
-Decision notes are useful when they preserve tradeoffs. AI can draft them, but you decide whether the decision deserves permanence.
+Decision notes are useful when they preserve tradeoffs. Claude can draft them, but you decide whether the decision deserves permanence.
 :::

@@ -10,10 +10,10 @@ Tomorrow you will wrap the program. Today you will prepare a demo that shows the
 Good demos are specific and safe. Do the cleanup now.
 
 1. Choose what you will demo. Good options: PR readiness, bug reproduction, failing-test-first, code review feedback, or the small tool you built.
-2. Ask AI to help choose the clearest path.
+2. Ask Claude to help choose the clearest path.
 
 ::: prompt Paste this prompt and hit Enter
-I need to demo my AI-assisted developer workflow without exposing private information.
+I need to demo my Claude-assisted developer workflow without exposing private information.
 
 Here are the workflows I could show:
 [list options]
@@ -33,10 +33,10 @@ For the demo you recommended, list every piece of information I should sanitize:
 Draft a short talk track:
 
 - What problem I was solving
-- How AI helped
+- How Claude helped
 - Where I kept human review in the loop
 - What verification proved
-- What I would not trust AI to do alone
+- What I would not trust Claude to do alone
   :::
 
 5. Rehearse once. Remove anything that feels like a magic trick and keep the engineering decisions visible.
@@ -44,5 +44,5 @@ Draft a short talk track:
 You're done for the day. Tomorrow: deciding what your developer workflow looks like after this program.
 
 ::: takeaway
-A strong AI workflow demo shows judgment, verification, and boundaries. It should not rely on surprise.
+A strong Claude workflow demo shows judgment, verification, and boundaries. It should not rely on surprise.
 :::

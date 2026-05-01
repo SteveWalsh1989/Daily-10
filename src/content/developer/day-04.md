@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-AI can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy.
+Claude can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy.
 
 Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works.
 
@@ -47,8 +47,8 @@ Before suggesting code, tell me what context is missing, if any. If the context 
 4. Compare the two answers.
 5. Keep a note of what context made the second answer better.
 
-You're done for the day. Tomorrow: asking AI to research patterns before recommending an approach.
+You're done for the day. Tomorrow: asking Claude to research patterns before recommending an approach.
 
 ::: takeaway
-Good context is not more context. It is the smallest set of details that lets the AI make repo-specific decisions.
+Good context is not more context. It is the smallest set of details that lets Claude make repo-specific decisions.
 :::

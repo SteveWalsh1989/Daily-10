@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Testing'
 ---
 
-AI is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want.
+Claude is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want.
 
-Today you will ask AI to propose the test before the implementation.
+Today you will ask Claude to propose the test before the implementation.
 
 1. Use the reproduction from yesterday or pick a small behavior in your repo.
-2. Open the local coding tool.
+2. Open Claude Code.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 I want to fix this behavior:
 
 [paste the reproduction or expected behavior]
@@ -33,5 +33,5 @@ Add only the failing test. Do not change production code. Then run the relevant 
 You're done for the day. Tomorrow: making the smallest fix that turns the test green.
 
 ::: takeaway
-A failing test gives AI a precise target and gives you a guardrail against accidental behavior changes.
+A failing test gives Claude a precise target and gives you a guardrail against accidental behavior changes.
 :::

@@ -7,7 +7,7 @@ focus: 'Capture'
 
 Design problems often start messy. You might have half a stakeholder comment, a user complaint, a screen in progress, and a feeling that something is off.
 
-Today you will speak or type messy context and ask AI to structure it.
+Today you will speak or type messy context and ask Claude to structure it.
 
 1. Pick a design problem you can describe safely.
 2. Record a voice note or type a rough brain dump.
@@ -40,5 +40,5 @@ Do not invent facts. Mark uncertainty clearly.
 You're done for the day. Tomorrow: turning research into themes.
 
 ::: takeaway
-AI can turn messy spoken context into a usable design brief if you force it to separate facts from uncertainty.
+Claude can turn messy spoken context into a usable design brief if you force it to separate facts from uncertainty.
 :::

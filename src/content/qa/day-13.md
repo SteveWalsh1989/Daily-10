@@ -7,12 +7,12 @@ focus: 'Planning'
 
 QA work can be reactive: bug retests, release checks, automation failures, stakeholder questions, and exploratory testing all compete for attention.
 
-Today you will teach AI to plan a QA day from your risks and open work.
+Today you will teach Claude to plan a QA day from your risks and open work.
 
 1. Open your QA operating folder.
 2. Create an open QA work list if you do not have one.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Create or update qa-open-loops.md.
 
 I am going to dump current QA work: bugs to retest, features to test, automation failures, release risks, test data issues, and stakeholder questions. Organize it by urgency and release risk.

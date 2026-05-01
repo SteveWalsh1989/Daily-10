@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Not every useful AI build is a big workflow. Sometimes you need a small utility: a RICE calculator, release-note formatter, customer-quote tagger, roadmap table cleaner, interview-question generator, or CSV summarizer.
+Not every useful Claude build is a big workflow. Sometimes you need a small utility: a RICE calculator, release-note formatter, customer-quote tagger, roadmap table cleaner, interview-question generator, or CSV summarizer.
 
 Today you will build one simple utility.
 
-1. Ask AI for ideas based on your work.
+1. Ask Claude for ideas based on your work.
 
 ::: prompt Paste this prompt and hit Enter
 Based on my PM work, suggest five small utility tools that would save me time.

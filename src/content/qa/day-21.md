@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Automation'
 ---
 
-Not every test should be automated. Some checks are repetitive and stable. Some require human judgment, curiosity, or visual assessment. AI can help you separate them.
+Not every test should be automated. Some checks are repetitive and stable. Some require human judgment, curiosity, or visual assessment. Claude can help you separate them.
 
 1. Open your QA operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Based on my QA notes, bug reports, release risks, test charters, and Playwright notes, suggest two lists:
 
 1. Automation candidates - repetitive, stable checks where automation would improve release confidence.
@@ -34,7 +34,7 @@ For my top picks, what would you need from me before building or practicing them
 3. Save the list.
 
 ::: followup Follow up with this
-Save this as automation/qa-ai-backlog.md with columns for idea, type, value, risk, context needed, and first version.
+Save this as automation/qa-claude-backlog.md with columns for idea, type, value, risk, context needed, and first version.
 :::
 
 You're done for the day. Next week: building and improving one QA workflow.

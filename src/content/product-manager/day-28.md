@@ -12,7 +12,7 @@ Today you will prepare a five-minute walkthrough for one teammate.
 1. Open your PM operating folder.
 
 ::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough of my PM AI system.
+Help me prepare a five-minute walkthrough of my Claude-powered PM system.
 
 I want to show:
 

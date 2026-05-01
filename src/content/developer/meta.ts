@@ -34,14 +34,14 @@ export const sections = [
     id: 'week-4',
     title: 'Week 4',
     theme:
-      'Use AI for pre-review, debugging, engineering notes, edge cases, decision records, and choosing what deserves automation.',
+      'Use Claude for pre-review, debugging, engineering notes, edge cases, decision records, and choosing what deserves automation.',
     days: [22, 23, 24, 25, 26, 27, 28],
   },
   {
     id: 'week-5',
     title: 'Week 5',
     theme:
-      'Build and improve a small workflow tool, clean up AI diffs, make PR readiness repeatable, and preserve context across sessions.',
+      'Build and improve a small workflow tool, clean up Claude diffs, make PR readiness repeatable, and preserve context across sessions.',
     days: [29, 30, 31, 32, 33, 34, 35],
   },
   {

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Reflection'
 ---
 
-The best AI workflows usually come from repeated friction: the critique you write every week, the audit you rebuild from scratch, or the handoff note that always takes longer than expected.
+The best Claude workflows usually come from repeated friction: the critique you write every week, the audit you rebuild from scratch, or the handoff note that always takes longer than expected.
 
 Today you will find repeatable patterns in your design work.
 
@@ -22,8 +22,8 @@ Tasks:
 
 Create two lists:
 
-1. Good candidates for AI-assisted templates or workflows
-2. Skills I should use AI to coach rather than automate
+1. Good candidates for Claude-assisted templates or workflows
+2. Skills I should use Claude to coach rather than automate
 
 For each item, explain why and suggest the smallest useful next step.
 :::
@@ -33,5 +33,5 @@ For each item, explain why and suggest the smallest useful next step.
 You're done for the day. Tomorrow: choosing what to automate and what to practice.
 
 ::: takeaway
-Automate repeated design production work; use AI to coach the judgment you still need to build.
+Automate repeated design production work; use Claude to coach the judgment you still need to build.
 :::

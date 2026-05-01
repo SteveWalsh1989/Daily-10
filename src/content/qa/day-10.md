@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Bugs'
 ---
 
-Raw QA notes are often messy. AI can help turn them into clear bug reports without inventing facts.
+Raw QA notes are often messy. Claude can help turn them into clear bug reports without inventing facts.
 
 Today you will convert rough findings into one strong report.
 
 1. Run a short test session or use existing notes.
-2. Paste the raw notes into AI.
+2. Paste the raw notes into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 Turn these raw QA notes into actionable bug reports.
@@ -27,7 +27,7 @@ Rules:
   :::
 
 3. Review the report.
-4. Ask AI what evidence is missing.
+4. Ask Claude what evidence is missing.
 
 ::: followup Follow up with this
 What evidence would make this bug easier for a developer to reproduce and fix? Tell me whether I should attach a screenshot, video, console log, network log, or Playwright trace.
@@ -38,5 +38,5 @@ What evidence would make this bug easier for a developer to reproduce and fix? T
 You're done for the day. Tomorrow: using Playwright traces to debug failures.
 
 ::: takeaway
-AI can clean up rough findings, but it must not fill in facts you did not observe.
+Claude can clean up rough findings, but it must not fill in facts you did not observe.
 :::

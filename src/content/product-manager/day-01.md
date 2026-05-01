@@ -5,11 +5,11 @@ estimatedMinutes: 8
 focus: 'Prompting'
 ---
 
-This week is about getting better PM work out of AI than you would get from a generic prompt. Today's technique: before asking AI to draft something, ask it to define what excellent looks like.
+This week is about getting better PM work out of Claude than you would get from a generic prompt. Today's technique: before asking Claude to draft something, ask it to define what excellent looks like.
 
-You will compare a stakeholder update written directly with one written after the AI names the quality bar.
+You will compare a stakeholder update written directly with one written after Claude names the quality bar.
 
-1. Open your AI tool in two browser tabs.
+1. Open claude.ai in two browser tabs.
 
 ::: tab Tab 1
 
@@ -32,8 +32,8 @@ Now write the weekly product update using that quality bar. Make it realistic an
 3. Compare the two outputs.
 4. Notice whether the second version is clearer about progress, risk, decisions, and asks.
 
-You're done for the day. Tomorrow: giving AI real context instead of a vague role description.
+You're done for the day. Tomorrow: giving Claude real context instead of a vague role description.
 
 ::: takeaway
-When AI defines the quality bar first, the draft usually becomes more focused, useful, and reviewable.
+When Claude defines the quality bar first, the draft usually becomes more focused, useful, and reviewable.
 :::

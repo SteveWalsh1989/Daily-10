@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Iteration'
 ---
 
-Your AI workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked.
+Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked.
 
 Keep this modest. One useful improvement beats ten vague ideas.
 
-1. Open the repo or notes folder where your AI instructions live.
+1. Open the repo or notes folder where your Claude instructions live (typically `CLAUDE.md`).
 
-::: prompt Paste this in the local coding tool
-Add a weekly improvement workflow to my AI coding instructions.
+::: prompt Paste this in Claude Code
+Add a weekly improvement workflow to my Claude coding instructions.
 
 When I ask for a weekly improvement review, do this:
 
@@ -38,5 +38,5 @@ Run the weekly improvement review now. Recommend one improvement only.
 You're done for the day. Tomorrow: handing off context between sessions.
 
 ::: takeaway
-The best AI systems improve from real usage, but they still need human approval before changing the rules.
+The best Claude workflows improve from real usage, but they still need human approval before changing the rules.
 :::

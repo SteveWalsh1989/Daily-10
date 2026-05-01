@@ -9,10 +9,10 @@ Today you will build the simplest version of the workflow tool you scoped yester
 
 Keep the build constrained. If the tool is useful only as a script, build a script. If it is useful as a markdown command, build that. If it needs UI, make the first UI plain.
 
-1. Open your local coding tool in the repo or folder where this tool should live.
+1. Open Claude Code in the repo or folder where this tool should live.
 2. Paste the build brief from yesterday.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Build the first version of this developer workflow tool:
 
 [paste build brief]

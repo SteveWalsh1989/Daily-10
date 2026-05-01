@@ -12,7 +12,7 @@ The discipline matters: do not let the fix become a refactor, cleanup, or redesi
 1. Open the repo with yesterday's failing test.
 2. Ask for a constrained implementation.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 We have a failing test for this behavior:
 
 [paste test name or failure summary]
@@ -44,5 +44,5 @@ Explain the fix in three bullets: root cause, what changed, and how it was verif
 You're done for the day. Tomorrow: refactoring safely.
 
 ::: takeaway
-Use the failing test as a boundary. The best AI fix is usually the smallest one that changes the observed behavior.
+Use the failing test as a boundary. The best Claude fix is usually the smallest one that changes the observed behavior.
 :::

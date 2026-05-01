@@ -9,10 +9,10 @@ Today you will build the first version of the workflow you scoped yesterday. It 
 
 Choose the simplest form that creates value.
 
-1. Open your design workspace or local AI tool.
+1. Open Claude (claude.ai for prompts and templates, Claude Code if the workflow lives in a local repo).
 2. Paste the build brief.
 
-::: prompt Paste this in your local workspace
+::: prompt Paste this in Claude
 Build the first version of this product-design workflow:
 
 [paste build brief]
@@ -27,7 +27,7 @@ Rules:
 - Avoid storing private customer or company data.
   :::
 
-3. Review the proposed plan before letting AI create anything.
+3. Review the proposed plan before letting Claude create anything.
 4. Try the workflow with a real or sanitized design artifact.
 
 ::: followup Follow up with this

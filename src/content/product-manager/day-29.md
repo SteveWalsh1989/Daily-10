@@ -8,10 +8,10 @@ focus: 'Delivery'
 Tomorrow you will wrap the program. Today you will prepare a demo that shows real value without exposing sensitive company, customer, or roadmap information.
 
 1. Choose what to demo: daily planning, weekly update, stakeholder prep, a PM utility, or the workflow tool you built.
-2. Ask AI to help choose.
+2. Ask Claude to help choose.
 
 ::: prompt Paste this prompt and hit Enter
-I need to demo my PM AI workflow safely.
+I need to demo my Claude-assisted PM workflow safely.
 
 Options I could show:
 [list options]
@@ -31,7 +31,7 @@ List every detail I should anonymize or replace before demoing: customer names, 
 Draft a short talk track:
 
 - The PM problem
-- How AI helps
+- How Claude helps
 - Where I stay in the loop
 - What changed about the quality or speed of the work
 - What boundaries I keep
@@ -42,5 +42,5 @@ Draft a short talk track:
 You're done for the day. Tomorrow: mapping your next 30 days.
 
 ::: takeaway
-A good AI demo shows judgment, workflow, and boundaries, not just a polished output.
+A good Claude demo shows judgment, workflow, and boundaries, not just a polished output.
 :::

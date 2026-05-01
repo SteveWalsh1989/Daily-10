@@ -46,5 +46,5 @@ Using this user profile, review the flow and identify where the design supports 
 You're done for the day. Tomorrow: building your weekly design update flow.
 
 ::: takeaway
-AI-assisted user profiles should sharpen evidence, not replace research.
+Claude-assisted user profiles should sharpen evidence, not replace research.
 :::

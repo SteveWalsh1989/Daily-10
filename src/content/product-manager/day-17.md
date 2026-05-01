@@ -8,9 +8,9 @@ focus: 'Communication'
 Most PMs send some kind of weekly update. Today you will turn your daily notes, open loops, calendar, and stakeholder context into a draft update flow.
 
 1. Open your PM operating folder.
-2. Ask AI to define what a strong weekly update should look like for your audience.
+2. Ask Claude to define what a strong weekly update should look like for your audience.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Read my decision-maker profile, daily notes, open-loops.md, and any product-area notes.
 
 I want to create a weekly product update flow. Before drafting anything, tell me what an excellent update should include for this audience:
@@ -25,7 +25,7 @@ I want to create a weekly product update flow. Before drafting anything, tell me
   :::
 
 3. Review the structure.
-4. Ask AI to create the workflow.
+4. Ask Claude to create the workflow.
 
 ::: followup Follow up with this
 Create a reusable weekly update workflow. When I ask for a weekly update, pull from daily notes, open loops, calendar context if available, and stakeholder profiles. Draft the update, then ask me what is missing before finalizing.

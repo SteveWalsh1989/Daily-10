@@ -38,7 +38,7 @@ For each risk, explain why it matters and the smallest design check I should run
 Turn the two highest risks into a short design validation plan I can run this week. Keep it lightweight and specific.
 :::
 
-You're done for the day. Tomorrow: teaching AI your design standards.
+You're done for the day. Tomorrow: teaching Claude your design standards.
 
 ::: takeaway
 Early design-risk checks keep you from polishing a direction that has unresolved problems.

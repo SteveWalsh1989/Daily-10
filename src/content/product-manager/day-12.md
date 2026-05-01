@@ -1,6 +1,6 @@
 ---
 day: 12
-title: 'Teach AI to plan your day'
+title: 'Teach Claude to plan your day'
 estimatedMinutes: 10
 focus: 'Planning'
 ---
@@ -8,9 +8,9 @@ focus: 'Planning'
 Today you will turn yesterday's planning flow into a repeatable instruction. The phrase "plan my day" should mean the same thing every time.
 
 1. Open your PM operating folder.
-2. Ask AI to add a planning routine.
+2. Ask Claude to add a planning routine.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Add this instruction to my workspace instructions:
 
 When I say "plan my day":
@@ -38,5 +38,5 @@ Plan my day.
 You're done for the day. Tomorrow: creating an end-of-day sweep.
 
 ::: takeaway
-Useful AI routines are just explicit instructions for work you already repeat.
+Useful Claude routines are just explicit instructions for work you already repeat.
 :::

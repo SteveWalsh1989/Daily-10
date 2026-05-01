@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Today you will create a simple folder structure so AI has somewhere to put what it learns about your work. This is not a polished knowledge base. It is a practical working folder.
+Today you will create a simple folder structure so Claude has somewhere to put what it learns about your work. This is not a polished knowledge base. It is a practical working folder.
 
-1. Open your local AI workspace in the safe folder.
+1. Open your local Claude workspace in the safe folder.
 2. Ask it to create a PM-oriented structure.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Set up this folder as my PM operating folder with these directories:
 
 - me/
@@ -27,7 +27,7 @@ Before creating anything, explain what each folder is for. Then ask me three que
 :::
 
 3. Answer the questions.
-4. Let AI create the folders and starter notes.
+4. Let Claude create the folders and starter notes.
 5. Ask it to summarize what it created.
 
 ::: followup Follow up with this
@@ -37,5 +37,5 @@ Summarize the folder structure and tell me what I should add next to make this u
 You're done for the day. Tomorrow: using voice input to capture messy context quickly.
 
 ::: takeaway
-A PM operating folder gives AI a place to store product context, decisions, research, and daily working notes.
+A PM operating folder gives Claude a place to store product context, decisions, research, and daily working notes.
 :::

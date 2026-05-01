@@ -9,7 +9,7 @@ QA workflows improve through failures. Today you will use a real failure, trace,
 
 1. Run the workflow from yesterday.
 2. Collect output, screenshots, traces, or notes.
-3. Ask AI to review the evidence.
+3. Ask Claude to review the evidence.
 
 ::: prompt Paste this prompt and hit Enter
 Here is the output from my QA workflow:

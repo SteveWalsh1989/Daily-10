@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Code review is one of the highest-leverage places to use AI carefully. The goal is not to outsource judgment. The goal is to turn your judgment into clearer, faster feedback.
+Code review is one of the highest-leverage places to use Claude carefully. The goal is not to outsource judgment. The goal is to turn your judgment into clearer, faster feedback.
 
-Today you will teach AI how you want review comments to sound.
+Today you will teach Claude how you want review comments to sound.
 
 1. Find two or three review comments you have written or would be willing to send.
 2. Paste them into a new chat.
@@ -48,8 +48,8 @@ I rewrote your draft like this:
 What should you change about the review style guide to get closer next time?
 :::
 
-You're done for the day. Tomorrow: cleaning up an AI-assisted diff before PR readiness.
+You're done for the day. Tomorrow: cleaning up a Claude-assisted diff before PR readiness.
 
 ::: takeaway
-AI can draft review comments faster, but your engineering judgment and accountability stay in the loop.
+Claude can draft review comments faster, but your engineering judgment and accountability stay in the loop.
 :::

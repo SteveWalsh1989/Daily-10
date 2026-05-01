@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Research'
 ---
 
-Before testing a feature, it helps to know how similar features usually fail. AI can surface common defect patterns, accessibility risks, data issues, and cross-browser gotchas.
+Before testing a feature, it helps to know how similar features usually fail. Claude can surface common defect patterns, accessibility risks, data issues, and cross-browser gotchas.
 
 Today you will research failure modes before writing a test plan.
 
 1. Pick a feature you test often: login, checkout, search, upload, permissions, onboarding, or reporting.
-2. Ask AI to research risks.
+2. Ask Claude to research risks.
 
 ::: prompt Paste this prompt and hit Enter
 I'm testing [feature] in a [web/mobile/API] product.
@@ -38,7 +38,7 @@ Given this product context, refine the risk list and turn it into a first-pass t
 
 4. Save the refined risk list.
 
-You're done for the day. Tomorrow: checking AI's test advice before trusting it.
+You're done for the day. Tomorrow: checking Claude's test advice before trusting it.
 
 ::: takeaway
 Researching common failure modes gives your test plan sharper targets than starting from a blank checklist.

@@ -11,12 +11,12 @@ Today you will separate the two.
 
 1. Open your PM operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Based on my notes, open loops, stakeholder profiles, and preferences, suggest two lists:
 
-1. Automations - repetitive PM tasks where being 10x better would not meaningfully improve my career. AI should reduce or remove the work.
+1. Automations - repetitive PM tasks where being 10x better would not meaningfully improve my career. Claude should reduce or remove the work.
 
-2. Coaching tools - PM skills where getting 10x better would make me much stronger. AI should coach, pressure-test, or raise my bar rather than doing the work for me.
+2. Coaching tools - PM skills where getting 10x better would make me much stronger. Claude should coach, pressure-test, or raise my bar rather than doing the work for me.
 
 Give me 5 in each category. For each, include value, risk, needed context, and the simplest first version.
 :::
@@ -30,7 +30,7 @@ For my top picks, what context do you already have and what would you need befor
 3. Save the list.
 
 ::: followup Follow up with this
-Save this as roadmap/ai-workflow-ideas.md with columns for idea, type, value, risk, context needed, and first version.
+Save this as roadmap/claude-workflow-ideas.md with columns for idea, type, value, risk, context needed, and first version.
 :::
 
 You're done for the day. Next week: building one PM workflow tool.

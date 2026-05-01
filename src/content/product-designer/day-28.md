@@ -13,7 +13,7 @@ Today you will prepare a short walkthrough for another designer, PM, researcher,
 2. Ask Claude to help you prepare a five-minute walkthrough.
 
 ::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough of this product-design AI workflow.
+Help me prepare a five-minute walkthrough of this product-design Claude workflow.
 
 Workflow:
 

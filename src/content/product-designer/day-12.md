@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-Design days get consumed by vague open loops: review this, think about that, explore options, answer a stakeholder. Today you will use AI to turn those loops into a realistic plan.
+Design days get consumed by vague open loops: review this, think about that, explore options, answer a stakeholder. Today you will use Claude to turn those loops into a realistic plan.
 
 1. List your current design tasks, meetings, and blockers.
 2. Include any deadline or review pressure.
@@ -35,5 +35,5 @@ For each block, state the intended output. Keep the plan realistic and protect a
 You're done for the day. Tomorrow: creating an end-of-day design sweep.
 
 ::: takeaway
-AI is useful for planning when every time block has a concrete design output.
+Claude is useful for planning when every time block has a concrete design output.
 :::

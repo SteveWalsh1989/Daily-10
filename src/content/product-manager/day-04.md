@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Validation'
 ---
 
-PM work often happens in ambiguous, high-stakes spaces: customer commitments, prioritisation, org tradeoffs, launches. AI can help, but you need to validate its reasoning.
+PM work often happens in ambiguous, high-stakes spaces: customer commitments, prioritisation, org tradeoffs, launches. Claude can help, but you need to validate its reasoning.
 
 Today you will run four checks on a recommendation.
 
-1. Ask AI for advice on a product decision.
+1. Ask Claude for advice on a product decision.
 
 ::: prompt Paste this prompt and hit Enter
 I'm a [your job title] at [where you work]. We have a feature request from a large customer that would take two sprints and mostly benefit them. Sales says it could help close the renewal. Engineering is worried it pulls us away from the roadmap. What do you recommend? Do not ask follow-up questions.
@@ -36,8 +36,8 @@ What should I verify before taking this recommendation to leadership?
 
 4. Notice how the recommendation changes when challenged.
 
-You're done for the day. Tomorrow: teaching AI your standards with examples.
+You're done for the day. Tomorrow: teaching Claude your standards with examples.
 
 ::: takeaway
-AI recommendations should be pressure-tested from confidence, context, stakeholder, and verification angles before you use them.
+Claude's recommendations should be pressure-tested from confidence, context, stakeholder, and verification angles before you use them.
 :::

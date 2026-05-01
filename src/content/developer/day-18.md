@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Refactoring'
 ---
 
-AI is good at refactoring, but it is also good at changing behavior while calling it cleanup. Today you will set guardrails before asking for a refactor.
+Claude is good at refactoring, but it is also good at changing behavior while calling it cleanup. Today you will set guardrails before asking for a refactor.
 
 Pick a small file with duplication, unclear names, or a function that has grown too large.
 
-1. Open the local coding tool in your repo.
+1. Open Claude Code in your repo.
 2. Ask for a refactor plan only.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 I want to refactor [file or function].
 
 Do not edit yet. First:

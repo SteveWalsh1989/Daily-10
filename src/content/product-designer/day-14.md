@@ -36,5 +36,5 @@ Group related items and suggest the next design action for the top three.
 You're done for the day. Tomorrow: profiling a key stakeholder.
 
 ::: takeaway
-Inbox review gets useful when AI groups design signals and separates evidence from opinion.
+Inbox review gets useful when Claude groups design signals and separates evidence from opinion.
 :::

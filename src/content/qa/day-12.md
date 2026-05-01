@@ -7,7 +7,7 @@ focus: 'Playwright'
 
 Many flaky browser tests start with brittle selectors. Playwright encourages locators that match how users and assistive technologies understand the page: roles, labels, names, and text.
 
-Today you will use AI to improve locator choices.
+Today you will use Claude to improve locator choices.
 
 1. Pick a Playwright test or a page you want to test.
 2. Paste the relevant markup or test snippet.
@@ -27,7 +27,7 @@ Recommend stable locator strategies. Prefer:
 Explain which selectors are brittle and why.
 :::
 
-3. If you are in the repo, ask AI to update one test.
+3. If you are in the repo, ask Claude to update one test.
 
 ::: followup Follow up with this
 Update one Playwright test to use more stable locators. Keep behavior the same and run the targeted test.

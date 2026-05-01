@@ -10,9 +10,9 @@ When an automated test fails, the first question is not "how do we make it pass?
 Today you will classify a Playwright failure before fixing it.
 
 1. Run or find a failing Playwright test.
-2. Paste the failure output into AI.
+2. Paste the failure output into Claude.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 This Playwright test failed:
 
 [paste failure output]

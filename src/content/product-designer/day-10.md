@@ -7,11 +7,11 @@ focus: 'Research'
 
 Research synthesis is not just summarizing quotes. The value is finding patterns, contradictions, user needs, and design implications without losing the evidence.
 
-Today you will use Claude, Claude Cowork, or your approved research-analysis workspace to cluster raw notes into usable insight themes.
+Today you will use Claude to cluster raw notes into usable insight themes.
 
 1. Choose a small safe research sample: five interview notes, survey comments, support tickets, or feedback snippets.
 2. Remove names, customer identifiers, and sensitive details.
-3. Ask AI to cluster themes without overclaiming.
+3. Ask Claude to cluster themes without overclaiming.
 
 ::: prompt Paste this prompt and hit Enter
 Analyze these research notes for a product design project.
@@ -40,5 +40,5 @@ Rules:
 You're done for the day. Tomorrow: finding gaps in a user journey.
 
 ::: takeaway
-AI can speed up synthesis, but the designer still owns whether the evidence supports the insight.
+Claude can speed up synthesis, but the designer still owns whether the evidence supports the insight.
 :::

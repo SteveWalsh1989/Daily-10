@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-A good demo shows value without exposing private research, roadmap details, or customer data. Today you will prepare a safe version of your AI-assisted design workflow.
+A good demo shows value without exposing private research, roadmap details, or customer data. Today you will prepare a safe version of your Claude-assisted design workflow.
 
 1. Choose a workflow to demo.
 2. Replace private inputs with a public product example, dummy data, or sanitized screenshots.
 3. Ask Claude to help you script the demo.
 
 ::: prompt Paste this prompt and hit Enter
-Help me prepare a safe demo of my AI-assisted product-design workflow.
+Help me prepare a safe demo of my Claude-assisted product-design workflow.
 
 Workflow:
 

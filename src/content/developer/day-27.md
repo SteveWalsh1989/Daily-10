@@ -5,18 +5,18 @@ estimatedMinutes: 10
 focus: 'Automation'
 ---
 
-Not every developer task should be automated. If getting better at the task would make you a much stronger engineer, use AI as a coach. If the task is repetitive and low-leverage, automate it.
+Not every developer task should be automated. If getting better at the task would make you a much stronger engineer, use Claude as a coach. If the task is repetitive and low-leverage, automate it.
 
 Today you will build a backlog of both kinds.
 
-1. Open your AI tool with your repo brief, recent notes, or a description of your work.
+1. Open Claude with your repo brief, recent notes, or a description of your work.
 
 ::: prompt Paste this prompt and hit Enter
 Based on my developer work, suggest two lists:
 
-1. Automations - repetitive tasks where being 10x better at the task would not meaningfully improve me as an engineer. AI should reduce or remove the work.
+1. Automations - repetitive tasks where being 10x better at the task would not meaningfully improve me as an engineer. Claude should reduce or remove the work.
 
-2. Coaching tools - skills where getting 10x better would make me a stronger engineer. AI should help me practice, review, or raise my bar rather than doing the work for me.
+2. Coaching tools - skills where getting 10x better would make me a stronger engineer. Claude should help me practice, review, or raise my bar rather than doing the work for me.
 
 For each idea, include:
 
@@ -45,5 +45,5 @@ Turn this into a backlog note with columns for idea, type, value, risk, needed c
 You're done for the day. Tomorrow: scoping one of these tools.
 
 ::: takeaway
-Automate low-leverage repetition. Use AI to coach the skills that make you a better developer.
+Automate low-leverage repetition. Use Claude to coach the skills that make you a better developer.
 :::

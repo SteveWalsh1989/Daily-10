@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Standards'
 ---
 
-AI gives better design help when it understands what your team values. Today you will teach Claude your critique style, product principles, design system habits, and examples of good feedback.
+Claude gives better design help when it understands what your team values. Today you will teach Claude your critique style, product principles, design system habits, and examples of good feedback.
 
 1. Gather one or two safe examples: a critique you wrote, a design principle, or a public design system guideline.
 2. Paste them into Claude.
@@ -42,5 +42,5 @@ Design context:
 You're done for the day. Tomorrow: connecting Figma context.
 
 ::: takeaway
-AI becomes a better design partner when it learns your team's standards instead of guessing them.
+Claude becomes a better design partner when it learns your team's standards instead of guessing them.
 :::

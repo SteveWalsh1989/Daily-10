@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Review'
 ---
 
-Today you will use yesterday's review lens on your own work. The point is not to make the AI approve the branch. The point is to find the thing you missed before another developer has to spend attention on it.
+Today you will use yesterday's review lens on your own work. The point is not to make Claude approve the branch. The point is to find the thing you missed before another developer has to spend attention on it.
 
 1. Open a branch with a small diff.
-2. Open the local coding tool.
+2. Open Claude Code.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Review the current branch diff using this review lens:
 
 [paste your checklist from yesterday]
@@ -33,10 +33,10 @@ Fix only the first real issue. Keep the change scoped to the affected files and 
 :::
 
 5. Run the relevant verification.
-6. Ask AI to update the PR description if the fix changes the story.
+6. Ask Claude to update the PR description if the fix changes the story.
 
 You're done for the day. Tomorrow: debugging with hypotheses instead of guesses.
 
 ::: takeaway
-AI review is most useful before human review, when it catches avoidable issues and tightens the branch story.
+Claude's review is most useful before human review, when it catches avoidable issues and tightens the branch story.
 :::

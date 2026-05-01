@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-AI advice gets generic when the context is generic. PM work is full of tradeoffs, meetings, interruptions, and stakeholder pressure, so the useful context is often your real calendar and priorities.
+Claude's advice gets generic when the context is generic. PM work is full of tradeoffs, meetings, interruptions, and stakeholder pressure, so the useful context is often your real calendar and priorities.
 
 Today you will compare advice with and without that context.
 
@@ -34,7 +34,7 @@ What should I cut, delegate, combine, or change? Be specific and do not ask foll
 4. Compare the two answers.
 5. Save any useful observations. Ignore anything based on a bad assumption.
 
-You're done for the day. Tomorrow: asking AI to research before it recommends.
+You're done for the day. Tomorrow: asking Claude to research before it recommends.
 
 ::: takeaway
 The best PM advice depends on the actual shape of your week, not the generic job description.

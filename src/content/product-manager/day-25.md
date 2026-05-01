@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Feedback'
 ---
 
-PMs give repeated feedback on specs, designs, experiment plans, launch docs, roadmap notes, and stakeholder updates. AI can help draft the first pass if it understands your standards and tone.
+PMs give repeated feedback on specs, designs, experiment plans, launch docs, roadmap notes, and stakeholder updates. Claude can help draft the first pass if it understands your standards and tone.
 
 Today you will build a feedback helper.
 
 1. Gather two or three examples of feedback you would actually give.
-2. Paste them into AI.
+2. Paste them into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 I want help drafting product feedback in my voice.
@@ -46,5 +46,5 @@ Separate must-fix issues from suggestions.
 You're done for the day. Tomorrow: building a small PM utility.
 
 ::: takeaway
-AI can draft feedback faster, but your taste, judgment, and accountability stay in the loop.
+Claude can draft feedback faster, but your taste, judgment, and accountability stay in the loop.
 :::

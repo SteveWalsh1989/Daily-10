@@ -5,10 +5,10 @@ estimatedMinutes: 10
 focus: 'Standards'
 ---
 
-A good bug report saves time. A bad one creates back-and-forth. Today you will teach AI what a strong report looks like in your team.
+A good bug report saves time. A bad one creates back-and-forth. Today you will teach Claude what a strong report looks like in your team.
 
 1. Gather two or three bug reports you consider useful. Remove sensitive details.
-2. Paste them into AI.
+2. Paste them into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 Here are examples of bug reports I think are strong. Extract the standard they imply.
@@ -45,5 +45,5 @@ Turn this into a bug-report template I can reuse. Include placeholders and guida
 You're done for the day. Tomorrow: setting up a local QA automation workspace.
 
 ::: takeaway
-Examples teach AI your team's reporting standard so it can help turn messy findings into actionable bugs.
+Examples teach Claude your team's reporting standard so it can help turn messy findings into actionable bugs.
 :::

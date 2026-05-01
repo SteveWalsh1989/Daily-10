@@ -1,6 +1,6 @@
 ---
 day: 6
-title: 'Set up Playwright with AI help'
+title: 'Set up Playwright with Claude'
 estimatedMinutes: 10
 focus: 'Tools'
 ---
@@ -9,10 +9,10 @@ Playwright is useful for QA because it can automate browser flows, take screensh
 
 Use a local demo app, staging-safe repo, or existing test repo. Do not point automation at production unless your team already supports that.
 
-1. Open your local AI coding tool in the test repo or demo app.
+1. Open Claude Code in the test repo or demo app.
 2. Ask it to inspect first.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Inspect this repo without changing files.
 
 Tell me:
@@ -44,5 +44,5 @@ Explain what it means and the safest next step.
 You're done for the day. Tomorrow: writing your first tiny Playwright check.
 
 ::: takeaway
-Use AI to inspect the test setup before installing or changing anything. Playwright is powerful, but setup should stay intentional.
+Use Claude to inspect the test setup before installing or changing anything. Playwright is powerful, but setup should stay intentional.
 :::

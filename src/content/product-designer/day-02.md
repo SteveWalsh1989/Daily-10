@@ -1,18 +1,18 @@
 ---
 day: 2
-title: 'Give AI the right design context'
+title: 'Give Claude the right design context'
 estimatedMinutes: 10
 focus: 'Context'
 ---
 
-AI cannot infer product strategy, constraints, or user intent from pixels alone. Today you will build a compact design brief that gives Claude the minimum useful context before it gives advice.
+Claude cannot infer product strategy, constraints, or user intent from pixels alone. Today you will build a compact design brief that gives Claude the minimum useful context before it gives advice.
 
 1. Pick a screen or flow you are allowed to discuss.
 2. Write three rough bullets: who it is for, what they are trying to do, and what feels unresolved.
 3. Ask Claude to turn those bullets into a sharper brief.
 
 ::: prompt Paste this prompt and hit Enter
-Turn these rough notes into a compact design brief for AI-assisted critique.
+Turn these rough notes into a compact design brief for Claude-assisted critique.
 
 Rough notes:
 

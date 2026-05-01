@@ -5,12 +5,12 @@ estimatedMinutes: 10
 focus: 'Debugging'
 ---
 
-Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." AI can help you turn that into a concrete reproduction before you chase fixes.
+Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." Claude can help you turn that into a concrete reproduction before you chase fixes.
 
-Today you will use AI as a triage partner, not an implementer.
+Today you will use Claude as a triage partner, not an implementer.
 
 1. Find a real or fictional bug report.
-2. Open your AI tool in the browser or local repo.
+2. Open claude.ai in the browser, or open Claude Code in the repo.
 
 ::: prompt Paste this prompt and hit Enter
 Here is a bug report:
@@ -46,5 +46,5 @@ If you were debugging this in the repo, what files would you inspect first and w
 You're done for the day. Tomorrow: writing the failing test before asking for the fix.
 
 ::: takeaway
-A good reproduction is often half the fix. Use AI to separate symptoms, facts, assumptions, and next evidence.
+A good reproduction is often half the fix. Use Claude to separate symptoms, facts, assumptions, and next evidence.
 :::

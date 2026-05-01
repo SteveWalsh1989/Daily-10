@@ -10,9 +10,9 @@ Playwright traces are one of the most useful artifacts in QA automation. They sh
 Today you will learn to use a trace as evidence.
 
 1. Run a Playwright test with trace enabled, or use an existing failing trace.
-2. If you have command access, ask AI for the right command first.
+2. If you have command access, ask Claude for the right command first.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 Show me how to run the relevant Playwright test with trace capture enabled in this repo. Do not edit files. Explain where the trace will be saved and how to open it.
 :::
 

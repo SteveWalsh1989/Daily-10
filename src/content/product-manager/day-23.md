@@ -7,10 +7,10 @@ focus: 'Tools'
 
 Today you will build the first version of the PM workflow you scoped yesterday. It may be a saved prompt, a command, a template, or a small local tool. Choose the simplest form that works.
 
-1. Open your PM operating folder or local AI workspace.
+1. Open your PM operating folder in your local Claude workspace.
 2. Paste the build brief.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Build the first version of this PM workflow:
 
 [paste build brief]
@@ -25,7 +25,7 @@ Rules:
   :::
 
 3. Review the plan.
-4. Let AI create the workflow.
+4. Let Claude create the workflow.
 5. Try it with one real or sanitized input.
 
 ::: followup Follow up with this

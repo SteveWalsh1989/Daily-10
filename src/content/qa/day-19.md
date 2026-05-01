@@ -10,7 +10,7 @@ Accessibility should not be an afterthought. QA can catch many issues early by c
 Today you will build an accessibility mini-check.
 
 1. Pick a page or flow.
-2. Ask AI for a practical checklist.
+2. Ask Claude for a practical checklist.
 
 ::: prompt Paste this prompt and hit Enter
 Create a practical accessibility QA checklist for [page or flow].

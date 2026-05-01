@@ -1,11 +1,11 @@
 ---
 day: 6
-title: 'Connect Figma to your AI workflow'
+title: 'Connect Figma to your Claude workflow'
 estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Figma context makes AI more useful, but setup varies by team and tool permissions. Today you will connect what you can and learn a safe fallback if direct Figma access is not available.
+Figma context makes Claude more useful, but setup varies by team and tool permissions. Today you will connect what you can and learn a safe fallback if direct Figma access is not available.
 
 1. Check whether your environment supports Figma MCP or another approved way to share Figma context with Claude.
 2. If it does, connect it to a safe file or duplicated playground file.
@@ -13,7 +13,7 @@ Figma context makes AI more useful, but setup varies by team and tool permission
 4. Ask Claude to inspect the design context without making changes.
 
 ::: prompt Paste this with Figma context or a screenshot
-I'm setting up an AI workflow for product design critique.
+I'm setting up a Claude workflow for product design critique.
 
 Inspect this Figma context or screenshot without suggesting a full redesign yet.
 

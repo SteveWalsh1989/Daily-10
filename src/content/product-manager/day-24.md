@@ -10,7 +10,7 @@ Yesterday you built a first version. Today you will improve it using your own fe
 Do not polish everything. Pick the highest-value improvement.
 
 1. Run the workflow on a real or sanitized example.
-2. Paste the output back into AI.
+2. Paste the output back into Claude.
 
 ::: prompt Paste this prompt and hit Enter
 Here is the PM workflow output:

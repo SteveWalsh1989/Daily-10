@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Iteration'
 ---
 
-Your PM AI system should not stay frozen. Today you will teach it to suggest one improvement each week based on actual usage.
+Your PM Claude system should not stay frozen. Today you will teach it to suggest one improvement each week based on actual usage.
 
 1. Open your PM operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Add a weekly improvement routine to my workspace instructions.
 
 When I ask for a weekly improvement review:

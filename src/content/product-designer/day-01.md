@@ -5,12 +5,12 @@ estimatedMinutes: 8
 focus: 'Prompting'
 ---
 
-Design critique gets weak when AI jumps straight to opinions. Today you will compare a generic critique with one that first defines what "good" means for a specific screen.
+Design critique gets weak when Claude jumps straight to opinions. Today you will compare a generic critique with one that first defines what "good" means for a specific screen.
 
-The point is not to let AI decide taste. The point is to make it state its criteria before it comments.
+The point is not to let Claude decide taste. The point is to make it state its criteria before it comments.
 
 1. Pick a product screen, public example, or sanitized screenshot.
-2. Open Claude in two browser tabs.
+2. Open claude.ai in two browser tabs.
 
 ::: tab Tab 1
 
@@ -44,8 +44,8 @@ Cover usability, hierarchy, content clarity, accessibility, trust, and what the 
 
 4. Compare the two critiques. Look for which one is more specific, actionable, and fair.
 
-You're done for the day. Tomorrow: giving AI better design context.
+You're done for the day. Tomorrow: giving Claude better design context.
 
 ::: takeaway
-Ask AI to name the design standard before it critiques the design.
+Ask Claude to name the design standard before it critiques the design.
 :::

@@ -5,13 +5,13 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-PM days leave residue: decisions, follow-ups, changed priorities, and things you promised in passing. Today you will teach AI to close the day cleanly.
+PM days leave residue: decisions, follow-ups, changed priorities, and things you promised in passing. Today you will teach Claude to close the day cleanly.
 
 1. Use "plan my day" in the morning if you can.
 2. At the end of the day, open your PM operating folder.
 3. Add a wrap-up routine.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Add this instruction to my workspace instructions:
 
 When I say "wrap up my day":
@@ -37,5 +37,5 @@ Wrap up my day.
 You're done for the day. Tomorrow: adding inbox or Slack review.
 
 ::: takeaway
-Bookending the day turns scattered PM work into a record AI can learn from.
+Bookending the day turns scattered PM work into a record Claude can learn from.
 :::

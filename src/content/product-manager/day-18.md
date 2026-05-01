@@ -5,13 +5,13 @@ estimatedMinutes: 10
 focus: 'Iteration'
 ---
 
-Yesterday AI drafted a weekly update. Today you will rewrite it and teach the system from the difference.
+Yesterday Claude drafted a weekly update. Today you will rewrite it and teach the system from the difference.
 
 This is how the workflow starts sounding like you and your company.
 
 1. Run the weekly update workflow.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Draft my weekly product update for this week.
 :::
 
@@ -29,7 +29,7 @@ Compare my version to yours. What did I change about structure, tone, level of d
 
 5. Review the proposed workflow changes before saving them.
 
-You're done for the day. Tomorrow: being transparent about AI-assisted work.
+You're done for the day. Tomorrow: being transparent about Claude-assisted work.
 
 ::: takeaway
 Your edits are training data for your workflow. Feed them back so the next draft starts closer to your standard.

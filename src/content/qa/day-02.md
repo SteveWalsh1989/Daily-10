@@ -1,6 +1,6 @@
 ---
 day: 2
-title: 'Give AI the test context'
+title: 'Give Claude the test context'
 estimatedMinutes: 10
 focus: 'Context'
 ---
@@ -42,8 +42,8 @@ Create a risk-based test plan. Separate must-test cases, nice-to-have cases, exp
 4. Compare the outputs.
 5. Save the context template if it helped.
 
-You're done for the day. Tomorrow: asking AI to research testing risks before planning.
+You're done for the day. Tomorrow: asking Claude to research testing risks before planning.
 
 ::: takeaway
-The more clearly you describe product behavior and risk, the more useful AI becomes as a QA planning partner.
+The more clearly you describe product behavior and risk, the more useful Claude becomes as a QA planning partner.
 :::

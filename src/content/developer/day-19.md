@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Verification'
 ---
 
-Local AI tools can run commands, but you still own the consequences. A test command and a destructive cleanup command should not feel the same.
+Claude Code can run commands, but you still own the consequences. A test command and a destructive cleanup command should not feel the same.
 
-Today you will make the agent explain commands before it runs them.
+Today you will make Claude explain commands before it runs them.
 
 1. Open a repo where you know at least one test, lint, type-check, or build command.
-2. Ask your local coding tool to classify commands before running anything.
+2. Ask Claude Code to classify commands before running anything.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 For this repo, propose the commands you would run to verify a small code change.
 
 Do not run anything yet.
@@ -30,7 +30,7 @@ Flag anything that installs packages, deletes files, runs migrations, deploys, c
 :::
 
 3. Pick one safe verification command.
-4. Let the tool run only that command.
+4. Let Claude run only that command.
 5. If it fails, ask for diagnosis before fixes.
 
 ::: followup Follow up with this
@@ -44,5 +44,5 @@ Diagnose the failure first. Separate likely causes from confirmed facts. Do not 
 You're done for the day. Tomorrow: preparing a PR before opening it.
 
 ::: takeaway
-Command execution is part of the code review surface. Know what a command can change before you let an agent run it.
+Command execution is part of the code review surface. Know what a command can change before you let Claude run it.
 :::

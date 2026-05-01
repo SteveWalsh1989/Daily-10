@@ -10,10 +10,10 @@ A chat is easy to lose. A working note turns the design problem, context, critiq
 Today you will create one durable note from a design artifact.
 
 1. Choose a screen, flow, or design question.
-2. Open your `design-ai-workspace`.
+2. Open your `design-claude-workspace`.
 3. Ask Claude to create a working note.
 
-::: prompt Paste this in your local workspace
+::: prompt Paste this in your local Claude workspace
 Create a design working note for this problem.
 
 Context:
@@ -39,5 +39,5 @@ Save it as briefs/design-working-note.md if you can edit files. If you cannot ed
 You're done for the day. Tomorrow: creating a designer operating folder.
 
 ::: takeaway
-A working note turns AI output from a one-off chat into a design artifact you can keep improving.
+A working note turns Claude's output from a one-off chat into a design artifact you can keep improving.
 :::

@@ -1,22 +1,22 @@
 ---
 day: 19
-title: 'Disclose AI use responsibly'
+title: 'Disclose Claude use responsibly'
 estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Using AI in PM work is not something to hide. The important thing is to be clear about the role AI played, the role you played, and where accountability sits.
+Using Claude in PM work is not something to hide. The important thing is to be clear about the role Claude played, the role you played, and where accountability sits.
 
 Today you will write a transparent note you can adapt.
 
 1. Open a chat.
 
 ::: prompt Paste this prompt and hit Enter
-Help me write a short disclosure note for AI-assisted product work.
+Help me write a short disclosure note for Claude-assisted product work.
 
 Context:
 
-- I use AI to help organize notes, draft first passes, pressure-test decisions, and summarize open loops.
+- I use Claude to help organize notes, draft first passes, pressure-test decisions, and summarize open loops.
 - I review, edit, and take responsibility for anything I send.
 - I do not paste sensitive customer data or confidential information unless company policy allows it.
 
@@ -35,8 +35,8 @@ Write three versions:
 Turn the version I chose into a short reusable note I can include when relevant. Keep it transparent without over-explaining.
 :::
 
-You're done for the day. Tomorrow: seeing what AI has learned from your notes.
+You're done for the day. Tomorrow: seeing what Claude has learned from your notes.
 
 ::: takeaway
-Transparency is simpler than defensiveness: AI helps draft and organize, but you remain accountable for the work.
+Transparency is simpler than defensiveness: Claude helps draft and organize, but you remain accountable for the work.
 :::

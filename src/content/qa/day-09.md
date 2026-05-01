@@ -7,7 +7,7 @@ focus: 'Exploration'
 
 Exploratory testing is stronger when it has a mission. A charter tells you what to explore, what risks to watch, and what evidence to collect.
 
-Today you will create a charter with AI.
+Today you will create a charter with Claude.
 
 1. Pick a feature or flow.
 2. Open your QA operating folder.
@@ -35,7 +35,7 @@ The charter should include:
   :::
 
 3. Review the charter.
-4. Ask AI to turn it into a timed session.
+4. Ask Claude to turn it into a timed session.
 
 ::: followup Follow up with this
 Turn this into a 30-minute test session plan with checkpoints at 10, 20, and 30 minutes. Include what notes I should capture.
@@ -46,5 +46,5 @@ Turn this into a 30-minute test session plan with checkpoints at 10, 20, and 30 
 You're done for the day. Tomorrow: turning findings into clean bug reports.
 
 ::: takeaway
-Exploratory testing works better when AI helps you define the mission, risks, and evidence before you start clicking.
+Exploratory testing works better when Claude helps you define the mission, risks, and evidence before you start clicking.
 :::

@@ -5,14 +5,14 @@ estimatedMinutes: 10
 focus: 'Debugging'
 ---
 
-When something breaks, AI can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence.
+When something breaks, Claude can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence.
 
-Today you will ask AI to explain what could be happening before it edits anything.
+Today you will ask Claude to explain what could be happening before it edits anything.
 
 1. Pick a bug, failing test, console error, or log line.
-2. Open your local coding tool.
+2. Open Claude Code.
 
-::: prompt Paste this in the local coding tool
+::: prompt Paste this in Claude Code
 I am debugging this problem:
 
 [paste error, failing test, log, or symptom]
@@ -44,5 +44,5 @@ Based on the evidence, propose the smallest fix plan. Separate confirmed facts f
 You're done for the day. Tomorrow: turning debugging notes into durable knowledge.
 
 ::: takeaway
-Debugging with AI works best when you make it gather evidence for a hypothesis before it reaches for a fix.
+Debugging with Claude works best when you make it gather evidence for a hypothesis before it reaches for a fix.
 :::

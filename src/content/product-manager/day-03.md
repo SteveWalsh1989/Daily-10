@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Research'
 ---
 
-PMs make better decisions when they look beyond the loudest internal opinion. AI can help gather patterns, comparable examples, and common failure modes before you choose a path.
+PMs make better decisions when they look beyond the loudest internal opinion. Claude can help gather patterns, comparable examples, and common failure modes before you choose a path.
 
 Today you will ask it to research first, then recommend.
 
@@ -34,8 +34,8 @@ Now use that research to recommend an approach. Include the decision, rollout, r
 
 4. Compare the two recommendations.
 
-You're done for the day. Tomorrow: checking AI output when the stakes are high.
+You're done for the day. Tomorrow: checking Claude's output when the stakes are high.
 
 ::: takeaway
-Ask AI to ground recommendations in outside patterns and failure modes before it jumps to advice.
+Ask Claude to ground recommendations in outside patterns and failure modes before it jumps to advice.
 :::
