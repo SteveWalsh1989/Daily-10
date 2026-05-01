@@ -2,7 +2,7 @@
 day: 5
 title: 'Research before choosing an approach'
 estimatedMinutes: 10
-focus: 'Research'
+focus: 'Context'
 ---
 
 When you ask Claude for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs.

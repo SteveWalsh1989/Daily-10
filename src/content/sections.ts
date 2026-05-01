@@ -4,6 +4,7 @@ import { sections as productDesignerSections } from '@/content/product-designer/
 import { sections as productManagerSections } from '@/content/product-manager/meta'
 import { sections as qaSections } from '@/content/qa/meta'
 import { DEFAULT_SECTIONS, type Section } from '@/content/section-defaults'
+import { computeAreas, getDayMetas } from '@/lib/content'
 
 export { DEFAULT_SECTIONS, type Section }
 
@@ -33,4 +34,18 @@ export function getSectionByIndex(personaId: PersonaId, weekNum: number): Sectio
 
 export function getSectionCount(personaId: PersonaId): number {
   return getSections(personaId).length
+}
+
+/**
+ * Areas (auto-derived from each day's `focus` tag) for the area-view
+ * pill nav. Mirrors `getSections` shape so downstream components stay
+ * agnostic about which axis they're rendering.
+ *
+ * Async because day metadata lives in markdown frontmatter loaded via
+ * Vite's `import.meta.glob`. The result is cached per persona inside
+ * `getDayMetas`, so repeat calls during a session are cheap.
+ */
+export async function getAreas(personaId: PersonaId): Promise<readonly Section[]> {
+  const metas = await getDayMetas(personaId)
+  return computeAreas(metas)
 }

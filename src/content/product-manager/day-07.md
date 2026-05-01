@@ -2,7 +2,7 @@
 day: 7
 title: 'Create your first working note'
 estimatedMinutes: 10
-focus: 'Workspace'
+focus: 'Setup'
 ---
 
 Today you will let Claude create and edit a real file in your safe workspace. Keep the task small. The goal is to learn the loop: ask, review, allow, inspect, refine.

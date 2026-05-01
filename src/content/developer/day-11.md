@@ -2,7 +2,7 @@
 day: 11
 title: 'Run the local agent loop'
 estimatedMinutes: 10
-focus: 'Workflow'
+focus: 'Automation'
 ---
 
 The safest Claude Code workflow is a loop: inspect, plan, approve, edit, diff, verify. Skipping steps is how small tasks turn into confusing branches.

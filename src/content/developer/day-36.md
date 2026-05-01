@@ -2,7 +2,7 @@
 day: 36
 title: 'Compare models without vibes'
 estimatedMinutes: 10
-focus: 'Models'
+focus: 'Tools'
 ---
 
 Model comparisons are easy to do badly. The answer that sounds more confident is not always better. Today you will compare two Claude tiers (for example Sonnet vs Opus, or Haiku vs Sonnet) against a rubric instead of vibes.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseDay } from '@/lib/content'
+import { computeAreas, parseDay, type DayMeta } from '@/lib/content'
 
 describe('content — parseDay', () => {
   it('parses well-formed frontmatter and body', () => {
@@ -108,5 +108,42 @@ describe('content — parseDay', () => {
     ].join('\n')
     const result = parseDay(raw)
     expect(result.day).toBe(0)
+  })
+})
+
+function meta(day: number, focus: string): DayMeta {
+  return { day, title: `Day ${day}`, estimatedMinutes: 10, focus }
+}
+
+describe('content — computeAreas', () => {
+  it('returns an empty list when no metas are given', () => {
+    expect(computeAreas([])).toEqual([])
+  })
+
+  it('groups days by focus and slugifies the area id', () => {
+    const areas = computeAreas([meta(0, 'Setup'), meta(1, 'Tools'), meta(2, 'Tools')])
+    expect(areas).toHaveLength(2)
+    expect(areas[0]).toEqual({ id: 'setup', title: 'Setup', days: [0] })
+    expect(areas[1]).toEqual({ id: 'tools', title: 'Tools', days: [1, 2] })
+  })
+
+  it('preserves order of first focus appearance', () => {
+    const areas = computeAreas([
+      meta(0, 'Setup'),
+      meta(1, 'Tools'),
+      meta(2, 'Context'),
+      meta(3, 'Tools'),
+    ])
+    expect(areas.map((a) => a.title)).toEqual(['Setup', 'Tools', 'Context'])
+  })
+
+  it('sorts days within each area ascending', () => {
+    const areas = computeAreas([meta(5, 'Tools'), meta(2, 'Tools'), meta(11, 'Tools')])
+    expect(areas[0]?.days).toEqual([2, 5, 11])
+  })
+
+  it('slugifies multi-word focus values to kebab case', () => {
+    const areas = computeAreas([meta(1, 'Code Review')])
+    expect(areas[0]?.id).toBe('code-review')
   })
 })

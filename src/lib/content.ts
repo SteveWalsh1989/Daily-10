@@ -1,4 +1,5 @@
 import type { PersonaId } from '@/content/personas'
+import type { Section } from '@/content/section-defaults'
 import { renderMarkdown } from '@/lib/markdown'
 
 /**
@@ -141,4 +142,59 @@ export async function listDays(personaId: PersonaId): Promise<DayMeta[]> {
     }),
   )
   return metas.sort((a, b) => a.day - b.day)
+}
+
+/**
+ * Per-persona memoised metadata loader. Frontmatter for all days of a
+ * persona is small (~135 short YAML blocks max) and parsing it once and
+ * caching the promise lets sync callers (e.g. router guards) await
+ * resolution without re-reading + re-parsing every navigation.
+ */
+const dayMetasCache = new Map<PersonaId, Promise<readonly DayMeta[]>>()
+
+export function getDayMetas(personaId: PersonaId): Promise<readonly DayMeta[]> {
+  let cached = dayMetasCache.get(personaId)
+  if (cached === undefined) {
+    cached = listDays(personaId)
+    dayMetasCache.set(personaId, cached)
+  }
+  return cached
+}
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+/**
+ * Groups days by their `focus` tag into an ordered list of `Section`s
+ * suitable for the area-view pill nav. Order is "first appearance"
+ * (i.e. matches reading order through the program), so foundational
+ * areas like Setup / Prompting surface near the start naturally.
+ *
+ * Day numbers within each area are sorted ascending — a learner
+ * reading "Tools" sees Day 2, Day 8, Day 11 in that order.
+ */
+export function computeAreas(metas: readonly DayMeta[]): readonly Section[] {
+  const order: string[] = []
+  const groups = new Map<string, number[]>()
+  for (const meta of metas) {
+    const days = groups.get(meta.focus)
+    if (days === undefined) {
+      order.push(meta.focus)
+      groups.set(meta.focus, [meta.day])
+    } else {
+      days.push(meta.day)
+    }
+  }
+  return order.map<Section>((focus) => {
+    const days = groups.get(focus) ?? []
+    return {
+      id: slugify(focus),
+      title: focus,
+      days: [...days].sort((a, b) => a - b),
+    }
+  })
 }

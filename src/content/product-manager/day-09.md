@@ -2,7 +2,7 @@
 day: 9
 title: 'Capture context by talking'
 estimatedMinutes: 10
-focus: 'Capture'
+focus: 'Context'
 ---
 
 Typing polished notes is slow. PM context is often messy: what a customer said, what engineering pushed back on, what leadership cares about, what you are worried about.

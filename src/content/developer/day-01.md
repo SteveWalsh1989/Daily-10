@@ -2,7 +2,7 @@
 day: 1
 title: 'Choose the right model for the job'
 estimatedMinutes: 10
-focus: 'Models'
+focus: 'Tools'
 ---
 
 The best model is not always the biggest one. Stronger models can reason through ambiguity, but they are often slower, more expensive, and more likely to over-plan simple work.

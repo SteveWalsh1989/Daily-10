@@ -2,7 +2,7 @@
 day: 16
 title: 'Choose the right regression tests'
 estimatedMinutes: 10
-focus: 'Regression'
+focus: 'Testing'
 ---
 
 Regression testing is not "test everything again." It is choosing the checks most likely to catch what the change could break.

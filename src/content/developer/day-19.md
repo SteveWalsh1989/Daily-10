@@ -2,7 +2,7 @@
 day: 19
 title: 'Review commands before they run'
 estimatedMinutes: 10
-focus: 'Verification'
+focus: 'Validation'
 ---
 
 Claude Code can run commands, but you still own the consequences. A test command and a destructive cleanup command should not feel the same.

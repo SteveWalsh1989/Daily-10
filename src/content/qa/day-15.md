@@ -2,7 +2,7 @@
 day: 15
 title: 'Triage bugs with evidence'
 estimatedMinutes: 10
-focus: 'Bugs'
+focus: 'Debugging'
 ---
 
 Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. Claude can help separate them.

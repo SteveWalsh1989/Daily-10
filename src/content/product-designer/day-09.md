@@ -2,7 +2,7 @@
 day: 9
 title: 'Capture context by talking'
 estimatedMinutes: 10
-focus: 'Capture'
+focus: 'Context'
 ---
 
 Design problems often start messy. You might have half a stakeholder comment, a user complaint, a screen in progress, and a feeling that something is off.

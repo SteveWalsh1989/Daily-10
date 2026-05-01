@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { PERSONA_IDS } from '@/content/personas'
 import {
   DEFAULT_SECTIONS,
+  getAreas,
   getSectionByIndex,
   getSectionCount,
   getSections,
@@ -38,5 +39,38 @@ describe('sections', () => {
     expect(getSectionByIndex('developer', 1)?.id).toBe('week-1')
     expect(getSectionByIndex('developer', 99)).toBeNull()
     expect(getSectionByIndex('developer', -1)).toBeNull()
+  })
+})
+
+describe('areas', () => {
+  it('every persona produces a non-empty area list with unique slugs', async () => {
+    const allAreas = await Promise.all(PERSONA_IDS.map((id) => getAreas(id)))
+    for (const areas of allAreas) {
+      expect(areas.length).toBeGreaterThan(0)
+      const slugs = areas.map((a) => a.id)
+      expect(new Set(slugs).size).toBe(slugs.length)
+    }
+  })
+
+  it('areas cover every day in the persona exactly once', async () => {
+    const pairs = await Promise.all(
+      PERSONA_IDS.map(async (id) => ({ id, areas: await getAreas(id) })),
+    )
+    for (const { id, areas } of pairs) {
+      const sectionDays = getSections(id)
+        .flatMap((s) => s.days)
+        .sort((a, b) => a - b)
+      const areaDays = areas.flatMap((a) => a.days).sort((a, b) => a - b)
+      expect(areaDays).toEqual(sectionDays)
+    }
+  })
+
+  it('every area has at least one day', async () => {
+    const allAreas = await Promise.all(PERSONA_IDS.map((id) => getAreas(id)))
+    for (const areas of allAreas) {
+      for (const area of areas) {
+        expect(area.days.length).toBeGreaterThan(0)
+      }
+    }
   })
 })

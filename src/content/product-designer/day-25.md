@@ -2,7 +2,7 @@
 day: 25
 title: 'Draft design feedback in your voice'
 estimatedMinutes: 10
-focus: 'Feedback'
+focus: 'Communication'
 ---
 
 Design feedback should be specific, useful, and honest. Claude can help turn rough notes into clearer critique, but it should not flatten your judgment or make everything sound nice.

@@ -2,7 +2,7 @@
 day: 25
 title: 'Draft feedback in your PM voice'
 estimatedMinutes: 10
-focus: 'Feedback'
+focus: 'Communication'
 ---
 
 PMs give repeated feedback on specs, designs, experiment plans, launch docs, roadmap notes, and stakeholder updates. Claude can help draft the first pass if it understands your standards and tone.

@@ -1,30 +1,25 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
+import ProgramAreaNav from '@/components/program/ProgramAreaNav.vue'
 import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
 import ProgramProgressBar from '@/components/program/ProgramProgressBar.vue'
+import ProgramViewModeToggle from '@/components/program/ProgramViewModeToggle.vue'
 import ProgramWeekNav from '@/components/program/ProgramWeekNav.vue'
+import { resolveDefaultAreaSlug } from '@/composables/useDefaultArea'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
-import { getSections } from '@/content/sections'
+import { getAreas, getSections, type Section } from '@/content/sections'
+import { ROUTE_NAMES } from '@/constants'
 import { listDays, type DayMeta } from '@/lib/content'
 import { useProgressStore } from '@/stores/progress'
-
-/**
- * Phase E: real ProgramView.
- *
- * - Reads `:persona` and optional `:weekNum` from the route.
- * - Renders `ProgramWeekNav` + `ProgramProgressBar` + `ProgramDayAccordion`.
- * - Day content is loaded on demand by the accordion.
- *
- * In Phase E, `src/content/<persona>/day-NN.md` files do not exist yet;
- * `DayContent` shows a "Coming soon" panel for each day. Phase F populates
- * the files and the same UI lights up automatically.
- */
+import { useViewModeStore, type ViewMode } from '@/stores/view-mode'
 
 const route = useRoute()
+const router = useRouter()
 const progress = useProgressStore()
+const viewModeStore = useViewModeStore()
 
 const personaId = computed<PersonaId | null>(() => {
   const param = route.params['persona']
@@ -34,11 +29,42 @@ const personaId = computed<PersonaId | null>(() => {
 
 const persona = computed(() => (personaId.value ? getPersona(personaId.value) : null))
 
-const sections = computed(() => (personaId.value ? getSections(personaId.value) : []))
+const sections = computed<readonly Section[]>(() =>
+  personaId.value ? getSections(personaId.value) : [],
+)
 
 const completedDays = computed<readonly number[]>(() =>
   personaId.value ? progress.getDays(personaId.value) : [],
 )
+
+/**
+ * Mode is URL-first, store-second. Explicit week / area routes pin the
+ * mode for that view; the bare `/:persona` route falls back to the
+ * user's persisted preference.
+ */
+const currentMode = computed<ViewMode>(() => {
+  if (route.name === ROUTE_NAMES.programArea) return 'area'
+  if (route.name === ROUTE_NAMES.programWeek) return 'week'
+  return viewModeStore.mode
+})
+
+// --- Areas (async, derived from frontmatter) ---------------------------
+
+const areas = ref<readonly Section[]>([])
+
+watch(
+  personaId,
+  async (id) => {
+    if (id === null) {
+      areas.value = []
+      return
+    }
+    areas.value = await getAreas(id)
+  },
+  { immediate: true },
+)
+
+// --- Active grouping resolution ---------------------------------------
 
 const activeWeekIndex = computed<number>(() => {
   const param = route.params['weekNum']
@@ -48,25 +74,53 @@ const activeWeekIndex = computed<number>(() => {
   return personaId.value ? resolveDefaultWeek(personaId.value) : 0
 })
 
-const activeSection = computed(() => sections.value[activeWeekIndex.value] ?? null)
+const activeAreaSlug = ref<string | null>(null)
 
 /**
- * The ProgramDayAccordion expects a list of placeholder metadata. Until Phase D's
- * `meta.ts` per persona exists, we synthesise minimal metadata from the
- * day numbers in the active week. The accordion lazy-loads the real
- * frontmatter from `loadDay()` and falls back to "Coming soon" if the
- * file doesn't exist yet.
+ * Area-slug resolution mirrors week-index resolution but is async:
+ * if the URL specifies a slug we trust it (route guard already
+ * validated); otherwise we resolve the default via the same
+ * "next-uncompleted-day" rule weeks use.
  */
-/*
- * Real day metadata (title, focus, estimatedMinutes) loaded from each
- * persona's frontmatter via `listDays`. Without this, the accordion
- * falls back to "Day N" stubs — which is fine on first paint but means
- * the user never sees the actual catchy titles ("Define good before
- * asking for code", "Profile a key stakeholder", etc.).
- *
- * Bodies still load lazily inside the accordion on first open (Phase E).
- * This only fetches frontmatter — small + cheap.
- */
+watch(
+  [personaId, () => route.params['areaSlug'], areas, completedDays],
+  async ([id, slugParam]) => {
+    if (id === null) {
+      activeAreaSlug.value = null
+      return
+    }
+    if (typeof slugParam === 'string' && slugParam.length > 0) {
+      activeAreaSlug.value = slugParam
+      return
+    }
+    activeAreaSlug.value = await resolveDefaultAreaSlug(id)
+  },
+  { immediate: true },
+)
+
+const activeSection = computed<Section | null>(() => {
+  if (currentMode.value === 'area') {
+    if (activeAreaSlug.value === null) return null
+    return areas.value.find((a) => a.id === activeAreaSlug.value) ?? null
+  }
+  return sections.value[activeWeekIndex.value] ?? null
+})
+
+const activeGroupings = computed<readonly Section[]>(() =>
+  currentMode.value === 'area' ? areas.value : sections.value,
+)
+
+const activeGroupIndex = computed<number>(() => {
+  if (currentMode.value === 'area') {
+    if (activeAreaSlug.value === null) return 0
+    const idx = areas.value.findIndex((a) => a.id === activeAreaSlug.value)
+    return idx === -1 ? 0 : idx
+  }
+  return activeWeekIndex.value
+})
+
+// --- Day metadata for the accordion ----------------------------------
+
 const dayMetas = ref<readonly DayMeta[]>([])
 
 watch(
@@ -100,7 +154,6 @@ const accordionDays = computed(() => {
         focus: meta.focus,
       }
     }
-    // Pre-load fallback — flashes briefly until listDays resolves.
     return {
       day,
       title: day === 0 ? 'Setup' : `Day ${day}`,
@@ -109,6 +162,29 @@ const accordionDays = computed(() => {
     }
   })
 })
+
+// --- View-mode toggle handler ----------------------------------------
+
+async function onViewModeChange(next: ViewMode): Promise<void> {
+  if (next === currentMode.value && route.name !== ROUTE_NAMES.program) return
+  if (!personaId.value) return
+  viewModeStore.setMode(next)
+
+  if (next === 'area') {
+    const fallback = await resolveDefaultAreaSlug(personaId.value)
+    if (fallback === null) return
+    await router.push({
+      name: ROUTE_NAMES.programArea,
+      params: { persona: personaId.value, areaSlug: fallback },
+    })
+    return
+  }
+
+  await router.push({
+    name: ROUTE_NAMES.programWeek,
+    params: { persona: personaId.value, weekNum: String(resolveDefaultWeek(personaId.value)) },
+  })
+}
 
 function resetPersonaProgress(): void {
   if (!personaId.value) return
@@ -134,20 +210,32 @@ function resetPersonaProgress(): void {
       class="mt-6"
       :persona="persona"
       :completed-days="completedDays"
-      :sections="sections"
-      :active-section-index="activeWeekIndex"
+      :sections="activeGroupings"
+      :active-section-index="activeGroupIndex"
       @reset="resetPersonaProgress"
     />
 
+    <div class="mt-6 flex justify-end">
+      <ProgramViewModeToggle :model-value="currentMode" @update:model-value="onViewModeChange" />
+    </div>
+
     <ProgramWeekNav
-      class="mt-6"
+      v-if="currentMode === 'week'"
+      class="mt-3"
       :persona="persona"
       :sections="sections"
       :active-index="activeWeekIndex"
     />
+    <ProgramAreaNav
+      v-else
+      class="mt-3"
+      :persona="persona"
+      :areas="areas"
+      :active-id="activeAreaSlug"
+    />
 
     <p
-      v-if="activeSection?.theme"
+      v-if="currentMode === 'week' && activeSection?.theme"
       class="border-border text-fg-muted mt-4 border-l-2 pl-3 text-sm leading-6"
     >
       <span class="text-fg font-medium">Week focus:</span>
@@ -160,6 +248,6 @@ function resetPersonaProgress(): void {
       :persona="persona"
       :days="accordionDays"
     />
-    <p v-else class="text-fg-subtle mt-6 text-sm">No days in this week yet.</p>
+    <p v-else class="text-fg-subtle mt-6 text-sm">No days in this group yet.</p>
   </section>
 </template>

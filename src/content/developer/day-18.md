@@ -2,7 +2,7 @@
 day: 18
 title: 'Refactor with guardrails'
 estimatedMinutes: 10
-focus: 'Refactoring'
+focus: 'Implementation'
 ---
 
 Claude is good at refactoring, but it is also good at changing behavior while calling it cleanup. Today you will set guardrails before asking for a refactor.

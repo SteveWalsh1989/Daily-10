@@ -5,9 +5,10 @@ import {
   type RouteRecordRaw,
 } from 'vue-router'
 
+import { resolveDefaultAreaSlug } from '@/composables/useDefaultArea'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { isPersonaId, type PersonaId } from '@/content/personas'
-import { getSectionCount } from '@/content/sections'
+import { getAreas, getSectionCount } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
 
 const HomeView = () => import('@/views/HomeView.vue')
@@ -28,6 +29,12 @@ const routes: readonly RouteRecordRaw[] = [
   {
     path: '/:persona/week/:weekNum',
     name: ROUTE_NAMES.programWeek,
+    component: ProgramView,
+    props: true,
+  },
+  {
+    path: '/:persona/area/:areaSlug',
+    name: ROUTE_NAMES.programArea,
     component: ProgramView,
     props: true,
   },
@@ -60,10 +67,17 @@ function parseWeekNum(value: string): number | null {
 }
 
 /**
- * Validates `:persona` and `:weekNum` params. Unknown persona → home.
- * Out-of-range week → redirect to that persona's default week.
+ * Validates `:persona`, `:weekNum`, and `:areaSlug` params.
+ *
+ * - Unknown persona → home.
+ * - Out-of-range week → redirect to the persona's default week.
+ * - Unknown area slug → redirect to the persona's default area.
+ *
+ * Area validation is async because the slug list is derived from
+ * markdown frontmatter; the underlying `getDayMetas` cache makes
+ * repeat lookups cheap.
  */
-router.beforeEach((to: RouteLocationNormalizedGeneric) => {
+router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
   const personaParam = paramAsString(to.params['persona'])
   if (personaParam === null) return true
 
@@ -73,14 +87,35 @@ router.beforeEach((to: RouteLocationNormalizedGeneric) => {
   const persona: PersonaId = personaParam
 
   const weekParam = paramAsString(to.params['weekNum'])
-  if (weekParam === null) return true
+  if (weekParam !== null) {
+    const weekNum = parseWeekNum(weekParam)
+    const sectionCount = getSectionCount(persona)
+    if (weekNum === null || weekNum < 0 || weekNum >= sectionCount) {
+      return {
+        name: ROUTE_NAMES.programWeek,
+        params: { persona, weekNum: String(resolveDefaultWeek(persona)) },
+      }
+    }
+    return true
+  }
 
-  const weekNum = parseWeekNum(weekParam)
-  const sectionCount = getSectionCount(persona)
-  if (weekNum === null || weekNum < 0 || weekNum >= sectionCount) {
-    return {
-      name: ROUTE_NAMES.programWeek,
-      params: { persona, weekNum: String(resolveDefaultWeek(persona)) },
+  const areaParam = paramAsString(to.params['areaSlug'])
+  if (areaParam !== null) {
+    const areas = await getAreas(persona)
+    const exists = areas.some((area) => area.id === areaParam)
+    if (!exists) {
+      const fallback = await resolveDefaultAreaSlug(persona)
+      if (fallback === null) {
+        // Persona has no areas at all — bounce to default week.
+        return {
+          name: ROUTE_NAMES.programWeek,
+          params: { persona, weekNum: String(resolveDefaultWeek(persona)) },
+        }
+      }
+      return {
+        name: ROUTE_NAMES.programArea,
+        params: { persona, areaSlug: fallback },
+      }
     }
   }
 

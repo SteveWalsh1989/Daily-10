@@ -2,7 +2,7 @@
 day: 11
 title: 'Use calendar context'
 estimatedMinutes: 10
-focus: 'Calendar'
+focus: 'Planning'
 ---
 
 Your calendar is a map of where your attention actually goes. When Claude can reason from it, planning gets more grounded.

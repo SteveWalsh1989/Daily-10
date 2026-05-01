@@ -2,7 +2,7 @@
 day: 19
 title: 'Add accessibility to your QA pass'
 estimatedMinutes: 10
-focus: 'Accessibility'
+focus: 'Validation'
 ---
 
 Accessibility should not be an afterthought. QA can catch many issues early by checking keyboard flow, labels, focus order, contrast, and screen-reader-friendly names.

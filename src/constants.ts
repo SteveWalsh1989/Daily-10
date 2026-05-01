@@ -13,10 +13,12 @@ export const STORAGE_KEYS = {
   persona: `${STORAGE_PREFIX}:persona`,
   progress: `${STORAGE_PREFIX}:progress`,
   promptPlaceholders: `${STORAGE_PREFIX}:prompt-placeholders`,
+  viewMode: `${STORAGE_PREFIX}:view-mode`,
 } as const
 
 export const ROUTE_NAMES = {
   home: 'home',
   program: 'program',
   programWeek: 'program-week',
+  programArea: 'program-area',
 } as const

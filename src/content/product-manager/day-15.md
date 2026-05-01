@@ -2,7 +2,7 @@
 day: 15
 title: 'Profile a key stakeholder'
 estimatedMinutes: 10
-focus: 'Stakeholders'
+focus: 'Communication'
 ---
 
 Claude can help you prepare for conversations, but only if it knows who the person is and what they care about.

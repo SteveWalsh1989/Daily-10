@@ -2,7 +2,7 @@
 day: 16
 title: 'Profile your decision-maker'
 estimatedMinutes: 10
-focus: 'Stakeholders'
+focus: 'Communication'
 ---
 
 Most PM work eventually has to land with someone who can approve, block, or reshape the decision. Today you will create a profile for your manager or the senior decision-maker you write for most often.

@@ -2,7 +2,7 @@
 day: 15
 title: 'Profile a key stakeholder'
 estimatedMinutes: 10
-focus: 'Stakeholders'
+focus: 'Communication'
 ---
 
 Design work lands better when it is framed for the person reviewing it. A PM, engineer, executive, founder, or customer-facing teammate may need different evidence from the same design.

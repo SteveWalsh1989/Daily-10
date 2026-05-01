@@ -2,7 +2,7 @@
 day: 18
 title: 'Design better test data'
 estimatedMinutes: 10
-focus: 'Data'
+focus: 'Testing'
 ---
 
 Weak test data creates weak testing. QA often needs users, accounts, permissions, feature flags, empty states, edge values, and realistic messy data.

@@ -2,7 +2,7 @@
 day: 9
 title: 'Create an exploratory test charter'
 estimatedMinutes: 10
-focus: 'Exploration'
+focus: 'Testing'
 ---
 
 Exploratory testing is stronger when it has a mission. A charter tells you what to explore, what risks to watch, and what evidence to collect.

@@ -2,7 +2,7 @@
 day: 14
 title: 'Build a release-risk tracker'
 estimatedMinutes: 10
-focus: 'Release'
+focus: 'Delivery'
 ---
 
 QA is often asked a deceptively simple question: are we good to release? A useful answer needs evidence, known risks, unresolved bugs, and confidence level.

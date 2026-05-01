@@ -2,7 +2,7 @@
 day: 9
 title: 'Set permissions and boundaries'
 estimatedMinutes: 10
-focus: 'Safety'
+focus: 'Validation'
 ---
 
 Claude Code is useful because it can inspect files, run commands, and make edits. That is also why it needs boundaries.

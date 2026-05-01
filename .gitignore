@@ -56,7 +56,8 @@ coverage/
 # Project planning/reference material — local only
 docs/
 example-tips/
-screenshots/
+/screenshots/
+screenshot-wip/
 
 # AI assistant context — local only
 CLAUDE.md

@@ -2,7 +2,7 @@
 day: 10
 title: 'Turn findings into bug reports'
 estimatedMinutes: 10
-focus: 'Bugs'
+focus: 'Debugging'
 ---
 
 Raw QA notes are often messy. Claude can help turn them into clear bug reports without inventing facts.

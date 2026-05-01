@@ -2,7 +2,7 @@
 day: 37
 title: 'Use parallel Claude sessions carefully'
 estimatedMinutes: 10
-focus: 'Workflow'
+focus: 'Automation'
 ---
 
 Multiple Claude sessions or worktrees can save time when tasks are independent. They can also create merge conflicts, duplicated work, and inconsistent decisions.
