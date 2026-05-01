@@ -2,7 +2,7 @@
 day: 13
 title: 'Plan a QA day'
 estimatedMinutes: 10
-focus: 'Planning'
+focus: 'Tools'
 ---
 
 QA work can be reactive: bug retests, release checks, automation failures, stakeholder questions, and exploratory testing all compete for attention.

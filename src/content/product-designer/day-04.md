@@ -2,7 +2,7 @@
 day: 4
 title: 'Run a design-risk check'
 estimatedMinutes: 10
-focus: 'Validation'
+focus: 'Quality'
 ---
 
 Polished designs can still fail because of unclear states, missing edge cases, inaccessible interactions, or trust gaps. Today you will run a quick risk check before investing more design time.

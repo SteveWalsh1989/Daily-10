@@ -2,7 +2,7 @@
 day: 0
 title: 'Set up your Claude workbench'
 estimatedMinutes: 10
-focus: 'Setup'
+focus: 'Foundations'
 ---
 
 Before you start, make sure you have a Claude plan that can handle more than a few quick messages. This program asks you to compare outputs, use context from your real work, and eventually build a lightweight system for planning, writing, and decision support.

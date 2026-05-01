@@ -2,7 +2,7 @@
 day: 16
 title: 'Profile the user behind the screen'
 estimatedMinutes: 10
-focus: 'Research'
+focus: 'Context'
 ---
 
 Personas can get generic fast. Today you will use actual evidence to describe the user situation behind a screen or flow.

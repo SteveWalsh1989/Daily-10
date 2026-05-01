@@ -2,7 +2,7 @@
 day: 0
 title: 'Set up your QA Claude workspace'
 estimatedMinutes: 10
-focus: 'Setup'
+focus: 'Foundations'
 ---
 
 Before you start, make sure you have Claude access and a safe product or test environment to practice in. QA work often involves customer data, production issues, screenshots, logs, and credentials, so the boundaries matter.

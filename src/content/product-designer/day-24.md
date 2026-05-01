@@ -2,7 +2,7 @@
 day: 24
 title: 'Improve it from real use'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 The first version of a workflow usually fails in specific ways: too generic, too long, missing an input, or too confident about weak evidence. Today you will improve only the smallest broken part.

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 
 import { STORAGE_KEYS } from '@/constants'
+import { REPEATABLE_PROMPT_PLACEHOLDERS } from '@/lib/prompt-placeholders'
 import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
 
 describe('usePromptPlaceholderStore', () => {
@@ -69,5 +70,14 @@ describe('usePromptPlaceholderStore', () => {
     expect(raw).not.toBeNull()
     expect(raw).toContain('"feature"')
     expect(raw).toContain('checkout redesign')
+  })
+
+  it('keeps the central settings list limited to repeatable placeholders', () => {
+    expect(
+      REPEATABLE_PROMPT_PLACEHOLDERS.some((placeholder) => placeholder.label === 'feature'),
+    ).toBe(true)
+    expect(
+      REPEATABLE_PROMPT_PLACEHOLDERS.some((placeholder) => placeholder.label.startsWith('paste ')),
+    ).toBe(false)
   })
 })

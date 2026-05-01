@@ -2,7 +2,7 @@
 day: 22
 title: 'Scope a QA workflow'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Last week you picked a QA automation or workflow idea. Today you will scope the smallest useful version before building.

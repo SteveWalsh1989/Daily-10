@@ -2,7 +2,7 @@
 day: 20
 title: 'Find patterns in your design work'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 The best Claude workflows usually come from repeated friction: the critique you write every week, the audit you rebuild from scratch, or the handoff note that always takes longer than expected.

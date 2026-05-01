@@ -2,7 +2,7 @@
 day: 5
 title: 'Teach your bug-reporting standard'
 estimatedMinutes: 10
-focus: 'Standards'
+focus: 'Quality'
 ---
 
 A good bug report saves time. A bad one creates back-and-forth. Today you will teach Claude what a strong report looks like in your team.

@@ -2,7 +2,7 @@
 day: 18
 title: 'Improve the update with your edits'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 Yesterday Claude drafted a weekly update. Today you will rewrite it and teach the system from the difference.

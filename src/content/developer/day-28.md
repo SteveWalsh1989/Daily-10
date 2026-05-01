@@ -2,7 +2,7 @@
 day: 28
 title: 'Scope a developer workflow tool'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Last week you made a backlog. Today you will pick one idea and scope the smallest useful version.

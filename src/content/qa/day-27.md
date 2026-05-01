@@ -2,7 +2,7 @@
 day: 27
 title: 'Add a QA improvement loop'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 Your QA system should improve from real testing, bugs, flakes, and releases. Today you will add a weekly improvement routine.

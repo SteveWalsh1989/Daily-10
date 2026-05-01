@@ -2,7 +2,7 @@
 day: 27
 title: 'Add a weekly improvement loop'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 Your PM Claude system should not stay frozen. Today you will teach it to suggest one improvement each week based on actual usage.

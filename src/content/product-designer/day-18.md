@@ -2,7 +2,7 @@
 day: 18
 title: 'Improve the update with your edits'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 Your edits are the best way to teach Claude your communication style. Today you will compare Claude's draft with your revised version and extract reusable guidance.

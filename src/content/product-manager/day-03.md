@@ -2,7 +2,7 @@
 day: 3
 title: 'Research before recommending'
 estimatedMinutes: 10
-focus: 'Research'
+focus: 'Context'
 ---
 
 PMs make better decisions when they look beyond the loudest internal opinion. Claude can help gather patterns, comparable examples, and common failure modes before you choose a path.

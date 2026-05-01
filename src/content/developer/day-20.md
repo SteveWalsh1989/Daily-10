@@ -2,7 +2,7 @@
 day: 20
 title: 'Write the PR before opening it'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Quality'
 ---
 
 A good PR is not just a diff. It is a clear explanation of the problem, the approach, the risk, and the verification. Claude can help you find gaps before a reviewer does.

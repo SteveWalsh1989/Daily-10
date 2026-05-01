@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import ProgramAreaNav from '@/components/program/ProgramAreaNav.vue'
 import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
 import ProgramProgressBar from '@/components/program/ProgramProgressBar.vue'
-import ProgramViewModeToggle from '@/components/program/ProgramViewModeToggle.vue'
+import ProgramSettingsPopover from '@/components/program/ProgramSettingsPopover.vue'
 import ProgramWeekNav from '@/components/program/ProgramWeekNav.vue'
 import { resolveDefaultAreaSlug } from '@/composables/useDefaultArea'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
@@ -213,11 +213,11 @@ function resetPersonaProgress(): void {
       :sections="activeGroupings"
       :active-section-index="activeGroupIndex"
       @reset="resetPersonaProgress"
-    />
-
-    <div class="mt-6 flex justify-end">
-      <ProgramViewModeToggle :model-value="currentMode" @update:model-value="onViewModeChange" />
-    </div>
+    >
+      <template #actions>
+        <ProgramSettingsPopover :model-value="currentMode" @update:model-value="onViewModeChange" />
+      </template>
+    </ProgramProgressBar>
 
     <ProgramWeekNav
       v-if="currentMode === 'week'"

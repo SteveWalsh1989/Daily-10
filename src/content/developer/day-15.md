@@ -2,7 +2,7 @@
 day: 15
 title: 'Turn an issue into a repro'
 estimatedMinutes: 10
-focus: 'Debugging'
+focus: 'Implementation'
 ---
 
 Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." Claude can help you turn that into a concrete reproduction before you chase fixes.

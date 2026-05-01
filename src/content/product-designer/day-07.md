@@ -2,7 +2,7 @@
 day: 7
 title: 'Create your first design working note'
 estimatedMinutes: 10
-focus: 'Setup'
+focus: 'Foundations'
 ---
 
 A chat is easy to lose. A working note turns the design problem, context, critique, and next actions into something you can reuse.

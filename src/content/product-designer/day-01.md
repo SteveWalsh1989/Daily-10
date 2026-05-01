@@ -2,7 +2,7 @@
 day: 1
 title: 'Define good before critiquing'
 estimatedMinutes: 8
-focus: 'Prompting'
+focus: 'Foundations'
 ---
 
 Design critique gets weak when Claude jumps straight to opinions. Today you will compare a generic critique with one that first defines what "good" means for a specific screen.

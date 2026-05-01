@@ -2,7 +2,7 @@
 day: 16
 title: 'Write the failing test first'
 estimatedMinutes: 10
-focus: 'Testing'
+focus: 'Implementation'
 ---
 
 Claude is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want.

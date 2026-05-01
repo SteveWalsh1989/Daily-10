@@ -2,7 +2,7 @@
 day: 12
 title: 'Make one tiny local edit'
 estimatedMinutes: 10
-focus: 'Git'
+focus: 'Implementation'
 ---
 
 Today you move from "Claude gives advice" to "Claude changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify.

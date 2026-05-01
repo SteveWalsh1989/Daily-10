@@ -2,7 +2,7 @@
 day: 7
 title: 'Teach your code standards with examples'
 estimatedMinutes: 10
-focus: 'Standards'
+focus: 'Quality'
 ---
 
 Sometimes the problem is not that Claude writes broken code. It writes code that is technically fine but not how your team writes software. The fastest way to fix that is to give it examples and make it extract the standard.

@@ -2,7 +2,7 @@
 day: 3
 title: 'Research common failure modes'
 estimatedMinutes: 10
-focus: 'Research'
+focus: 'Context'
 ---
 
 Before testing a feature, it helps to know how similar features usually fail. Claude can surface common defect patterns, accessibility risks, data issues, and cross-browser gotchas.

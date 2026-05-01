@@ -2,7 +2,7 @@
 day: 6
 title: 'Run a code-risk check'
 estimatedMinutes: 10
-focus: 'Validation'
+focus: 'Quality'
 ---
 
 Claude is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through.

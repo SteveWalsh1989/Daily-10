@@ -2,7 +2,7 @@
 day: 0
 title: 'Set up your design Claude workspace'
 estimatedMinutes: 10
-focus: 'Setup'
+focus: 'Foundations'
 ---
 
 This track works best when Claude can see enough design context to be useful without seeing anything sensitive. Today you will set up a safe design workspace for prompts, research notes, critique examples, and sanitized screenshots.

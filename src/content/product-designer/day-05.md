@@ -2,7 +2,7 @@
 day: 5
 title: 'Teach your design standards'
 estimatedMinutes: 10
-focus: 'Standards'
+focus: 'Quality'
 ---
 
 Claude gives better design help when it understands what your team values. Today you will teach Claude your critique style, product principles, design system habits, and examples of good feedback.

@@ -2,7 +2,7 @@
 day: 32
 title: 'Clean up a Claude diff'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Quality'
 ---
 
 Claude-generated branches often contain useful work mixed with noise: broad formatting, renamed variables that did not need renaming, extra comments, speculative helpers, or touched files outside the task.

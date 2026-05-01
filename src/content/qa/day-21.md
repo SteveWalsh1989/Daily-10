@@ -2,7 +2,7 @@
 day: 21
 title: 'Choose what QA should automate'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Not every test should be automated. Some checks are repetitive and stable. Some require human judgment, curiosity, or visual assessment. Claude can help you separate them.

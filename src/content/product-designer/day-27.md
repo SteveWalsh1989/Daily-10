@@ -2,7 +2,7 @@
 day: 27
 title: 'Add a weekly improvement loop'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 Claude workflows decay when prompts, examples, and templates stop matching how you actually work. Today you will create a weekly review loop for your design Claude system.

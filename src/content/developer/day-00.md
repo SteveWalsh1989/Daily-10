@@ -2,7 +2,7 @@
 day: 0
 title: 'Set up your Claude coding workspace'
 estimatedMinutes: 10
-focus: 'Setup'
+focus: 'Foundations'
 ---
 
 Before you start, make sure you have a Claude plan that can work for more than a few short messages. The free tier is useful for testing, but this program asks you to compare outputs, work in a real repo, and let Claude read and edit files. A paid Claude plan (or your company's Claude access via Anthropic, AWS Bedrock, or GCP Vertex) is enough.

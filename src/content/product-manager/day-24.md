@@ -2,7 +2,7 @@
 day: 24
 title: 'Improve it from real use'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 Yesterday you built a first version. Today you will improve it using your own feedback and the tool's self-review.

@@ -2,7 +2,7 @@
 day: 25
 title: 'Generate edge cases before tests'
 estimatedMinutes: 10
-focus: 'Testing'
+focus: 'Implementation'
 ---
 
 Developers often write the obvious test and miss the boundary case. Claude is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered.

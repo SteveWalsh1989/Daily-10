@@ -2,7 +2,7 @@
 day: 3
 title: 'Define good before asking for code'
 estimatedMinutes: 8
-focus: 'Prompting'
+focus: 'Foundations'
 ---
 
 This week is about getting better software work out of Claude than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask Claude to define the quality bar.

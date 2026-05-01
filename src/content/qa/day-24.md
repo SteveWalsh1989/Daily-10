@@ -2,7 +2,7 @@
 day: 24
 title: 'Improve from failure evidence'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 QA workflows improve through failures. Today you will use a real failure, trace, or confusing result to make the workflow better.

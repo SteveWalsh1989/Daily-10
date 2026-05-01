@@ -2,7 +2,7 @@
 day: 23
 title: 'Debug with hypotheses'
 estimatedMinutes: 10
-focus: 'Debugging'
+focus: 'Implementation'
 ---
 
 When something breaks, Claude can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence.

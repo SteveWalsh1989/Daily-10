@@ -2,7 +2,7 @@
 day: 22
 title: 'Scope a design workflow tool'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 A useful design Claude workflow starts as a small, clear tool: a critique template, audit checklist, prototype prompt, research synthesis format, presentation outline, or handoff note generator.

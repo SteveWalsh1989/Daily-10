@@ -2,7 +2,7 @@
 day: 21
 title: 'Choose PM automations and coaching tools'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Not all PM work should be automated. Some work is low-leverage repetition. Some work is the craft: judgment, taste, prioritisation, influence, and decision quality.

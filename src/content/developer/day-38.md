@@ -2,7 +2,7 @@
 day: 38
 title: 'Know when not to reach for Claude'
 estimatedMinutes: 10
-focus: 'Validation'
+focus: 'Quality'
 ---
 
 A mature Claude workflow includes restraint. Some tasks should be done manually, discussed with a human, or handled with Claude only as a coach.

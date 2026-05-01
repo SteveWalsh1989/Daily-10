@@ -2,7 +2,7 @@
 day: 21
 title: 'Choose designer automations and coaching tools'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Not every design task should become an automation. If the task builds judgment, Claude should coach you. If the task is repetitive and low-risk, Claude can help create a reusable workflow.

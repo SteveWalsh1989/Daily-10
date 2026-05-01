@@ -20,8 +20,8 @@ interface ToggleOption {
 }
 
 const OPTIONS: readonly ToggleOption[] = [
-  { value: 'week', label: 'By week', icon: CalendarDays },
-  { value: 'area', label: 'By area', icon: Layers },
+  { value: 'week', label: 'Week', icon: CalendarDays },
+  { value: 'area', label: 'Category', icon: Layers },
 ]
 
 function select(value: ViewMode): void {

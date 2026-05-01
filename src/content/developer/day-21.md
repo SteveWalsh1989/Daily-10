@@ -2,7 +2,7 @@
 day: 21
 title: 'Build a code review lens'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Quality'
 ---
 
 Claude can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal.

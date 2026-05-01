@@ -20,6 +20,10 @@ const emit = defineEmits<{
   reset: []
 }>()
 
+defineSlots<{
+  actions?: () => unknown
+}>()
+
 const sectionDays = computed<readonly number[]>(() =>
   props.sections.flatMap((section) => section.days),
 )
@@ -70,16 +74,19 @@ const progressMessage = computed<string>(() =>
         <p class="text-fg-subtle mt-1 text-sm">{{ progressMessage }}</p>
       </div>
 
-      <UiTooltip v-if="completed > 0" text="Reset progress for this track">
-        <button
-          class="border-border text-fg-muted hover:border-border-strong hover:text-fg focus-visible:ring-border-strong inline-flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none"
-          type="button"
-          aria-label="Reset progress"
-          @click="emit('reset')"
-        >
-          <RotateCcw :size="15" aria-hidden="true" />
-        </button>
-      </UiTooltip>
+      <div class="flex shrink-0 items-center gap-2">
+        <slot name="actions" />
+        <UiTooltip v-if="completed > 0" text="Reset progress for this track">
+          <button
+            class="border-border text-fg-muted hover:border-border-strong hover:text-fg focus-visible:ring-border-strong inline-flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none"
+            type="button"
+            aria-label="Reset progress"
+            @click="emit('reset')"
+          >
+            <RotateCcw :size="15" aria-hidden="true" />
+          </button>
+        </UiTooltip>
+      </div>
     </div>
 
     <div class="mt-3 flex items-center gap-3">

@@ -2,7 +2,7 @@
 day: 27
 title: 'Choose what to automate'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Not every developer task should be automated. If getting better at the task would make you a much stronger engineer, use Claude as a coach. If the task is repetitive and low-leverage, automate it.

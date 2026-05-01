@@ -2,7 +2,7 @@
 day: 22
 title: 'Review your branch before others do'
 estimatedMinutes: 10
-focus: 'Review'
+focus: 'Quality'
 ---
 
 Today you will use yesterday's review lens on your own work. The point is not to make Claude approve the branch. The point is to find the thing you missed before another developer has to spend attention on it.

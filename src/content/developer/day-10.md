@@ -2,7 +2,7 @@
 day: 10
 title: 'Use branches and worktrees safely'
 estimatedMinutes: 10
-focus: 'Git'
+focus: 'Implementation'
 ---
 
 Claude Code works best when its changes are isolated. A scratch branch is enough for many tasks. A git worktree is useful when you want a separate folder for a separate stream of work.

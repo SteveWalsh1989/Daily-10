@@ -2,7 +2,7 @@
 day: 1
 title: 'Define good testing before writing tests'
 estimatedMinutes: 8
-focus: 'Prompting'
+focus: 'Foundations'
 ---
 
 Claude can generate many test cases quickly. That is not the same as generating good tests. Today's technique is to ask Claude to define the quality bar before it writes any test cases.

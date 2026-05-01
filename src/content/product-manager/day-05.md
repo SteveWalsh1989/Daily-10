@@ -2,7 +2,7 @@
 day: 5
 title: 'Teach your product standards'
 estimatedMinutes: 10
-focus: 'Standards'
+focus: 'Quality'
 ---
 
 You do not always want generic PM best practices. You want work that matches your company's product judgment, writing style, and decision quality.

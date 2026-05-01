@@ -2,7 +2,7 @@
 day: 1
 title: 'Define good before drafting'
 estimatedMinutes: 8
-focus: 'Prompting'
+focus: 'Foundations'
 ---
 
 This week is about getting better PM work out of Claude than you would get from a generic prompt. Today's technique: before asking Claude to draft something, ask it to define what excellent looks like.

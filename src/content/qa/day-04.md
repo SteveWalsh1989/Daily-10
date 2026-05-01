@@ -2,7 +2,7 @@
 day: 4
 title: 'Run a test-risk check'
 estimatedMinutes: 10
-focus: 'Validation'
+focus: 'Quality'
 ---
 
 Claude can miss important risks or over-test the easy parts. Today you will learn a QA-specific validation loop for Claude-generated test plans.

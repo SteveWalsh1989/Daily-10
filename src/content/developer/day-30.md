@@ -2,7 +2,7 @@
 day: 30
 title: 'Improve it with a self-review'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 The first version of a tool is a draft. Today you will make Claude critique its own work, then you will add your own judgment.

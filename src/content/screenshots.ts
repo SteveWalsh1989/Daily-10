@@ -1,4 +1,4 @@
-export interface ContentScreenshot {
+interface ContentScreenshot {
   readonly id: string
   readonly src: string
   readonly alt: string
@@ -35,16 +35,12 @@ const SCREENSHOTS = {
   },
 } as const satisfies Record<string, ContentScreenshot>
 
-export type ScreenshotId = keyof typeof SCREENSHOTS
+type ScreenshotId = keyof typeof SCREENSHOTS
 
-export function isScreenshotId(id: string): id is ScreenshotId {
+function isScreenshotId(id: string): id is ScreenshotId {
   return Object.prototype.hasOwnProperty.call(SCREENSHOTS, id)
 }
 
 export function getScreenshot(id: string): ContentScreenshot | null {
   return isScreenshotId(id) ? SCREENSHOTS[id] : null
-}
-
-export function listScreenshots(): readonly ContentScreenshot[] {
-  return Object.values(SCREENSHOTS)
 }

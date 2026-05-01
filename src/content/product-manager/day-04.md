@@ -2,7 +2,7 @@
 day: 4
 title: 'Run a decision-risk check'
 estimatedMinutes: 10
-focus: 'Validation'
+focus: 'Quality'
 ---
 
 PM work often happens in ambiguous, high-stakes spaces: customer commitments, prioritisation, org tradeoffs, launches. Claude can help, but you need to validate its reasoning.

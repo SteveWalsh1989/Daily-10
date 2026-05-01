@@ -2,7 +2,7 @@
 day: 33
 title: 'Create a PR readiness command'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 You have now used Claude for scope, tests, implementation, review, and PR writing. Today you will make that pre-PR routine repeatable.

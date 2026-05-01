@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppShellPersonaSwitcher from '@/components/app-shell/AppShellPersonaSwitcher.vue'
-import AppShellThemeToggle from '@/components/app-shell/AppShellThemeToggle.vue'
 import { ROUTE_NAMES } from '@/constants'
 </script>
 
@@ -22,7 +21,6 @@ import { ROUTE_NAMES } from '@/constants'
       </div>
       <div class="flex shrink-0 items-center gap-1">
         <AppShellPersonaSwitcher />
-        <AppShellThemeToggle />
       </div>
     </div>
   </header>

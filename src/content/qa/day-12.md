@@ -2,7 +2,7 @@
 day: 12
 title: 'Choose stable Playwright locators'
 estimatedMinutes: 10
-focus: 'Playwright'
+focus: 'Testing & Debugging'
 ---
 
 Many flaky browser tests start with brittle selectors. Playwright encourages locators that match how users and assistive technologies understand the page: roles, labels, names, and text.

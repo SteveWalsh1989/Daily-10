@@ -2,7 +2,7 @@
 day: 20
 title: 'Find patterns in your PM work'
 estimatedMinutes: 10
-focus: 'Iteration'
+focus: 'Delivery'
 ---
 
 You now have daily notes, open loops, stakeholder profiles, and a weekly update flow. Today you will ask Claude to reflect the patterns back to you.

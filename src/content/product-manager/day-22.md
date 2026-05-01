@@ -2,7 +2,7 @@
 day: 22
 title: 'Scope a PM workflow tool'
 estimatedMinutes: 10
-focus: 'Automation'
+focus: 'Delivery'
 ---
 
 Last week you picked workflow ideas. Today you will scope one without building it yet.

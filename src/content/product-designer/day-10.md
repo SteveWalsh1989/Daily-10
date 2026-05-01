@@ -2,7 +2,7 @@
 day: 10
 title: 'Turn research into insight themes'
 estimatedMinutes: 10
-focus: 'Research'
+focus: 'Context'
 ---
 
 Research synthesis is not just summarizing quotes. The value is finding patterns, contradictions, user needs, and design implications without losing the evidence.

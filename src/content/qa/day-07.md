@@ -2,7 +2,7 @@
 day: 7
 title: 'Write one tiny Playwright smoke test'
 estimatedMinutes: 10
-focus: 'Playwright'
+focus: 'Testing & Debugging'
 ---
 
 Today you will write the smallest useful Playwright test. The goal is not broad coverage. The goal is to learn the loop: inspect, write, run, review trace or failure, adjust.

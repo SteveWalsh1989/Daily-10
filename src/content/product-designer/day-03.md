@@ -2,7 +2,7 @@
 day: 3
 title: 'Research before choosing a direction'
 estimatedMinutes: 10
-focus: 'Research'
+focus: 'Context'
 ---
 
 Design recommendations improve when they are grounded in patterns, failure modes, and comparable products. Today you will ask Claude to research the decision space before it recommends a direction.

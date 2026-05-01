@@ -2,7 +2,7 @@
 day: 24
 title: 'Turn the fix into a note'
 estimatedMinutes: 10
-focus: 'Debugging'
+focus: 'Implementation'
 ---
 
 Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note that future you or a teammate can use.

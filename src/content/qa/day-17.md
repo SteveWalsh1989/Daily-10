@@ -2,7 +2,7 @@
 day: 17
 title: 'Diagnose a failing Playwright test'
 estimatedMinutes: 10
-focus: 'Playwright'
+focus: 'Testing & Debugging'
 ---
 
 When an automated test fails, the first question is not "how do we make it pass?" The first question is "what kind of failure is this?"
