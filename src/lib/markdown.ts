@@ -1,6 +1,7 @@
 import MarkdownIt from 'markdown-it'
 import container from 'markdown-it-container'
 
+import { getScreenshot } from '@/content/screenshots'
 import { normalizePromptPlaceholderKey } from '@/lib/prompt-placeholders'
 
 /*
@@ -42,7 +43,7 @@ interface StateInline {
 /**
  * The markdown grammar for The Daily 10 day files.
  *
- * Six container directives + one custom block rule + one inline rule:
+ * Five container directives + two custom block rules + one inline rule:
  *
  *   ::: prompt   <label>     copyable prompt panel (with copy button)
  *   ::: followup <label>     follow-up prompt panel (with copy button)
@@ -50,6 +51,7 @@ interface StateInline {
  *   ::: note     <label>     branching / troubleshooting aside
  *   ::: bonus    <label>     "Take this further" optional aside
  *   ::: tab      <label>     inline divider (NOT a container — single line)
+ *   ::: screenshot <id>       registered content screenshot (single line)
  *
  * Inline `[lowercase text]` becomes a highlighted user-fillable button.
  *
@@ -74,6 +76,8 @@ const CONTAINERS: readonly ContainerConfig[] = [
 ] as const
 
 const TAB_LINE_RE = /^::: ?tab(?:\s+(.+))?\s*$/
+const SCREENSHOT_LINE_RE = /^::: ?screenshot(?:\s+(.+))?\s*$/
+const SCREENSHOT_ID_RE = /^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/
 const PLACEHOLDER_RE = /^\[([a-z][a-z0-9 _-]*)\]/
 
 function escapeHtml(md: MarkdownIt, value: string): string {
@@ -102,6 +106,34 @@ function tabDividerRule(
   const token = state.push('tab_divider', 'div', 0)
   token.content = label
   token.markup = '::: tab'
+  token.block = true
+
+  state.line = startLine + 1
+  return true
+}
+
+/**
+ * Custom block rule for `::: screenshot <id>` — single-line registered image.
+ * Captions and alt text live in `src/content/screenshots.ts` so shared images
+ * can be reused without duplicating accessibility text across day files.
+ */
+function screenshotRule(
+  state: StateBlock,
+  startLine: number,
+  _endLine: number,
+  silent: boolean,
+): boolean {
+  const start = (state.bMarks[startLine] ?? 0) + (state.tShift[startLine] ?? 0)
+  const max = state.eMarks[startLine] ?? 0
+  const line = state.src.slice(start, max)
+  const match = SCREENSHOT_LINE_RE.exec(line)
+  if (!match) return false
+  if (silent) return true
+
+  const id = match[1]?.trim() ?? ''
+  const token = state.push('screenshot', 'figure', 0)
+  token.content = id
+  token.markup = '::: screenshot'
   token.block = true
 
   state.line = startLine + 1
@@ -153,6 +185,16 @@ function renderContainerClose(config: ContainerConfig): string {
   return `</div>${copyBtn}</${config.tag}>`
 }
 
+function renderScreenshotError(md: MarkdownIt, id: string): string {
+  const safeId = escapeHtml(md, id.length > 0 ? id : '(missing id)')
+  return [
+    `<aside class="block-note" data-block="note" data-error="unknown screenshot">`,
+    `<header class="block-label">Screenshot error</header>`,
+    `<div class="block-body">Unknown screenshot: ${safeId}</div>`,
+    `</aside>\n`,
+  ].join('')
+}
+
 function registerContainer(md: MarkdownIt, config: ContainerConfig): void {
   md.use(container, config.name, {
     validate(params: string): boolean {
@@ -189,6 +231,9 @@ export function createMarkdown(): MarkdownIt {
   md.block.ruler.before('fence', 'tab_divider', tabDividerRule, {
     alt: ['paragraph'],
   })
+  md.block.ruler.before('fence', 'screenshot', screenshotRule, {
+    alt: ['paragraph'],
+  })
 
   for (const config of CONTAINERS) {
     registerContainer(md, config)
@@ -203,6 +248,28 @@ export function createMarkdown(): MarkdownIt {
     if (!token) return ''
     const content = escapeHtml(md, token.content)
     return `<div class="block-tab" data-block="tab" role="separator">${content}</div>\n`
+  }
+
+  md.renderer.rules['screenshot'] = (tokens, idx) => {
+    const token = tokens[idx]
+    if (!token) return ''
+    const id = token.content.trim()
+    if (!SCREENSHOT_ID_RE.test(id)) return renderScreenshotError(md, id)
+
+    const screenshot = getScreenshot(id)
+    if (!screenshot) return renderScreenshotError(md, id)
+
+    const safeId = escapeHtml(md, screenshot.id)
+    const safeSrc = escapeHtml(md, screenshot.src)
+    const safeAlt = escapeHtml(md, screenshot.alt)
+    const safeCaption = escapeHtml(md, screenshot.caption)
+
+    return [
+      `<figure class="content-screenshot" data-screenshot="${safeId}">`,
+      `<img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async">`,
+      `<figcaption>${safeCaption}</figcaption>`,
+      `</figure>\n`,
+    ].join('')
   }
 
   md.renderer.rules['placeholder'] = (tokens, idx) => {

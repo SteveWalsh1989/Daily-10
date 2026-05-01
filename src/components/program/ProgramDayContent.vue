@@ -336,6 +336,29 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   padding: 0.05em 0.35em;
 }
 
+/* Content screenshots */
+.prose-day :deep(.content-screenshot) {
+  margin-block: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+}
+.prose-day :deep(.content-screenshot img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--color-surface-2);
+}
+.prose-day :deep(.content-screenshot figcaption) {
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-fg-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding: 0.7rem 0.85rem;
+}
+
 /*
  * Inline placeholder button ("[your job title]" inside a prompt body).
  * Uses its own token so dark mode can keep it visible against the (cool)

@@ -79,7 +79,7 @@ function goToPersona(id: PersonaId): void {
           @select="goHome"
         >
           <span class="flex w-3.5 shrink-0 items-center justify-center">
-            <Home :size="14" aria-hidden="true" class="text-fg-muted" />
+            <Home :size="10" aria-hidden="true" class="text-fg-muted" />
           </span>
           <span>Home</span>
         </DropdownMenuItem>

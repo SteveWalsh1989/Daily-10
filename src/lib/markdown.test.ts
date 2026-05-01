@@ -93,6 +93,23 @@ describe('markdown — tab divider', () => {
   })
 })
 
+describe('markdown — screenshot directive', () => {
+  it('renders a registered screenshot with alt text and caption', () => {
+    const html = renderMarkdown('::: screenshot shared/claude-ai/model-selector')
+    expect(html).toContain('class="content-screenshot"')
+    expect(html).toContain('data-screenshot="shared/claude-ai/model-selector"')
+    expect(html).toContain('src="/screenshots/shared/claude-ai/model-selector.png"')
+    expect(html).toContain('alt="Claude model selector showing model and effort options."')
+    expect(html).toContain('<figcaption>')
+  })
+
+  it('renders an author-visible error for unknown screenshots', () => {
+    const html = renderMarkdown('::: screenshot shared/not-real')
+    expect(html).toContain('data-error="unknown screenshot"')
+    expect(html).toContain('Unknown screenshot: shared/not-real')
+  })
+})
+
 describe('markdown — inline placeholders', () => {
   it('renders `[lowercase placeholder]` as editable buttons', () => {
     const html = renderMarkdown('Tell me about [your job title].')
@@ -146,6 +163,8 @@ describe('markdown — full sample day', () => {
       'I am a [your job title]. Define quality first.',
       ':::',
       '',
+      '::: screenshot shared/claude-ai/model-selector',
+      '',
       '::: followup Follow up with this',
       'Now produce the work.',
       ':::',
@@ -162,6 +181,7 @@ describe('markdown — full sample day', () => {
     expect(html).toContain('data-block="followup"')
     expect(html).toContain('data-block="takeaway"')
     expect(html).toContain('data-block="tab"')
+    expect(html).toContain('class="content-screenshot"')
     expect(html).toContain('class="placeholder"')
   })
 })

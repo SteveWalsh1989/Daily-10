@@ -10,6 +10,9 @@ The best model is not always the biggest one. Stronger models can reason through
 Today you will create a simple model-selection rule for developer tasks.
 
 1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically Haiku, Sonnet, and — depending on plan — Opus). You do not need to understand every benchmark.
+
+::: screenshot shared/claude-ai/model-selector
+
 2. Ask for a practical guide.
 
 ::: prompt Paste this prompt and hit Enter

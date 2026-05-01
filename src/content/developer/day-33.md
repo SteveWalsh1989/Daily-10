@@ -9,6 +9,8 @@ You have now used Claude for scope, tests, implementation, review, and PR writin
 
 In Claude Code this can become a slash command, a saved prompt, or a repo note. The form does not matter. The repeatable checklist does.
 
+::: screenshot shared/claude-code/slash-command-menu
+
 1. Open Claude Code in a repo with a branch diff.
 
 ::: prompt Paste this in Claude Code
