@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   theme: `${STORAGE_PREFIX}:theme`,
   persona: `${STORAGE_PREFIX}:persona`,
   progress: `${STORAGE_PREFIX}:progress`,
+  promptPlaceholders: `${STORAGE_PREFIX}:prompt-placeholders`,
 } as const
 
 export const ROUTE_NAMES = {

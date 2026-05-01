@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { storeToRefs } from 'pinia'
+import { computed, nextTick, ref, watch, type CSSProperties } from 'vue'
 
 import { renderMarkdown } from '@/lib/markdown'
+import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
 
 interface Props {
   /**
@@ -18,10 +20,37 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const placeholderStore = usePromptPlaceholderStore()
+const { snapshot } = storeToRefs(placeholderStore)
+
 const renderedHtml = computed<string>(() => {
   if (typeof props.html === 'string') return props.html
   if (typeof props.source === 'string') return renderMarkdown(props.source)
   return ''
+})
+
+interface ActivePlaceholder {
+  key: string
+  label: string
+  trigger: HTMLButtonElement
+}
+
+const renderedContent = ref<HTMLElement | null>(null)
+const popover = ref<HTMLElement | null>(null)
+const editor = ref<HTMLInputElement | null>(null)
+const activePlaceholder = ref<ActivePlaceholder | null>(null)
+const draftValue = ref('')
+const popoverStyle = ref<CSSProperties>({})
+
+const activePlaceholderLabel = computed<string>(() => {
+  const active = activePlaceholder.value
+  return active ? `[${active.label}]` : ''
+})
+
+const replacementInputId = computed<string>(() => {
+  const key = activePlaceholder.value?.key ?? 'placeholder'
+  const idPart = key.replace(/[^a-z0-9_-]+/g, '-')
+  return `prompt-placeholder-replacement-${idPart}`
 })
 
 /**
@@ -31,11 +60,106 @@ const renderedHtml = computed<string>(() => {
 const copiedKey = ref<number | null>(null)
 let nextKey = 0
 
-async function onClick(event: MouseEvent): Promise<void> {
-  const target = event.target
-  if (!(target instanceof Element)) return
-  const btn = target.closest<HTMLButtonElement>('button.block-copy')
-  if (!btn) return
+function fallbackLabel(label: string): string {
+  return `[${label}]`
+}
+
+function updatePlaceholderButton(button: HTMLButtonElement): void {
+  const key = button.dataset['placeholderKey'] ?? ''
+  const label = button.dataset['placeholderLabel'] ?? key
+  const value = placeholderStore.getValue(key)
+  const hasValue = value.trim().length > 0
+  const fallback = fallbackLabel(label)
+
+  button.textContent = hasValue ? value : fallback
+  button.dataset['hasValue'] = hasValue ? 'true' : 'false'
+  button.setAttribute('aria-label', `${hasValue ? 'Edit' : 'Add'} value for ${fallback}`)
+
+  if (hasValue) {
+    button.title = `Edit value for ${fallback}`
+  } else {
+    button.removeAttribute('title')
+  }
+}
+
+function syncPlaceholderButtons(): void {
+  const root = renderedContent.value
+  if (!root) return
+  const buttons = root.querySelectorAll<HTMLButtonElement>('button.placeholder')
+  for (const button of buttons) {
+    updatePlaceholderButton(button)
+  }
+}
+
+function updatePopoverPosition(trigger: HTMLButtonElement): void {
+  if (typeof window === 'undefined') return
+  if (window.innerWidth <= 640) {
+    popoverStyle.value = {}
+    return
+  }
+
+  const rect = trigger.getBoundingClientRect()
+  const popoverWidth = 320
+  const pagePadding = 16
+  const maxLeft = window.innerWidth - popoverWidth - pagePadding
+  const left = Math.min(Math.max(pagePadding, rect.left), Math.max(pagePadding, maxLeft))
+
+  popoverStyle.value = {
+    left: `${left}px`,
+    top: `${rect.bottom + 8}px`,
+  }
+}
+
+function updateActivePopoverPosition(): void {
+  const trigger = activePlaceholder.value?.trigger
+  if (trigger) updatePopoverPosition(trigger)
+}
+
+function openPlaceholderEditor(button: HTMLButtonElement): void {
+  const key = button.dataset['placeholderKey'] ?? ''
+  const label = button.dataset['placeholderLabel'] ?? key
+  if (key.length === 0 || label.length === 0) return
+
+  activePlaceholder.value = { key, label, trigger: button }
+  draftValue.value = placeholderStore.getValue(key)
+  updatePopoverPosition(button)
+
+  void nextTick(() => {
+    updatePopoverPosition(button)
+    editor.value?.focus()
+  })
+}
+
+function closePlaceholderEditor(restoreFocus = true): void {
+  const trigger = activePlaceholder.value?.trigger
+  activePlaceholder.value = null
+  draftValue.value = ''
+  popoverStyle.value = {}
+
+  if (restoreFocus && trigger && document.contains(trigger)) {
+    trigger.focus({ preventScroll: true })
+  }
+}
+
+function savePlaceholderValue(): void {
+  const active = activePlaceholder.value
+  if (!active) return
+
+  placeholderStore.setValue(active.key, draftValue.value)
+  syncPlaceholderButtons()
+  closePlaceholderEditor()
+}
+
+function clearPlaceholderValue(): void {
+  const active = activePlaceholder.value
+  if (!active) return
+
+  placeholderStore.clearValue(active.key)
+  syncPlaceholderButtons()
+  closePlaceholderEditor()
+}
+
+async function copyBlock(btn: HTMLButtonElement): Promise<void> {
   const block = btn.closest<HTMLElement>('[data-block]')
   const body = block?.querySelector<HTMLElement>('.block-body')
   const text = body?.innerText.trim() ?? ''
@@ -72,13 +196,109 @@ async function onClick(event: MouseEvent): Promise<void> {
     if (copiedKey.value === key) copiedKey.value = null
   }, 1500)
 }
+
+async function onClick(event: MouseEvent): Promise<void> {
+  const target = event.target
+  if (!(target instanceof Element)) return
+
+  const placeholder = target.closest<HTMLButtonElement>('button.placeholder')
+  if (placeholder && renderedContent.value?.contains(placeholder)) {
+    event.preventDefault()
+    openPlaceholderEditor(placeholder)
+    return
+  }
+
+  const btn = target.closest<HTMLButtonElement>('button.block-copy')
+  if (!btn) return
+  await copyBlock(btn)
+}
+
+watch(
+  [renderedHtml, snapshot],
+  async () => {
+    await nextTick()
+    syncPlaceholderButtons()
+    updateActivePopoverPosition()
+  },
+  { deep: true, flush: 'post', immediate: true },
+)
+
+watch(activePlaceholder, (active, _previous, onCleanup) => {
+  if (!active || typeof window === 'undefined') return
+  const trigger = active.trigger
+
+  function onPointerDown(event: PointerEvent): void {
+    const target = event.target
+    if (!(target instanceof Node)) return
+    if (popover.value?.contains(target) || trigger.contains(target)) return
+    closePlaceholderEditor()
+  }
+
+  function onKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Escape') return
+    event.preventDefault()
+    closePlaceholderEditor()
+  }
+
+  document.addEventListener('pointerdown', onPointerDown)
+  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', updateActivePopoverPosition)
+  window.addEventListener('scroll', updateActivePopoverPosition, true)
+
+  onCleanup(() => {
+    document.removeEventListener('pointerdown', onPointerDown)
+    window.removeEventListener('keydown', onKeydown)
+    window.removeEventListener('resize', updateActivePopoverPosition)
+    window.removeEventListener('scroll', updateActivePopoverPosition, true)
+  })
+})
 </script>
 
 <template>
-  <article class="day-content prose-day" @click="onClick" v-html="renderedHtml" />
+  <article class="day-content prose-day" @click="onClick">
+    <div ref="renderedContent" v-html="renderedHtml" />
+
+    <form
+      v-if="activePlaceholder"
+      ref="popover"
+      class="placeholder-popover"
+      :style="popoverStyle"
+      @submit.prevent="savePlaceholderValue"
+      @click.stop
+      @pointerdown.stop
+    >
+      <h4 class="placeholder-popover-title">Placeholder: {{ activePlaceholderLabel }}</h4>
+
+      <label class="placeholder-popover-label" :for="replacementInputId">Replacement text</label>
+      <input
+        :id="replacementInputId"
+        ref="editor"
+        v-model="draftValue"
+        type="text"
+        class="placeholder-popover-input"
+        @keydown.enter.prevent="savePlaceholderValue"
+      />
+
+      <div class="placeholder-popover-actions">
+        <button type="submit" class="placeholder-popover-button placeholder-popover-button-primary">
+          Save
+        </button>
+        <button type="button" class="placeholder-popover-button" @click="clearPlaceholderValue">
+          Clear
+        </button>
+        <button type="button" class="placeholder-popover-button" @click="closePlaceholderEditor()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </article>
 </template>
 
 <style scoped>
+.day-content {
+  position: relative;
+}
+
 /* Prose rhythm — kept minimal and self-contained. */
 .prose-day :deep(p) {
   line-height: 1.65;
@@ -117,19 +337,42 @@ async function onClick(event: MouseEvent): Promise<void> {
 }
 
 /*
- * Inline placeholder span ("[your job title]" inside a prompt body).
+ * Inline placeholder button ("[your job title]" inside a prompt body).
  * Uses its own token so dark mode can keep it visible against the (cool)
  * prompt block — see `--color-placeholder` in src/assets/main.css.
  */
 .prose-day :deep(.placeholder) {
+  appearance: none;
+  display: inline;
   font-family: var(--font-mono);
   font-size: 0.92em;
+  text-align: left;
   color: var(--color-fg);
   background-color: var(--color-placeholder);
   border: 1px solid color-mix(in oklch, var(--color-fg-muted) 25%, transparent);
   border-radius: 4px;
   padding: 0 0.25em;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.prose-day :deep(.placeholder[data-has-value='false']) {
+  border-style: dashed;
+}
+.prose-day :deep(.placeholder[data-has-value='true']) {
+  background-color: color-mix(in oklch, var(--color-placeholder) 75%, var(--color-surface) 25%);
+  border-color: color-mix(in oklch, var(--color-fg-muted) 40%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in oklch, var(--color-fg-muted) 35%, transparent);
+}
+.prose-day :deep(.placeholder:hover),
+.prose-day :deep(.placeholder:focus-visible) {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-border-strong) 18%, transparent);
+  outline: none;
 }
 
 /* Typed block shells */
@@ -249,5 +492,93 @@ async function onClick(event: MouseEvent): Promise<void> {
   height: 1px;
   background-color: var(--color-border);
   margin-top: 0.4rem;
+}
+
+.placeholder-popover {
+  position: fixed;
+  z-index: 50;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  gap: 0.625rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.625rem;
+  background-color: var(--color-surface-2);
+  box-shadow: 0 18px 40px color-mix(in oklch, var(--color-fg) 18%, transparent);
+  padding: 0.875rem;
+}
+.placeholder-popover-title {
+  color: var(--color-fg);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.placeholder-popover-label {
+  color: var(--color-fg-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.placeholder-popover-input {
+  width: 100%;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-page);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 0.625rem;
+}
+.placeholder-popover-input:focus {
+  border-color: var(--color-border-strong);
+  outline: 2px solid color-mix(in oklch, var(--color-border-strong) 24%, transparent);
+  outline-offset: 1px;
+}
+.placeholder-popover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.placeholder-popover-button {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 650;
+  padding: 0.35rem 0.75rem;
+}
+.placeholder-popover-button:hover,
+.placeholder-popover-button:focus-visible {
+  border-color: var(--color-border-strong);
+  color: var(--color-fg);
+  outline: none;
+}
+.placeholder-popover-button-primary {
+  background-color: var(--color-fg);
+  border-color: var(--color-fg);
+  color: var(--color-page);
+}
+.placeholder-popover-button-primary:hover,
+.placeholder-popover-button-primary:focus-visible {
+  background-color: var(--color-fg);
+  border-color: var(--color-fg);
+  color: var(--color-page);
+}
+
+@media (min-width: 641px) {
+  .placeholder-popover {
+    right: auto;
+    bottom: auto;
+    width: min(20rem, calc(100vw - 2rem));
+  }
 }
 </style>

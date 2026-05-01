@@ -1,6 +1,8 @@
 import MarkdownIt from 'markdown-it'
 import container from 'markdown-it-container'
 
+import { normalizePromptPlaceholderKey } from '@/lib/prompt-placeholders'
+
 /*
  * Minimal local types for the bits of markdown-it we use.
  *
@@ -49,7 +51,7 @@ interface StateInline {
  *   ::: bonus    <label>     "Take this further" optional aside
  *   ::: tab      <label>     inline divider (NOT a container — single line)
  *
- * Inline `[lowercase text]` becomes a highlighted "user-fillable" span.
+ * Inline `[lowercase text]` becomes a highlighted user-fillable button.
  *
  * The renderer outputs semantic HTML with `data-block` attributes so the
  * mounting component can attach a single delegated click handler for copy
@@ -120,7 +122,7 @@ function placeholderRule(state: StateInline, silent: boolean): boolean {
   if (!match) return false
   if (silent) return true
 
-  const token = state.push('placeholder', 'span', 0)
+  const token = state.push('placeholder', 'button', 0)
   token.content = match[1] ?? ''
   token.markup = match[0]
 
@@ -206,8 +208,11 @@ export function createMarkdown(): MarkdownIt {
   md.renderer.rules['placeholder'] = (tokens, idx) => {
     const token = tokens[idx]
     if (!token) return ''
-    const content = escapeHtml(md, token.content)
-    return `<span class="placeholder">[${content}]</span>`
+    const label = token.content
+    const key = normalizePromptPlaceholderKey(label)
+    const safeLabel = escapeHtml(md, label)
+    const safeKey = escapeHtml(md, key)
+    return `<button type="button" class="placeholder" data-placeholder-key="${safeKey}" data-placeholder-label="${safeLabel}" aria-label="Add value for [${safeLabel}]">[${safeLabel}]</button>`
   }
 
   // Open links in the same tab by default; mark external as such for a11y.

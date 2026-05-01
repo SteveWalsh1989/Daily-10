@@ -40,8 +40,9 @@ describe('markdown — prompt container', () => {
     expect(html).toContain('<header class="block-label">Paste this prompt and hit Enter</header>')
     expect(html).toContain('<div class="block-body">')
     expect(html).toContain('class="block-copy"')
-    // Inline placeholder rendered inside
-    expect(html).toContain('<span class="placeholder">[your job title]</span>')
+    expect(html).toContain('class="placeholder"')
+    expect(html).toContain('data-placeholder-key="your job title"')
+    expect(html).toContain('data-placeholder-label="your job title"')
   })
 
   it('renders followup block with copy button', () => {
@@ -93,9 +94,12 @@ describe('markdown — tab divider', () => {
 })
 
 describe('markdown — inline placeholders', () => {
-  it('highlights `[lowercase placeholder]` spans', () => {
+  it('renders `[lowercase placeholder]` as editable buttons', () => {
     const html = renderMarkdown('Tell me about [your job title].')
-    expect(html).toContain('<span class="placeholder">[your job title]</span>')
+    expect(html).toContain('<button type="button" class="placeholder"')
+    expect(html).toContain('data-placeholder-key="your job title"')
+    expect(html).toContain('aria-label="Add value for [your job title]"')
+    expect(html).toContain('[your job title]</button>')
   })
 
   it('does not highlight capitalised brackets', () => {
@@ -113,6 +117,12 @@ describe('markdown — inline placeholders', () => {
     // The match is lowercase-only and stops at `<`, so this should fall
     // back to literal text rather than being treated as a placeholder.
     expect(html).not.toContain('<bad>')
+  })
+
+  it('normalizes placeholder keys while preserving labels', () => {
+    const html = renderMarkdown('[your   job title]')
+    expect(html).toContain('data-placeholder-key="your job title"')
+    expect(html).toContain('data-placeholder-label="your   job title"')
   })
 })
 

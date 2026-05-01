@@ -56,7 +56,8 @@ describe('content — parseDay', () => {
 
     const result = parseDay(raw)
     expect(result.bodyHtml).toContain('data-block="prompt"')
-    expect(result.bodyHtml).toContain('<span class="placeholder">[your job title]</span>')
+    expect(result.bodyHtml).toContain('class="placeholder"')
+    expect(result.bodyHtml).toContain('data-placeholder-key="your job title"')
   })
 
   it('throws when frontmatter is missing', () => {
