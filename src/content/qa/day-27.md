@@ -9,7 +9,7 @@ Your QA system should improve from real testing, bugs, flakes, and releases. Tod
 
 1. Open your QA operating folder.
 
-::: prompt Paste this in the local workspace
+::: prompt Paste this in your local Claude workspace
 Add a weekly QA improvement routine to my workspace instructions.
 
 When I ask for a weekly QA improvement review:
@@ -32,7 +32,7 @@ Run the weekly QA improvement review now. Recommend one improvement only.
 
 4. Accept, reject, or refine the suggestion.
 
-You're done for the day. Tomorrow: teaching someone your QA AI workflow.
+You're done for the day. Tomorrow: teaching someone your Claude-powered QA workflow.
 
 ::: takeaway
 A QA improvement loop should reduce real testing friction or real release risk, one change at a time.

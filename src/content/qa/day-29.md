@@ -5,13 +5,13 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Tomorrow you wrap the program. Today you will prepare a safe demo that shows how AI improves QA work without exposing sensitive product data.
+Tomorrow you wrap the program. Today you will prepare a safe demo that shows how Claude improves QA work without exposing sensitive product data.
 
 1. Choose what to demo: risk-based test planning, bug report cleanup, Playwright trace diagnosis, locator improvement, release-risk tracking, or your QA utility.
-2. Ask AI to help choose.
+2. Ask Claude to help choose.
 
 ::: prompt Paste this prompt and hit Enter
-I need to demo my QA AI workflow safely.
+I need to demo my Claude-assisted QA workflow safely.
 
 Options I could show:
 [list options]
@@ -31,7 +31,7 @@ List every detail I should anonymize or replace before demoing: customer data, U
 Draft a short talk track:
 
 - The QA problem
-- How AI helped
+- How Claude helped
 - What evidence was collected
 - Where human judgment stayed in the loop
 - What boundaries I keep
@@ -42,5 +42,5 @@ Draft a short talk track:
 You're done for the day. Tomorrow: mapping your next 30 days.
 
 ::: takeaway
-A strong QA AI demo shows evidence, judgment, and release-risk thinking, not just generated text.
+A strong Claude-assisted QA demo shows evidence, judgment, and release-risk thinking, not just generated text.
 :::

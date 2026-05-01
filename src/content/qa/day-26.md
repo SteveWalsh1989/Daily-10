@@ -9,7 +9,7 @@ Small QA utilities can save a lot of time: test data generators, bug title clean
 
 Today you will build one.
 
-1. Ask AI for ideas.
+1. Ask Claude for ideas.
 
 ::: prompt Paste this prompt and hit Enter
 Based on QA work, suggest five small utility tools that would be genuinely useful.

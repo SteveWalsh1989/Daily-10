@@ -12,7 +12,7 @@ Today you will prepare a five-minute walkthrough for another QA tester, develope
 1. Open your QA operating folder.
 
 ::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough of my QA AI workflow.
+Help me prepare a five-minute walkthrough of my Claude-assisted QA workflow.
 
 I want to show:
 
@@ -28,7 +28,7 @@ Draft a clear, practical talk track. Be honest about what still needs human judg
 2. Ask for likely objections.
 
 ::: followup Follow up with this
-What questions might a QA lead, developer, PM, or engineering manager ask? Give direct answers that do not oversell AI or automation.
+What questions might a QA lead, developer, PM, or engineering manager ask? Give direct answers that do not oversell Claude or automation.
 :::
 
 3. Show one person.
