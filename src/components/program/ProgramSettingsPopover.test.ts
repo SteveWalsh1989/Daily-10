@@ -1,6 +1,6 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { defineComponent, nextTick } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import ProgramSettingsPopover from '@/components/program/ProgramSettingsPopover.vue'
@@ -10,9 +10,17 @@ import { useThemeStore } from '@/stores/theme'
 
 let currentWrapper: VueWrapper | null = null
 
+/**
+ * The popover renders `AppShellThemeToggle` inside its body, which uses
+ * `UiTooltip` and therefore requires `TooltipProvider` context. Stubbing
+ * UiTooltip out at test boundary is simpler than wrapping the mount in
+ * a real provider.
+ */
 const UiTooltipStub = defineComponent({
   name: 'UiTooltip',
-  template: '<span><slot /></span>',
+  setup(_, { slots }) {
+    return () => h('span', {}, slots.default ? slots.default() : [])
+  },
 })
 
 function mountSettings(): VueWrapper {

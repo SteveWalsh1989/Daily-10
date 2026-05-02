@@ -14,8 +14,7 @@ interface Props {
 const props = defineProps<Props>()
 
 const activeStyle = computed(() => ({
-  backgroundColor: `color-mix(in oklch, var(${props.persona.accentVar}) 14%, var(--color-surface))`,
-  borderColor: `color-mix(in oklch, var(${props.persona.accentVar}) 58%, var(--color-border))`,
+  borderColor: `var(${props.persona.accentVar})`,
 }))
 </script>
 
