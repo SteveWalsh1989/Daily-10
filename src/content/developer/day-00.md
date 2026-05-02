@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Foundations'
 ---
 
-Before you start, make sure you have Claude access that can support real practice, not just a few short messages. This setup matters because the rest of the track asks you to compare outputs, work in a real repo, and let Claude read and edit files. If access or repo boundaries are unclear, every later exercise becomes slower or riskier. The free tier is useful for testing, but a paid Claude plan or your company's Claude access through Anthropic, AWS Bedrock, or GCP Vertex is a better fit for this program.
+Before you start, remove two sources of friction: unreliable Claude access and an unsafe repo. The rest of this track asks you to compare outputs, work in a real codebase, and eventually let Claude read and edit files. If you are fighting message limits or wondering what data is safe, the practice turns into setup anxiety instead of better engineering judgment. The free tier is useful for testing, but a paid Claude plan or your company's Claude access through Anthropic, AWS Bedrock, or GCP Vertex is a better fit for this program.
 
 ::: screenshot shared/claude-ai/usage-limits
 
-This track is built around Claude.ai for browser work and Claude Code for local development. You will learn habits that transfer to other tools later: defining good, controlling context, setting boundaries, and verifying output. The exercises use Claude specifically so you can build one clear workflow before generalizing it.
+This track uses Claude.ai for browser work and Claude Code for local development. The point is not tool loyalty. The point is to practice the habits that make AI-assisted development safer: define good before asking for code, control the context, set boundaries, and verify the result.
 
 ::: screenshot shared/claude-ai/empty-prompt
 
@@ -30,5 +30,5 @@ What I must not touch: [sensitive files or areas]
 You're done for setup. Tomorrow: choosing the right model for the job.
 
 ::: takeaway
-Start with a safe repo, clear boundaries, and enough Claude access that the tool does not become the bottleneck.
+Start by removing access, safety, and repo-choice friction. The rest of the track works better when you can focus on the engineering workflow.
 :::

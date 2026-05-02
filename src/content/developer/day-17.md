@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass. This matters because Claude can easily turn a targeted fix into a broader cleanup that hides the actual behavior change.
+Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass. This is where discipline matters: Claude can turn a targeted fix into cleanup, redesign, or a broader refactor that hides the behavior change.
 
-The discipline is to keep the test as the boundary. Do not let the fix become a refactor, cleanup, or redesign unless the test proves that is necessary.
+Keep the test as the boundary. If the test does not require the cleanup, do not let the cleanup ride along.
 
 1. Open the repo with yesterday's failing test.
 2. Ask for a constrained implementation.
@@ -44,5 +44,5 @@ Explain the fix in three bullets: root cause, what changed, and how it was verif
 You're done for the day. Tomorrow: refactoring safely.
 
 ::: takeaway
-Use the failing test as a boundary. The best Claude fix is usually the smallest one that changes the observed behavior.
+Use the failing test as the boundary. The best fix is usually the smallest change that explains the observed behavior.
 :::

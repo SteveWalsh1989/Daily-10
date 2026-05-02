@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Claude can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy. The useful skill is knowing which details let Claude make repo-specific decisions without burying the task.
+Claude can only reason from the context it has. The trap is swinging between almost no context and a giant paste that hides the task. The useful skill is choosing the few details that let Claude make repo-specific decisions.
 
-Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works. This makes the output easier to review because Claude is responding to the real shape of the work, not filling gaps with defaults.
+Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works. A smaller, sharper prompt gives you an answer you can actually review.
 
 1. Open two browser tabs.
 
@@ -50,5 +50,5 @@ Before suggesting code, tell me what context is missing, if any. If the context 
 You're done for the day. Tomorrow: asking Claude to research patterns before recommending an approach.
 
 ::: takeaway
-Good context is not more context. It is the smallest set of details that lets Claude make repo-specific decisions.
+Good context is not more context. It is the smallest set of details that lets Claude stop guessing and start fitting the repo.
 :::

@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." Claude can help you turn that into a concrete reproduction before you chase fixes. This saves time because a clear repro separates what is known from what still needs evidence.
+Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." If you jump straight to a fix, you may debug the wrong thing. A good reproduction turns the symptom into steps, expected behavior, actual behavior, and missing evidence.
 
-Today you will use Claude as a triage partner, not an implementer, so the next coding step starts from confirmed behavior instead of guesswork.
+Today you will use Claude as a triage partner, not an implementer. The goal is to make the next coding step less speculative.
 
 1. Find a real or fictional bug report.
 2. Open claude.ai in the browser, or open Claude Code in the repo.
@@ -46,5 +46,5 @@ If you were debugging this in the repo, what files would you inspect first and w
 You're done for the day. Tomorrow: writing the failing test before asking for the fix.
 
 ::: takeaway
-A good reproduction is often half the fix. Use Claude to separate symptoms, facts, assumptions, and next evidence.
+A good reproduction shrinks the fix. Use Claude to separate symptoms, facts, assumptions, and the next evidence to collect.
 :::

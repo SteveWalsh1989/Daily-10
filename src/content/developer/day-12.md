@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Today you move from "Claude gives advice" to "Claude changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify. A boring first edit builds trust in the process without creating a diff that is hard to reason about.
+Today you move from "Claude gives advice" to "Claude changes a file." Keep it deliberately small. The win is not the edit itself; it is seeing the full review loop on a change small enough that you can explain every line.
 
 Use a scratch repo or branch. Avoid sensitive code until the process feels boring.
 
@@ -38,5 +38,5 @@ Explain the diff you made. What changed, why is it low-risk, and how would I rev
 You're done for the day. Tomorrow: building a repo context file so Claude starts every task with better local knowledge.
 
 ::: takeaway
-The first local edit should be boring. You are learning the review loop, not proving the tool can do something big.
+Make the first edit boring on purpose. You are learning how to review Claude's work, not proving it can make a big change.
 :::

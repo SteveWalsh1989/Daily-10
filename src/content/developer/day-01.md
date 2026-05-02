@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-The best model is not always the biggest one. Stronger models can reason through ambiguity, but they are often slower, more expensive, and more likely to over-plan simple work. A practical selection rule helps you spend model effort where it improves the result, instead of defaulting to the most powerful option for every task.
+The strongest model is not automatically the right model. Stronger models help with ambiguity and risk, but they can also slow you down or overthink routine work. A simple selection rule saves you from using expensive reasoning where a fast answer is enough.
 
-Today you will create a simple model-selection rule for developer tasks so you can move faster on routine work and escalate only when risk or ambiguity justifies it.
+Today you will write that rule for your own developer tasks. By the end, you should know when to move quickly and when a task deserves a stronger model.
 
 1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically Haiku, Sonnet, and — depending on plan — Opus). You do not need to understand every benchmark.
 
@@ -48,5 +48,5 @@ Turn this into five short rules I can keep in my Claude coding notes. Include wh
 You're done for the day. Tomorrow: choosing the right surface for the task.
 
 ::: takeaway
-Use the cheapest, fastest model that can reliably do the job. Escalate for risk, ambiguity, and unfamiliar code, then de-escalate once the path is clear.
+Use the fastest model you can still trust. Escalate when risk, ambiguity, or unfamiliar code demands it; step back down once the path is clear.
 :::

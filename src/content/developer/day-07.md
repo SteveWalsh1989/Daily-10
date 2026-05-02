@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Sometimes the problem is not that Claude writes broken code. It writes code that is technically fine but not how your team writes software. Giving it examples turns implicit taste into explicit standards, which makes later prompts sharper and code review less about style correction.
+Sometimes Claude writes code that works but still feels wrong for the repo. The fastest fix is not a longer prompt full of preferences. It is examples. Good examples turn your team's taste into standards Claude can reuse.
 
-Today you will teach Claude a small slice of your team's taste so future suggestions can match the repo instead of sounding generically correct.
+Today you will teach Claude a small slice of that standard so future suggestions need less style cleanup.
 
 1. Pick three examples from your repo that you think are good. Use small files or short excerpts.
 2. Open a new chat.
@@ -44,5 +44,5 @@ Using that checklist, propose a small implementation for [feature or refactor]. 
 You're done for the day. Tomorrow: installing the local coding workflow.
 
 ::: takeaway
-Examples turn vague taste into explicit standards. Once standards are explicit, Claude can follow them.
+Examples make taste usable. Once Claude can name your team's standards, its first draft gets closer to the code you would actually review.
 :::

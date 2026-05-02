@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through. The value is immediate: before you accept an answer, you will force the model to expose assumptions, failure modes, local fit, and verification.
+Claude is most dangerous when it sounds confident about code you cannot judge quickly. Today you will stack four small checks before trusting an implementation. They force the model to show its assumptions, failure modes, repo fit, and verification path.
 
 Use this on any Claude-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.
 
@@ -40,5 +40,5 @@ What exact tests, type checks, manual checks, or logs would prove this change is
 You're done for the day. Tomorrow: teaching Claude your code standards.
 
 ::: takeaway
-No single validation step catches everything. Stack assumption, failure-mode, local-fit, and verification checks before trusting Claude's code.
+Do not trust a polished answer on sight. Make Claude expose assumptions, failure modes, repo fit, and verification before the code gets near a branch.
 :::

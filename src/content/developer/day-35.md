@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Claude sessions get long. Context windows fill up. Agents restart. A good handoff note keeps the next session from rediscovering the same facts or repeating the same mistakes. This is immediately useful when a task spans days, branches, or debugging sessions and you need the next start to be accurate.
+Claude sessions get long. Context windows fill up. Agents restart. A good handoff note keeps the next session from rediscovering the same facts or repeating the same mistakes. It is especially useful when a task spans days, branches, or debugging sessions.
 
 Today you will write a context handoff for future-you or a fresh Claude session.
 
@@ -45,5 +45,5 @@ Compress this into a handoff note I could paste at the start of a new Claude Cod
 You're done for the day. Tomorrow: comparing models without guessing which one is better.
 
 ::: takeaway
-A handoff note turns messy session history into reusable context: goal, state, decisions, verification, risks, and next step.
+A handoff note turns messy session history into the context the next session actually needs: goal, state, decisions, verification, risks, and next step.
 :::

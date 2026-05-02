@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Not every developer task should be automated. If getting better at the task would make you a much stronger engineer, use Claude as a coach. If the task is repetitive and low-leverage, automate it. This distinction matters because automation can save attention, but it can also outsource the practice that would make you better.
+Not every developer task should be automated. Some tasks are low-leverage repetition. Others are the work that makes you a better engineer: debugging, design judgment, review, communication, and tradeoffs.
 
-Today you will build a backlog of both kinds so you can separate time-saving tools from skill-building workflows.
+Today you will split your ideas into two lists: things Claude should help automate, and skills Claude should help you practice.
 
 1. Open Claude with your repo brief, recent notes, or a description of your work.
 
@@ -45,5 +45,5 @@ Turn this into a backlog note with columns for idea, type, value, risk, needed c
 You're done for the day. Tomorrow: scoping one of these tools.
 
 ::: takeaway
-Automate low-leverage repetition. Use Claude to coach the skills that make you a better developer.
+Automate low-leverage repetition. Use Claude as a coach for the skills that raise your engineering ceiling.
 :::

@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-A good PR is not just a diff. It is a clear explanation of the problem, the approach, the risk, and the verification. Claude can help you find gaps before a reviewer does, which makes the branch easier to challenge and easier to merge.
+A good PR is not just a diff. It is the problem, the approach, the risk, and the verification in a form another developer can challenge. Claude can help find gaps before a reviewer has to spend time on them.
 
-Today you will ask Claude to review your branch as if it is preparing the PR, so the story, risks, and missing checks are visible before you open it.
+Today you will use Claude to prepare the branch story before opening the PR.
 
 1. Open Claude Code on a branch with a small change. If you do not have one, use the test/fix from Days 11 and 12.
 2. Ask for a pre-PR pass.
@@ -44,5 +44,5 @@ Keep it factual and avoid hype.
 You're done for the day. Tomorrow: building a repo-specific review lens.
 
 ::: takeaway
-Before asking humans to review your work, use Claude to make the diff easier to understand and easier to challenge.
+Before human review, make the branch easier to understand and easier to challenge.
 :::

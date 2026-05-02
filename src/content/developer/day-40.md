@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Tomorrow you will wrap the program. Today you will prepare a demo that shows the workflow without exposing private code, secrets, customer names, or internal strategy. The value is showing judgment and verification clearly, not impressing people with private details or polished theatrics.
+Tomorrow you will wrap the program. Today you will prepare a demo that shows the workflow without exposing private code, secrets, customer names, or internal strategy. A strong demo shows judgment and verification clearly; it does not need private details to feel credible.
 
 Good demos are specific and safe. Do the cleanup now.
 
@@ -44,5 +44,5 @@ Draft a short talk track:
 You're done for the day. Tomorrow: deciding what your developer workflow looks like after this program.
 
 ::: takeaway
-A strong Claude workflow demo shows judgment, verification, and boundaries. It should not rely on surprise.
+A strong Claude workflow demo shows judgment, verification, and boundaries. It should not need surprise or private context to work.
 :::

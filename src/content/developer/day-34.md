@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked. This helps the workflow evolve from real friction instead of from abstract ideas about process.
+Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked. The goal is to improve from real friction, not from abstract process ideas.
 
 Keep this modest. One useful improvement beats ten vague ideas.
 
@@ -38,5 +38,5 @@ Run the weekly improvement review now. Recommend one improvement only.
 You're done for the day. Tomorrow: handing off context between sessions.
 
 ::: takeaway
-The best Claude workflows improve from real usage, but they still need human approval before changing the rules.
+Let the workflow improve from real usage, but keep human approval in front of rule changes.
 :::

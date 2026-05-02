@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Claude is not one surface. Claude.ai in the browser, Claude Code in your terminal, and saved prompts or slash commands are different ways to work, each suited to different jobs. Choosing the right surface upfront saves context switching and prevents you from using a chat window for work that really needs files, commands, diffs, and verification.
+Claude is not one workspace. Claude.ai, Claude Code, saved prompts, slash commands, and approved integrations all change what Claude can see and do. Picking the surface first prevents a common waste of time: trying to solve file-and-command work in a browser chat, or using a local agent when you only needed a quick comparison.
 
-Today you will decide which surface to use before you ask for help, so each task starts in the place where Claude can be most useful.
+Today you will build a short decision rule for where each kind of developer task belongs.
 
 1. Note which Claude surfaces you can use. At minimum that's claude.ai (browser) and Claude Code (terminal). Add any company-approved integrations on top — Claude in Slack, an IDE plugin, scripts that call the API, etc.
 2. Ask Claude to classify the surfaces by job.
@@ -40,5 +40,5 @@ Reduce this to a decision tree I can use before starting a task. Keep it short a
 You're done for the day. Tomorrow: asking Claude to define good before asking for code.
 
 ::: takeaway
-Choose the surface based on what the task needs. Claude.ai is good for thinking; Claude Code is better when the work needs files, commands, diffs, and verification.
+Match the surface to the work. Use browser chat for thinking and comparison; use Claude Code when files, commands, diffs, and verification matter.
 :::

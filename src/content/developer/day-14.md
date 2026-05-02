@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Developers often ask Claude to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans. Getting the slice right first reduces review cost because the agent can explain what matters, what can be ignored, and where the first safe change should land.
+Developers often ask Claude to work on a problem before the slice is clear. That is how you get sprawling diffs and vague plans. If Claude has to name the files that matter first, you get a smaller starting point and a better reason for each file it opens.
 
-Today you will practice asking Claude to identify the smallest useful set of files before it writes code.
+Today you will make Claude identify the smallest useful slice before it writes code.
 
 1. Pick a small issue or improvement in your repo.
 2. Open Claude Code in the repo.
@@ -38,5 +38,5 @@ Based on that slice, propose the smallest safe implementation plan. List the fil
 You're done for the day. Tomorrow: turning a messy issue into a reproduction.
 
 ::: takeaway
-Before Claude edits code, make it name the slice. Tight scope is one of the best controls you have.
+Make Claude name the slice before it edits. Tight scope is one of the strongest controls you have over the branch.
 :::

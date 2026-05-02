@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Last week you made a backlog. Today you will pick one idea and scope the smallest useful version. The value is in reducing the idea to a workflow you can actually test, because an ambitious tool that never reaches daily use is just another unfinished branch.
+Last week you made a backlog. Today you will pick one idea and shrink it until it can be tested quickly. An ambitious tool that never reaches daily use is just another unfinished branch.
 
 The trap is asking Claude to build the ideal system first. Start with the version you could use tomorrow.
 
@@ -47,5 +47,5 @@ Write a short build brief I can give to Claude Code tomorrow. Include goal, non-
 You're done for the day. Tomorrow: building the first version.
 
 ::: takeaway
-Scope the workflow before the implementation. A small useful tool beats an ambitious unfinished one.
+Shrink the workflow before building it. A small useful tool beats an ambitious unfinished one.
 :::

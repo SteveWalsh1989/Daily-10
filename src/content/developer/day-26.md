@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided. A tiny decision record keeps the reasoning attached to the change, which helps future reviewers understand tradeoffs without replaying the whole conversation.
+Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided. A tiny decision record keeps the tradeoff attached to the work so future reviewers do not have to reverse-engineer it.
 
-Today you will write a tiny decision record with Claude's help and decide whether it deserves to live in the repo, a PR, or nowhere permanent.
+Today you will draft one with Claude, then decide whether it belongs in the repo, a PR comment, or nowhere permanent.
 
 1. Pick a decision from recent work. It can be small.
 2. Open a chat.
@@ -50,5 +50,5 @@ Challenge whether this is worth documenting. If yes, where should it live? If no
 You're done for the day. Tomorrow: deciding what to automate and what to practice.
 
 ::: takeaway
-Decision notes are useful when they preserve tradeoffs. Claude can draft them, but you decide whether the decision deserves permanence.
+Decision notes earn their place when they prevent future confusion. Claude can draft the note; you decide whether the decision is worth preserving.
 :::

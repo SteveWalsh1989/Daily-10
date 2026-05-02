@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-When you ask Claude for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs because the first confident answer may not fit your repo. Researching the options first helps you see tradeoffs before code starts to harden around one path.
+When you ask Claude for an implementation too early, it fills gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs. A confident first answer can push you toward a path your repo does not want.
 
-Today you will ask Claude to map the decision space first, then recommend an approach that is simpler to maintain and easier to defend in review.
+Today you will make Claude map the options before it recommends one. You leave with a decision you can defend in review, not just a plan that sounds complete.
 
 1. Pick a small technical decision in your repo. Good examples: form validation, state persistence, route guards, markdown parsing, date handling, or test setup.
 2. Open two browser tabs.
@@ -44,5 +44,5 @@ Now turn that recommendation into a short implementation plan for my repo. Inclu
 You're done for the day. Tomorrow: checking Claude's work when you are outside your comfort zone.
 
 ::: takeaway
-Ask Claude to investigate the options before it recommends one. Better decisions come from grounded tradeoffs, not confident guesses.
+Ask for the tradeoffs before the plan. You are less likely to inherit a confident choice that does not fit the repo.
 :::

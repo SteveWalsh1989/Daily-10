@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools. The point of the final day is to turn that practice into a normal engineering routine, not to treat the program as a one-off experiment.
+You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools. The final day is about deciding what becomes part of normal engineering practice and what should stay as an experiment.
 
 Today is where you decide how Claude fits into your next 30 days of real developer work.
 
@@ -46,5 +46,5 @@ Turn this into a simple commitment:
 Everything you built should keep getting clearer as you use it. Keep the loop tight: context, small scope, verification, review, improvement.
 
 ::: takeaway
-The goal is not to use Claude everywhere. The goal is to build a developer workflow where Claude increases clarity, speed, and quality without replacing your judgment.
+The goal is not to use Claude everywhere. The goal is to keep the habits that make your work clearer, faster, and easier to verify.
 :::

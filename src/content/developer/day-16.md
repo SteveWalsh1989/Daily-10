@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Claude is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want. Writing the test first turns the conversation from "try a fix" into "prove this behavior changes and nothing nearby regresses."
+Claude is more useful when the target is precise. For a bug fix, that target is often a failing test that captures the behavior you want. Without it, Claude can produce a fix that looks reasonable but does not prove the right thing changed.
 
-Today you will ask Claude to propose the test before the implementation, so the fix has a concrete guardrail before production code changes.
+Today you will ask for the test before the implementation, giving the fix a guardrail before production code changes.
 
 1. Use the reproduction from yesterday or pick a small behavior in your repo.
 2. Open Claude Code.
@@ -33,5 +33,5 @@ Add only the failing test. Do not change production code. Then run the relevant 
 You're done for the day. Tomorrow: making the smallest fix that turns the test green.
 
 ::: takeaway
-A failing test gives Claude a precise target and gives you a guardrail against accidental behavior changes.
+A failing test gives Claude a target and gives you proof that the fix changes the behavior you care about.
 :::

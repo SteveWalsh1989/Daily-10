@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-You have now used Claude for scope, tests, implementation, review, and PR writing. Today you will make that pre-PR routine repeatable. The value is consistency: a saved workflow helps you run the same high-signal checks even when you are moving quickly.
+You have now used Claude for scope, tests, implementation, review, and PR writing. Today you will make that pre-PR routine repeatable. A saved workflow helps you run the same high-signal checks even when you are moving quickly.
 
 In Claude Code this can become a slash command, a saved prompt, or a repo note. The form does not matter. The repeatable checklist does.
 
@@ -46,5 +46,5 @@ Run the PR readiness workflow on this branch now.
 You're done for the day. Tomorrow: making the system suggest improvements.
 
 ::: takeaway
-Repeatable Claude workflows are most useful when they encode your real review habits, not a bloated checklist.
+Repeatable workflows work best when they encode your real review habits, not a bloated checklist.
 :::

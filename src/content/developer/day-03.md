@@ -5,7 +5,7 @@ estimatedMinutes: 8
 focus: 'Foundations'
 ---
 
-This week is about getting better software work out of Claude than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask Claude to define the quality bar. This helps immediately because Claude has to name the constraints, edge cases, and standards before it starts producing code you might otherwise trust too quickly.
+This week is about getting better software work out of Claude than you get from a quick, vague prompt. Today starts with a simple move: ask Claude to define the quality bar before it writes code. That forces the model to name constraints, edge cases, and standards before you are looking at an implementation that sounds convincing.
 
 You will compare a direct coding request against the same request after Claude has named what a strong solution should do.
 
@@ -36,7 +36,7 @@ Now write the helper function using that quality bar. Keep the implementation sm
 You're done for the day. Tomorrow: giving Claude the context it needs before it guesses.
 
 ::: takeaway
-Claude writes better code when it first has to state the quality bar it is trying to meet.
+Make Claude state the quality bar before it writes the code. You get clearer assumptions, better edge-case coverage, and a result that is easier to review.
 :::
 
 ::: bonus Take this further

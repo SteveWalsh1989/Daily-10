@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Claude Code works best when its changes are isolated. A scratch branch is enough for many tasks. A git worktree is useful when you want a separate folder for a separate stream of work. Choosing the workspace deliberately makes it easier to review, discard, or merge Claude-assisted changes without polluting unrelated work.
+Claude Code is easier to trust when its changes are contained. A scratch branch is enough for many tasks. A git worktree helps when you need a separate folder for a separate stream of work. The point is to make the experiment easy to review, keep, or throw away.
 
-Today you will decide when to use each setup so the branch shape matches the risk and size of the task.
+Today you will decide which setup fits the risk and size of the task before Claude touches files.
 
 1. Pick a small task you may use later in the program.
 2. Ask Claude Code to help choose the safest setup.
@@ -40,5 +40,5 @@ Give me a short pre-flight checklist for Claude-assisted work in a branch or wor
 You're done for the day. Tomorrow: learning the local agent loop.
 
 ::: takeaway
-Use branches and worktrees to keep Claude's work isolated. One task, one clear workspace, one diff you can explain.
+Isolate Claude's work before it starts. One task, one clear workspace, one diff you can explain.
 :::

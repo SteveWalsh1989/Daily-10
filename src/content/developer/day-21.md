@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal. A review lens makes that bar explicit, so Claude looks for the kinds of issues your team actually cares about.
+Claude can review code, but generic review comments are not enough. Your team has its own bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal. A review lens tells Claude what your team actually looks for.
 
-Today you will build a reusable review lens for your repo, improving the signal of future self-reviews and branch checks.
+Today you will build that lens from real review comments, so future self-reviews produce less generic feedback.
 
 1. Gather two or three examples of useful review comments. Use your own comments, team comments, or comments you wish someone had left.
 2. Open a new chat.
@@ -41,5 +41,5 @@ Rewrite this as a practical checklist for reviewing a branch. Group it by correc
 You're done for the day. Tomorrow: using that lens on your own branch.
 
 ::: takeaway
-Claude's review gets much better when it knows what your team considers a useful review, not just what generic best practices say.
+Claude reviews better when it knows your team's bar, not just generic best practices.
 :::

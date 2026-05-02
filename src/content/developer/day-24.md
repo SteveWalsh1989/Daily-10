@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note that future you or a teammate can use. The value is not documentation for its own sake; it is preserving the symptom, root cause, failed paths, and verification while the details are still fresh.
+Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note. The point is not documentation for its own sake; it is preserving the symptom, root cause, dead ends, final fix, and verification while the details are still fresh.
 
 This is especially useful for flaky tests, confusing framework behavior, production incidents, and "we should remember this" moments.
 
@@ -42,5 +42,5 @@ Where should this note live so it is useful later? Give me the best option for a
 You're done for the day. Tomorrow: generating edge cases before writing tests.
 
 ::: takeaway
-Claude can turn messy debugging into durable team knowledge, but you must keep the note grounded in confirmed facts.
+Turn a messy debugging session into a note future-you can use. Keep it grounded in confirmed facts, not the story you wish had happened.
 :::

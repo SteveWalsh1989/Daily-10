@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-The first version of a tool is a draft. Today you will make Claude critique its own work, then you will add your own judgment. The value comes from testing against real usage, where confusing output, missing context, and edge cases become easier to see.
+The first version of a tool is a draft. Today you will run it on real input, make Claude critique the result, and then apply your own judgment. That is where confusing output, missing context, and weak assumptions become visible.
 
 This is where the tool starts becoming yours instead of a generic output.
 
@@ -45,5 +45,5 @@ Update the improvement recommendation. Keep it to one change unless two are tigh
 You're done for the day. Tomorrow: teaching Claude to draft review feedback in your voice.
 
 ::: takeaway
-Iterate from real usage. Claude's self-review is useful, but your judgment decides which improvement matters.
+Iterate from real usage. Claude can critique the output, but your judgment decides which improvement is worth making.
 :::

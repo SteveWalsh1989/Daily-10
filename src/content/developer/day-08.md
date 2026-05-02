@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-So far, you have been using Claude as an advisor in a browser. That is useful, but it has limits. To become part of your development workflow, Claude needs to inspect files, run commands, and make edits in a local folder. Claude Code gives you that local loop, which is where the workflow starts to feel like real development instead of disconnected advice.
+So far, Claude has mostly been an advisor. That is useful, but local development needs more than advice: file inspection, commands, diffs, edits, and verification. Claude Code gives you that local loop.
 
-Today is about setup and troubleshooting. If something unexpected appears, do not burn time guessing. Screenshot it and ask Claude to explain what you are seeing so you can make the setup decision safely.
+Today is about getting the tool running without guessing through setup screens. If something unfamiliar appears, show it to Claude and make the next step deliberately.
 
 1. Install Claude Code. Follow the instructions at <https://docs.claude.com/en/docs/claude-code>.
 2. Sign in with the same account you used in the browser.
@@ -39,5 +39,5 @@ Inspect this repo without changing files. Tell me:
 You're done for the day. Tomorrow: setting permissions and boundaries before Claude Code does real work.
 
 ::: takeaway
-The durable skill is not knowing every setup screen. It is knowing how to stop, show Claude what you see, and ask for the safest next step.
+You do not need to recognize every setup screen. The durable habit is stopping, showing Claude what you see, and choosing the next step deliberately.
 :::

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Yesterday you let Claude make one tiny edit. Today you will give it a standing source of context so it does not have to rediscover the repo from scratch every time. A short repo brief saves time immediately because every future session can start with the same commands, architecture notes, and boundaries.
+Yesterday you let Claude make one tiny edit. Today you will give it a standing source of repo context. A short brief saves every future session from the same warm-up questions: what this project is, how it runs, what commands matter, and what areas need caution.
 
 For Claude Code this file is usually `CLAUDE.md`. Write down how the repo works, what commands matter, and what boundaries Claude must respect.
 
@@ -38,5 +38,5 @@ Save the approved brief as `CLAUDE.md` in the repo root. If the file already exi
 You're done for the day. Tomorrow: giving Claude a small slice of code instead of the whole repo.
 
 ::: takeaway
-A repo brief turns local context into reusable context. It helps Claude start from the same assumptions your team already has.
+A repo brief saves repeated explanation. Claude starts closer to your team's assumptions and spends less time rediscovering basics.
 :::

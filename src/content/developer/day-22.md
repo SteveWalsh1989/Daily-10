@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Today you will use yesterday's review lens on your own work. The point is not to make Claude approve the branch. The point is to find the thing you missed before another developer has to spend attention on it. This gives you a practical pre-review habit: use Claude to reduce avoidable reviewer load, then decide yourself which findings are real.
+Today you will use yesterday's review lens on your own branch. The point is not to get Claude to approve your work. The point is to catch the avoidable issue before another developer spends review attention on it.
 
 1. Open a branch with a small diff.
 2. Open Claude Code.
@@ -38,5 +38,5 @@ Fix only the first real issue. Keep the change scoped to the affected files and 
 You're done for the day. Tomorrow: debugging with hypotheses instead of guesses.
 
 ::: takeaway
-Claude's review is most useful before human review, when it catches avoidable issues and tightens the branch story.
+Use Claude before human review to catch avoidable issues and tighten the branch story.
 :::

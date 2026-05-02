@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-A mature Claude workflow includes restraint. Some tasks should be done manually, discussed with a human, or handled with Claude only as a coach. Stop rules protect sensitive work, high-risk changes, and the learning moments where doing the work yourself matters.
+A mature Claude workflow includes restraint. Some tasks should be done manually, discussed with a human, or handled with Claude only as a coach. Stop rules protect sensitive work, high-risk changes, and the moments where doing the work yourself makes you better.
 
-Today you will define your own stop rules so Claude usage improves your judgment instead of becoming a reflex.
+Today you will define your own stop rules so Claude usage stays deliberate instead of becoming a reflex.
 
 1. Pick three tasks: one low-risk, one ambiguous, and one sensitive or high-stakes.
 2. Ask Claude to classify whether it belongs in the workflow.
@@ -40,5 +40,5 @@ Turn this into a short "when not to use Claude" checklist for my developer workf
 You're done for the day. Tomorrow: teaching another developer what you built.
 
 ::: takeaway
-The goal is not maximum Claude usage. The goal is better engineering judgment, with Claude used where it improves the work.
+The goal is not maximum Claude usage. The goal is better engineering judgment.
 :::
