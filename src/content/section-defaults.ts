@@ -8,6 +8,12 @@ export interface Section {
   readonly days: readonly number[]
 }
 
+export interface DaySource {
+  readonly day: number
+  readonly source: string
+  readonly tags?: readonly string[]
+}
+
 export const DEFAULT_SECTIONS: readonly Section[] = [
   { id: 'setup', title: 'Setup', days: [0] },
   { id: 'week-1', title: 'Week 1', days: [1, 2, 3, 4, 5, 6, 7] },

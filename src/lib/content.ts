@@ -1,3 +1,4 @@
+import { getDaySource, getDaySources } from '@/content/day-sources'
 import { getPersona, type PersonaId } from '@/content/personas'
 import type { Section } from '@/content/section-defaults'
 import { renderMarkdown } from '@/lib/markdown'
@@ -14,17 +15,20 @@ export interface DayContent extends DayMeta {
 }
 
 interface RawDay {
-  readonly meta: DayMeta
+  readonly meta: RawDayMeta
   readonly body: string
 }
 
-const sources = import.meta.glob<string>('@/content/*/day-*.md', {
+type RawDayMeta = Omit<DayMeta, 'day'> & {
+  readonly day?: number
+}
+
+const sources = import.meta.glob<string>('@/content/*/*.md', {
   query: '?raw',
   import: 'default',
 })
 
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/
-const DAY_FILE_RE = /\/content\/([^/]+)\/day-(\d{2})\.md$/
 
 // Tiny YAML subset: `key: value` with optional quotes; numbers parsed as numbers.
 function parseFrontmatter(raw: string): RawDay {
@@ -53,15 +57,15 @@ function parseFrontmatter(raw: string): RawDay {
       fields[key] = value
     }
   }
-  return { meta: validateMeta(fields), body: (body ?? '').trimStart() }
+  return { meta: validateRawMeta(fields), body: (body ?? '').trimStart() }
 }
 
-function validateMeta(fields: Record<string, string | number>): DayMeta {
+function validateRawMeta(fields: Record<string, string | number>): RawDayMeta {
   const day = fields['day']
   const title = fields['title']
   const estimatedMinutes = fields['estimatedMinutes']
   const focus = fields['focus']
-  if (typeof day !== 'number' || !Number.isInteger(day) || day < 0) {
+  if (day !== undefined && (typeof day !== 'number' || !Number.isInteger(day) || day < 0)) {
     throw new TypeError(
       `Invalid frontmatter: 'day' must be a non-negative integer, got ${String(day)}`,
     )
@@ -77,24 +81,35 @@ function validateMeta(fields: Record<string, string | number>): DayMeta {
   if (typeof focus !== 'string' || focus.length === 0) {
     throw new TypeError(`Invalid frontmatter: 'focus' must be a non-empty string`)
   }
-  return { day, title, estimatedMinutes, focus }
+  const meta = { title, estimatedMinutes, focus }
+  return typeof day === 'number' ? { ...meta, day } : meta
 }
 
-function pathFor(personaId: PersonaId, day: number): string {
-  const padded = day.toString().padStart(2, '0')
-  return `/src/content/${personaId}/day-${padded}.md`
+function pathFor(personaId: PersonaId, source: string): string {
+  return `/src/content/${personaId}/${source}.md`
 }
 
-function isDayFileForPersona(path: string, personaId: PersonaId): boolean {
-  const match = DAY_FILE_RE.exec(path)
-  return match !== null && match[1] === personaId
+function dayMetaFromSource(meta: RawDayMeta, sourceDay: number): DayMeta {
+  if (meta.day !== undefined && meta.day !== sourceDay) {
+    throw new TypeError(
+      `Invalid frontmatter: 'day' must match content source day ${sourceDay}, got ${meta.day}`,
+    )
+  }
+  return { ...meta, day: sourceDay }
+}
+
+function dayMetaFromFrontmatter(meta: RawDayMeta): DayMeta {
+  if (meta.day === undefined) {
+    throw new TypeError(`Invalid frontmatter: 'day' must be a non-negative integer, got undefined`)
+  }
+  return { ...meta, day: meta.day }
 }
 
 // Persona-agnostic: only validates shape. Category-membership lives in
 // `validateFocus` and is called by `loadDay` / `listDays`.
 export function parseDay(raw: string): DayContent {
   const { meta, body } = parseFrontmatter(raw)
-  return { ...meta, bodyHtml: renderMarkdown(body) }
+  return { ...dayMetaFromFrontmatter(meta), bodyHtml: renderMarkdown(body) }
 }
 
 // Throws on mismatch so typos or cross-persona copy-paste fail at load
@@ -109,21 +124,30 @@ export function validateFocus(meta: DayMeta, personaId: PersonaId): void {
 }
 
 export async function loadDay(personaId: PersonaId, day: number): Promise<DayContent | null> {
-  const path = pathFor(personaId, day)
+  const daySource = getDaySource(personaId, day)
+  if (daySource === null) return null
+
+  const path = pathFor(personaId, daySource.source)
   const loader = sources[path]
   if (!loader) return null
   const raw = await loader()
-  const content = parseDay(raw)
+  const { meta, body } = parseFrontmatter(raw)
+  const content = { ...dayMetaFromSource(meta, daySource.day), bodyHtml: renderMarkdown(body) }
   validateFocus(content, personaId)
   return content
 }
 
 export async function listDays(personaId: PersonaId): Promise<DayMeta[]> {
-  const entries = Object.entries(sources).filter(([path]) => isDayFileForPersona(path, personaId))
+  const entries = getDaySources(personaId)
   const metas = await Promise.all(
-    entries.map(async ([, loader]) => {
+    entries.map(async (daySource) => {
+      const path = pathFor(personaId, daySource.source)
+      const loader = sources[path]
+      if (!loader) {
+        throw new Error(`Missing content source: ${path}`)
+      }
       const raw = await loader()
-      const meta = parseFrontmatter(raw).meta
+      const meta = dayMetaFromSource(parseFrontmatter(raw).meta, daySource.day)
       validateFocus(meta, personaId)
       return meta
     }),

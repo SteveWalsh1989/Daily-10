@@ -35,7 +35,7 @@ describe('seed content (Phase F)', () => {
         expect(days.map((d) => d.day)).toEqual(expectedDays)
       })
 
-      it('every day has the four required frontmatter fields', async () => {
+      it('every day has the required display metadata', async () => {
         const days = await listDays(personaId)
         for (const day of days) {
           expect(typeof day.day).toBe('number')

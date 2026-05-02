@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { getDaySources } from '@/content/day-sources'
 import { PERSONA_IDS } from '@/content/personas'
 import {
   DEFAULT_SECTIONS,
@@ -32,6 +33,25 @@ describe('sections', () => {
     expect(getSections('developer')).not.toBe(DEFAULT_SECTIONS)
     expect([...allDays].sort((a, b) => a - b)).toEqual(expected)
     expect(new Set(allDays).size).toBe(allDays.length)
+  })
+
+  it('developer day sources are semantic and cover the expanded day 0–41 track', () => {
+    const sources = getDaySources('developer')
+    const expected = Array.from({ length: 42 }, (_, i) => i)
+
+    expect(sources.map((source) => source.day)).toEqual(expected)
+    expect(sources.every((source) => !/^day-\d{2}$/.test(source.source))).toBe(true)
+    expect(new Set(sources.map((source) => source.source)).size).toBe(sources.length)
+  })
+
+  it('non-developer day sources keep the numeric fallback', () => {
+    for (const id of PERSONA_IDS) {
+      if (id === 'developer') continue
+
+      const sources = getDaySources(id)
+      expect(sources[0]).toEqual({ day: 0, source: 'day-00' })
+      expect(sources.at(-1)).toEqual({ day: 30, source: 'day-30' })
+    }
   })
 
   it('getSectionByIndex returns the right section or null', () => {
