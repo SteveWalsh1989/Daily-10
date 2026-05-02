@@ -203,7 +203,7 @@ function resetPersonaProgress(): void {
 </script>
 
 <template>
-  <section v-if="persona" class="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
+  <section v-if="persona" class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-wrap items-center gap-3">
       <span aria-hidden="true" class="size-3 rounded-full" :style="accentStyle(persona)" />
       <h1 class="text-2xl font-semibold tracking-tight">

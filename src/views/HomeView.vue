@@ -15,7 +15,7 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
 </script>
 
 <template>
-  <section class="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+  <section class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
     <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Pick your track</h1>
     <p class="text-fg-muted mt-3 max-w-prose text-base sm:text-lg">
       Build a practical Claude workflow one focused lesson at a time. Daily 10 turns ten-minute
