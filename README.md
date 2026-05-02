@@ -32,25 +32,33 @@ src/
 ├── assets/                 # Tailwind entry + design tokens
 ├── components/
 │   ├── app-shell/          # Header, footer, persona switcher, theme toggle
-│   ├── program/             # Week pills, day accordion, day content, complete button
+│   ├── program/             # Week/area nav, day accordion, settings, complete button
 │   └── ui/                  # Reusable primitives (UiTooltip)
-├── composables/             # useAccordion, useDefaultWeek
-├── content/                 # Persona registry + per-persona day markdown
-├── lib/                     # markdown.ts, content.ts (parser + loader)
-├── stores/                  # Pinia stores (progress, theme)
+├── composables/             # useAccordion, useDefaultWeek, useDefaultArea
+├── content/                 # Persona registry, source maps, per-persona markdown
+├── lib/                     # markdown.ts, content.ts (parser + day-source loader)
+├── stores/                  # Pinia stores (progress, theme, view mode, placeholders)
 └── views/                   # HomeView, ProgramView
 ```
 
 ## Adding content
 
-A new day is one markdown file under `src/content/<persona>/day-NN.md`:
+Current content covers Software Developer through Day 41, and Product Manager,
+Product Designer, and QA through Day 30. Each track can declare its own length.
+
+A new lesson has two parts:
+
+1. A semantic markdown file under `src/content/<persona>/<source>.md`
+2. A `daySources` entry in `src/content/<persona>/meta.ts` that maps a visible day
+   number to that source slug
+
+Example markdown file:
 
 ```markdown
 ---
-day: 5
 title: 'Catch AI mistakes'
 estimatedMinutes: 8
-focus: 'Verification'
+focus: 'Quality'
 ---
 
 Today's exercise…
@@ -64,9 +72,32 @@ Stack imperfect checks. The odds of an error slipping through drop fast.
 :::
 ```
 
-Day numbers are zero-padded in filenames. The frontmatter fields are required and validated at load time. Container directives are: `prompt`, `followup`, `takeaway`, `note`, `bonus` — plus `tab` for inline section dividers. Inline `[lowercase placeholder]` becomes a highlighted user-fillable span.
+Example `daySources` entry:
 
-Adding a new persona: edit `src/content/personas.ts`, create `src/content/<id>/meta.ts` + `day-*.md` files. The router and UI pick it up automatically.
+```ts
+export const daySources = [
+  { day: 5, source: 'catch-ai-mistakes', tags: ['verification'] },
+] as const satisfies readonly DaySource[]
+```
+
+The `source` value must match the filename without `.md`. The visible day number
+comes from `daySources`, not the filename or markdown frontmatter. That makes
+reordering cheap: edit `daySources` and the relevant `sections` day arrays in
+`meta.ts`; keep the markdown filenames stable.
+
+Required frontmatter fields are `title`, `estimatedMinutes`, and `focus`. `focus`
+must be one of the persona's allowed categories in `src/content/personas.ts`.
+Optional `tags` live in `daySources`, not frontmatter.
+
+Container directives are: `prompt`, `followup`, `takeaway`, `note`, `bonus` —
+plus `tab` for inline section dividers. Inline `[lowercase placeholder]` becomes
+a highlighted user-fillable span.
+
+Adding a new persona: edit `src/content/personas.ts`, create
+`src/content/<id>/meta.ts` + semantic markdown files, then register that persona's
+`daySources` in `src/content/day-sources.ts` and `sections` in
+`src/content/sections.ts`. No router, store, or component changes should be
+needed.
 
 ## Deploying to Vercel
 

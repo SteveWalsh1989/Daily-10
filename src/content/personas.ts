@@ -1,6 +1,6 @@
 // Adding a persona: add an entry here + matching `src/content/<id>/`
-// folder with `meta.ts` and `day-NN.md` files. Router/UI pick it up
-// automatically.
+// folder with semantic markdown files and a `meta.ts` daySources map.
+// Register its day sources/sections in the content router modules.
 
 export const PERSONA_IDS = ['developer', 'product-manager', 'product-designer', 'qa'] as const
 
