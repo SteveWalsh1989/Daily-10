@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { computeAreas, parseDay, type DayMeta } from '@/lib/content'
+import { computeAreas, parseDay, validateFocus, type DayMeta } from '@/lib/content'
 
 describe('content — parseDay', () => {
   it('parses well-formed frontmatter and body', () => {
@@ -145,5 +145,45 @@ describe('content — computeAreas', () => {
   it('slugifies multi-word focus values to kebab case', () => {
     const areas = computeAreas([meta(1, 'Code Review')])
     expect(areas[0]?.id).toBe('code-review')
+  })
+})
+
+describe('content — validateFocus', () => {
+  it("accepts a focus value that is in the persona's allowed list", () => {
+    expect(() => validateFocus(meta(1, 'Foundations'), 'developer')).not.toThrow()
+    expect(() => validateFocus(meta(1, 'Implementation'), 'developer')).not.toThrow()
+  })
+
+  it("throws when focus isn't in the persona's allowed list", () => {
+    expect(() => validateFocus(meta(1, 'Refactoring'), 'developer')).toThrow(/Invalid focus/)
+  })
+
+  it("throws when a value belongs to a different persona's specialised bucket", () => {
+    // 'Implementation' is dev-only; 'Planning' is PM/designer-only.
+    expect(() => validateFocus(meta(1, 'Implementation'), 'product-manager')).toThrow(
+      /Invalid focus/,
+    )
+    expect(() => validateFocus(meta(1, 'Planning'), 'developer')).toThrow(/Invalid focus/)
+    expect(() => validateFocus(meta(1, 'Testing & Debugging'), 'developer')).toThrow(
+      /Invalid focus/,
+    )
+  })
+
+  it('error message names the persona, the bad value, and the allowed list', () => {
+    try {
+      validateFocus(meta(7, 'Verification'), 'qa')
+      throw new Error('should have thrown')
+    } catch (err) {
+      expect(err).toBeInstanceOf(Error)
+      const message = (err as Error).message
+      expect(message).toContain("'Verification'")
+      expect(message).toContain('day 7')
+      expect(message).toContain("'qa'")
+      expect(message).toContain('Foundations')
+    }
+  })
+
+  it("accepts QA's specialised 'Testing & Debugging' bucket including the ampersand", () => {
+    expect(() => validateFocus(meta(5, 'Testing & Debugging'), 'qa')).not.toThrow()
   })
 })

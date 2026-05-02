@@ -1,4 +1,4 @@
-import type { PersonaId } from '@/content/personas'
+import { getPersona, type PersonaId } from '@/content/personas'
 import type { Section } from '@/content/section-defaults'
 import { renderMarkdown } from '@/lib/markdown'
 
@@ -111,10 +111,34 @@ function isDayFileForPersona(path: string, personaId: PersonaId): boolean {
 /**
  * Parses raw markdown source into a `DayContent`. Exported so tests (and
  * consumers without Vite glob context) can use the same parser end-to-end.
+ *
+ * Persona-agnostic: only validates types/shape. For category-membership
+ * validation (i.e. "is `focus` an allowed value for this persona?") see
+ * `validateFocus` — it's called by `loadDay` and `listDays`.
  */
 export function parseDay(raw: string): DayContent {
   const { meta, body } = parseFrontmatter(raw)
   return { ...meta, bodyHtml: renderMarkdown(body) }
+}
+
+/**
+ * Verifies a day's `focus` value is one of the persona's declared
+ * categories. Throws with a clear, actionable message on mismatch so a
+ * typo or copy-paste from another persona fails loudly at content-load
+ * time rather than silently creating a phantom one-day area.
+ *
+ * Allowed values live on the `Persona` type itself (`categories`), so
+ * adding a new persona forces a deliberate decision about what areas
+ * its days can sit in.
+ */
+export function validateFocus(meta: DayMeta, personaId: PersonaId): void {
+  const allowed = getPersona(personaId).categories
+  if (!allowed.includes(meta.focus)) {
+    throw new Error(
+      `Invalid focus '${meta.focus}' on day ${meta.day} of '${personaId}'. ` +
+        `Allowed values for this persona: ${allowed.join(', ')}.`,
+    )
+  }
 }
 
 /**
@@ -126,7 +150,9 @@ export async function loadDay(personaId: PersonaId, day: number): Promise<DayCon
   const loader = sources[path]
   if (!loader) return null
   const raw = await loader()
-  return parseDay(raw)
+  const content = parseDay(raw)
+  validateFocus(content, personaId)
+  return content
 }
 
 /**
@@ -138,7 +164,9 @@ export async function listDays(personaId: PersonaId): Promise<DayMeta[]> {
   const metas = await Promise.all(
     entries.map(async ([, loader]) => {
       const raw = await loader()
-      return parseFrontmatter(raw).meta
+      const meta = parseFrontmatter(raw).meta
+      validateFocus(meta, personaId)
+      return meta
     }),
   )
   return metas.sort((a, b) => a.day - b.day)

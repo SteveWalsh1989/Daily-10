@@ -21,6 +21,9 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
       practice sessions into better prompts, sharper judgment, and repeatable habits for your actual
       role.
     </p>
+    <p class="text-fg-subtle mt-3 max-w-prose text-sm">
+      You'll need a Claude account — Day 0 of any track walks you through it.
+    </p>
 
     <ul role="list" class="mt-10 grid gap-4 sm:grid-cols-2">
       <li v-for="persona in PERSONAS" :key="persona.id">

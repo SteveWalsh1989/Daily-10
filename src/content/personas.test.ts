@@ -14,6 +14,18 @@ describe('persona registry', () => {
       expect(persona.label.length).toBeGreaterThan(0)
       expect(persona.tagline.length).toBeGreaterThan(0)
       expect(persona.accentVar).toMatch(/^--color-accent-/)
+      expect(persona.categories.length).toBeGreaterThanOrEqual(2)
+      // Categories must be unique within a persona.
+      expect(new Set(persona.categories).size).toBe(persona.categories.length)
+    }
+  })
+
+  it('every persona shares the six core categories', () => {
+    const SHARED = ['Foundations', 'Context', 'Tools', 'Quality', 'Communication', 'Delivery']
+    for (const persona of PERSONAS) {
+      for (const category of SHARED) {
+        expect(persona.categories).toContain(category)
+      }
     }
   })
 
