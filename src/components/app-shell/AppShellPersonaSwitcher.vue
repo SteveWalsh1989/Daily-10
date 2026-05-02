@@ -13,6 +13,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { PERSONAS, getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { ROUTE_NAMES } from '@/constants'
+import { useLastVisitedStore } from '@/stores/last-visited'
 
 /**
  * Persona / track switcher.
@@ -27,6 +28,7 @@ import { ROUTE_NAMES } from '@/constants'
 
 const route = useRoute()
 const router = useRouter()
+const lastVisitedStore = useLastVisitedStore()
 
 const activePersonaId = computed<PersonaId | null>(() => {
   const value = route.params['persona']
@@ -45,6 +47,15 @@ function goHome(): void {
 
 function goToPersona(id: PersonaId): void {
   if (id === activePersonaId.value) return
+
+  const lastVisit = lastVisitedStore.getLastVisit(id)
+  if (lastVisit !== null) {
+    void router.push({ name: lastVisit.name, params: lastVisit.params })
+    return
+  }
+
+  // No remembered route — fall through to bare /:persona, which the router
+  // guard then normalises to the resolver's default week or area.
   void router.push({ name: ROUTE_NAMES.program, params: { persona: id } })
 }
 </script>

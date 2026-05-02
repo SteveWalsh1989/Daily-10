@@ -5,16 +5,24 @@ import { computed } from 'vue'
 import UiTooltip from '@/components/ui/UiTooltip.vue'
 import type { Persona } from '@/content/personas'
 import type { Section } from '@/content/sections'
-import { getProgressMessage } from '@/lib/progress-message'
+import { getProgressMessage, type GroupingNoun } from '@/lib/progress-message'
 
 interface Props {
   persona: Persona
   completedDays: readonly number[]
   sections: readonly Section[]
   activeSectionIndex: number
+  /**
+   * Whether `sections` represents calendar weeks or auto-derived focus
+   * categories. Threaded into the progress message so "section complete"
+   * copy uses the right noun. Defaults to `'week'`.
+   */
+  groupingNoun?: GroupingNoun
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  groupingNoun: 'week',
+})
 
 const emit = defineEmits<{
   reset: []
@@ -52,6 +60,7 @@ const progressMessage = computed<string>(() =>
     sections: props.sections,
     completedDays: props.completedDays,
     activeSectionIndex: props.activeSectionIndex,
+    groupingNoun: props.groupingNoun,
   }),
 )
 </script>

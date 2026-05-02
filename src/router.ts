@@ -10,6 +10,7 @@ import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { isPersonaId, type PersonaId } from '@/content/personas'
 import { getAreas, getSectionCount } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
+import { useViewModeStore } from '@/stores/view-mode'
 
 const HomeView = () => import('@/views/HomeView.vue')
 const ProgramView = () => import('@/views/ProgramView.vue')
@@ -85,6 +86,28 @@ router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
     return { name: ROUTE_NAMES.home }
   }
   const persona: PersonaId = personaParam
+
+  // Bare /:persona — normalise to an explicit week or area URL based on the
+  // user's persisted view-mode preference. Stable URLs survive refresh and
+  // prevent the "auto-advance under the user" surprise that the reactive
+  // resolver caused (audit B-3).
+  if (to.name === ROUTE_NAMES.program) {
+    const viewMode = useViewModeStore().mode
+    if (viewMode === 'area') {
+      const slug = await resolveDefaultAreaSlug(persona)
+      if (slug !== null) {
+        return {
+          name: ROUTE_NAMES.programArea,
+          params: { persona, areaSlug: slug },
+        }
+      }
+      // Persona has no areas (defensive) — fall through to week.
+    }
+    return {
+      name: ROUTE_NAMES.programWeek,
+      params: { persona, weekNum: String(resolveDefaultWeek(persona)) },
+    }
+  }
 
   const weekParam = paramAsString(to.params['weekNum'])
   if (weekParam !== null) {

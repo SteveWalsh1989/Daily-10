@@ -58,6 +58,7 @@ docs/
 example-tips/
 /screenshots/
 screenshot-wip/
+audit/
 
 # AI assistant context — local only
 CLAUDE.md

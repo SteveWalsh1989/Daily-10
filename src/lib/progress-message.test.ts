@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { DEFAULT_SECTIONS, getSections } from '@/content/sections'
+import { DEFAULT_SECTIONS, getSections, type Section } from '@/content/sections'
 import { getPersona, type PersonaId } from '@/content/personas'
-import { getProgressMessage } from '@/lib/progress-message'
+import { getProgressMessage, type GroupingNoun } from '@/lib/progress-message'
 
 function allDays(sections = DEFAULT_SECTIONS): readonly number[] {
   return sections.flatMap((section) => section.days)
@@ -12,13 +12,15 @@ function progressMessage(
   personaId: PersonaId,
   completedDays: readonly number[],
   activeSectionIndex: number,
-  sections = DEFAULT_SECTIONS,
+  sections: readonly Section[] = DEFAULT_SECTIONS,
+  groupingNoun: GroupingNoun = 'week',
 ): string {
   return getProgressMessage({
     persona: getPersona(personaId),
     sections,
     completedDays,
     activeSectionIndex,
+    groupingNoun,
   })
 }
 
@@ -100,5 +102,37 @@ describe('getProgressMessage', () => {
     expect(progressMessage('product-designer', input, 4)).toBe(
       progressMessage('product-designer', input, 4),
     )
+  })
+
+  describe('with groupingNoun: category', () => {
+    // Mirror the shape of an "areas" array — same Section type, different
+    // ids/titles. Day numbers are arbitrary; only matters that the active
+    // grouping is fully complete so the section-complete branch fires.
+    const TOOLS_AREA: Section = { id: 'tools', title: 'Tools', days: [1, 2, 3] }
+    const CONTEXT_AREA: Section = { id: 'context', title: 'Context', days: [4, 5] }
+    const AREA_GROUPINGS: readonly Section[] = [TOOLS_AREA, CONTEXT_AREA]
+
+    it('uses category-flavoured wording when an area is complete', () => {
+      const message = progressMessage('developer', [1, 2, 3], 0, AREA_GROUPINGS, 'category')
+
+      expect(message).toContain('Tools')
+      // Should NOT mention "week" — that was the bug.
+      expect(message).not.toMatch(/\bweek\b/i)
+    })
+
+    it('still uses week-mode wording when groupingNoun stays week', () => {
+      const message = progressMessage('qa', [8, 9, 10, 11, 12, 13, 14], 2)
+
+      // Default behaviour unchanged — message comes from the week pool, not the category one.
+      expect(message).toContain('Week 2 complete')
+      expect(message).not.toMatch(/category|whole category/i)
+    })
+
+    it('honours the latest-completed-prior-area branch in category mode', () => {
+      const message = progressMessage('developer', [1, 2, 3], 1, AREA_GROUPINGS, 'category')
+
+      expect(message).toContain('Tools')
+      expect(message).not.toMatch(/\bweek\b/i)
+    })
   })
 })

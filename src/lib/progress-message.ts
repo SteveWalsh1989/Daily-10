@@ -1,11 +1,20 @@
 import type { Persona, PersonaId } from '@/content/personas'
 import type { Section } from '@/content/section-defaults'
 
+/**
+ * Whether the `sections` passed in represent calendar weeks or auto-derived
+ * focus categories. Drives the section-complete copy ("week" vs
+ * "category"). Defaults to `'week'` because every existing call site is
+ * the week pill nav.
+ */
+export type GroupingNoun = 'week' | 'category'
+
 interface ProgressMessageOptions {
   persona: Persona
   sections: readonly Section[]
   completedDays: readonly number[]
   activeSectionIndex: number
+  groupingNoun?: GroupingNoun
 }
 
 interface MessageContext {
@@ -83,6 +92,15 @@ const WEEK_COMPLETE_MESSAGES: MessagePool = [
     `${sectionTitle} complete. Keep the next ${personaLabel} session small and useful.`,
 ]
 
+const CATEGORY_COMPLETE_MESSAGES: MessagePool = [
+  ({ sectionTitle, rolePhrase }) =>
+    `${sectionTitle} complete. A whole category of ${rolePhrase} practice now behind you.`,
+  ({ sectionTitle, rolePhrase }) =>
+    `${sectionTitle} done. Your ${rolePhrase} habits in this area are getting concrete.`,
+  ({ sectionTitle, personaLabel }) =>
+    `${sectionTitle} wrapped. Pick the next ${personaLabel} category and keep the sessions small.`,
+]
+
 function positiveModulo(value: number, divisor: number): number {
   return ((value % divisor) + divisor) % divisor
 }
@@ -158,14 +176,17 @@ function completedSectionMessage(
   sectionIndex: number,
   seed: number,
   context: MessageContext,
+  groupingNoun: GroupingNoun,
 ): string {
   const sectionSeed = seed + sectionIndex * 13 + section.days.length
 
+  // Setup is week-only — there's no "Setup" focus category.
   if (isSetupSection(section)) {
     return pickMessage(SETUP_COMPLETE_MESSAGES, sectionSeed, context)
   }
 
-  return pickMessage(WEEK_COMPLETE_MESSAGES, sectionSeed, {
+  const pool = groupingNoun === 'category' ? CATEGORY_COMPLETE_MESSAGES : WEEK_COMPLETE_MESSAGES
+  return pickMessage(pool, sectionSeed, {
     ...context,
     sectionTitle: section.title,
   })
@@ -176,6 +197,7 @@ export function getProgressMessage({
   sections,
   completedDays,
   activeSectionIndex,
+  groupingNoun = 'week',
 }: ProgressMessageOptions): string {
   const completed = new Set(completedDays)
   const trackDays = trackDaysFor(sections)
@@ -200,12 +222,18 @@ export function getProgressMessage({
 
   const activeSection = sections[activeSectionIndex]
   if (activeSection && isSectionComplete(activeSection, completed)) {
-    return completedSectionMessage(activeSection, activeSectionIndex, seed, context)
+    return completedSectionMessage(activeSection, activeSectionIndex, seed, context, groupingNoun)
   }
 
   const priorSection = latestCompletedPriorSection(sections, activeSectionIndex, completed)
   if (priorSection) {
-    return completedSectionMessage(priorSection.section, priorSection.index, seed, context)
+    return completedSectionMessage(
+      priorSection.section,
+      priorSection.index,
+      seed,
+      context,
+      groupingNoun,
+    )
   }
 
   const percentComplete = completedCount / totalDays

@@ -164,4 +164,29 @@ describe('useDayAccordion', () => {
     })
     expect(open.value).toBe('day-3')
   })
+
+  it('strips a stale hash that points to a day not in the available list', async () => {
+    const {
+      router,
+      result: { open },
+    } = await mountWithDays('/developer#day-99', [1, 2, 3])
+
+    // Allow the async router.replace inside the watcher to flush.
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(router.currentRoute.value.hash).toBe('')
+    // Falls back to the first available day.
+    expect(open.value).toBe('day-1')
+  })
+
+  it('leaves a valid hash untouched', async () => {
+    const {
+      router,
+      result: { open },
+    } = await mountWithDays('/developer#day-2', [1, 2, 3])
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(router.currentRoute.value.hash).toBe('#day-2')
+    expect(open.value).toBe('day-2')
+  })
 })

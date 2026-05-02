@@ -1,6 +1,6 @@
-import { mount, type DOMWrapper, type VueWrapper } from '@vue/test-utils'
+import { mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { defineComponent } from 'vue'
+import { defineComponent, nextTick } from 'vue'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import ProgramSettingsPopover from '@/components/program/ProgramSettingsPopover.vue'
@@ -35,10 +35,32 @@ function mountSettings(): VueWrapper {
   return wrapper
 }
 
-function repeatableRow(wrapper: VueWrapper, label: string): DOMWrapper<HTMLLabelElement> {
-  const row = wrapper.findAll('label').find((candidate) => candidate.text().includes(label))
-  if (!row) throw new Error(`Could not find repeatable placeholder row for ${label}.`)
-  return row
+/**
+ * Reka-ui's `DialogPortal` teleports content into `document.body`, so
+ * after the trigger fires we have to query the body — not the wrapper —
+ * for everything inside the dialog.
+ */
+async function openDialog(wrapper: VueWrapper): Promise<void> {
+  await wrapper.find('button').trigger('click')
+  await nextTick()
+}
+
+function dialogContent(): HTMLElement {
+  const content = document.querySelector<HTMLElement>('[role="dialog"]')
+  if (!content) throw new Error('Dialog content not found in document.')
+  return content
+}
+
+function dialogText(): string {
+  return dialogContent().textContent ?? ''
+}
+
+function findRowByLabel(label: string): HTMLLabelElement {
+  const labels = dialogContent().querySelectorAll<HTMLLabelElement>('label')
+  for (const candidate of labels) {
+    if ((candidate.textContent ?? '').includes(label)) return candidate
+  }
+  throw new Error(`Could not find repeatable placeholder row for ${label}.`)
 }
 
 describe('ProgramSettingsPopover', () => {
@@ -56,26 +78,36 @@ describe('ProgramSettingsPopover', () => {
     const wrapper = mountSettings()
     const placeholders = usePromptPlaceholderStore()
 
-    await wrapper.find('button').trigger('click')
-    expect(wrapper.text()).toContain('Prompt placeholders')
-    expect(wrapper.text()).toContain('Save repeated details once')
+    await openDialog(wrapper)
+    expect(dialogText()).toContain('Prompt placeholders')
+    expect(dialogText()).toContain('Save repeated details once')
 
-    const jobTitleRow = repeatableRow(wrapper, '[your job title]')
-    await jobTitleRow.find('input').setValue('Senior frontend developer')
+    const jobTitleRow = findRowByLabel('[your job title]')
+    const input = jobTitleRow.querySelector<HTMLInputElement>('input')
+    if (!input) throw new Error('Input not found in row.')
+
+    input.value = 'Senior frontend developer'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    await nextTick()
     expect(placeholders.getValue('your job title')).toBe('Senior frontend developer')
 
-    await jobTitleRow.find('button').trigger('click')
+    const clearButton = jobTitleRow.querySelector<HTMLButtonElement>('button[aria-label^="Clear"]')
+    if (!clearButton) throw new Error('Clear button not found.')
+    clearButton.click()
+    await nextTick()
     expect(placeholders.getValue('your job title')).toBe('')
   })
 
   it('emits view-mode changes from inside settings', async () => {
     const wrapper = mountSettings()
+    await openDialog(wrapper)
 
-    await wrapper.find('button').trigger('click')
-    const categoryButton = wrapper.findAll('button').find((button) => button.text() === 'Category')
+    const buttons = Array.from(dialogContent().querySelectorAll<HTMLButtonElement>('button'))
+    const categoryButton = buttons.find((button) => button.textContent?.trim() === 'Category')
     if (!categoryButton) throw new Error('Could not find Category view-mode button.')
 
-    await categoryButton.trigger('click')
+    categoryButton.click()
+    await nextTick()
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['area']])
   })
@@ -83,22 +115,33 @@ describe('ProgramSettingsPopover', () => {
   it('changes theme from inside settings', async () => {
     const wrapper = mountSettings()
     const theme = useThemeStore()
+    await openDialog(wrapper)
 
-    await wrapper.find('button').trigger('click')
-    await wrapper.find('button[aria-label="Dark"]').trigger('click')
+    const darkButton = dialogContent().querySelector<HTMLButtonElement>('button[aria-label="Dark"]')
+    if (!darkButton) throw new Error('Dark theme button not found.')
+
+    darkButton.click()
+    await nextTick()
 
     expect(theme.preference).toBe('dark')
   })
 
   it('only lists curated repeatable placeholders', async () => {
     const wrapper = mountSettings()
-
-    await wrapper.find('button').trigger('click')
+    await openDialog(wrapper)
 
     expect(
       REPEATABLE_PROMPT_PLACEHOLDERS.some((placeholder) => placeholder.label === 'feature'),
     ).toBe(true)
-    expect(wrapper.text()).toContain('[feature]')
-    expect(wrapper.text()).not.toContain('[paste notes]')
+    expect(dialogText()).toContain('[feature]')
+    expect(dialogText()).not.toContain('[paste notes]')
+  })
+
+  it('renders the dialog with role="dialog" once opened', async () => {
+    const wrapper = mountSettings()
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+
+    await openDialog(wrapper)
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
   })
 })

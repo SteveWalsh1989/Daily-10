@@ -33,8 +33,7 @@ const activeStyle = computed(() => ({
       :style="index === activeIndex ? activeStyle : undefined"
       :aria-current="index === activeIndex ? 'page' : undefined"
     >
-      <span>{{ section.title }}</span>
-      <span class="text-fg-subtle ml-1 text-xs tabular-nums">{{ section.days.length }}</span>
+      {{ section.title }}
     </RouterLink>
   </nav>
 </template>

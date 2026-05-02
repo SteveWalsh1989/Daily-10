@@ -66,9 +66,18 @@ export function useDayAccordion(
 
   // Reset to the next-uncompleted (or hash-targeted) day whenever the
   // available day set changes — i.e. the user changed week or persona.
+  //
+  // If the URL hash points to a day that isn't in the new grouping (e.g.
+  // navigating from week 1 to week 2 with `#day-3` still in the URL, or
+  // toggling between week and area views), strip the stale hash so it
+  // doesn't linger and confuse a subsequent refresh.
   watch(
     availableDays,
     (days) => {
+      const hashDay = dayFromHash(route.hash)
+      if (hashDay !== null && !days.includes(hashDay) && route.hash.length > 0) {
+        void router.replace({ ...route, hash: '' })
+      }
       open.value = pickInitialDay(days)
     },
     { immediate: true },

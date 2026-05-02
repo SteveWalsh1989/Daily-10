@@ -14,6 +14,7 @@ export const STORAGE_KEYS = {
   progress: `${STORAGE_PREFIX}:progress`,
   promptPlaceholders: `${STORAGE_PREFIX}:prompt-placeholders`,
   viewMode: `${STORAGE_PREFIX}:view-mode`,
+  lastVisited: `${STORAGE_PREFIX}:last-visited`,
 } as const
 
 export const ROUTE_NAMES = {

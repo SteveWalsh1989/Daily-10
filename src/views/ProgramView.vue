@@ -13,6 +13,7 @@ import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { getAreas, getSections, type Section } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
 import { listDays, type DayMeta } from '@/lib/content'
+import { useLastVisitedStore } from '@/stores/last-visited'
 import { useProgressStore } from '@/stores/progress'
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode'
 
@@ -20,6 +21,7 @@ const route = useRoute()
 const router = useRouter()
 const progress = useProgressStore()
 const viewModeStore = useViewModeStore()
+const lastVisitedStore = useLastVisitedStore()
 
 const personaId = computed<PersonaId | null>(() => {
   const param = route.params['persona']
@@ -163,10 +165,40 @@ const accordionDays = computed(() => {
   })
 })
 
+// --- Last-visited route persistence ----------------------------------
+
+/**
+ * Records the current explicit route (programWeek or programArea) per
+ * persona so the persona switcher can restore it when the user comes
+ * back to this track. Bare `/:persona` is never recorded — the route
+ * guard normalises it before this view ever mounts.
+ */
+watch(
+  [personaId, () => route.name, () => route.params],
+  ([id, name, params]) => {
+    if (id === null) return
+    if (name !== ROUTE_NAMES.programWeek && name !== ROUTE_NAMES.programArea) return
+
+    const stringParams: Record<string, string> = {}
+    for (const [key, value] of Object.entries(params)) {
+      if (typeof value === 'string') stringParams[key] = value
+    }
+
+    lastVisitedStore.recordVisit(id, {
+      name,
+      params: stringParams,
+    })
+  },
+  { immediate: true },
+)
+
 // --- View-mode toggle handler ----------------------------------------
 
 async function onViewModeChange(next: ViewMode): Promise<void> {
-  if (next === currentMode.value && route.name !== ROUTE_NAMES.program) return
+  // The router guard normalises `/:persona` to either `programWeek` or
+  // `programArea` before this view ever mounts, so we don't have to special-case
+  // the bare program route here — comparing modes is enough.
+  if (next === currentMode.value) return
   if (!personaId.value) return
   viewModeStore.setMode(next)
 
@@ -212,6 +244,7 @@ function resetPersonaProgress(): void {
       :completed-days="completedDays"
       :sections="activeGroupings"
       :active-section-index="activeGroupIndex"
+      :grouping-noun="currentMode === 'area' ? 'category' : 'week'"
       @reset="resetPersonaProgress"
     >
       <template #actions>
