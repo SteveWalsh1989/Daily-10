@@ -47,7 +47,7 @@ I rewrote your draft like this:
 What should you change about the review style guide to get closer next time?
 :::
 
-You're done for the day. Tomorrow: cleaning up a Claude-assisted diff before PR readiness.
+You're done for the day. Tomorrow: adding a weekly improvement loop.
 
 ::: takeaway
 Claude can draft review comments faster. Your judgment still decides what is true, what matters, and what should be sent.

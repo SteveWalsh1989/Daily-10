@@ -120,7 +120,7 @@ function onValueChange(value: string | string[]): void {
       <AccordionHeader as-child>
         <h3 class="text-base font-medium">
           <AccordionTrigger
-            class="group hover:bg-surface-2 [&[data-state=open]]:bg-surface-2 flex w-full items-center gap-3 px-5 py-4 text-left transition-colors"
+            class="group hover:bg-surface-2 data-[state=open]:bg-surface-2 flex w-full items-center gap-3 px-5 py-4 text-left transition-colors"
           >
             <span
               class="border-border-strong text-fg-muted flex size-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tracking-wide"
@@ -142,7 +142,7 @@ function onValueChange(value: string | string[]): void {
             <ChevronDown
               :size="20"
               aria-hidden="true"
-              class="text-fg-muted shrink-0 transition-transform duration-200 group-[&[data-state=open]]:rotate-180"
+              class="text-fg-muted shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
             />
           </AccordionTrigger>
         </h3>

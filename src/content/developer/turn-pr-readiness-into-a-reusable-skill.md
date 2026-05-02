@@ -21,7 +21,7 @@ The skill should run this workflow:
 3. Check for unrelated changes, generated-file noise, broad refactors, and unclear naming.
 4. Check whether tests, type checks, lint, or manual verification are missing.
 5. Ask me before making fixes.
-6. After issues are addressed, draft a concise PR description with summary, testing, risk, and links or issue references.
+6. After issues are addressed, draft a concise PR description with summary, user impact, testing, risk, links or issue references, and follow-up work separated from completed work.
 
 Also include:
 
@@ -29,6 +29,7 @@ Also include:
 - What it should never do without permission
 - How it should separate blockers from suggestions
 - How it should keep the output short
+- How it should check for ticket links, user impact, verification, and follow-up notes
 
 First show me the skill instructions. Do not create files yet.
 :::
@@ -43,7 +44,7 @@ Save this as a Claude Code skill, slash command, or repo prompt in the most appr
 5. Run it on the current branch.
 
 ::: followup Follow up with this
-Run the PR readiness skill on this branch now. Do not edit files. Give me blockers, suggestions, missing verification, and a draft PR description only if the branch is ready.
+Run the PR readiness skill on this branch now. Do not edit files. Give me blockers, suggestions, missing verification, missing ticket or issue links, follow-up work that should be separated, and a draft PR description only if the branch is ready.
 :::
 
 6. If the skill output is too broad, revise the skill itself rather than compensating manually every time.
@@ -54,7 +55,7 @@ Revise the skill so next time it gives fewer generic comments and focuses more o
 
 Ideas for future developer skills: merge conflict resolver, PR description writer with links, issue-to-repro helper, flaky-test triage helper, review-comments-in-my-voice helper, refactor guardrail checker.
 
-You're done for the day. Tomorrow: making the system suggest improvements.
+You're done for the day. Tomorrow: writing a tiny decision record.
 
 ::: takeaway
 Turn repeated PR judgment into a reusable skill only after you know what good output looks like. The skill should enforce your review habits, not hide them.

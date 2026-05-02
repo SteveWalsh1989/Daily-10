@@ -38,7 +38,7 @@ Where should this note live so it is useful later? Give me the best option for a
 
 5. Save it in the appropriate place if it is useful.
 
-You're done for the day. Tomorrow: generating edge cases before writing tests.
+You're done for the day. Tomorrow: building a code review lens.
 
 ::: takeaway
 Turn a messy debugging session into a note future-you can use. Keep it grounded in confirmed facts, not the story you wish had happened.

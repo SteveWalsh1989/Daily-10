@@ -4,7 +4,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Yesterday you let Claude make one tiny edit. Today you will give it standing instructions so it does not have to rediscover your preferences, repo commands, and boundaries every session.
+Before Claude starts editing, give it standing instructions so it does not have to rediscover your preferences, repo commands, and boundaries every session.
 
 There are three different kinds of reusable context worth separating:
 
@@ -51,7 +51,7 @@ Add a short instruction that I should review this `CLAUDE.md` when Claude repeat
 Suggest one thing from this session, if any, that belongs in `MEMORY.md` rather than `CLAUDE.md`. If nothing belongs there, say so.
 :::
 
-You're done for the day. Tomorrow: using your first reusable developer skill.
+You're done for the day. Tomorrow: slicing a task before making one tiny local edit.
 
 ::: takeaway
 Use global instructions for your defaults, project instructions for repo-specific rules, and memory for durable facts. Review them often enough that they keep matching how you actually work.

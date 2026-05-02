@@ -42,7 +42,7 @@ If you were debugging this in the repo, what files would you inspect first and w
 
 5. Save the refined reproduction somewhere useful.
 
-You're done for the day. Tomorrow: writing the failing test before asking for the fix.
+You're done for the day. Tomorrow: debugging with hypotheses before asking for the fix.
 
 ::: takeaway
 A good reproduction shrinks the fix. Use Claude to separate symptoms, facts, assumptions, and the next evidence to collect.

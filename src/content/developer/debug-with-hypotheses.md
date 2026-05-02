@@ -40,7 +40,7 @@ Let's test hypothesis 1 only. Tell me the smallest thing to inspect or run. Do n
 Based on the evidence, propose the smallest fix plan. Separate confirmed facts from assumptions.
 :::
 
-You're done for the day. Tomorrow: turning debugging notes into durable knowledge.
+You're done for the day. Tomorrow: generating edge cases before writing tests.
 
 ::: takeaway
 Make Claude earn the fix with evidence. A ranked hypothesis list is more useful than a pile of plausible patches.

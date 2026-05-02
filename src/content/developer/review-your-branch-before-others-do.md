@@ -34,7 +34,7 @@ Fix only the first real issue. Keep the change scoped to the affected files and 
 5. Run the relevant verification.
 6. Ask Claude to update the PR description if the fix changes the story.
 
-You're done for the day. Tomorrow: debugging with hypotheses instead of guesses.
+You're done for the day. Tomorrow: cleaning up the diff before PR readiness.
 
 ::: takeaway
 Use Claude before human review to catch avoidable issues and tighten the branch story.

@@ -8,14 +8,14 @@ Your Claude workflow will get stale if it only changes when you remember to impr
 
 Keep this modest. One useful improvement beats ten vague ideas.
 
-1. Open the repo or notes folder where your Claude instructions live (typically `CLAUDE.md`).
+1. Open the repo or notes folder where your Claude instructions, memory notes, slash commands, and skills live.
 
 ::: prompt Paste this in Claude Code
 Add a weekly improvement workflow to my Claude coding instructions.
 
 When I ask for a weekly improvement review, do this:
 
-1. Review recent PR notes, debugging notes, reusable prompts, and repo instructions that are available in this folder.
+1. Review recent PR notes, debugging notes, reusable prompts, skills, `CLAUDE.md`, and `MEMORY.md` notes that are available in this folder.
 2. Identify one workflow that is stale, repetitive, confusing, or not strict enough.
 3. Recommend one concrete improvement.
 4. Explain why it matters.

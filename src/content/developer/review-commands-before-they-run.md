@@ -40,7 +40,7 @@ This command failed:
 Diagnose the failure first. Separate likely causes from confirmed facts. Do not edit files yet.
 :::
 
-You're done for the day. Tomorrow: preparing a PR before opening it.
+You're done for the day. Tomorrow: using branches and worktrees so Claude's edits stay isolated.
 
 ::: takeaway
 Commands are part of the review surface. Know what a command can change before you let Claude run it.

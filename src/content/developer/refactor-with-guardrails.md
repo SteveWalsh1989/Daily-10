@@ -37,7 +37,7 @@ Run the relevant verification. Then explain the diff in terms of behavior-preser
 
 6. Read the diff yourself. If you cannot explain it, it is not ready.
 
-You're done for the day. Tomorrow: reviewing commands before you let the agent run them.
+You're done for the day. Tomorrow: turning the fix into a note.
 
 ::: takeaway
 A refactor prompt should say what must stay the same as clearly as what should improve.

@@ -34,7 +34,7 @@ What questions or objections might a senior developer raise after seeing this? G
 5. Ask what felt useful and what felt unsafe or unclear.
 6. Save the feedback.
 
-You're done for the day. Tomorrow: preparing a clean final demo.
+You're done for the day. Tomorrow: triaging a CI failure with Claude.
 
 ::: takeaway
 If another developer can understand the workflow quickly, you have built more than a private prompt collection.

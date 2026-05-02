@@ -36,7 +36,7 @@ Fix only the first real hygiene issue. Do not change the intended behavior. Show
 
 5. Read the cleaned diff yourself. If you cannot explain every changed file, keep cleaning.
 
-You're done for the day. Tomorrow: creating a PR readiness command.
+You're done for the day. Tomorrow: writing the PR before opening it.
 
 ::: takeaway
 A good Claude-assisted diff should be boring to review: scoped files, clear intent, minimal noise, and verification that matches the change.

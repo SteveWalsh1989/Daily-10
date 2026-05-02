@@ -8,7 +8,7 @@ Claude is more useful when the target is precise. For a bug fix, that target is 
 
 Today you will ask for the test before the implementation, giving the fix a guardrail before production code changes.
 
-1. Use the reproduction from yesterday or pick a small behavior in your repo.
+1. Use the reproduction and edge-case list from earlier this week, or pick a small behavior in your repo.
 2. Open Claude Code.
 
 ::: prompt Paste this in Claude Code

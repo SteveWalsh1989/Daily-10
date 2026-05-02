@@ -35,13 +35,13 @@ For each edge case, tell me whether it deserves a unit test, integration/compone
 Reduce this to the smallest meaningful test set. I want coverage of the highest-risk behavior without testing every permutation.
 :::
 
-5. If you are in a repo, ask Claude to implement one test from that set.
+5. If you are in a repo, choose the highest-value test from that set. Do not implement it yet.
 
 ::: followup Follow up with this
-Add the highest-value test only, matching the existing test style. Do not change production code.
+Pick the highest-value test only. Tell me which existing test file it belongs in, what behavior it should prove, and what production code must not change yet.
 :::
 
-You're done for the day. Tomorrow: capturing technical decisions.
+You're done for the day. Tomorrow: writing the failing test first.
 
 ::: takeaway
 Ask for edge cases before test code. The win is choosing the tests that matter, not generating the most tests.
