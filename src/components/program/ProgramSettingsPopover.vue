@@ -19,18 +19,6 @@ const emit = defineEmits<{
   'update:modelValue': [value: ViewMode]
 }>()
 
-/**
- * Settings popover.
- *
- * Anchored under the trigger button via `reka-ui`'s `Popover` primitives —
- * focus trap, initial focus, Escape, click-outside, and ARIA wiring all
- * come from the primitive. `modal: true` keeps the focus boundary tight
- * while the panel is open.
- *
- * Width is fixed; the placeholders section scrolls vertically when the
- * full list is taller than the panel.
- */
-
 const placeholders = usePromptPlaceholderStore()
 
 const rows = computed(() =>

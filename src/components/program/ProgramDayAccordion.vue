@@ -38,15 +38,7 @@ const { open, setOpen } = useDayAccordion(toRef(dayNumbers), {
   isCompleted: (day) => progress.isComplete(props.persona.id, day),
 })
 
-/**
- * Cache of loaded day content.
- *
- * - `null` — file does not exist (rendered as a "Coming soon" panel).
- * - `{ error }` — load failed (e.g. an invalid `focus` rejected by
- *   `validateFocus`). Rendered as an inline error panel so the failure is
- *   visible in dev rather than presenting as an empty accordion body.
- * - `DayContentType` — successfully loaded.
- */
+// `null` = file missing → "Coming soon"; `{ error }` = load failed → error panel.
 type CacheEntry = DayContentType | null | { readonly error: string }
 
 const cache = shallowRef<Map<string, CacheEntry>>(new Map())
@@ -70,7 +62,7 @@ async function ensureLoaded(day: number): Promise<void> {
     nextCache.set(key, content)
     cache.value = nextCache
   } catch (err) {
-    // eslint-disable-next-line no-console -- intentional: surface the underlying error in dev.
+    // eslint-disable-next-line no-console -- surface load errors in dev.
     console.error(`[ProgramDayAccordion] Failed to load day ${day} for ${props.persona.id}:`, err)
     const message = err instanceof Error ? err.message : 'Unknown error'
     const nextCache = new Map(cache.value)
@@ -112,7 +104,7 @@ function isLoading(day: number): boolean {
 }
 
 function onValueChange(value: string | string[]): void {
-  // type="single" + collapsible=true → reka-ui passes a string (or empty)
+  // single + collapsible → reka-ui passes a string (or empty).
   setOpen(typeof value === 'string' ? value : '')
 }
 </script>

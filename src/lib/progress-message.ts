@@ -1,12 +1,7 @@
 import type { Persona, PersonaId } from '@/content/personas'
 import type { Section } from '@/content/section-defaults'
 
-/**
- * Whether the `sections` passed in represent calendar weeks or auto-derived
- * focus categories. Drives the section-complete copy ("week" vs
- * "category"). Defaults to `'week'` because every existing call site is
- * the week pill nav.
- */
+// Drives the section-complete copy ("week" vs "category").
 export type GroupingNoun = 'week' | 'category'
 
 interface ProgressMessageOptions {

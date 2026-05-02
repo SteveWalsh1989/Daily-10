@@ -10,10 +10,7 @@ beforeEach(() => {
   setActivePinia(createPinia())
 })
 
-/**
- * Mounts a probe component that calls the composable, returning the
- * router (so tests can read/assert hash) and the composable's result.
- */
+// Mounts a probe component, returns router (for hash assertions) + composable result.
 async function mountWithDays(
   initialPath: string,
   days: readonly number[],

@@ -10,10 +10,7 @@
     />
     <title>The Daily 10</title>
     <script>
-      // Pre-mount theme bootstrap — prevents flash of incorrect theme.
-      // Reads the same storage key as src/constants.ts STORAGE_KEYS.theme.
-      // Kept tiny and side-effect-only; the Pinia theme store takes over
-      // after Vue mounts.
+      // Pre-mount theme bootstrap to prevent FOUC. Pinia store takes over after mount.
       ;(function () {
         try {
           var stored = localStorage.getItem('the-daily-10:theme')

@@ -1,12 +1,5 @@
 import type { Section } from '@/content/section-defaults'
 
-/**
- * Developer track meta.
- *
- * `sections` is the source of truth for week-pill grouping. The developer
- * track is longer than the launch default, but it still keeps the familiar
- * Setup + Week N navigation structure.
- */
 export const sections = [
   { id: 'setup', title: 'Setup', days: [0] },
   {

@@ -4,10 +4,7 @@ import { defineStore } from 'pinia'
 import { isPersonaId, type PersonaId } from '@/content/personas'
 import { ROUTE_NAMES, STORAGE_KEYS } from '@/constants'
 
-/**
- * The two route names worth remembering — bare `/:persona` and `/` are not
- * useful destinations to "return to" because they redirect anyway.
- */
+// Bare `/:persona` and `/` aren't worth remembering — they just redirect.
 type RememberedRouteName = typeof ROUTE_NAMES.programWeek | typeof ROUTE_NAMES.programArea
 
 const REMEMBERED_ROUTE_NAMES: readonly RememberedRouteName[] = [
@@ -30,11 +27,8 @@ function isRememberedName(value: unknown): value is RememberedRouteName {
   return typeof value === 'string' && (REMEMBERED_ROUTE_NAMES as readonly string[]).includes(value)
 }
 
-/**
- * Validates a params record. Returns null on any anomaly (not an object,
- * non-string value, empty key) — callers drop the whole entry rather than
- * persist a half-formed route that would crash `router.push`.
- */
+// Returns null on any anomaly so callers drop the whole entry — a half-formed
+// route would crash `router.push`.
 function sanitiseParams(value: unknown): Record<string, string> | null {
   if (!isRecord(value)) return null
   const out: Record<string, string> = {}
@@ -54,11 +48,7 @@ function sanitiseRoute(value: unknown): PersistedRoute | null {
   return { name: value['name'], params }
 }
 
-/**
- * Defensive merge of whatever's in localStorage with the default empty
- * shape. Drops entries with unknown personas, unknown route names, or
- * non-string params.
- */
+// Drops entries with unknown personas, unknown route names, or non-string params.
 function mergeLastVisited(stored: unknown): LastVisitedMap {
   if (!isRecord(stored)) return {}
   const result: LastVisitedMap = {}
@@ -70,12 +60,8 @@ function mergeLastVisited(stored: unknown): LastVisitedMap {
   return result
 }
 
-/**
- * Remembers each persona's last-visited explicit route (week or area),
- * persisted to `localStorage`. Used by the persona switcher so that
- * jumping between tracks lands you back where you left off rather than
- * always on the resolver's default.
- */
+// Remembers each persona's last explicit route so the persona switcher
+// can return you where you left off instead of the resolver default.
 export const useLastVisitedStore = defineStore('last-visited', () => {
   const stored = useStorage<LastVisitedMap>(STORAGE_KEYS.lastVisited, {}, undefined, {
     mergeDefaults: (existing) => mergeLastVisited(existing),

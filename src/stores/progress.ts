@@ -15,11 +15,7 @@ function emptyProgress(): ProgressMap {
   return map
 }
 
-/**
- * Merges a user-provided progress map (from localStorage) with the default
- * shape, ensuring every persona key exists. Defensive against schema drift
- * (e.g. a new persona added in a later version).
- */
+// Defensive against schema drift — ensures every persona key exists.
 function mergeProgress(stored: Partial<ProgressMap>): ProgressMap {
   const result = emptyProgress() as Record<PersonaId, number[]>
   for (const id of PERSONA_IDS) {
@@ -33,14 +29,8 @@ function mergeProgress(stored: Partial<ProgressMap>): ProgressMap {
   return result
 }
 
-/**
- * Per-persona progress store.
- *
- * - Persisted to `localStorage` via `@vueuse/core`'s `useStorage`.
- * - Each persona maintains an independent set of completed day numbers.
- * - The store stays minimal; selectors that need a specific persona's view
- *   live in components/composables, not here.
- */
+// Per-persona completion sets, persisted to localStorage. Selectors that
+// need a specific persona's view live in components/composables.
 export const useProgressStore = defineStore('progress', () => {
   const stored = useStorage<ProgressMap>(STORAGE_KEYS.progress, emptyProgress(), undefined, {
     mergeDefaults: (existing, defaults) => mergeProgress({ ...defaults, ...existing }),
@@ -74,11 +64,7 @@ export const useProgressStore = defineStore('progress', () => {
     stored.value = { ...stored.value, [personaId]: [] }
   }
 
-  /**
-   * The next day not yet completed within `candidates`. Returns null if
-   * every candidate is already done. Caller passes the active week's days
-   * (or the persona's full day list) — the store doesn't know which.
-   */
+  // Returns the first day in `candidates` not in the completed set, or null.
   function nextUncompletedDay(personaId: PersonaId, candidates: readonly number[]): number | null {
     const done = new Set(getDays(personaId))
     for (const day of candidates) {
@@ -87,7 +73,6 @@ export const useProgressStore = defineStore('progress', () => {
     return null
   }
 
-  /** Computed snapshot of all completion data; mostly useful for tests. */
   const snapshot = computed(() => stored.value)
 
   return {

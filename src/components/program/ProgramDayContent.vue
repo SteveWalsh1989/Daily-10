@@ -6,15 +6,9 @@ import { renderMarkdown } from '@/lib/markdown'
 import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
 
 interface Props {
-  /**
-   * Pre-rendered HTML (preferred — produced by `parseDay()` via the
-   * content loader). Use this when you have already rendered the body.
-   */
+  // Pre-rendered HTML from `parseDay()` (preferred for production paths).
   html?: string
-  /**
-   * Raw markdown source. Rendered on demand. Use this for one-off bodies
-   * that aren't going through the content loader (e.g. previews, tests).
-   */
+  // Raw markdown — rendered on demand. Convenient for tests / previews.
   source?: string
 }
 
@@ -53,10 +47,7 @@ const replacementInputId = computed<string>(() => {
   return `prompt-placeholder-replacement-${idPart}`
 })
 
-/**
- * Tracks the most recently-clicked copy button so we can show transient
- * "Copied" feedback. Keyed by a counter assigned to each button on click.
- */
+// Track the most recent click so the "Copied" indicator only shows on that one.
 const copiedKey = ref<number | null>(null)
 let nextKey = 0
 
@@ -359,11 +350,7 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   padding: 0.7rem 0.85rem;
 }
 
-/*
- * Inline placeholder button ("[your job title]" inside a prompt body).
- * Uses its own token so dark mode can keep it visible against the (cool)
- * prompt block — see `--color-placeholder` in src/assets/main.css.
- */
+/* Own token so dark mode stays readable against the cool prompt-block bg. */
 .prose-day :deep(.placeholder) {
   appearance: none;
   display: inline;

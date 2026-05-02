@@ -2,11 +2,6 @@ import { getPersona, type PersonaId } from '@/content/personas'
 import type { Section } from '@/content/section-defaults'
 import { renderMarkdown } from '@/lib/markdown'
 
-/**
- * Frontmatter that every day file must declare. Validated at load time;
- * a missing/wrongly-typed field fails loudly rather than silently
- * substituting a default.
- */
 export interface DayMeta {
   readonly day: number
   readonly title: string
@@ -14,7 +9,6 @@ export interface DayMeta {
   readonly focus: string
 }
 
-/** Full rendered day, ready to drop into `DayContent.vue`. */
 export interface DayContent extends DayMeta {
   readonly bodyHtml: string
 }
@@ -24,13 +18,6 @@ interface RawDay {
   readonly body: string
 }
 
-/**
- * Vite resolves this glob at build time. Keys are absolute project paths.
- * Each value is a function returning the raw markdown source on demand.
- *
- * Phase D: this glob will be empty until Phase F lands real day files.
- * The loader returns `null` / empty arrays when no files match.
- */
 const sources = import.meta.glob<string>('@/content/*/day-*.md', {
   query: '?raw',
   import: 'default',
@@ -39,12 +26,7 @@ const sources = import.meta.glob<string>('@/content/*/day-*.md', {
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/
 const DAY_FILE_RE = /\/content\/([^/]+)\/day-(\d{2})\.md$/
 
-/**
- * Tiny YAML-subset parser for our frontmatter shape: `key: value` pairs,
- * with optional double or single quotes around string values, and integer
- * values for numbers. We avoid `gray-matter` because the format we need is
- * trivial and pulling in a parser dependency for it isn't justified.
- */
+// Tiny YAML subset: `key: value` with optional quotes; numbers parsed as numbers.
 function parseFrontmatter(raw: string): RawDay {
   const match = FRONTMATTER_RE.exec(raw)
   if (!match) {
@@ -108,29 +90,15 @@ function isDayFileForPersona(path: string, personaId: PersonaId): boolean {
   return match !== null && match[1] === personaId
 }
 
-/**
- * Parses raw markdown source into a `DayContent`. Exported so tests (and
- * consumers without Vite glob context) can use the same parser end-to-end.
- *
- * Persona-agnostic: only validates types/shape. For category-membership
- * validation (i.e. "is `focus` an allowed value for this persona?") see
- * `validateFocus` — it's called by `loadDay` and `listDays`.
- */
+// Persona-agnostic: only validates shape. Category-membership lives in
+// `validateFocus` and is called by `loadDay` / `listDays`.
 export function parseDay(raw: string): DayContent {
   const { meta, body } = parseFrontmatter(raw)
   return { ...meta, bodyHtml: renderMarkdown(body) }
 }
 
-/**
- * Verifies a day's `focus` value is one of the persona's declared
- * categories. Throws with a clear, actionable message on mismatch so a
- * typo or copy-paste from another persona fails loudly at content-load
- * time rather than silently creating a phantom one-day area.
- *
- * Allowed values live on the `Persona` type itself (`categories`), so
- * adding a new persona forces a deliberate decision about what areas
- * its days can sit in.
- */
+// Throws on mismatch so typos or cross-persona copy-paste fail at load
+// time rather than silently producing a phantom one-day area.
 export function validateFocus(meta: DayMeta, personaId: PersonaId): void {
   const allowed = getPersona(personaId).categories
   if (!allowed.includes(meta.focus)) {
@@ -141,10 +109,6 @@ export function validateFocus(meta: DayMeta, personaId: PersonaId): void {
   }
 }
 
-/**
- * Loads a single day for the given persona. Returns null if the file
- * does not exist (e.g. before Phase F lands real content).
- */
 export async function loadDay(personaId: PersonaId, day: number): Promise<DayContent | null> {
   const path = pathFor(personaId, day)
   const loader = sources[path]
@@ -155,10 +119,6 @@ export async function loadDay(personaId: PersonaId, day: number): Promise<DayCon
   return content
 }
 
-/**
- * Lists every day registered for a persona, sorted by day number.
- * Returns metadata only — body is not parsed/rendered.
- */
 export async function listDays(personaId: PersonaId): Promise<DayMeta[]> {
   const entries = Object.entries(sources).filter(([path]) => isDayFileForPersona(path, personaId))
   const metas = await Promise.all(
@@ -172,12 +132,7 @@ export async function listDays(personaId: PersonaId): Promise<DayMeta[]> {
   return metas.sort((a, b) => a.day - b.day)
 }
 
-/**
- * Per-persona memoised metadata loader. Frontmatter for all days of a
- * persona is small (~135 short YAML blocks max) and parsing it once and
- * caching the promise lets sync callers (e.g. router guards) await
- * resolution without re-reading + re-parsing every navigation.
- */
+// Memoised so router guards / area resolvers don't re-parse on every nav.
 const dayMetasCache = new Map<PersonaId, Promise<readonly DayMeta[]>>()
 
 export function getDayMetas(personaId: PersonaId): Promise<readonly DayMeta[]> {
@@ -196,15 +151,8 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-/**
- * Groups days by their `focus` tag into an ordered list of `Section`s
- * suitable for the area-view pill nav. Order is "first appearance"
- * (i.e. matches reading order through the program), so foundational
- * areas like Setup / Prompting surface near the start naturally.
- *
- * Day numbers within each area are sorted ascending — a learner
- * reading "Tools" sees Day 2, Day 8, Day 11 in that order.
- */
+// Areas are ordered by first focus appearance so foundational areas
+// (Foundations, Context) surface near the start of the pill strip.
 export function computeAreas(metas: readonly DayMeta[]): readonly Section[] {
   const order: string[] = []
   const groups = new Map<string, number[]>()

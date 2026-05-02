@@ -5,10 +5,7 @@ import { nextTick } from 'vue'
 import { STORAGE_KEYS } from '@/constants'
 import { useThemeStore } from '@/stores/theme'
 
-/**
- * Stubs `window.matchMedia` so the system-preference branch is testable
- * without a real browser. Returns the listener object so we can flip it.
- */
+// Stubs matchMedia and exposes a setter so tests can flip the system pref.
 function stubMatchMedia(initial: boolean): {
   setMatches: (next: boolean) => void
 } {

@@ -1,13 +1,5 @@
-/**
- * Leaf module: section type + the launch default.
- *
- * Kept separate from `sections.ts` so per-persona `meta.ts` files can
- * import the default without participating in a circular module graph.
- *
- *   meta.ts ──> section-defaults.ts        (clean leaf)
- *   sections.ts ──> meta.ts                (registry of personas)
- *   sections.ts ──> section-defaults.ts    (re-exports for callers)
- */
+// Leaf module — kept separate from `sections.ts` so per-persona `meta.ts`
+// files can import without forming a cycle.
 
 export interface Section {
   readonly id: string

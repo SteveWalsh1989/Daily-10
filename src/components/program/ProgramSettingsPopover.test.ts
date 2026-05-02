@@ -10,12 +10,8 @@ import { useThemeStore } from '@/stores/theme'
 
 let currentWrapper: VueWrapper | null = null
 
-/**
- * The popover renders `AppShellThemeToggle` inside its body, which uses
- * `UiTooltip` and therefore requires `TooltipProvider` context. Stubbing
- * UiTooltip out at test boundary is simpler than wrapping the mount in
- * a real provider.
- */
+// AppShellThemeToggle (rendered inside the popover) needs TooltipProvider
+// — stubbing UiTooltip is simpler than wrapping the mount.
 const UiTooltipStub = defineComponent({
   name: 'UiTooltip',
   setup(_, { slots }) {
@@ -43,11 +39,7 @@ function mountSettings(): VueWrapper {
   return wrapper
 }
 
-/**
- * Reka-ui's `DialogPortal` teleports content into `document.body`, so
- * after the trigger fires we have to query the body — not the wrapper —
- * for everything inside the dialog.
- */
+// Reka-ui portals content into body, so we query document — not the wrapper.
 async function openDialog(wrapper: VueWrapper): Promise<void> {
   await wrapper.find('button').trigger('click')
   await nextTick()

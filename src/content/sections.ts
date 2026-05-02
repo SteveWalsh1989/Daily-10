@@ -8,14 +8,7 @@ import { computeAreas, getDayMetas } from '@/lib/content'
 
 export { DEFAULT_SECTIONS, type Section }
 
-/**
- * Section grouping for the week pills.
- *
- * Each persona's `meta.ts` declares its own `sections` array. Today they
- * all reuse `DEFAULT_SECTIONS`, but a persona can diverge (different week
- * count, different titles, additional sections) without touching this
- * module or any consumer.
- */
+// Each persona's `meta.ts` owns its own sections; this just routes to them.
 const PERSONA_SECTIONS: Record<PersonaId, readonly Section[]> = {
   developer: developerSections,
   'product-manager': productManagerSections,
@@ -36,15 +29,9 @@ export function getSectionCount(personaId: PersonaId): number {
   return getSections(personaId).length
 }
 
-/**
- * Areas (auto-derived from each day's `focus` tag) for the area-view
- * pill nav. Mirrors `getSections` shape so downstream components stay
- * agnostic about which axis they're rendering.
- *
- * Async because day metadata lives in markdown frontmatter loaded via
- * Vite's `import.meta.glob`. The result is cached per persona inside
- * `getDayMetas`, so repeat calls during a session are cheap.
- */
+// Auto-derived from `focus` tags. Same shape as `getSections` so downstream
+// components don't care which axis they're rendering. `getDayMetas` caches
+// the underlying frontmatter parse.
 export async function getAreas(personaId: PersonaId): Promise<readonly Section[]> {
   const metas = await getDayMetas(personaId)
   return computeAreas(metas)

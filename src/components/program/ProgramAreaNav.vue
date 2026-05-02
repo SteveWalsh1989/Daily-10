@@ -7,7 +7,7 @@ import { ROUTE_NAMES } from '@/constants'
 
 interface Props {
   persona: Persona
-  /** Areas (auto-derived from `focus` tags). Same shape as week sections. */
+  // Auto-derived from `focus` tags; same shape as week sections.
   areas: readonly Section[]
   activeId: string | null
 }

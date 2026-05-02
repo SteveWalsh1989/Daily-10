@@ -4,32 +4,15 @@ import { computed, watch } from 'vue'
 
 import { STORAGE_KEYS } from '@/constants'
 
-/**
- * User-selectable theme preference. `'system'` follows the OS setting via
- * `prefers-color-scheme`.
- */
+// `'system'` follows OS via `prefers-color-scheme`.
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-/**
- * The actual theme applied to the DOM after resolving `'system'` against
- * the OS preference.
- */
 type ResolvedTheme = 'light' | 'dark'
 
 const DEFAULT_PREFERENCE: ThemePreference = 'system'
 
-/**
- * Theme store.
- *
- * - `preference` is what the user chose (persisted).
- * - `resolved` is what's actually applied (`light` or `dark`).
- * - The store also keeps `<html>` in sync via the `dark` class so Tailwind v4
- *   dark variants work.
- *
- * Pre-mount FOUC is prevented by the inline `<script>` in `index.html` that
- * applies the `dark` class before Vue boots. Once mounted, this store takes
- * over and stays in sync via a `watch` on `resolved`.
- */
+// `preference` is the user's choice; `resolved` is what's actually applied.
+// Pre-mount FOUC is prevented by an inline `<script>` in `index.html`.
 export const useThemeStore = defineStore('theme', () => {
   const preference = useStorage<ThemePreference>(STORAGE_KEYS.theme, DEFAULT_PREFERENCE)
 

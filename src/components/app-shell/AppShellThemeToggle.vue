@@ -11,12 +11,6 @@ interface ThemeOption {
   readonly icon: typeof Sun
 }
 
-/**
- * Each button is icon-only, so the visible label lives in a `UiTooltip`
- * that explains both *what* the option is and *what it does*. The hint
- * adds a short clause beyond the label so first-time visitors learn the
- * "system" option follows their OS preference.
- */
 const OPTIONS: readonly ThemeOption[] = [
   { value: 'light', label: 'Light', hint: 'Light theme', icon: Sun },
   { value: 'dark', label: 'Dark', hint: 'Dark theme', icon: Moon },

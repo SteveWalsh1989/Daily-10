@@ -67,17 +67,9 @@ function parseWeekNum(value: string): number | null {
   return Number.parseInt(value, 10)
 }
 
-/**
- * Validates `:persona`, `:weekNum`, and `:areaSlug` params.
- *
- * - Unknown persona → home.
- * - Out-of-range week → redirect to the persona's default week.
- * - Unknown area slug → redirect to the persona's default area.
- *
- * Area validation is async because the slug list is derived from
- * markdown frontmatter; the underlying `getDayMetas` cache makes
- * repeat lookups cheap.
- */
+// Unknown persona → home; out-of-range week / unknown area → redirect to
+// that persona's default. Bare `/:persona` is normalised to the explicit
+// week or area URL based on the persisted view-mode preference.
 router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
   const personaParam = paramAsString(to.params['persona'])
   if (personaParam === null) return true
@@ -87,10 +79,6 @@ router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
   }
   const persona: PersonaId = personaParam
 
-  // Bare /:persona — normalise to an explicit week or area URL based on the
-  // user's persisted view-mode preference. Stable URLs survive refresh and
-  // prevent the "auto-advance under the user" surprise that the reactive
-  // resolver caused (audit B-3).
   if (to.name === ROUTE_NAMES.program) {
     const viewMode = useViewModeStore().mode
     if (viewMode === 'area') {
@@ -101,7 +89,7 @@ router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
           params: { persona, areaSlug: slug },
         }
       }
-      // Persona has no areas (defensive) — fall through to week.
+      // No areas — fall through to week.
     }
     return {
       name: ROUTE_NAMES.programWeek,
@@ -129,7 +117,6 @@ router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
     if (!exists) {
       const fallback = await resolveDefaultAreaSlug(persona)
       if (fallback === null) {
-        // Persona has no areas at all — bounce to default week.
         return {
           name: ROUTE_NAMES.programWeek,
           params: { persona, weekNum: String(resolveDefaultWeek(persona)) },

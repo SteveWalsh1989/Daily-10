@@ -39,18 +39,12 @@ const completedDays = computed<readonly number[]>(() =>
   personaId.value ? progress.getDays(personaId.value) : [],
 )
 
-/**
- * Mode is URL-first, store-second. Explicit week / area routes pin the
- * mode for that view; the bare `/:persona` route falls back to the
- * user's persisted preference.
- */
+// URL wins when explicit; store steers the default.
 const currentMode = computed<ViewMode>(() => {
   if (route.name === ROUTE_NAMES.programArea) return 'area'
   if (route.name === ROUTE_NAMES.programWeek) return 'week'
   return viewModeStore.mode
 })
-
-// --- Areas (async, derived from frontmatter) ---------------------------
 
 const areas = ref<readonly Section[]>([])
 
@@ -66,8 +60,6 @@ watch(
   { immediate: true },
 )
 
-// --- Active grouping resolution ---------------------------------------
-
 const activeWeekIndex = computed<number>(() => {
   const param = route.params['weekNum']
   if (typeof param === 'string' && /^\d+$/.test(param)) {
@@ -78,12 +70,7 @@ const activeWeekIndex = computed<number>(() => {
 
 const activeAreaSlug = ref<string | null>(null)
 
-/**
- * Area-slug resolution mirrors week-index resolution but is async:
- * if the URL specifies a slug we trust it (route guard already
- * validated); otherwise we resolve the default via the same
- * "next-uncompleted-day" rule weeks use.
- */
+// Mirrors `activeWeekIndex` but async — area derivation reads frontmatter.
 watch(
   [personaId, () => route.params['areaSlug'], areas, completedDays],
   async ([id, slugParam]) => {
@@ -120,8 +107,6 @@ const activeGroupIndex = computed<number>(() => {
   }
   return activeWeekIndex.value
 })
-
-// --- Day metadata for the accordion ----------------------------------
 
 const dayMetas = ref<readonly DayMeta[]>([])
 
@@ -165,14 +150,7 @@ const accordionDays = computed(() => {
   })
 })
 
-// --- Last-visited route persistence ----------------------------------
-
-/**
- * Records the current explicit route (programWeek or programArea) per
- * persona so the persona switcher can restore it when the user comes
- * back to this track. Bare `/:persona` is never recorded — the route
- * guard normalises it before this view ever mounts.
- */
+// Record explicit week/area routes per persona for the switcher to restore.
 watch(
   [personaId, () => route.name, () => route.params],
   ([id, name, params]) => {
@@ -192,12 +170,9 @@ watch(
   { immediate: true },
 )
 
-// --- View-mode toggle handler ----------------------------------------
-
 async function onViewModeChange(next: ViewMode): Promise<void> {
-  // The router guard normalises `/:persona` to either `programWeek` or
-  // `programArea` before this view ever mounts, so we don't have to special-case
-  // the bare program route here — comparing modes is enough.
+  // Router guard normalises `/:persona` upstream, so the route is always
+  // an explicit week or area by the time we get here.
   if (next === currentMode.value) return
   if (!personaId.value) return
   viewModeStore.setMode(next)

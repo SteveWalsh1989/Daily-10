@@ -15,17 +15,6 @@ import { PERSONAS, getPersona, isPersonaId, type PersonaId } from '@/content/per
 import { ROUTE_NAMES } from '@/constants'
 import { useLastVisitedStore } from '@/stores/last-visited'
 
-/**
- * Persona / track switcher.
- *
- * Built on `reka-ui`'s `DropdownMenu` primitives — handles keyboard nav,
- * focus trap, escape, click-outside, and ARIA wiring for free.
- *
- * Trigger is a flat text button (no pill border) with the active track's
- * accent dot, label, and a chevron. Menu lists "Home" + a separator +
- * every persona with the active one marked.
- */
-
 const route = useRoute()
 const router = useRouter()
 const lastVisitedStore = useLastVisitedStore()
@@ -54,8 +43,7 @@ function goToPersona(id: PersonaId): void {
     return
   }
 
-  // No remembered route — fall through to bare /:persona, which the router
-  // guard then normalises to the resolver's default week or area.
+  // Bare /:persona — router guard normalises to default week/area.
   void router.push({ name: ROUTE_NAMES.program, params: { persona: id } })
 }
 </script>

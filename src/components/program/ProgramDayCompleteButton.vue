@@ -22,10 +22,7 @@ const filledStyle = computed(() => ({
   borderColor: `var(${props.persona.accentVar})`,
 }))
 
-/**
- * Day 0 is the prerequisite, so it's labelled "setup" rather than
- * "day 0". Day 1+ uses lowercase "day N" — reads as a normal sentence.
- */
+// Day 0 is the setup prerequisite; everything else reads as "day N".
 const dayLabel = computed<string>(() => (props.day === 0 ? 'setup' : `day ${props.day}`))
 
 const buttonText = computed<string>(() =>

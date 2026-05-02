@@ -1,13 +1,6 @@
-/**
- * Persona registry.
- *
- * Adding a new persona is a content task: add an entry here, create the
- * matching folder under `src/content/<id>/` (with `meta.ts` + `day-NN.md`
- * files), and the router/UI pick it up automatically.
- *
- * The accent values are CSS custom properties that resolve at runtime via
- * Tailwind v4's `@theme` block in `src/assets/main.css`.
- */
+// Adding a persona: add an entry here + matching `src/content/<id>/`
+// folder with `meta.ts` and `day-NN.md` files. Router/UI pick it up
+// automatically.
 
 export const PERSONA_IDS = ['developer', 'product-manager', 'product-designer', 'qa'] as const
 
@@ -17,18 +10,10 @@ export interface Persona {
   readonly id: PersonaId
   readonly label: string
   readonly tagline: string
-  /** CSS custom property name (e.g. `--color-accent-developer`). */
+  // CSS custom property (e.g. `--color-accent-developer`).
   readonly accentVar: string
-  /**
-   * The fixed set of `focus` values allowed in this persona's day frontmatter.
-   * Drives the area-view pill nav. Validated at content-load time —
-   * see `validateFocus` in `src/lib/content.ts`.
-   *
-   * Six categories are shared across every persona; the seventh is the
-   * role-specific bucket (Implementation, Planning, or Testing & Debugging).
-   * Adding a new value here without a corresponding day file is harmless;
-   * adding a `focus` value to a day file that isn't in this list throws.
-   */
+  // Allowed `focus` values for this persona's day frontmatter — drives
+  // the category pill nav and is enforced by `validateFocus`.
   readonly categories: readonly string[]
 }
 
@@ -80,9 +65,6 @@ export function isPersonaId(value: string): value is PersonaId {
 
 export function getPersona(id: PersonaId): Persona {
   const persona = PERSONA_INDEX.get(id)
-  if (!persona) {
-    // Should be unreachable given the type system, but defensive for runtime.
-    throw new Error(`Unknown persona id: ${id}`)
-  }
+  if (!persona) throw new Error(`Unknown persona id: ${id}`)
   return persona
 }
