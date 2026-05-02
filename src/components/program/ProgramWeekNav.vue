@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import type { Persona } from '@/content/personas'
 import type { Section } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
+import { accentStyle } from '@/lib/persona-style'
 
 interface Props {
   persona: Persona
@@ -13,9 +14,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const activeStyle = computed(() => ({
-  borderColor: `var(${props.persona.accentVar})`,
-}))
+const activeStyle = computed(() => accentStyle(props.persona, 'border'))
 </script>
 
 <template>

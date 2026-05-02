@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-vue-next'
 import { PERSONAS } from '@/content/personas'
 import { getSections } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
+import { accentStyle } from '@/lib/persona-style'
 import { useProgressStore } from '@/stores/progress'
 
 const progress = useProgressStore()
@@ -32,11 +33,7 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
           class="group border-border bg-surface hover:border-border-strong hover:bg-surface-2 flex h-full flex-col rounded-xl border p-6 transition-colors"
         >
           <div class="flex items-center justify-between">
-            <span
-              aria-hidden="true"
-              class="size-3 rounded-full"
-              :style="{ backgroundColor: `var(${persona.accentVar})` }"
-            />
+            <span aria-hidden="true" class="size-3 rounded-full" :style="accentStyle(persona)" />
             <span
               v-if="progress.countComplete(persona.id) > 0"
               class="text-fg-muted text-xs tabular-nums"

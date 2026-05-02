@@ -102,9 +102,8 @@ export function parseDay(raw: string): DayContent {
 export function validateFocus(meta: DayMeta, personaId: PersonaId): void {
   const allowed = getPersona(personaId).categories
   if (!allowed.includes(meta.focus)) {
-    throw new Error(
-      `Invalid focus '${meta.focus}' on day ${meta.day} of '${personaId}'. ` +
-        `Allowed values for this persona: ${allowed.join(', ')}.`,
+    throw new TypeError(
+      `Invalid frontmatter: 'focus' must be one of ${allowed.join(', ')} for persona '${personaId}', got '${meta.focus}' on day ${meta.day}`,
     )
   }
 }

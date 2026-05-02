@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 import { computed, nextTick, ref, watch, type CSSProperties } from 'vue'
 
 import { renderMarkdown } from '@/lib/markdown'
-import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
+import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 
 interface Props {
   // Pre-rendered HTML from `parseDay()` (preferred for production paths).

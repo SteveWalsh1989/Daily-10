@@ -4,7 +4,7 @@ import { nextTick } from 'vue'
 
 import { STORAGE_KEYS } from '@/constants'
 import { REPEATABLE_PROMPT_PLACEHOLDERS } from '@/lib/prompt-placeholders'
-import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
+import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 
 describe('usePromptPlaceholderStore', () => {
   beforeEach(() => {

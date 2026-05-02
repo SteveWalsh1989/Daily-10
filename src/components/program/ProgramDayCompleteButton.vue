@@ -3,6 +3,7 @@ import { Check, RotateCcw } from 'lucide-vue-next'
 import { computed } from 'vue'
 
 import type { Persona } from '@/content/personas'
+import { accentStyle } from '@/lib/persona-style'
 
 interface Props {
   persona: Persona
@@ -17,10 +18,7 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-const filledStyle = computed(() => ({
-  backgroundColor: `var(${props.persona.accentVar})`,
-  borderColor: `var(${props.persona.accentVar})`,
-}))
+const filledStyle = computed(() => accentStyle(props.persona, 'fill'))
 
 // Day 0 is the setup prerequisite; everything else reads as "day N".
 const dayLabel = computed<string>(() => (props.day === 0 ? 'setup' : `day ${props.day}`))

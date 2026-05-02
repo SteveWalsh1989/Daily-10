@@ -13,20 +13,14 @@ import ProgramDayCompleteButton from '@/components/program/ProgramDayCompleteBut
 import ProgramDayContent from '@/components/program/ProgramDayContent.vue'
 import { dayAccordionValue, useDayAccordion } from '@/composables/useAccordion'
 import type { Persona } from '@/content/personas'
-import { loadDay, type DayContent as DayContentType } from '@/lib/content'
+import { loadDay, type DayContent as DayContentType, type DayMeta } from '@/lib/content'
+import { accentStyle } from '@/lib/persona-style'
 import { useProgressStore } from '@/stores/progress'
-
-interface DayPlaceholder {
-  day: number
-  title: string
-  estimatedMinutes: number
-  focus: string
-}
 
 interface Props {
   persona: Persona
-  /** Days in the active week (small list — typically 1–7). */
-  days: readonly DayPlaceholder[]
+  // Days in the active grouping (small list — typically 2–10).
+  days: readonly DayMeta[]
 }
 
 const props = defineProps<Props>()
@@ -133,13 +127,7 @@ function onValueChange(value: string | string[]): void {
               :class="{
                 'text-page border-transparent': progress.isComplete(persona.id, day.day),
               }"
-              :style="
-                progress.isComplete(persona.id, day.day)
-                  ? {
-                      backgroundColor: `var(${persona.accentVar})`,
-                    }
-                  : undefined
-              "
+              :style="progress.isComplete(persona.id, day.day) ? accentStyle(persona) : undefined"
               aria-hidden="true"
             >
               <Check v-if="progress.isComplete(persona.id, day.day)" :size="14" />

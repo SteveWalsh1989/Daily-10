@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import ProgramDayContent from '@/components/program/ProgramDayContent.vue'
-import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
+import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 
 let currentWrapper: VueWrapper | null = null
 

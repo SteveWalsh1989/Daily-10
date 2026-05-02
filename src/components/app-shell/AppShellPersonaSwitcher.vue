@@ -13,6 +13,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { PERSONAS, getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { ROUTE_NAMES } from '@/constants'
+import { accentStyle } from '@/lib/persona-style'
 import { useLastVisitedStore } from '@/stores/last-visited'
 
 const route = useRoute()
@@ -57,7 +58,7 @@ function goToPersona(id: PersonaId): void {
         v-if="activePersona"
         aria-hidden="true"
         class="size-2 rounded-full"
-        :style="{ backgroundColor: `var(${activePersona.accentVar})` }"
+        :style="accentStyle(activePersona)"
       />
       <span class="max-w-[10rem] truncate sm:max-w-none">{{ triggerLabel }}</span>
       <ChevronDown
@@ -93,11 +94,7 @@ function goToPersona(id: PersonaId): void {
           @select="goToPersona(persona.id)"
         >
           <span class="flex w-3.5 shrink-0 items-center justify-center">
-            <span
-              aria-hidden="true"
-              class="size-2 rounded-full"
-              :style="{ backgroundColor: `var(${persona.accentVar})` }"
-            />
+            <span aria-hidden="true" class="size-2 rounded-full" :style="accentStyle(persona)" />
           </span>
           <span class="flex-1">{{ persona.label }}</span>
           <Check

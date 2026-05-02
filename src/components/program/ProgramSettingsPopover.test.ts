@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import ProgramSettingsPopover from '@/components/program/ProgramSettingsPopover.vue'
 import { REPEATABLE_PROMPT_PLACEHOLDERS } from '@/lib/prompt-placeholders'
-import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
+import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 import { useThemeStore } from '@/stores/theme'
 
 let currentWrapper: VueWrapper | null = null

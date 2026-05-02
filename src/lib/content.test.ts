@@ -155,18 +155,14 @@ describe('content — validateFocus', () => {
   })
 
   it("throws when focus isn't in the persona's allowed list", () => {
-    expect(() => validateFocus(meta(1, 'Refactoring'), 'developer')).toThrow(/Invalid focus/)
+    expect(() => validateFocus(meta(1, 'Refactoring'), 'developer')).toThrow(TypeError)
   })
 
   it("throws when a value belongs to a different persona's specialised bucket", () => {
     // 'Implementation' is dev-only; 'Planning' is PM/designer-only.
-    expect(() => validateFocus(meta(1, 'Implementation'), 'product-manager')).toThrow(
-      /Invalid focus/,
-    )
-    expect(() => validateFocus(meta(1, 'Planning'), 'developer')).toThrow(/Invalid focus/)
-    expect(() => validateFocus(meta(1, 'Testing & Debugging'), 'developer')).toThrow(
-      /Invalid focus/,
-    )
+    expect(() => validateFocus(meta(1, 'Implementation'), 'product-manager')).toThrow(TypeError)
+    expect(() => validateFocus(meta(1, 'Planning'), 'developer')).toThrow(TypeError)
+    expect(() => validateFocus(meta(1, 'Testing & Debugging'), 'developer')).toThrow(TypeError)
   })
 
   it('error message names the persona, the bad value, and the allowed list', () => {
@@ -174,7 +170,7 @@ describe('content — validateFocus', () => {
       validateFocus(meta(7, 'Verification'), 'qa')
       throw new Error('should have thrown')
     } catch (err) {
-      expect(err).toBeInstanceOf(Error)
+      expect(err).toBeInstanceOf(TypeError)
       const message = (err as Error).message
       expect(message).toContain("'Verification'")
       expect(message).toContain('day 7')

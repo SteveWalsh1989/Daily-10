@@ -6,7 +6,7 @@ import { computed } from 'vue'
 import AppShellThemeToggle from '@/components/app-shell/AppShellThemeToggle.vue'
 import ProgramViewModeToggle from '@/components/program/ProgramViewModeToggle.vue'
 import { REPEATABLE_PROMPT_PLACEHOLDERS } from '@/lib/prompt-placeholders'
-import { usePromptPlaceholderStore } from '@/stores/promptPlaceholders'
+import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 import type { ViewMode } from '@/stores/view-mode'
 
 interface Props {

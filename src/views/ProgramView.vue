@@ -13,6 +13,7 @@ import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { getAreas, getSections, type Section } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
 import { listDays, type DayMeta } from '@/lib/content'
+import { accentStyle } from '@/lib/persona-style'
 import { useLastVisitedStore } from '@/stores/last-visited'
 import { useProgressStore } from '@/stores/progress'
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode'
@@ -60,6 +61,8 @@ watch(
   { immediate: true },
 )
 
+// In practice the route guard always normalises bare `/:persona` to an
+// explicit `weekNum`, so the resolveDefaultWeek branch is defensive only.
 const activeWeekIndex = computed<number>(() => {
   const param = route.params['weekNum']
   if (typeof param === 'string' && /^\d+$/.test(param)) {
@@ -202,11 +205,7 @@ function resetPersonaProgress(): void {
 <template>
   <section v-if="persona" class="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-wrap items-center gap-3">
-      <span
-        aria-hidden="true"
-        class="size-3 rounded-full"
-        :style="{ backgroundColor: `var(${persona.accentVar})` }"
-      />
+      <span aria-hidden="true" class="size-3 rounded-full" :style="accentStyle(persona)" />
       <h1 class="text-2xl font-semibold tracking-tight">
         {{ persona.label }}
       </h1>
