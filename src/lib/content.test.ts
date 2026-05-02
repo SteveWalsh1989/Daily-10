@@ -82,6 +82,11 @@ describe('content — parseDay', () => {
     expect(() => parseDay(raw)).toThrow(/title/)
   })
 
+  it('throws when parseDay is used without a day source or day frontmatter', () => {
+    const raw = ['---', 'title: t', 'estimatedMinutes: 5', 'focus: f', '---', 'body'].join('\n')
+    expect(() => parseDay(raw)).toThrow(/day/)
+  })
+
   it('throws when estimatedMinutes is not a number', () => {
     const raw = [
       '---',

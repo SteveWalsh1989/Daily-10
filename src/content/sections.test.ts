@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { getDaySources } from '@/content/day-sources'
 import { PERSONA_IDS } from '@/content/personas'
 import {
   DEFAULT_SECTIONS,
@@ -32,6 +33,19 @@ describe('sections', () => {
     expect(getSections('developer')).not.toBe(DEFAULT_SECTIONS)
     expect([...allDays].sort((a, b) => a - b)).toEqual(expected)
     expect(new Set(allDays).size).toBe(allDays.length)
+  })
+
+  it('every persona maps days to semantic content sources', () => {
+    for (const id of PERSONA_IDS) {
+      const sectionDays = getSections(id)
+        .flatMap((section) => section.days)
+        .sort((left, right) => left - right)
+      const daySources = getDaySources(id)
+
+      expect(daySources.map((source) => source.day)).toEqual(sectionDays)
+      expect(daySources.every((source) => !/^day-\d{2}$/.test(source.source))).toBe(true)
+      expect(new Set(daySources.map((source) => source.source)).size).toBe(daySources.length)
+    }
   })
 
   it('getSectionByIndex returns the right section or null', () => {

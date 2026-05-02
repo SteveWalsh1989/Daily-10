@@ -35,7 +35,7 @@ describe('seed content (Phase F)', () => {
         expect(days.map((d) => d.day)).toEqual(expectedDays)
       })
 
-      it('every day has the four required frontmatter fields', async () => {
+      it('every day has the required display metadata', async () => {
         const days = await listDays(personaId)
         for (const day of days) {
           expect(typeof day.day).toBe('number')
@@ -50,6 +50,13 @@ describe('seed content (Phase F)', () => {
         expect(content).not.toBeNull()
         expect(content?.bodyHtml.length).toBeGreaterThan(0)
       })
+
+      if (personaId === 'developer') {
+        it('exposes day source tags when configured', async () => {
+          const content = await loadDay('developer', 14)
+          expect(content?.tags).toEqual(['skills', 'pr-review'])
+        })
+      }
 
       it('the final declared day loads and renders without throwing', async () => {
         const expectedDays = expectedDaysFor(personaId)
