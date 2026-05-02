@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-You started with Claude-generated test ideas. You now have a QA operating folder, test charters, bug-report help, Playwright practices, release-risk tracking, and a way to improve your workflow.
+You started with Claude-generated test ideas. You now have a QA operating folder, test charters, bug-report help, Playwright practices, release-risk tracking, and a way to improve your workflow. The final step is deciding what belongs in your real QA practice so Claude improves evidence and focus without replacing judgment.
 
 Today you will decide what continues.
 

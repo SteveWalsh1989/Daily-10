@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Testing & Debugging'
 ---
 
-Raw QA notes are often messy. Claude can help turn them into clear bug reports without inventing facts.
+Raw QA notes are often messy. Claude can help turn them into clear bug reports without inventing facts. The value is preserving what you observed while making the report easier for a developer to reproduce and act on.
 
 Today you will convert rough findings into one strong report.
 

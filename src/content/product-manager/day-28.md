@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Teaching what you built will show you what is clear, what is fragile, and what is actually impressive.
+Teaching what you built will show you what is clear, what is fragile, and what is actually useful. Preparing a short walkthrough helps you separate the durable workflow from private habits that only make sense to you.
 
 Today you will prepare a five-minute walkthrough for one teammate.
 

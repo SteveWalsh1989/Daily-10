@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-A good bug report saves time. A bad one creates back-and-forth. Today you will teach Claude what a strong report looks like in your team.
+A good bug report saves time. A bad one creates back-and-forth. Today you will teach Claude what a strong report looks like in your team. This is useful because Claude can then turn rough findings into reports that developers can reproduce, evaluate, and fix with less clarification.
 
 1. Gather two or three bug reports you consider useful. Remove sensitive details.
 2. Paste them into Claude.

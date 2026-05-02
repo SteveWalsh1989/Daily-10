@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-Today you will turn yesterday's planning flow into a repeatable instruction. The phrase "plan my day" should mean the same thing every time.
+Today you will turn yesterday's planning flow into a repeatable instruction. The phrase "plan my day" should mean the same thing every time. Making the routine explicit saves setup time and helps Claude plan from the same inputs each morning: calendar, open loops, priority, and realistic constraints.
 
 1. Open your PM operating folder.
 2. Ask Claude to add a planning routine.

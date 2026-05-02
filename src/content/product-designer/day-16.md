@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Personas can get generic fast. Today you will use actual evidence to describe the user situation behind a screen or flow.
+Personas can get generic fast. Today you will use actual evidence to describe the user situation behind a screen or flow. This is useful because better user context changes the questions you ask of the design: what supports the user's situation, what creates friction, and what is still unknown.
 
 The goal is not to invent a fictional user. It is to sharpen the context around the design decision.
 

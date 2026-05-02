@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Playwright is useful for QA because it can automate browser flows, take screenshots, record traces, inspect locators, and run tests across browsers. Today you will set up or inspect a Playwright workspace.
+Playwright is useful for QA because it can automate browser flows, take screenshots, record traces, inspect locators, and run tests across browsers. Today you will set up or inspect a Playwright workspace. The value is learning the setup through inspection first, so you know what exists before installing packages or changing test infrastructure.
 
 Use a local demo app, staging-safe repo, or existing test repo. Do not point automation at production unless your team already supports that.
 

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Your QA system should improve from real testing, bugs, flakes, and releases. Today you will add a weekly improvement routine.
+Your QA system should improve from real testing, bugs, flakes, and releases. Today you will add a weekly improvement routine. The goal is one change that reduces real testing friction or release risk, not a maintenance process that creates more work.
 
 1. Open your QA operating folder.
 

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Flows break in the spaces between screens: unclear transitions, missing empty states, weak recovery paths, or assumptions about what the user already knows.
+Flows break in the spaces between screens: unclear transitions, missing empty states, weak recovery paths, or assumptions about what the user already knows. Journey review is useful because it catches gaps that can stay invisible when you critique screens one at a time.
 
 Today you will use Claude to inspect a user journey for gaps.
 

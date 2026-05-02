@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Typing polished notes is slow. PM context is often messy: what a customer said, what engineering pushed back on, what leadership cares about, what you are worried about.
+Typing polished notes is slow. PM context is often messy: what a customer said, what engineering pushed back on, what leadership cares about, what you are worried about. Capturing that context while it is still fresh gives Claude better raw material than a polished summary you write days later.
 
 Today you will use dictation or voice input to capture raw context, then have Claude organize it.
 

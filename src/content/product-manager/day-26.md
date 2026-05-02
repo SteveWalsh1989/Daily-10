@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Not every useful Claude build is a big workflow. Sometimes you need a small utility: a RICE calculator, release-note formatter, customer-quote tagger, roadmap table cleaner, interview-question generator, or CSV summarizer.
+Not every useful Claude build is a big workflow. Sometimes you need a small utility: a RICE calculator, release-note formatter, customer-quote tagger, roadmap table cleaner, interview-question generator, or CSV summarizer. Small utilities are valuable when they remove recurring friction without pretending to make product decisions for you.
 
 Today you will build one simple utility.
 

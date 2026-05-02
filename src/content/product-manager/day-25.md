@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-PMs give repeated feedback on specs, designs, experiment plans, launch docs, roadmap notes, and stakeholder updates. Claude can help draft the first pass if it understands your standards and tone.
+PMs give repeated feedback on specs, designs, experiment plans, launch docs, roadmap notes, and stakeholder updates. Claude can help draft the first pass if it understands your standards and tone. This is useful because feedback quality depends on clear risk framing, directness, and separating blockers from suggestions.
 
 Today you will build a feedback helper.
 

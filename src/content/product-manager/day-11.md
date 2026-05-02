@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-Your calendar is a map of where your attention actually goes. When Claude can reason from it, planning gets more grounded.
+Your calendar is a map of where your attention actually goes. When Claude can reason from it, planning gets more grounded. The benefit is a plan that fits the real shape of the day, connects to open loops, and avoids pretending you have uninterrupted focus time.
 
 Today you will either connect an approved calendar integration or paste a manual calendar summary.
 

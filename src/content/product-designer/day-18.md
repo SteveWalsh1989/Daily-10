@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Your edits are the best way to teach Claude your communication style. Today you will compare Claude's draft with your revised version and extract reusable guidance.
+Your edits are the best way to teach Claude your communication style. Today you will compare Claude's draft with your revised version and extract reusable guidance. This helps future drafts start closer to your standard because Claude learns what you cut, sharpen, reorder, and make more direct.
 
 1. Open yesterday's Claude draft and your edited final update.
 2. Paste both into Claude.

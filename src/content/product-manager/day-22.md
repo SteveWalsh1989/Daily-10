@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Last week you picked workflow ideas. Today you will scope one without building it yet.
+Last week you picked workflow ideas. Today you will scope one without building it yet. This step matters because a small useful workflow is easier to try this week than an ideal system that never reaches real use.
 
 Good PM tools start with a clear job: reduce a recurring drag, improve a decision, or make a review sharper.
 
-1. Open `roadmap/ai-workflow-ideas.md`.
+1. Open `roadmap/claude-workflow-ideas.md`.
 2. Choose one idea.
 
 ::: prompt Paste this prompt and hit Enter

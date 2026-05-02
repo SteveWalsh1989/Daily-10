@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Testing & Debugging'
 ---
 
-Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. Claude can help separate them.
+Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. Claude can help separate them. This is valuable because a cleaner triage note makes the decision easier without pretending priority is purely a QA call.
 
 Today you will use Claude to prepare a bug for triage.
 

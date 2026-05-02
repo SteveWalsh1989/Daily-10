@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Testing & Debugging'
 ---
 
-Exploratory testing is stronger when it has a mission. A charter tells you what to explore, what risks to watch, and what evidence to collect.
+Exploratory testing is stronger when it has a mission. A charter tells you what to explore, what risks to watch, and what evidence to collect. This makes the session easier to run and easier to explain afterward because the goal, risk, and stopping point are explicit.
 
 Today you will create a charter with Claude.
 

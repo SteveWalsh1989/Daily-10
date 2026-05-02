@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Claude can help you prepare for conversations, but only if it knows who the person is and what they care about.
+Claude can help you prepare for conversations, but only if it knows who the person is and what they care about. A stakeholder profile makes advice more useful because it ties framing, level of detail, and likely objections to the person in front of you.
 
 Today you will create a profile for one stakeholder you work with often.
 

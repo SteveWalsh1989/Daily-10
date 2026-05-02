@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-You do not always want generic PM best practices. You want work that matches your company's product judgment, writing style, and decision quality.
+You do not always want generic PM best practices. You want work that matches your company's product judgment, writing style, and decision quality. Examples are useful because they turn tacit standards into reusable guidance, so future drafts start closer to what your team would actually accept.
 
 The fastest way to teach that is with examples.
 

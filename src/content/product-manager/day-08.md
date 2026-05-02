@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Today you will create a simple folder structure so Claude has somewhere to put what it learns about your work. This is not a polished knowledge base. It is a practical working folder.
+Today you will create a simple folder structure so Claude has somewhere to put what it learns about your work. This is not a polished knowledge base. It is a practical working folder that makes product context, decisions, stakeholders, and daily notes easier to reuse instead of rediscovering them in every chat.
 
 1. Open your local Claude workspace in the safe folder.
 2. Ask it to create a PM-oriented structure.

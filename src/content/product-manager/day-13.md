@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-PM days leave residue: decisions, follow-ups, changed priorities, and things you promised in passing. Today you will teach Claude to close the day cleanly.
+PM days leave residue: decisions, follow-ups, changed priorities, and things you promised in passing. Today you will teach Claude to close the day cleanly. The value is a daily record that protects tomorrow's plan from memory gaps and keeps open loops current.
 
 1. Use "plan my day" in the morning if you can.
 2. At the end of the day, open your PM operating folder.

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Testing & Debugging'
 ---
 
-Some bugs are easier to find below the UI: API responses, network failures, permissions, validation errors, and state transitions. Playwright can observe network behavior, and API tools can test endpoints directly.
+Some bugs are easier to find below the UI: API responses, network failures, permissions, validation errors, and state transitions. Playwright can observe network behavior, and API tools can test endpoints directly. This is useful because a UI can look fine while the data, auth, or error handling underneath is wrong.
 
 Today you will plan one below-the-UI check.
 

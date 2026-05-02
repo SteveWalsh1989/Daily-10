@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Small utilities can remove drag from everyday design work. A utility might generate a UX audit checklist, turn research themes into a presentation outline, draft a handoff note, or create a prototype prompt.
+Small utilities can remove drag from everyday design work. A utility might generate a UX audit checklist, turn research themes into a presentation outline, draft a handoff note, or create a prototype prompt. The value is reducing repeated setup work without turning the utility into a design decision-maker.
 
 Today you will build one small helper.
 

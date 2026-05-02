@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Research synthesis is not just summarizing quotes. The value is finding patterns, contradictions, user needs, and design implications without losing the evidence.
+Research synthesis is not just summarizing quotes. The value is finding patterns, contradictions, user needs, and design implications without losing the evidence. Claude can speed up the first clustering pass, but the real benefit is a clearer trail from raw note to insight.
 
 Today you will use Claude to cluster raw notes into usable insight themes.
 

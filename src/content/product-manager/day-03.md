@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-PMs make better decisions when they look beyond the loudest internal opinion. Claude can help gather patterns, comparable examples, and common failure modes before you choose a path.
+PMs make better decisions when they look beyond the loudest internal opinion. Claude can help gather patterns, comparable examples, and common failure modes before you choose a path. That extra step is useful because it turns a recommendation into something you can challenge, explain, and adjust as evidence changes.
 
-Today you will ask it to research first, then recommend.
+Today you will ask Claude to research first, then recommend.
 
 1. Pick a product decision. Use a real one if safe, or use this example: whether to require teams to adopt a new onboarding flow.
 2. Open two browser tabs.

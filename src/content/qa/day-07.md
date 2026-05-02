@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Testing & Debugging'
 ---
 
-Today you will write the smallest useful Playwright test. The goal is not broad coverage. The goal is to learn the loop: inspect, write, run, review trace or failure, adjust.
+Today you will write the smallest useful Playwright test. The goal is not broad coverage. The goal is to learn the loop: inspect, write, run, review trace or failure, adjust. A tiny smoke test gives you a safe way to practice automation judgment before adding larger regression coverage.
 
 1. Open Claude Code in the Playwright-enabled repo.
 2. Ask for a tiny smoke test.

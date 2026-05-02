@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Planning'
 ---
 
-Design days get consumed by vague open loops: review this, think about that, explore options, answer a stakeholder. Today you will use Claude to turn those loops into a realistic plan.
+Design days get consumed by vague open loops: review this, think about that, explore options, answer a stakeholder. Today you will use Claude to turn those loops into a realistic plan. The value is making each block produce a concrete design output, so the plan protects craft time instead of becoming a tidy task list.
 
 1. List your current design tasks, meetings, and blockers.
 2. Include any deadline or review pressure.

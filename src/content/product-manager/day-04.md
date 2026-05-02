@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-PM work often happens in ambiguous, high-stakes spaces: customer commitments, prioritisation, org tradeoffs, launches. Claude can help, but you need to validate its reasoning.
+PM work often happens in ambiguous, high-stakes spaces: customer commitments, prioritisation, org tradeoffs, and launches. Claude can help, but you need to validate its reasoning. These checks are valuable because they expose missing facts, stakeholder objections, and verification needs before a recommendation becomes your recommendation.
 
-Today you will run four checks on a recommendation.
+Today you will run four checks on a product recommendation.
 
 1. Ask Claude for advice on a product decision.
 

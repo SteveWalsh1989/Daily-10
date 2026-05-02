@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Design recommendations improve when they are grounded in patterns, failure modes, and comparable products. Today you will ask Claude to research the decision space before it recommends a direction.
+Design recommendations improve when they are grounded in patterns, failure modes, and comparable products. Today you will ask Claude to research the decision space before it recommends a direction. This helps you avoid locking onto the first plausible idea and gives you better tradeoffs to bring into design review.
 
 1. Pick a design decision. Use a real one if safe, or this example: whether a signup flow should ask for team details before showing the product.
 2. Open two browser tabs.

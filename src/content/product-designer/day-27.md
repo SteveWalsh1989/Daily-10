@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Claude workflows decay when prompts, examples, and templates stop matching how you actually work. Today you will create a weekly review loop for your design Claude system.
+Claude workflows decay when prompts, examples, and templates stop matching how you actually work. Today you will create a weekly review loop for your design Claude system. The goal is one useful improvement from real usage, not a maintenance ritual that becomes its own project.
 
 1. Open your design workspace.
 2. List the Claude workflows, templates, and examples you created during the track.

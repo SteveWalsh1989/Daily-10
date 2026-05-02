@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-A strong design update reduces ambiguity. It tells people what changed, what decision is needed, what evidence supports it, and where risk remains.
+A strong design update reduces ambiguity. It tells people what changed, what decision is needed, what evidence supports it, and where risk remains. The value is giving cross-functional partners the context they need to review, decide, or unblock the work without another meeting.
 
 Today you will create a weekly update flow for design work.
 

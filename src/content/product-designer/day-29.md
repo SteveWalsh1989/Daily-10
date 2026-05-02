@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-A good demo shows value without exposing private research, roadmap details, or customer data. Today you will prepare a safe version of your Claude-assisted design workflow.
+A good demo shows value without exposing private research, roadmap details, or customer data. Today you will prepare a safe version of your Claude-assisted design workflow. The value is showing the workflow, human review, and limits clearly without relying on sensitive context to make the demo impressive.
 
 1. Choose a workflow to demo.
 2. Replace private inputs with a public product example, dummy data, or sanitized screenshots.

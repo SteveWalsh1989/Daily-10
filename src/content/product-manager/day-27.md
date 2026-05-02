@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Your PM Claude system should not stay frozen. Today you will teach it to suggest one improvement each week based on actual usage.
+Your PM Claude system should not stay frozen. Today you will teach it to suggest one improvement each week based on actual usage. This keeps the system aligned with real friction while avoiding a maintenance-heavy backlog of speculative improvements.
 
 1. Open your PM operating folder.
 

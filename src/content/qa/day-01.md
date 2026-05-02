@@ -5,7 +5,7 @@ estimatedMinutes: 8
 focus: 'Foundations'
 ---
 
-Claude can generate many test cases quickly. That is not the same as generating good tests. Today's technique is to ask Claude to define the quality bar before it writes any test cases.
+Claude can generate many test cases quickly. That is not the same as generating good tests. Today's technique is to ask Claude to define the quality bar before it writes any test cases. This helps immediately because you can judge whether the generated set covers real risk, automation value, and release confidence instead of just producing a long checklist.
 
 1. Open claude.ai in two browser tabs.
 

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-A useful design Claude workflow starts as a small, clear tool: a critique template, audit checklist, prototype prompt, research synthesis format, presentation outline, or handoff note generator.
+A useful design Claude workflow starts as a small, clear tool: a critique template, audit checklist, prototype prompt, research synthesis format, presentation outline, or handoff note generator. Scoping first matters because design helpers become vague quickly if you do not define the input, output, quality bar, and what stays manual.
 
 Today you will scope one workflow before trying to build it.
 

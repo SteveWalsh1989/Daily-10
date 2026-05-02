@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Today you will create a folder where Claude can keep test context, bug patterns, charters, automation notes, and release risks. This is not a replacement for your test management tool. It is a working notebook.
+Today you will create a folder where Claude can keep test context, bug patterns, charters, automation notes, and release risks. This is not a replacement for your test management tool. It is a working notebook that helps Claude remember product behavior and risk patterns across QA sessions.
 
 1. Open your local Claude workspace in a safe folder.
 2. Ask it to create a QA structure.

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-The first version of a workflow usually fails in specific ways: too generic, too long, missing an input, or too confident about weak evidence. Today you will improve only the smallest broken part.
+The first version of a workflow usually fails in specific ways: too generic, too long, missing an input, or too confident about weak evidence. Today you will improve only the smallest broken part. This keeps the workflow grounded in real use instead of expanding around imagined future cases.
 
 1. Open yesterday's workflow.
 2. Gather one real or sanitized test case.

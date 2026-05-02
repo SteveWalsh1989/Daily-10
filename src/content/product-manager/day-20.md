@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-You now have daily notes, open loops, stakeholder profiles, and a weekly update flow. Today you will ask Claude to reflect the patterns back to you.
+You now have daily notes, open loops, stakeholder profiles, and a weekly update flow. Today you will ask Claude to reflect the patterns back to you. The value is perspective: it can surface repeated loops, hidden drag, and mismatches between stated priorities and actual attention.
 
 This can be uncomfortable, so treat it as signal, not truth.
 

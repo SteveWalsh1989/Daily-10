@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Polished designs can still fail because of unclear states, missing edge cases, inaccessible interactions, or trust gaps. Today you will run a quick risk check before investing more design time.
+Polished designs can still fail because of unclear states, missing edge cases, inaccessible interactions, or trust gaps. Today you will run a quick risk check before investing more design time. The value is catching the issues that are cheaper to address while the direction is still flexible.
 
 1. Choose a design direction, wireframe, or flow.
 2. Paste the brief and describe the main screens.

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Not every test should be automated. Some checks are repetitive and stable. Some require human judgment, curiosity, or visual assessment. Claude can help you separate them.
+Not every test should be automated. Some checks are repetitive and stable. Some require human judgment, curiosity, or visual assessment. Claude can help you separate them. The value is building automation where it improves confidence while keeping human attention on risk analysis, accessibility, exploration, and communication.
 
 1. Open your QA operating folder.
 

@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Not every design task should become an automation. If the task builds judgment, Claude should coach you. If the task is repetitive and low-risk, Claude can help create a reusable workflow.
+Not every design task should become an automation. If the task builds judgment, Claude should coach you. If the task is repetitive and low-risk, Claude can help create a reusable workflow. This distinction protects design craft while still removing drag from repeated production work.
 
 Today you will split your Claude ideas into automation and coaching.
 

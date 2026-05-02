@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Today you will build the first version of the workflow you scoped yesterday. It can be a saved prompt, a markdown template, a lightweight prototype, a presentation outline helper, or a small local utility.
+Today you will build the first version of the workflow you scoped yesterday. It can be a saved prompt, a markdown template, a lightweight prototype, a presentation outline helper, or a small local utility. The value is proving the workflow against a real design artifact before spending time polishing the system around it.
 
 Choose the simplest form that creates value.
 

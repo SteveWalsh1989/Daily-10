@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Design work spreads across Figma, research notes, Slack, tickets, documents, and meetings. Claude becomes more useful when you give it a simple place to find the current working context.
+Design work spreads across Figma, research notes, Slack, tickets, documents, and meetings. Claude becomes more useful when you give it a simple place to find the current working context. The value is reuse: briefs, critique notes, research themes, and handoff context stop living only in scattered chats.
 
 Today you will create a lightweight operating folder for design work.
 

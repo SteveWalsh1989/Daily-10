@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude gives better design help when it understands what your team values. Today you will teach Claude your critique style, product principles, design system habits, and examples of good feedback.
+Claude gives better design help when it understands what your team values. Today you will teach Claude your critique style, product principles, design system habits, and examples of good feedback. This makes future critique less generic because Claude can anchor its suggestions in your standards instead of guessing what your team considers good.
 
 1. Gather one or two safe examples: a critique you wrote, a design principle, or a public design system guideline.
 2. Paste them into Claude.

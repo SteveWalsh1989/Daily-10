@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Designers often work with sensitive research, customer context, brand expression, and strategic product decisions. Responsible Claude use is part of the craft.
+Designers often work with sensitive research, customer context, brand expression, and strategic product decisions. Responsible Claude use is part of the craft. Clear disclosure and data boundaries protect trust while making Claude assistance normal and reviewable.
 
 Today you will decide when and how to disclose Claude assistance.
 

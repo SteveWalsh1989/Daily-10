@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Foundations'
 ---
 
-This track works best when Claude can see enough design context to be useful without seeing anything sensitive. Today you will set up a safe design workspace for prompts, research notes, critique examples, and sanitized screenshots.
+This track works best when Claude can see enough design context to be useful without seeing anything sensitive. Today you will set up a safe design workspace for prompts, research notes, critique examples, and sanitized screenshots. The value is immediate: you get a place to practice with real design shape while keeping customer, company, and roadmap details out of the workflow.
 
 You do not need every tool working today. You just need a deliberate place to practice.
 

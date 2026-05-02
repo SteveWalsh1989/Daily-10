@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Teaching your workflow will show whether it is clear enough to reuse and safe enough to trust.
+Teaching your workflow will show whether it is clear enough to reuse and safe enough to trust. A short walkthrough helps you explain where Claude helps, where evidence comes from, and where human QA judgment still leads.
 
 Today you will prepare a five-minute walkthrough for another QA tester, developer, PM, or manager.
 
