@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." Claude can help you turn that into a concrete reproduction before you chase fixes.
+Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." Claude can help you turn that into a concrete reproduction before you chase fixes. This saves time because a clear repro separates what is known from what still needs evidence.
 
-Today you will use Claude as a triage partner, not an implementer.
+Today you will use Claude as a triage partner, not an implementer, so the next coding step starts from confirmed behavior instead of guesswork.
 
 1. Find a real or fictional bug report.
 2. Open claude.ai in the browser, or open Claude Code in the repo.

@@ -5,7 +5,7 @@ estimatedMinutes: 8
 focus: 'Foundations'
 ---
 
-This week is about getting better software work out of Claude than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask Claude to define the quality bar.
+This week is about getting better software work out of Claude than you would get from a quick, vague prompt. Today's technique is simple: before asking for an implementation, ask Claude to define the quality bar. This helps immediately because Claude has to name the constraints, edge cases, and standards before it starts producing code you might otherwise trust too quickly.
 
 You will compare a direct coding request against the same request after Claude has named what a strong solution should do.
 

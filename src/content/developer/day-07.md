@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Sometimes the problem is not that Claude writes broken code. It writes code that is technically fine but not how your team writes software. The fastest way to fix that is to give it examples and make it extract the standard.
+Sometimes the problem is not that Claude writes broken code. It writes code that is technically fine but not how your team writes software. Giving it examples turns implicit taste into explicit standards, which makes later prompts sharper and code review less about style correction.
 
-Today you will teach Claude a small slice of your team's taste.
+Today you will teach Claude a small slice of your team's taste so future suggestions can match the repo instead of sounding generically correct.
 
 1. Pick three examples from your repo that you think are good. Use small files or short excerpts.
 2. Open a new chat.

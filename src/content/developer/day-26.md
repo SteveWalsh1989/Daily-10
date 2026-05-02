@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided.
+Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided. A tiny decision record keeps the reasoning attached to the change, which helps future reviewers understand tradeoffs without replaying the whole conversation.
 
-Today you will write a tiny decision record with Claude's help.
+Today you will write a tiny decision record with Claude's help and decide whether it deserves to live in the repo, a PR, or nowhere permanent.
 
 1. Pick a decision from recent work. It can be small.
 2. Open a chat.

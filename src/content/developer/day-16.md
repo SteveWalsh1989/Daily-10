@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Claude is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want.
+Claude is much more useful when it has a target. For bug fixes, the target is often a failing test that captures the behavior you want. Writing the test first turns the conversation from "try a fix" into "prove this behavior changes and nothing nearby regresses."
 
-Today you will ask Claude to propose the test before the implementation.
+Today you will ask Claude to propose the test before the implementation, so the fix has a concrete guardrail before production code changes.
 
 1. Use the reproduction from yesterday or pick a small behavior in your repo.
 2. Open Claude Code.

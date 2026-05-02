@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Last week you made a backlog. Today you will pick one idea and scope the smallest useful version.
+Last week you made a backlog. Today you will pick one idea and scope the smallest useful version. The value is in reducing the idea to a workflow you can actually test, because an ambitious tool that never reaches daily use is just another unfinished branch.
 
 The trap is asking Claude to build the ideal system first. Start with the version you could use tomorrow.
 

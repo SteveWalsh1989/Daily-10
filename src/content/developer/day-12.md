@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Today you move from "Claude gives advice" to "Claude changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify.
+Today you move from "Claude gives advice" to "Claude changes a file." Keep the task deliberately small. The goal is not to ship something impressive. The goal is to feel the workflow: ask, review, allow, inspect, verify. A boring first edit builds trust in the process without creating a diff that is hard to reason about.
 
 Use a scratch repo or branch. Avoid sensitive code until the process feels boring.
 

@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude Code is useful because it can inspect files, run commands, and make edits. That is also why it needs boundaries.
+Claude Code is useful because it can inspect files, run commands, and make edits. That is also why it needs boundaries. Clear operating rules protect your repo while still letting Claude handle low-risk inspection and verification without turning every step into a permission negotiation.
 
-Today you will define what Claude Code can do without interrupting you, and what requires explicit approval.
+Today you will define what Claude Code can do without interrupting you, and what requires explicit approval, so the agent has useful autonomy without unlimited authority.
 
 1. Open Claude Code in the safe repo from Day 0.
 2. Ask it to propose repo-specific boundaries before doing any task.

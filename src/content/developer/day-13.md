@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Yesterday you let Claude make one tiny edit. Today you will give it a standing source of context so it does not have to rediscover the repo from scratch every time.
+Yesterday you let Claude make one tiny edit. Today you will give it a standing source of context so it does not have to rediscover the repo from scratch every time. A short repo brief saves time immediately because every future session can start with the same commands, architecture notes, and boundaries.
 
-For Claude Code this file is `CLAUDE.md`. Write down how the repo works, what commands matter, and what boundaries Claude must respect.
+For Claude Code this file is usually `CLAUDE.md`. Write down how the repo works, what commands matter, and what boundaries Claude must respect.
 
 1. Open Claude Code in the repo.
 2. Ask it to inspect without editing.

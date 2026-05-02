@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass.
+Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass. This matters because Claude can easily turn a targeted fix into a broader cleanup that hides the actual behavior change.
 
-The discipline matters: do not let the fix become a refactor, cleanup, or redesign unless the test proves that is necessary.
+The discipline is to keep the test as the boundary. Do not let the fix become a refactor, cleanup, or redesign unless the test proves that is necessary.
 
 1. Open the repo with yesterday's failing test.
 2. Ask for a constrained implementation.

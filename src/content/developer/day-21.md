@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal.
+Claude can review code, but generic review comments are not enough. Your team has a specific bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal. A review lens makes that bar explicit, so Claude looks for the kinds of issues your team actually cares about.
 
-Today you will build a reusable review lens for your repo.
+Today you will build a reusable review lens for your repo, improving the signal of future self-reviews and branch checks.
 
 1. Gather two or three examples of useful review comments. Use your own comments, team comments, or comments you wish someone had left.
 2. Open a new chat.

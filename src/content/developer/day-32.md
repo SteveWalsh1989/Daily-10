@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude-generated branches often contain useful work mixed with noise: broad formatting, renamed variables that did not need renaming, extra comments, speculative helpers, or touched files outside the task.
+Claude-generated branches often contain useful work mixed with noise: broad formatting, renamed variables that did not need renaming, extra comments, speculative helpers, or touched files outside the task. Diff hygiene matters because reviewers need to understand the intended change without sorting through accidental churn.
 
-Today you will practice diff hygiene before PR readiness.
+Today you will practice diff hygiene before PR readiness, so the branch becomes easier to review and easier to trust.
 
 1. Open a branch with a small Claude-assisted diff. If you do not have one, use a previous exercise branch.
 2. Ask Claude Code to review the diff for hygiene only.

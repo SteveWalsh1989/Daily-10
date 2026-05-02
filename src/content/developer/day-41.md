@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools.
+You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools. The point of the final day is to turn that practice into a normal engineering routine, not to treat the program as a one-off experiment.
 
-Today is not the end. It is where you decide how Claude fits into your normal engineering practice.
+Today is where you decide how Claude fits into your next 30 days of real developer work.
 
 1. Open your notes, repo brief, tool backlog, and anything you built during the program.
 2. Ask for an honest before-and-after view.

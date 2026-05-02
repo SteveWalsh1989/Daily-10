@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked.
+Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked. This helps the workflow evolve from real friction instead of from abstract ideas about process.
 
 Keep this modest. One useful improvement beats ten vague ideas.
 

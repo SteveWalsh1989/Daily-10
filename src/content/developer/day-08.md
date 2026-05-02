@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-So far, you have been using Claude as an advisor in a browser. That is useful, but it has limits. To become part of your development workflow, Claude needs to inspect files, run commands, and make edits in a local folder. Claude Code is the tool for that.
+So far, you have been using Claude as an advisor in a browser. That is useful, but it has limits. To become part of your development workflow, Claude needs to inspect files, run commands, and make edits in a local folder. Claude Code gives you that local loop, which is where the workflow starts to feel like real development instead of disconnected advice.
 
-Today is about setup and troubleshooting. If something unexpected appears, do not burn time guessing. Screenshot it and ask Claude to explain what you are seeing.
+Today is about setup and troubleshooting. If something unexpected appears, do not burn time guessing. Screenshot it and ask Claude to explain what you are seeing so you can make the setup decision safely.
 
 1. Install Claude Code. Follow the instructions at <https://docs.claude.com/en/docs/claude-code>.
 2. Sign in with the same account you used in the browser.

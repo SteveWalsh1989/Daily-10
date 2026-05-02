@@ -5,11 +5,11 @@ estimatedMinutes: 10
 focus: 'Foundations'
 ---
 
-Before you start, make sure you have a Claude plan that can work for more than a few short messages. The free tier is useful for testing, but this program asks you to compare outputs, work in a real repo, and let Claude read and edit files. A paid Claude plan (or your company's Claude access via Anthropic, AWS Bedrock, or GCP Vertex) is enough.
+Before you start, make sure you have Claude access that can support real practice, not just a few short messages. This setup matters because the rest of the track asks you to compare outputs, work in a real repo, and let Claude read and edit files. If access or repo boundaries are unclear, every later exercise becomes slower or riskier. The free tier is useful for testing, but a paid Claude plan or your company's Claude access through Anthropic, AWS Bedrock, or GCP Vertex is a better fit for this program.
 
 ::: screenshot shared/claude-ai/usage-limits
 
-This track is built around Claude.ai for browser work and Claude Code for local development. The habits you learn — defining good, controlling context, verifying output — transfer to other tools later, but every exercise is written for Claude specifically.
+This track is built around Claude.ai for browser work and Claude Code for local development. You will learn habits that transfer to other tools later: defining good, controlling context, setting boundaries, and verifying output. The exercises use Claude specifically so you can build one clear workflow before generalizing it.
 
 ::: screenshot shared/claude-ai/empty-prompt
 

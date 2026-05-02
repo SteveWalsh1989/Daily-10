@@ -65,12 +65,19 @@ interface ContainerConfig {
   readonly tag: 'aside'
   readonly hasCopy: boolean
   readonly labelOptional: boolean
+  readonly defaultLabel?: string
 }
 
 const CONTAINERS: readonly ContainerConfig[] = [
   { name: 'prompt', tag: 'aside', hasCopy: true, labelOptional: false },
   { name: 'followup', tag: 'aside', hasCopy: true, labelOptional: false },
-  { name: 'takeaway', tag: 'aside', hasCopy: false, labelOptional: true },
+  {
+    name: 'takeaway',
+    tag: 'aside',
+    hasCopy: false,
+    labelOptional: true,
+    defaultLabel: 'Key takeaway',
+  },
   { name: 'note', tag: 'aside', hasCopy: false, labelOptional: true },
   { name: 'bonus', tag: 'aside', hasCopy: false, labelOptional: true },
 ] as const
@@ -163,7 +170,7 @@ function placeholderRule(state: StateInline, silent: boolean): boolean {
 }
 
 function renderContainerOpen(md: MarkdownIt, config: ContainerConfig, rawArgs: string): string {
-  const label = rawArgs.trim()
+  const label = rawArgs.trim() || config.defaultLabel || ''
   if (!config.labelOptional && label.length === 0) {
     // Author error: emit a debugging hint rather than crash.
     const safeName = escapeHtml(md, config.name)

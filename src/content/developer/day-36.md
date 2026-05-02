@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Model comparisons are easy to do badly. The answer that sounds more confident is not always better. Today you will compare two Claude tiers (for example Sonnet vs Opus, or Haiku vs Sonnet) against a rubric instead of vibes.
+Model comparisons are easy to do badly. The answer that sounds more confident is not always better. Today you will compare two Claude tiers, for example Sonnet vs Opus or Haiku vs Sonnet, against a rubric instead of vibes. The value is learning which output you should trust for a specific developer task, not which model sounds more polished.
 
 1. Choose two Claude tiers your plan supports.
 2. Pick one small developer task that can be judged without touching sensitive code.

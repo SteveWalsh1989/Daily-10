@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Developers often write the obvious test and miss the boundary case. Claude is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered.
+Developers often write the obvious test and miss the boundary case. Claude is useful here because it can quickly list the awkward inputs, states, and sequencing problems you may not have considered. The immediate value is better test selection: you can choose the highest-risk cases before spending time generating code.
 
-Today you will ask for edge cases before asking for test code.
+Today you will ask for edge cases before asking for test code, so the test set is intentional rather than just broad.
 
 1. Pick a function, component, route, or workflow with real behavior.
 2. Open a chat with enough context to understand it.

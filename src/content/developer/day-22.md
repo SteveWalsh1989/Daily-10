@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Today you will use yesterday's review lens on your own work. The point is not to make Claude approve the branch. The point is to find the thing you missed before another developer has to spend attention on it.
+Today you will use yesterday's review lens on your own work. The point is not to make Claude approve the branch. The point is to find the thing you missed before another developer has to spend attention on it. This gives you a practical pre-review habit: use Claude to reduce avoidable reviewer load, then decide yourself which findings are real.
 
 1. Open a branch with a small diff.
 2. Open Claude Code.

@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-When something breaks, Claude can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence.
+When something breaks, Claude can generate many possible fixes. That is not always helpful. Better debugging starts with hypotheses and evidence. This keeps you from accepting the first plausible patch and helps you learn what signal actually explains the failure.
 
-Today you will ask Claude to explain what could be happening before it edits anything.
+Today you will ask Claude to explain what could be happening before it edits anything, so any fix plan is grounded in evidence rather than guesses.
 
 1. Pick a bug, failing test, console error, or log line.
 2. Open Claude Code.

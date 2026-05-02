@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-Today you will build the simplest version of the workflow tool you scoped yesterday.
+Today you will build the simplest version of the workflow tool you scoped yesterday. This turns the previous day's brief into a real artifact you can try, which is the fastest way to learn whether the workflow is useful or just tidy on paper.
 
 Keep the build constrained. If the tool is useful only as a script, build a script. If it is useful as a markdown command, build that. If it needs UI, make the first UI plain.
 

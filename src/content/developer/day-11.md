@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-The safest Claude Code workflow is a loop: inspect, plan, approve, edit, diff, verify. Skipping steps is how small tasks turn into confusing branches.
+The safest Claude Code workflow is a loop: inspect, plan, approve, edit, diff, verify. Skipping steps is how small tasks turn into confusing branches. The loop matters because it keeps you in control of the work while still letting Claude handle the mechanical parts once the scope is clear.
 
-Today you will practice the loop without asking for a risky change.
+Today you will practice the loop without asking for a risky change, so the habit is in place before the tasks get more consequential.
 
 1. Open Claude Code in the safe repo.
 2. Give it a tiny task, but require the loop.

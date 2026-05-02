@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Developers often ask Claude to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans.
+Developers often ask Claude to work on a problem before they have defined the slice. That creates sprawling diffs and vague plans. Getting the slice right first reduces review cost because the agent can explain what matters, what can be ignored, and where the first safe change should land.
 
 Today you will practice asking Claude to identify the smallest useful set of files before it writes code.
 

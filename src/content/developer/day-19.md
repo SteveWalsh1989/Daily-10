@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude Code can run commands, but you still own the consequences. A test command and a destructive cleanup command should not feel the same.
+Claude Code can run commands, but you still own the consequences. A test command and a destructive cleanup command should not feel the same. Making Claude classify commands first helps you spot file changes, network access, generated output, or destructive behavior before anything runs.
 
-Today you will make Claude explain commands before it runs them.
+Today you will make Claude explain commands before it runs them, so verification stays useful without becoming a source of surprise.
 
 1. Open a repo where you know at least one test, lint, type-check, or build command.
 2. Ask Claude Code to classify commands before running anything.

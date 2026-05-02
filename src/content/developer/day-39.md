@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Teaching forces clarity. If you cannot explain your Claude workflow to another developer, it is probably too fuzzy or too dependent on hidden context.
+Teaching forces clarity. If you cannot explain your Claude workflow to another developer, it is probably too fuzzy or too dependent on hidden context. Preparing a short walkthrough helps you separate the durable workflow from the private prompts and habits that only make sense to you.
 
 Today you will prepare a five-minute walkthrough and show it to one person.
 

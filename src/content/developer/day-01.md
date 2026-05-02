@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Tools'
 ---
 
-The best model is not always the biggest one. Stronger models can reason through ambiguity, but they are often slower, more expensive, and more likely to over-plan simple work.
+The best model is not always the biggest one. Stronger models can reason through ambiguity, but they are often slower, more expensive, and more likely to over-plan simple work. A practical selection rule helps you spend model effort where it improves the result, instead of defaulting to the most powerful option for every task.
 
-Today you will create a simple model-selection rule for developer tasks.
+Today you will create a simple model-selection rule for developer tasks so you can move faster on routine work and escalate only when risk or ambiguity justifies it.
 
 1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically Haiku, Sonnet, and — depending on plan — Opus). You do not need to understand every benchmark.
 

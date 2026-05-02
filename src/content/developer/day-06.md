@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Quality'
 ---
 
-Claude is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through.
+Claude is most dangerous when it sounds confident about code you are not equipped to judge quickly. Today you will practice stacking small checks so fewer mistakes slip through. The value is immediate: before you accept an answer, you will force the model to expose assumptions, failure modes, local fit, and verification.
 
 Use this on any Claude-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.
 

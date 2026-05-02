@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-When you ask Claude for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs.
+When you ask Claude for an implementation too early, it tends to fill gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs because the first confident answer may not fit your repo. Researching the options first helps you see tradeoffs before code starts to harden around one path.
 
-Today you will ask it to research the decision space first, then recommend an approach.
+Today you will ask Claude to map the decision space first, then recommend an approach that is simpler to maintain and easier to defend in review.
 
 1. Pick a small technical decision in your repo. Good examples: form validation, state persistence, route guards, markdown parsing, date handling, or test setup.
 2. Open two browser tabs.

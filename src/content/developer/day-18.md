@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Implementation'
 ---
 
-Claude is good at refactoring, but it is also good at changing behavior while calling it cleanup. Today you will set guardrails before asking for a refactor.
+Claude is good at refactoring, but it is also good at changing behavior while calling it cleanup. Guardrails matter because a refactor is only valuable when the behavior stays explainably the same and the diff becomes easier to maintain.
 
-Pick a small file with duplication, unclear names, or a function that has grown too large.
+Today you will set those guardrails before asking for a refactor. Pick a small file with duplication, unclear names, or a function that has grown too large.
 
 1. Open Claude Code in your repo.
 2. Ask for a refactor plan only.

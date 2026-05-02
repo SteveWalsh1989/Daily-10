@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Communication'
 ---
 
-Code review is one of the highest-leverage places to use Claude carefully. The goal is not to outsource judgment. The goal is to turn your judgment into clearer, faster feedback.
+Code review is one of the highest-leverage places to use Claude carefully. The goal is not to outsource judgment. The goal is to turn your judgment into clearer, faster feedback. This is valuable because tone and precision affect whether feedback lands as useful engineering guidance or noise.
 
-Today you will teach Claude how you want review comments to sound.
+Today you will teach Claude how you want review comments to sound, then test whether it can draft feedback that still reflects your standards.
 
 1. Find two or three review comments you have written or would be willing to send.
 2. Paste them into a new chat.

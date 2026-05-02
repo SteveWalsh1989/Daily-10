@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Context'
 ---
 
-Claude can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy.
+Claude can only reason from the context it has. Developers often swing between two bad extremes: pasting almost nothing and getting generic advice, or pasting far too much and making the task noisy. The useful skill is knowing which details let Claude make repo-specific decisions without burying the task.
 
-Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works.
+Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works. This makes the output easier to review because Claude is responding to the real shape of the work, not filling gaps with defaults.
 
 1. Open two browser tabs.
 

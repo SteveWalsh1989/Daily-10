@@ -55,9 +55,10 @@ describe('markdown — prompt container', () => {
 })
 
 describe('markdown — takeaway / note / bonus', () => {
-  it('takeaway renders without a copy button and label is optional', () => {
+  it('takeaway renders with a default label and without a copy button', () => {
     const html = renderMarkdown(['::: takeaway', 'Context beats instruction.', ':::'].join('\n'))
     expect(html).toContain('data-block="takeaway"')
+    expect(html).toContain('<header class="block-label">Key takeaway</header>')
     expect(html).toContain('Context beats instruction.')
     expect(html).not.toContain('class="block-copy"')
   })

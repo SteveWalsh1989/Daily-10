@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Tomorrow you will wrap the program. Today you will prepare a demo that shows the workflow without exposing private code, secrets, customer names, or internal strategy.
+Tomorrow you will wrap the program. Today you will prepare a demo that shows the workflow without exposing private code, secrets, customer names, or internal strategy. The value is showing judgment and verification clearly, not impressing people with private details or polished theatrics.
 
 Good demos are specific and safe. Do the cleanup now.
 

@@ -5,9 +5,9 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-Multiple Claude sessions or worktrees can save time when tasks are independent. They can also create merge conflicts, duplicated work, and inconsistent decisions.
+Multiple Claude sessions or worktrees can save time when tasks are independent. They can also create merge conflicts, duplicated work, and inconsistent decisions. The useful skill is recognizing when parallelism reduces waiting time and when it just moves the hard work into integration.
 
-Today you will learn when parallel Claude work is appropriate.
+Today you will learn when parallel Claude work is appropriate, and when one focused session is the better engineering choice.
 
 1. List two or three tasks from a real project or imagined branch.
 2. Ask Claude whether they can be split safely.

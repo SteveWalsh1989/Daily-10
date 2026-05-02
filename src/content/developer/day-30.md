@@ -5,7 +5,7 @@ estimatedMinutes: 10
 focus: 'Delivery'
 ---
 
-The first version of a tool is a draft. Today you will make Claude critique its own work, then you will add your own judgment.
+The first version of a tool is a draft. Today you will make Claude critique its own work, then you will add your own judgment. The value comes from testing against real usage, where confusing output, missing context, and edge cases become easier to see.
 
 This is where the tool starts becoming yours instead of a generic output.
 
