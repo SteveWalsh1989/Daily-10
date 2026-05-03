@@ -182,12 +182,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
 
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="min-w-0">
-        <p class="text-fg-muted text-sm font-medium">Settings</p>
-        <h1 class="text-3xl font-semibold tracking-tight">Workspace controls</h1>
-        <p class="text-fg-muted mt-2 max-w-2xl text-sm leading-6">
-          Manage appearance, program defaults, and saved prompt material without leaving the current
-          track context behind.
-        </p>
+        <h1 class="text-3xl font-semibold tracking-tight">Settings</h1>
       </div>
       <p
         v-if="selectedPromptPersonaId !== 'all'"
