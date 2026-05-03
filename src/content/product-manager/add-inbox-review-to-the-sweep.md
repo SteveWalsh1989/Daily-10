@@ -1,9 +1,3 @@
----
-title: 'Add inbox review to the sweep'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Many PM follow-ups live in email, Slack, Teams, Linear, Jira, or docs comments. Today you will add a lightweight communication sweep without giving Claude more access than your company allows. This is useful because scattered asks, risks, and customer signals can become tracked work instead of background anxiety.
 
 1. Choose one channel you are allowed to use with Claude. If connectors are not approved, paste a sanitized summary.

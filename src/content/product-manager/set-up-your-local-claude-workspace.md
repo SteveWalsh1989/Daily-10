@@ -1,9 +1,3 @@
----
-title: 'Set up your local Claude workspace'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Browser chat is useful, but the next stage is a working folder where Claude can create notes, update files, and help run repeatable workflows. This matters because PM context compounds over time; a local workspace gives Claude somewhere safe and structured to keep that context.
 
 Today is setup. If a screen or permission prompt is confusing, use Claude to explain it instead of guessing.

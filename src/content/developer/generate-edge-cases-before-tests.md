@@ -1,9 +1,3 @@
----
-title: 'Generate edge cases before tests'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Developers often write the obvious test and miss the boundary case. Claude is useful here because it can list awkward inputs, states, timing issues, and permission cases before you start writing test code.
 
 Today you will use that list to choose a smaller, better test set instead of generating every possible permutation.

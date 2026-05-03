@@ -186,10 +186,15 @@ function renderContainerOpen(md: MarkdownIt, config: ContainerConfig, rawArgs: s
 }
 
 function renderContainerClose(config: ContainerConfig): string {
-  const copyBtn = config.hasCopy
-    ? `<button type="button" class="block-copy" aria-label="Copy prompt">Copy</button>`
+  const actions = config.hasCopy
+    ? [
+        `<div class="block-actions">`,
+        `<button type="button" class="block-save" aria-label="Save prompt">Save</button>`,
+        `<button type="button" class="block-copy" aria-label="Copy prompt">Copy</button>`,
+        `</div>`,
+      ].join('')
     : ''
-  return `</div>${copyBtn}</${config.tag}>`
+  return `</div>${actions}</${config.tag}>`
 }
 
 function renderScreenshotError(md: MarkdownIt, id: string): string {

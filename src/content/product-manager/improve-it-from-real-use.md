@@ -1,9 +1,3 @@
----
-title: 'Improve it from real use'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Yesterday you built a first version. Today you will improve it using your own feedback and the tool's self-review. The value comes from real usage: it shows where the workflow is too generic, where it misses judgment, and what question it should ask next time.
 
 Do not polish everything. Pick the highest-value improvement.

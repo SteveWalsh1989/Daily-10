@@ -1,9 +1,3 @@
----
-title: 'Create your first working note'
-estimatedMinutes: 10
-focus: 'Foundations'
----
-
 Today you will let Claude create and edit a real file in your safe workspace. Keep the task small. The value is learning the loop: ask, review, allow, inspect, refine. A small first file makes the workflow concrete without risking important product artifacts.
 
 1. Open your local Claude workspace in the folder from Day 0.

@@ -1,9 +1,3 @@
----
-title: 'Teach a teammate your system'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Teaching your workflow forces clarity. If you cannot explain when to use it, what it needs, and where it fails, it is not ready to rely on. A short walkthrough helps you find weak assumptions before the workflow becomes part of someone else's work.
 
 Today you will prepare a short walkthrough for another designer, PM, researcher, or engineer.

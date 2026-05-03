@@ -1,9 +1,3 @@
----
-title: 'Run a code-risk check'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Claude is most dangerous when it sounds confident about code you cannot judge quickly. Today you will stack four small checks before trusting an implementation. They force the model to show its assumptions, failure modes, repo fit, and verification path.
 
 Use this on any Claude-generated implementation, especially when it touches security, data loss, auth, payments, migrations, accessibility, or production infrastructure.

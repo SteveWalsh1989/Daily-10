@@ -1,9 +1,3 @@
----
-title: 'Define good before drafting'
-estimatedMinutes: 8
-focus: 'Foundations'
----
-
 This week is about getting better PM work out of Claude than you would get from a generic prompt. Today's technique is to ask Claude to define what excellent looks like before it drafts anything. This helps immediately because PM writing needs to make progress, risk, decisions, and asks visible instead of just sounding polished.
 
 You will compare a stakeholder update written directly with one written after Claude names the quality bar.

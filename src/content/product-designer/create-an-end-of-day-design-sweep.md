@@ -1,9 +1,3 @@
----
-title: 'Create an end-of-day design sweep'
-estimatedMinutes: 10
-focus: 'Planning'
----
-
 The end of a design day is a good moment to capture decisions, open questions, stakeholder asks, and what should not be forgotten tomorrow. A sweep is useful because it turns scattered work into a record you can continue from, share, or hand off.
 
 Today you will create a repeatable end-of-day sweep.

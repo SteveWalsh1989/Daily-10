@@ -1,9 +1,3 @@
----
-title: 'Use Playwright traces as evidence'
-estimatedMinutes: 10
-focus: 'Testing & Debugging'
----
-
 Playwright traces are one of the most useful artifacts in QA automation. They show actions, snapshots, network calls, console logs, and timing around a failure. Traces are valuable because they move the conversation from "the test failed" to inspectable evidence about what happened.
 
 Today you will learn to use a trace as evidence.

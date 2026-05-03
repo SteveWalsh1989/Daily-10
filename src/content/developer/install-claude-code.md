@@ -1,9 +1,3 @@
----
-title: 'Install Claude Code'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 So far, Claude has mostly been an advisor. That is useful, but local development needs more than advice: file inspection, commands, diffs, edits, and verification. Claude Code gives you that local loop.
 
 Today is about getting the tool running without guessing through setup screens. If something unfamiliar appears, show it to Claude and make the next step deliberately.

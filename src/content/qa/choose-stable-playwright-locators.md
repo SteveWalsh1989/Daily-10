@@ -1,9 +1,3 @@
----
-title: 'Choose stable Playwright locators'
-estimatedMinutes: 10
-focus: 'Testing & Debugging'
----
-
 Many flaky browser tests start with brittle selectors. Playwright encourages locators that match how users and assistive technologies understand the page: roles, labels, names, and text. Better locator choices reduce flake and often reveal accessibility gaps that deserve product attention.
 
 Today you will use Claude to improve locator choices.

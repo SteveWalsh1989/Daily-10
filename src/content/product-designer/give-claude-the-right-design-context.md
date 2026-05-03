@@ -1,9 +1,3 @@
----
-title: 'Give Claude the right design context'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Claude cannot infer product strategy, constraints, or user intent from pixels alone. Today you will build a compact design brief that gives Claude the minimum useful context before it gives advice. The value is sharper critique: it can focus on the real user goal, product tradeoff, and feedback scope instead of reacting only to the visible screen.
 
 1. Pick a screen or flow you are allowed to discuss.

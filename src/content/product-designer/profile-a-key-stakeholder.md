@@ -1,9 +1,3 @@
----
-title: 'Profile a key stakeholder'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Design work lands better when it is framed for the person reviewing it. A PM, engineer, executive, founder, or customer-facing teammate may need different evidence from the same design. A stakeholder profile helps Claude tailor review setup, likely objections, and framing without changing the design judgment itself.
 
 Today you will build a practical stakeholder profile.

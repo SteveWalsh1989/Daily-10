@@ -1,9 +1,3 @@
----
-title: 'Know when not to reach for Claude'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 A mature Claude workflow includes restraint. Some tasks should be done manually, discussed with a human, or handled with Claude only as a coach. Stop rules protect sensitive work, high-risk changes, and the moments where doing the work yourself makes you better.
 
 Today you will define your own stop rules so Claude usage stays deliberate instead of becoming a reflex.

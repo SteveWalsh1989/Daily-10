@@ -1,5 +1,5 @@
-// Leaf module — kept separate from `sections.ts` so per-persona `meta.ts`
-// files can import without forming a cycle.
+// Leaf module — kept separate from `sections.ts` so persona content modules
+// can import shared section types without forming a cycle.
 
 export interface Section {
   readonly id: string
@@ -8,10 +8,16 @@ export interface Section {
   readonly days: readonly number[]
 }
 
+export type LessonStrand = 'responsible-use'
+
 export interface DaySource {
   readonly day: number
   readonly source: string
+  readonly title: string
+  readonly estimatedMinutes: number
+  readonly focus: string
   readonly tags?: readonly string[]
+  readonly strands?: readonly LessonStrand[]
 }
 
 export const DEFAULT_SECTIONS: readonly Section[] = [

@@ -1,9 +1,3 @@
----
-title: 'Turn PR readiness into a reusable skill'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 You tried an early PR reviewer skill in Week 2. Now you have more experience with scoping, tests, implementation, review, debugging, and PR writing. Today you will turn that routine into a stronger reusable skill.
 
 The goal is not a bigger checklist. The goal is a skill strict enough to catch common PR problems and practical enough that you will actually run it.

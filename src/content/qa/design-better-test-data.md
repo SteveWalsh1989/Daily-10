@@ -1,9 +1,3 @@
----
-title: 'Design better test data'
-estimatedMinutes: 10
-focus: 'Testing & Debugging'
----
-
 Weak test data creates weak testing. QA often needs users, accounts, permissions, feature flags, empty states, edge values, and realistic messy data. A test data matrix helps you choose meaningful coverage instead of relying on whichever account happens to be available.
 
 Today you will ask Claude to design a test data matrix.

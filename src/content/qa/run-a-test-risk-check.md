@@ -1,9 +1,3 @@
----
-title: 'Run a test-risk check'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Claude can miss important risks or over-test the easy parts. Today you will learn a QA-specific validation loop for Claude-generated test plans. The value is forcing the plan to account for missed risk, false confidence, automation fit, and release evidence before you rely on it.
 
 1. Ask Claude for a test plan.

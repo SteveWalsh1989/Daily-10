@@ -1,9 +1,3 @@
----
-title: 'Run a decision-risk check'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 PM work often happens in ambiguous, high-stakes spaces: customer commitments, prioritisation, org tradeoffs, and launches. Claude can help, but you need to validate its reasoning. These checks are valuable because they expose missing facts, stakeholder objections, and verification needs before a recommendation becomes your recommendation.
 
 Today you will run four checks on a product recommendation.

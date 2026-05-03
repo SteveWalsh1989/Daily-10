@@ -1,9 +1,3 @@
----
-title: 'Improve from failure evidence'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 QA workflows improve through failures. Today you will use a real failure, trace, or confusing result to make the workflow better. This keeps improvements grounded in actual evidence rather than adding complexity because it sounds useful.
 
 1. Run the workflow from yesterday.

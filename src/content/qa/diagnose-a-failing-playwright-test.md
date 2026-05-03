@@ -1,9 +1,3 @@
----
-title: 'Diagnose a failing Playwright test'
-estimatedMinutes: 10
-focus: 'Testing & Debugging'
----
-
 When an automated test fails, the first question is not "how do we make it pass?" The first question is "what kind of failure is this?" Classification matters because a quick test fix can hide a real product bug, data issue, or environment problem.
 
 Today you will classify a Playwright failure before fixing it.

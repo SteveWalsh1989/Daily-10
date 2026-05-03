@@ -4,11 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import ProgramDayContent from '@/components/program/ProgramDayContent.vue'
+import { usePromptLibraryStore } from '@/stores/prompt-library'
 import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 
 let currentWrapper: VueWrapper | null = null
 
-function mountDayContent(source: string): VueWrapper {
+function mountDayContent(
+  source: string,
+  props: Partial<InstanceType<typeof ProgramDayContent>['$props']> = {},
+): VueWrapper {
   const pinia = createPinia()
   setActivePinia(pinia)
   const wrapper = mount(ProgramDayContent, {
@@ -18,6 +22,7 @@ function mountDayContent(source: string): VueWrapper {
     },
     props: {
       source,
+      ...props,
     },
   })
   currentWrapper = wrapper
@@ -97,5 +102,31 @@ describe('ProgramDayContent placeholders', () => {
     await wrapper.find('button.block-copy').trigger('click')
 
     expect(writeText).toHaveBeenCalledWith('Build checkout redesign for [team].')
+  })
+
+  it('saves rendered prompt text to the local prompt library', async () => {
+    const wrapper = mountDayContent(
+      ['::: prompt Paste this prompt and hit Enter', 'Build [feature].', ':::'].join('\n'),
+      {
+        personaId: 'developer',
+        day: 3,
+        lessonTitle: 'Define good before asking for code',
+      },
+    )
+    const placeholders = usePromptPlaceholderStore()
+    const promptLibrary = usePromptLibraryStore()
+    placeholders.setValue('feature', 'checkout redesign')
+    await nextTick()
+
+    await wrapper.find('button.block-save').trigger('click')
+
+    expect(promptLibrary.savedPrompts).toHaveLength(1)
+    expect(promptLibrary.savedPrompts[0]).toMatchObject({
+      personaId: 'developer',
+      day: 3,
+      lessonTitle: 'Define good before asking for code',
+      blockLabel: 'Paste this prompt and hit Enter',
+      text: 'Build checkout redesign.',
+    })
   })
 })

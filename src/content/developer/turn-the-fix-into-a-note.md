@@ -1,9 +1,3 @@
----
-title: 'Turn the fix into a note'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note. The point is not documentation for its own sake; it is preserving the symptom, root cause, dead ends, final fix, and verification while the details are still fresh.
 
 This is especially useful for flaky tests, confusing framework behavior, production incidents, and "we should remember this" moments.

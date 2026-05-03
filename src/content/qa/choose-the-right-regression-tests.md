@@ -1,9 +1,3 @@
----
-title: 'Choose the right regression tests'
-estimatedMinutes: 10
-focus: 'Testing & Debugging'
----
-
 Regression testing is not "test everything again." It is choosing the checks most likely to catch what the change could break. This matters because time-boxed release checks need focused confidence, not maximum test volume.
 
 Today you will build a risk-based regression set.

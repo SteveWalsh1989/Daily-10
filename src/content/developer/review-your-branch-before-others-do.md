@@ -1,9 +1,3 @@
----
-title: 'Review your branch before others do'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Today you will use yesterday's review lens on your own branch. The point is not to get Claude to approve your work. The point is to catch the avoidable issue before another developer spends review attention on it.
 
 1. Open a branch with a small diff.

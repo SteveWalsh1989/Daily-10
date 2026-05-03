@@ -1,9 +1,3 @@
----
-title: 'Choose PM automations and coaching tools'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Not all PM work should be automated. Some work is low-leverage repetition. Some work is the craft: judgment, taste, prioritisation, influence, and decision quality. Separating the two helps you save attention without outsourcing the skills that actually make you better at the role.
 
 Today you will separate automation ideas from coaching tools.

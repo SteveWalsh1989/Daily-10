@@ -1,9 +1,3 @@
----
-title: 'Build a release-risk tracker'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 QA is often asked a deceptively simple question: are we good to release? A useful answer needs evidence, known risks, unresolved bugs, and confidence level. A release-risk tracker gives you a clearer way to answer with scope, status, and uncertainty instead of a vague yes or no.
 
 Today you will build a lightweight release-risk tracker.

@@ -1,9 +1,3 @@
----
-title: 'Plan a QA day'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 QA work can be reactive: bug retests, release checks, automation failures, stakeholder questions, and exploratory testing all compete for attention. A risk-based day plan helps you spend time where it most improves release confidence instead of simply following the newest request.
 
 Today you will teach Claude to plan a QA day from your risks and open work.

@@ -1,9 +1,3 @@
----
-title: 'Map your next 30 days'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 You started with prompts. You now have a PM operating folder, daily routines, stakeholder profiles, weekly updates, workflow tools, and a way to improve the system. The final step is deciding what belongs in your normal PM practice after the program, so the workflow improves judgment instead of becoming another process to maintain.
 
 Today you will decide what continues.

@@ -1,9 +1,3 @@
----
-title: 'Slice the task and make one tiny edit'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Today you move from setup to a real local edit, but the slice comes first. The safest Claude Code loop is inspect, plan, approve, edit, diff, verify. If Claude has to name the smallest useful slice before it writes code, you get a branch you can explain instead of a diff that sprawls.
 
 Keep the task deliberately boring. The win is not the edit itself. The win is practicing control on a change small enough that every line is reviewable.

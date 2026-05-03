@@ -1,9 +1,3 @@
----
-title: 'Build your weekly update flow'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Most PMs send some kind of weekly update. Today you will turn your daily notes, open loops, calendar, and stakeholder context into a draft update flow. Building from real working notes is valuable because the update becomes less dependent on memory and more explicit about progress, risk, asks, and decisions.
 
 1. Open your PM operating folder.

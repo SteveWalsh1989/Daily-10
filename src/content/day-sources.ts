@@ -1,15 +1,12 @@
-import { daySources as developerDaySources } from '@/content/developer/meta'
 import type { PersonaId } from '@/content/personas'
-import { daySources as productDesignerDaySources } from '@/content/product-designer/meta'
-import { daySources as productManagerDaySources } from '@/content/product-manager/meta'
-import { daySources as qaDaySources } from '@/content/qa/meta'
+import { PERSONA_CONTENT } from '@/content/personas-content'
 import type { DaySource } from '@/content/section-defaults'
 
 const PERSONA_DAY_SOURCES: Record<PersonaId, readonly DaySource[]> = {
-  developer: developerDaySources,
-  'product-manager': productManagerDaySources,
-  'product-designer': productDesignerDaySources,
-  qa: qaDaySources,
+  developer: PERSONA_CONTENT.developer.days,
+  'product-manager': PERSONA_CONTENT['product-manager'].days,
+  'product-designer': PERSONA_CONTENT['product-designer'].days,
+  qa: PERSONA_CONTENT.qa.days,
 }
 
 export function getDaySources(personaId: PersonaId): readonly DaySource[] {

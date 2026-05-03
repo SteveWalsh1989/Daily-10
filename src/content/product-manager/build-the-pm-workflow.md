@@ -1,9 +1,3 @@
----
-title: 'Build the PM workflow'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Today you will build the first version of the PM workflow you scoped yesterday. It may be a saved prompt, a command, a template, or a small local tool. Choose the simplest form that works. The goal is to prove the workflow on a real PM artifact or decision before adding structure around it.
 
 1. Open your PM operating folder in your local Claude workspace.

@@ -1,9 +1,3 @@
----
-title: 'Define good before critiquing'
-estimatedMinutes: 8
-focus: 'Foundations'
----
-
 Design critique gets weak when Claude jumps straight to opinions. Today you will compare a generic critique with one that first defines what "good" means for a specific screen. This is useful because the critique becomes easier to judge: Claude has to show the criteria behind the feedback before it comments on the design.
 
 The point is not to let Claude decide taste. The point is to make it state its criteria before it comments.

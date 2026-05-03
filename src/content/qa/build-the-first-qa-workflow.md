@@ -1,9 +1,3 @@
----
-title: 'Build the first QA workflow'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Today you will build the first version of the QA workflow you scoped yesterday. Keep it practical and testable. The value is proving the workflow produces evidence you can inspect, not just another pass/fail result.
 
 1. Open the relevant repo or QA workspace.

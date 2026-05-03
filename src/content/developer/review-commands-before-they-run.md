@@ -1,9 +1,3 @@
----
-title: 'Review commands before they run'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Claude Code can run commands, but you still own the consequences. A test command, an install command, and a destructive cleanup command should not feel the same. If Claude explains the command first, you can spot file writes, network access, generated output, or risky side effects before they happen.
 
 Today you will make command review part of the workflow, not something you only think about after a failure.

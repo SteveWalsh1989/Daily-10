@@ -21,14 +21,18 @@ interface Props {
   persona: Persona
   // Days in the active grouping (small list — typically 2–10).
   days: readonly DayMeta[]
+  defaultOpen?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  defaultOpen: true,
+})
 
 const progress = useProgressStore()
 
 const dayNumbers = computed<readonly number[]>(() => props.days.map((d) => d.day))
 const { open, setOpen } = useDayAccordion(toRef(dayNumbers), {
+  defaultOpen: props.defaultOpen,
   isCompleted: (day) => progress.isComplete(props.persona.id, day),
 })
 
@@ -183,6 +187,9 @@ function onValueChange(value: string | string[]): void {
             <ProgramDayContent
               v-if="loadedDayContent(day.day)"
               :html="loadedDayContent(day.day)?.bodyHtml ?? ''"
+              :persona-id="persona.id"
+              :day="day.day"
+              :lesson-title="day.title"
             />
           </template>
 

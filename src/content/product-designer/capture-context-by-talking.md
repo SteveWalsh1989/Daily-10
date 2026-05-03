@@ -1,9 +1,3 @@
----
-title: 'Capture context by talking'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Design problems often start messy. You might have half a stakeholder comment, a user complaint, a screen in progress, and a feeling that something is off. Capturing that mess early is useful because Claude can help separate the problem, evidence, uncertainty, and next actions before the context gets lost.
 
 Today you will speak or type messy context and ask Claude to structure it.

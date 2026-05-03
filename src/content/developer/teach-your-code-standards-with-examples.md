@@ -1,9 +1,3 @@
----
-title: 'Teach your code standards with examples'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Sometimes Claude writes code that works but still feels wrong for the repo. The fastest fix is not a longer prompt full of preferences. It is examples. Good examples turn your team's taste into standards Claude can reuse.
 
 Today you will teach Claude a small slice of that standard so future suggestions need less style cleanup.

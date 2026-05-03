@@ -1,9 +1,3 @@
----
-title: 'Clean up a Claude diff'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Claude-generated branches often mix useful work with noise: broad formatting, unnecessary renames, extra comments, speculative helpers, or files outside the task. Reviewers should not have to separate the real change from the mess.
 
 Today you will practice diff hygiene before PR readiness, so the branch becomes easier to explain and easier to review.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { computeAreas, parseDay, validateFocus, type DayMeta } from '@/lib/content'
+import { computeAreas, parseDay, searchDayMetas, validateFocus, type DayMeta } from '@/lib/content'
 
 describe('content — parseDay', () => {
   it('parses well-formed frontmatter and body', () => {
@@ -117,7 +117,7 @@ describe('content — parseDay', () => {
 })
 
 function meta(day: number, focus: string): DayMeta {
-  return { day, title: `Day ${day}`, estimatedMinutes: 10, focus }
+  return { day, source: `day-${day}`, title: `Day ${day}`, estimatedMinutes: 10, focus }
 }
 
 describe('content — computeAreas', () => {
@@ -186,5 +186,42 @@ describe('content — validateFocus', () => {
 
   it("accepts QA's specialised 'Testing & Debugging' bucket including the ampersand", () => {
     expect(() => validateFocus(meta(5, 'Testing & Debugging'), 'qa')).not.toThrow()
+  })
+})
+
+describe('content — searchDayMetas', () => {
+  const days: readonly DayMeta[] = [
+    {
+      day: 1,
+      source: 'choose-the-right-model',
+      title: 'Choose the right model',
+      estimatedMinutes: 10,
+      focus: 'Tools',
+      tags: ['models'],
+    },
+    {
+      day: 2,
+      source: 'run-a-risk-check',
+      title: 'Run a risk check',
+      estimatedMinutes: 10,
+      focus: 'Quality',
+      strands: ['responsible-use'],
+    },
+  ]
+
+  it('matches title, source, focus, and tags', () => {
+    expect(searchDayMetas(days, { query: 'model', strands: [] }).map((day) => day.day)).toEqual([1])
+    expect(searchDayMetas(days, { query: 'quality', strands: [] }).map((day) => day.day)).toEqual([
+      2,
+    ])
+    expect(searchDayMetas(days, { query: 'models', strands: [] }).map((day) => day.day)).toEqual([
+      1,
+    ])
+  })
+
+  it('filters by responsible-use strand', () => {
+    expect(
+      searchDayMetas(days, { query: '', strands: ['responsible-use'] }).map((day) => day.day),
+    ).toEqual([2])
   })
 })

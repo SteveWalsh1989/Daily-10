@@ -1,9 +1,3 @@
----
-title: 'Use your first developer skill'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 You now have Claude Code installed, basic boundaries set, and project instructions in place. This is the right moment to try a reusable skill: a focused workflow that tells Claude how to handle a recurring developer job.
 
 Skills are useful because they package judgment. Instead of rewriting the same review prompt every time, you can run a consistent workflow for PR review, merge conflicts, PR descriptions, issue reproduction, test ideas, or release-risk checks.

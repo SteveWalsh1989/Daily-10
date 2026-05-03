@@ -1,9 +1,3 @@
----
-title: 'Ground advice in your actual week'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Claude's advice gets generic when the context is generic. PM work is full of tradeoffs, meetings, interruptions, and stakeholder pressure, so the useful context is often your real calendar and priorities. Grounding advice in the week you actually had makes the output more practical because it has to account for real constraints, not an ideal PM schedule.
 
 Today you will compare advice with and without that context.

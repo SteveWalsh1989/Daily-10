@@ -1,9 +1,3 @@
----
-title: 'Set up useful Claude instructions'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Before Claude starts editing, give it standing instructions so it does not have to rediscover your preferences, repo commands, and boundaries every session.
 
 There are three different kinds of reusable context worth separating:

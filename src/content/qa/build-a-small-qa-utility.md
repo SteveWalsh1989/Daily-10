@@ -1,9 +1,3 @@
----
-title: 'Build a small QA utility'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Small QA utilities can save a lot of time: test data generators, bug title cleaners, release-risk summarizers, locator reviewers, screenshot checklists, or test matrix builders. The value is removing repeated formatting or setup work while keeping quality judgment visible.
 
 Today you will build one.

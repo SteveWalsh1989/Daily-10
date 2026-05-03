@@ -6,6 +6,7 @@ import { computed } from 'vue'
 import AppShellThemeToggle from '@/components/app-shell/AppShellThemeToggle.vue'
 import ProgramViewModeToggle from '@/components/program/ProgramViewModeToggle.vue'
 import { REPEATABLE_PROMPT_PLACEHOLDERS } from '@/lib/prompt-placeholders'
+import { usePromptLibraryStore } from '@/stores/prompt-library'
 import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 import type { ViewMode } from '@/stores/view-mode'
 
@@ -20,6 +21,7 @@ const emit = defineEmits<{
 }>()
 
 const placeholders = usePromptPlaceholderStore()
+const promptLibrary = usePromptLibraryStore()
 
 const rows = computed(() =>
   REPEATABLE_PROMPT_PLACEHOLDERS.map((placeholder) => ({
@@ -27,6 +29,8 @@ const rows = computed(() =>
     value: placeholders.getValue(placeholder.key),
   })),
 )
+
+const savedPrompts = computed(() => promptLibrary.savedPrompts)
 
 function placeholderLabel(label: string): string {
   return `[${label}]`
@@ -44,6 +48,30 @@ function clearPlaceholder(key: string): void {
 
 function onViewModeChange(value: ViewMode): void {
   emit('update:modelValue', value)
+}
+
+function formatSavedAt(value: string): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return new Intl.DateTimeFormat(undefined, {
+    day: 'numeric',
+    month: 'short',
+  }).format(date)
+}
+
+async function copySavedPrompt(text: string): Promise<void> {
+  await navigator.clipboard.writeText(text)
+}
+
+async function copyAllSavedPrompts(): Promise<void> {
+  const text = savedPrompts.value
+    .map(
+      (prompt) =>
+        `Day ${prompt.day}: ${prompt.lessonTitle}\n${prompt.blockLabel}\n\n${prompt.text}`,
+    )
+    .join('\n\n---\n\n')
+  if (text.length === 0) return
+  await navigator.clipboard.writeText(text)
 }
 </script>
 
@@ -155,6 +183,67 @@ function onViewModeChange(value: ViewMode): void {
                   </span>
                 </label>
               </div>
+            </section>
+
+            <section class="border-border/80 bg-page/45 overflow-hidden rounded-lg border">
+              <div class="border-border grid gap-1 border-b px-3 py-3">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-fg-muted text-[0.7rem] font-semibold tracking-wide uppercase">
+                    Saved prompts
+                  </h3>
+                  <span class="text-fg-subtle text-xs tabular-nums">
+                    {{ savedPrompts.length }} saved
+                  </span>
+                </div>
+                <p class="text-fg-subtle text-sm leading-5">
+                  Saved locally in this browser. Review before sharing because prompts may include
+                  work context.
+                </p>
+                <button
+                  v-if="savedPrompts.length > 0"
+                  type="button"
+                  class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface mt-1 w-fit rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                  @click="copyAllSavedPrompts"
+                >
+                  Copy all
+                </button>
+              </div>
+
+              <p v-if="savedPrompts.length === 0" class="text-fg-subtle px-3 py-3 text-sm">
+                Use the Save action on a prompt block to keep it here.
+              </p>
+
+              <ul v-else role="list" class="divide-border/70 divide-y">
+                <li v-for="prompt in savedPrompts" :key="prompt.id" class="grid gap-2 px-3 py-3">
+                  <div class="grid gap-1">
+                    <p class="text-fg text-sm font-semibold">
+                      Day {{ prompt.day }} · {{ prompt.lessonTitle }}
+                    </p>
+                    <p class="text-fg-subtle text-xs">
+                      {{ prompt.blockLabel }} · saved {{ formatSavedAt(prompt.savedAt) }}
+                    </p>
+                  </div>
+                  <p class="text-fg-muted max-h-16 overflow-hidden font-mono text-xs leading-5">
+                    {{ prompt.text }}
+                  </p>
+                  <div class="flex flex-wrap justify-end gap-2">
+                    <button
+                      type="button"
+                      class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                      @click="copySavedPrompt(prompt.text)"
+                    >
+                      Copy
+                    </button>
+                    <button
+                      type="button"
+                      class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                      @click="promptLibrary.deletePrompt(prompt.id)"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </li>
+              </ul>
             </section>
           </div>
         </div>

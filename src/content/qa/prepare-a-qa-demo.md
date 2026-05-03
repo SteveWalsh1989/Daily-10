@@ -1,9 +1,3 @@
----
-title: 'Prepare a QA demo'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Tomorrow you wrap the program. Today you will prepare a safe demo that shows how Claude improves QA work without exposing sensitive product data. The value is showing evidence, risk thinking, and boundaries clearly rather than relying on private logs or product details.
 
 1. Choose what to demo: risk-based test planning, bug report cleanup, Playwright trace diagnosis, locator improvement, release-risk tracking, or your QA utility.

@@ -1,9 +1,3 @@
----
-title: 'Create your first design working note'
-estimatedMinutes: 10
-focus: 'Foundations'
----
-
 A chat is easy to lose. A working note turns the design problem, context, critique, and next actions into something you can reuse. This matters because design work often evolves over multiple reviews, and a durable note keeps the reasoning attached to the artifact.
 
 Today you will create one durable note from a design artifact.

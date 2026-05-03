@@ -1,9 +1,3 @@
----
-title: 'Research before choosing an approach'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 When you ask Claude for an implementation too early, it fills gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs. A confident first answer can push you toward a path your repo does not want, or toward an API that changed since the model learned it.
 
 Today you will make Claude map the options before it recommends one. You leave with a decision you can defend in review, not just a plan that sounds complete.

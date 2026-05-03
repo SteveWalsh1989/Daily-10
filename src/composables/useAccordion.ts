@@ -23,6 +23,7 @@ interface UseDayAccordionOptions {
   // for which this returns false ("next uncompleted day"). Falls back to
   // the first day if every day is complete.
   isCompleted?: (day: number) => boolean
+  defaultOpen?: boolean
 }
 
 // Single-open accordion synced with the URL hash. `setOpen('')` keeps
@@ -38,6 +39,7 @@ export function useDayAccordion(
 
   function pickInitialDay(days: readonly number[]): string {
     if (days.length === 0) return ''
+    if (options.defaultOpen === false) return ''
 
     const hashDay = dayFromHash(route.hash)
     if (hashDay !== null && days.includes(hashDay)) {

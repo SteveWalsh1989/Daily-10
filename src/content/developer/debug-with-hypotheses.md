@@ -1,9 +1,3 @@
----
-title: 'Debug with hypotheses'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 When something breaks, Claude can generate a pile of possible fixes. That is not debugging. Better debugging starts with hypotheses and evidence, so you know what signal actually explains the failure.
 
 Today you will make Claude build a hypothesis list before it edits anything.

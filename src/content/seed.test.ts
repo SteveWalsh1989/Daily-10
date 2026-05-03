@@ -1,18 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import { intro as developerIntro } from '@/content/developer/meta'
 import { PERSONA_IDS, type PersonaId } from '@/content/personas'
-import { intro as productDesignerIntro } from '@/content/product-designer/meta'
-import { intro as productManagerIntro } from '@/content/product-manager/meta'
-import { intro as qaIntro } from '@/content/qa/meta'
+import { PERSONA_CONTENT } from '@/content/personas-content'
 import { getSections } from '@/content/sections'
 import { listDays, loadDay } from '@/lib/content'
 
 const PERSONA_INTROS = {
-  developer: developerIntro,
-  'product-manager': productManagerIntro,
-  'product-designer': productDesignerIntro,
-  qa: qaIntro,
+  developer: PERSONA_CONTENT.developer.intro,
+  'product-manager': PERSONA_CONTENT['product-manager'].intro,
+  'product-designer': PERSONA_CONTENT['product-designer'].intro,
+  qa: PERSONA_CONTENT.qa.intro,
 } satisfies Record<PersonaId, string>
 
 function expectedDaysFor(personaId: PersonaId): number[] {
@@ -55,6 +52,12 @@ describe('seed content (Phase F)', () => {
         it('exposes day source tags when configured', async () => {
           const content = await loadDay('developer', 14)
           expect(content?.tags).toEqual(['skills', 'pr-review'])
+        })
+
+        it('renders central Claude model labels into model lessons', async () => {
+          const content = await loadDay('developer', 1)
+          expect(content?.bodyHtml).toContain('Haiku, Sonnet, and')
+          expect(content?.bodyHtml).not.toContain('{{CLAUDE_MODEL_FAMILY_EXAMPLES}}')
         })
       }
 

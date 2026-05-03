@@ -1,9 +1,3 @@
----
-title: 'Audit the inbox for design signals'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Design signals often hide inside Slack threads, tickets, support notes, sales comments, and stakeholder feedback. Today you will separate useful signals from noise. This helps you catch patterns and design opportunities that would otherwise stay buried as one-off messages.
 
 1. Gather a small set of safe messages or notes.

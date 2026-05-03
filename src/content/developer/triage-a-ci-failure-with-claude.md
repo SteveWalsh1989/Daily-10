@@ -1,9 +1,3 @@
----
-title: 'Triage a CI failure with Claude'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 CI failures are one of the most practical places to use Claude carefully. The trap is pasting a log and asking for a fix. Good triage separates noisy output from the first meaningful failure, finds a local reproduction command, and avoids changing code before the evidence points somewhere.
 
 Today you will use Claude to turn a failing job into a clear next step.

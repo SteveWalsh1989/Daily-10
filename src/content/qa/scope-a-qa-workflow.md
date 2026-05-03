@@ -1,9 +1,3 @@
----
-title: 'Scope a QA workflow'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Last week you picked a QA automation or workflow idea. Today you will scope the smallest useful version before building. This matters because QA automation can become flaky or misleading when the goal, evidence, inputs, and manual boundaries are not defined first.
 
 1. Open `automation/qa-claude-backlog.md`.

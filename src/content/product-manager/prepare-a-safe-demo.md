@@ -1,9 +1,3 @@
----
-title: 'Prepare a safe demo'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Tomorrow you will wrap the program. Today you will prepare a demo that shows real value without exposing sensitive company, customer, or roadmap information. The point is to show judgment, workflow, and boundaries clearly, not to impress people with private context.
 
 1. Choose what to demo: daily planning, weekly update, stakeholder prep, a PM utility, or the workflow tool you built.

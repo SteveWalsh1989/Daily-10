@@ -1,9 +1,3 @@
----
-title: 'Refactor with guardrails'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Claude is good at refactoring, but it can also change behavior while calling it cleanup. A useful refactor should make the code easier to read without making the branch harder to trust.
 
 Today you will set the guardrails before asking for a refactor. Pick a small file with duplication, unclear names, or a function that has grown too large.

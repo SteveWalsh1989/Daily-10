@@ -1,14 +1,8 @@
----
-title: 'Choose the right model for the job'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 The strongest model is not automatically the right model. Stronger models help with ambiguity and risk, but they can also slow you down or overthink routine work. A simple selection rule saves you from using expensive reasoning where a fast answer is enough.
 
 Today you will write that rule for your own developer tasks. By the end, you should know when to move quickly and when a task deserves a stronger model.
 
-1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically Haiku, Sonnet, and — depending on plan — Opus). You do not need to understand every benchmark.
+1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically {{CLAUDE_MODEL_FAMILY_EXAMPLES}}). You do not need to understand every benchmark.
 
 ::: screenshot shared/claude-ai/model-selector
 

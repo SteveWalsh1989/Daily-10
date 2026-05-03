@@ -1,9 +1,3 @@
----
-title: 'Draft design feedback in your voice'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Design feedback should be specific, useful, and honest. Claude can help turn rough notes into clearer critique, but it should not flatten your judgment or make everything sound nice. This is useful when you need faster structure while keeping the product impact, tone, and priority of the feedback under your control.
 
 Today you will teach Claude to draft feedback in your voice.

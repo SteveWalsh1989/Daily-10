@@ -1,9 +1,3 @@
----
-title: 'Connect Figma to your Claude workflow'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Figma context makes Claude more useful, but setup varies by team and tool permissions. Today you will connect what you can and learn a safe fallback if direct Figma access is not available. The practical benefit is knowing how to give Claude enough design context for critique without granting broad access or blocking the workflow on tooling.
 
 1. Check whether your environment supports Figma MCP or another approved way to share Figma context with Claude.

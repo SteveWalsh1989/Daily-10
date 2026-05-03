@@ -1,9 +1,3 @@
----
-title: 'Set permissions and boundaries'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Claude Code earns its place by inspecting files, running commands, and making edits. That is also why it needs boundaries. Without them, every local agent session is either too cautious to help or too broad to trust.
 
 Today you will define what Claude Code can do on its own and what needs explicit approval. The goal is useful autonomy, not unlimited authority.

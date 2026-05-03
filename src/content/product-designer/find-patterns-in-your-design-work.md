@@ -1,9 +1,3 @@
----
-title: 'Find patterns in your design work'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 The best Claude workflows usually come from repeated friction: the critique you write every week, the audit you rebuild from scratch, or the handoff note that always takes longer than expected. Finding those patterns helps you choose where Claude should save production time and where it should coach judgment instead.
 
 Today you will find repeatable patterns in your design work.

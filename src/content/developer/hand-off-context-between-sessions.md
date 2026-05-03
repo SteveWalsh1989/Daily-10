@@ -1,9 +1,3 @@
----
-title: 'Hand off context between sessions'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Claude sessions get long. Context windows fill up. Agents restart. A good handoff note keeps the next session from rediscovering the same facts or repeating the same mistakes. It is especially useful when a task spans days, branches, or debugging sessions.
 
 Today you will write a context handoff for future-you or a fresh Claude session.

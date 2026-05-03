@@ -1,9 +1,3 @@
----
-title: 'Add accessibility to your QA pass'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Accessibility should not be an afterthought. QA can catch many issues early by checking keyboard flow, labels, focus order, contrast, and screen-reader-friendly names. A small repeatable pass is useful because it brings accessibility into normal QA work instead of leaving it for late specialist review.
 
 Today you will build an accessibility mini-check.

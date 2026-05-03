@@ -1,9 +1,3 @@
----
-title: 'Add a weekly improvement loop'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked. The goal is to improve from real friction, not from abstract process ideas.
 
 Keep this modest. One useful improvement beats ten vague ideas.

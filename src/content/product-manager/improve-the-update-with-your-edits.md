@@ -1,9 +1,3 @@
----
-title: 'Improve the update with your edits'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Yesterday Claude drafted a weekly update. Today you will rewrite it and teach the system from the difference. This is useful because your edits reveal what the draft missed: tone, structure, level of detail, risk framing, and the real ask.
 
 This is how the workflow starts sounding like you and your company.

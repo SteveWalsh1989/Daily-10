@@ -1,9 +1,3 @@
----
-title: 'Track open loops'
-estimatedMinutes: 10
-focus: 'Planning'
----
-
 PM work creates open loops everywhere: follow-ups, unanswered questions, stakeholder asks, research gaps, launch risks. Today you will give Claude one place to track them. This is useful because attention stops leaking into memory work when commitments and questions have a trusted place to land.
 
 1. Open your PM operating folder.

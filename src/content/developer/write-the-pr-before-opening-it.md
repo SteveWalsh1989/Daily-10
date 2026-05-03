@@ -1,9 +1,3 @@
----
-title: 'Write the PR before opening it'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 A good PR is not just a diff. It is the problem, the approach, the risk, and the verification in a form another developer can challenge. Claude can help find gaps before a reviewer has to spend time on them.
 
 Today you will use Claude to prepare the branch story before opening the PR.

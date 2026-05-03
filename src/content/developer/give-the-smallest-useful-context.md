@@ -1,9 +1,3 @@
----
-title: 'Give the smallest useful context'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Claude can only reason from the context it has. The trap is swinging between almost no context and a giant paste that hides the task. The useful skill is choosing the few details that let Claude make repo-specific decisions.
 
 Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works. A smaller, sharper prompt gives you an answer you can actually review.

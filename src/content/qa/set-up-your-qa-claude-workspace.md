@@ -1,9 +1,3 @@
----
-title: 'Set up your QA Claude workspace'
-estimatedMinutes: 10
-focus: 'Foundations'
----
-
 Before you start, make sure you have Claude access and a safe product or test environment to practice in. QA work often involves customer data, production issues, screenshots, logs, and credentials, so the boundaries matter. Getting this right upfront lets you practice evidence-driven QA workflows without accidentally pulling sensitive data into the wrong place.
 
 This track is written for QA testers, QA engineers, and quality-minded engineers. It uses Playwright in several examples because it is a strong default for browser automation, screenshots, traces, and repeatable regression checks.

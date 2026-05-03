@@ -1,9 +1,3 @@
----
-title: 'Research before recommending'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 PMs make better decisions when they look beyond the loudest internal opinion. Claude can help gather patterns, comparable examples, and common failure modes before you choose a path. That extra step is useful because it turns a recommendation into something you can challenge, explain, and adjust as evidence changes.
 
 Today you will ask Claude to research first, then recommend.

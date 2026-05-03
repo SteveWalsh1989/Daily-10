@@ -1,9 +1,3 @@
----
-title: 'Disclose Claude use responsibly'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Using Claude in PM work is not something to hide. The important thing is to be clear about the role Claude played, the role you played, and where accountability sits. A simple disclosure note builds trust because it makes assistance, review, and data boundaries explicit without over-explaining.
 
 Today you will write a transparent note you can adapt.

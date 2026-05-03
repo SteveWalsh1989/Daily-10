@@ -1,9 +1,3 @@
----
-title: 'Map your next 30 days'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 You started with basic prompting and now have ways to use Claude for design critique, context capture, research synthesis, Figma review, planning, communication, workflow building, and demos. The final step is deciding what actually belongs in your design practice, so Claude improves clarity and quality instead of becoming another tool to maintain.
 
 Today you will decide what stays in your real design practice.

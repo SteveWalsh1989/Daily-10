@@ -1,9 +1,3 @@
----
-title: 'Set up your Claude workbench'
-estimatedMinutes: 10
-focus: 'Foundations'
----
-
 Before you start, make sure you have Claude access that can handle more than a few quick messages. This setup matters because the program asks you to compare outputs, use context from your real work, and eventually build a lightweight system for planning, writing, and decision support. If access or boundaries are unclear, the later exercises become slower and harder to trust.
 
 A paid Claude plan works well. The free tier is fine for testing the early days, but you will quickly hit limits when comparing outputs and pasting in real context. If your company provides Claude access, use that.

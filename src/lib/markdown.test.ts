@@ -32,13 +32,14 @@ describe('markdown — base behaviour', () => {
 })
 
 describe('markdown — prompt container', () => {
-  it('renders prompt block with label, body, and copy button', () => {
+  it('renders prompt block with label, body, save button, and copy button', () => {
     const html = renderMarkdown(
       ['::: prompt Paste this prompt and hit Enter', 'I am a [your job title].', ':::'].join('\n'),
     )
     expect(html).toContain('data-block="prompt"')
     expect(html).toContain('<header class="block-label">Paste this prompt and hit Enter</header>')
     expect(html).toContain('<div class="block-body">')
+    expect(html).toContain('class="block-save"')
     expect(html).toContain('class="block-copy"')
     expect(html).toContain('class="placeholder"')
     expect(html).toContain('data-placeholder-key="your job title"')
@@ -50,6 +51,7 @@ describe('markdown — prompt container', () => {
       ['::: followup Follow up with this', 'Now write it.', ':::'].join('\n'),
     )
     expect(html).toContain('data-block="followup"')
+    expect(html).toContain('class="block-save"')
     expect(html).toContain('class="block-copy"')
   })
 })

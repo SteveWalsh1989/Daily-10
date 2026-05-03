@@ -1,9 +1,3 @@
----
-title: 'Profile your decision-maker'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Most PM work eventually has to land with someone who can approve, block, or reshape the decision. Today you will create a profile for your manager or the senior decision-maker you write for most often. This helps Claude adapt updates and asks to the person who evaluates the tradeoffs, not a generic audience.
 
 1. Gather one or two safe examples: feedback they gave, a decision memo they liked, a meeting note, or your own observations.

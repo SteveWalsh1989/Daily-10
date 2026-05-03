@@ -1,9 +1,3 @@
----
-title: 'Give Claude the test context'
-estimatedMinutes: 10
-focus: 'Context'
----
-
 Good QA work depends on context: user goals, acceptance criteria, known risks, release scope, existing bugs, and how the feature is supposed to behave. Supplying that context makes Claude more useful because the plan can prioritize must-test paths, exploratory charters, and automation candidates around actual risk.
 
 Today you will compare generic test ideas with context-aware test planning.

@@ -1,9 +1,3 @@
----
-title: 'Write a tiny decision record'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided. A tiny decision record keeps the tradeoff attached to the work so future reviewers do not have to reverse-engineer it.
 
 Today you will draft one with Claude, then decide whether it belongs in the repo, a PR comment, or nowhere permanent.

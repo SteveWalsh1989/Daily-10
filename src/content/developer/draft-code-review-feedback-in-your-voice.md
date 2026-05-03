@@ -1,9 +1,3 @@
----
-title: 'Draft code review feedback in your voice'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Code review is one of the highest-leverage places to use Claude carefully. The goal is not to outsource judgment. It is to turn your judgment into feedback that is clearer, faster, and easier to act on.
 
 Today you will teach Claude how you want review comments to sound, then test whether it can draft feedback without softening the engineering concern.

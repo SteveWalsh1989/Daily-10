@@ -1,9 +1,3 @@
----
-title: 'Draft QA feedback in your voice'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 QA feedback needs to be precise and constructive. You are often communicating risk, not just reporting defects. Teaching Claude your style helps it draft comments that keep evidence, blocker status, and recommended next steps clear.
 
 Today you will teach Claude your style for bug comments, release notes, and test feedback.
