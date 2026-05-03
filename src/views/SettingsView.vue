@@ -19,6 +19,7 @@ interface SettingsSection {
   readonly id: SettingsSectionId
   readonly label: string
   readonly description: string
+  readonly accentVar: string
 }
 
 const SETTINGS_SECTIONS: readonly SettingsSection[] = [
@@ -26,16 +27,19 @@ const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     id: 'appearance',
     label: 'Appearance',
     description: 'Theme and visual preferences.',
+    accentVar: '--color-accent-pm',
   },
   {
     id: 'program',
     label: 'Program',
     description: 'Default course navigation.',
+    accentVar: '--color-accent-designer',
   },
   {
     id: 'prompts',
     label: 'Prompts',
     description: 'Saved prompts and reusable details.',
+    accentVar: '--color-accent-developer',
   },
 ] as const
 
@@ -72,6 +76,77 @@ const promptPersonaLabel = computed<string>(() => {
   if (selectedPromptPersonaId.value === 'all') return 'All tracks'
   return getPersona(selectedPromptPersonaId.value).label
 })
+
+const selectedPromptPersona = computed(() =>
+  selectedPromptPersonaId.value === 'all' ? null : getPersona(selectedPromptPersonaId.value),
+)
+
+function accentMix(accentVar: string, percent: number, base: string): string {
+  return `color-mix(in oklab, var(${accentVar}) ${percent}%, ${base})`
+}
+
+function sectionAccentStyle(section: SettingsSection): Record<string, string> {
+  return {
+    backgroundColor: `var(${section.accentVar})`,
+    boxShadow: `0 0 0 4px ${accentMix(section.accentVar, 14, 'transparent')}`,
+  }
+}
+
+function activeSectionStyle(section: SettingsSection): Record<string, string> {
+  if (section.id !== activeSectionId.value) return {}
+  return {
+    borderColor: accentMix(section.accentVar, 34, 'var(--color-border)'),
+    background: `linear-gradient(135deg, ${accentMix(section.accentVar, 10, 'var(--color-surface-2)')}, var(--color-surface-2))`,
+  }
+}
+
+function personaTabStyle(personaId: PersonaId): Record<string, string> {
+  if (selectedPromptPersonaId.value !== personaId) return {}
+  const accentVar = getPersona(personaId).accentVar
+  return {
+    borderColor: accentMix(accentVar, 46, 'var(--color-border)'),
+    background: `linear-gradient(135deg, ${accentMix(accentVar, 12, 'var(--color-surface-2)')}, var(--color-surface-2))`,
+    boxShadow: `0 12px 30px ${accentMix(accentVar, 12, 'transparent')}`,
+  }
+}
+
+function allTracksTabStyle(): Record<string, string> {
+  if (selectedPromptPersonaId.value !== 'all') return {}
+  return {
+    borderColor: 'var(--color-border-strong)',
+    background:
+      'linear-gradient(135deg, color-mix(in oklab, var(--color-accent-developer) 10%, var(--color-surface-2)), color-mix(in oklab, var(--color-accent-designer) 8%, var(--color-surface-2)))',
+    boxShadow: '0 12px 30px color-mix(in oklab, var(--color-accent-designer) 10%, transparent)',
+  }
+}
+
+function activeTrackStyle(): Record<string, string> {
+  if (selectedPromptPersona.value === null) return {}
+  const accentVar = selectedPromptPersona.value.accentVar
+  return {
+    borderColor: accentMix(accentVar, 42, 'var(--color-border)'),
+    background: accentMix(accentVar, 9, 'var(--color-surface-2)'),
+    color: accentMix(accentVar, 78, 'var(--color-fg)'),
+  }
+}
+
+function promptCardStyle(personaId: PersonaId): Record<string, string> {
+  const accentVar = getPersona(personaId).accentVar
+  return {
+    borderLeftColor: `var(${accentVar})`,
+    background: `linear-gradient(90deg, ${accentMix(accentVar, 6, 'var(--color-surface-2)')}, var(--color-surface-2) 28%)`,
+  }
+}
+
+function copyButtonStyle(): Record<string, string> {
+  if (selectedPromptPersona.value === null) return {}
+  const accentVar = selectedPromptPersona.value.accentVar
+  return {
+    borderColor: accentMix(accentVar, 36, 'var(--color-border)'),
+    color: accentMix(accentVar, 78, 'var(--color-fg)'),
+    background: accentMix(accentVar, 7, 'var(--color-surface-2)'),
+  }
+}
 
 function sectionFromRoute(value: unknown): SettingsSectionId {
   if (typeof value !== 'string') return 'appearance'
@@ -186,39 +261,62 @@ async function copyVisibleSavedPrompts(): Promise<void> {
       </div>
       <p
         v-if="selectedPromptPersonaId !== 'all'"
-        class="border-border bg-surface text-fg-muted rounded-full border px-3 py-1.5 text-xs font-semibold"
+        class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-sm"
+        :style="activeTrackStyle()"
       >
+        <span
+          v-if="selectedPromptPersona"
+          aria-hidden="true"
+          class="size-2.5 rounded-full"
+          :style="accentStyle(selectedPromptPersona)"
+        />
         Active track: {{ promptPersonaLabel }}
       </p>
     </div>
 
     <div class="mt-8 grid gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
-      <aside class="border-border bg-surface rounded-xl border p-2 lg:sticky lg:top-24">
+      <aside class="border-border bg-surface rounded-2xl border p-2 shadow-sm lg:sticky lg:top-24">
         <nav class="grid gap-1 sm:grid-cols-3 lg:grid-cols-1" aria-label="Settings sections">
           <button
             v-for="section in SETTINGS_SECTIONS"
             :key="section.id"
             type="button"
-            class="hover:bg-surface-2 focus-visible:ring-border-strong grid gap-1 rounded-lg px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            :class="section.id === activeSectionId ? 'bg-surface-2 shadow-sm' : undefined"
+            class="hover:bg-surface-2 focus-visible:ring-border-strong grid gap-1 rounded-xl border border-transparent px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            :style="activeSectionStyle(section)"
             :aria-current="section.id === activeSectionId ? 'page' : undefined"
             @click="selectSection(section.id)"
           >
-            <span class="text-fg text-sm font-semibold">{{ section.label }}</span>
+            <span class="text-fg inline-flex items-center gap-2 text-sm font-semibold">
+              <span
+                aria-hidden="true"
+                class="size-2 rounded-full"
+                :style="sectionAccentStyle(section)"
+              />
+              {{ section.label }}
+            </span>
             <span class="text-fg-subtle text-xs leading-5">{{ section.description }}</span>
           </button>
         </nav>
       </aside>
 
       <div class="grid gap-5">
-        <section class="border-border bg-surface overflow-hidden rounded-xl border">
-          <div class="border-border bg-surface-2/60 border-b px-5 py-4">
-            <h2 class="text-fg text-lg font-semibold">{{ activeSection.label }}</h2>
+        <section class="border-border bg-surface-2 overflow-hidden rounded-2xl border shadow-sm">
+          <div class="border-border bg-surface-2 border-b px-5 py-4">
+            <div class="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                class="size-2.5 rounded-full"
+                :style="sectionAccentStyle(activeSection)"
+              />
+              <h2 class="text-fg text-xl font-semibold tracking-tight">
+                {{ activeSection.label }}
+              </h2>
+            </div>
             <p class="text-fg-subtle mt-1 text-sm">{{ activeSection.description }}</p>
           </div>
 
           <div v-if="activeSectionId === 'appearance'" class="grid gap-4 p-5">
-            <div class="border-border/80 bg-page/45 grid gap-3 rounded-lg border p-4">
+            <div class="border-border bg-surface grid gap-3 rounded-xl border p-4 shadow-sm">
               <div class="grid gap-1">
                 <h3 class="text-fg text-sm font-semibold">Theme</h3>
                 <p class="text-fg-subtle text-sm leading-5">
@@ -230,7 +328,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
           </div>
 
           <div v-else-if="activeSectionId === 'program'" class="grid gap-4 p-5">
-            <div class="border-border/80 bg-page/45 grid gap-3 rounded-lg border p-4">
+            <div class="border-border bg-surface grid gap-3 rounded-xl border p-4 shadow-sm">
               <div class="grid gap-1">
                 <h3 class="text-fg text-sm font-semibold">Default program view</h3>
                 <p class="text-fg-subtle text-sm leading-5">
@@ -245,7 +343,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
           </div>
 
           <div v-else class="grid gap-5 p-5">
-            <section class="border-border/80 bg-page/45 grid gap-3 rounded-lg border p-4">
+            <section class="border-border bg-surface grid gap-3 rounded-xl border p-4 shadow-sm">
               <div class="grid gap-1">
                 <h3 class="text-fg text-sm font-semibold">Prompt track</h3>
                 <p class="text-fg-subtle text-sm leading-5">
@@ -262,10 +360,8 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                   type="button"
                   role="tab"
                   :aria-selected="selectedPromptPersonaId === 'all'"
-                  class="border-border bg-surface text-fg hover:border-border-strong focus-visible:ring-border-strong grid gap-1 rounded-lg border px-3 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  :class="
-                    selectedPromptPersonaId === 'all' ? 'border-border-strong shadow-sm' : undefined
-                  "
+                  class="border-border bg-surface-2 text-fg hover:border-border-strong focus-visible:ring-border-strong grid gap-1 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  :style="allTracksTabStyle()"
                   @click="selectPromptPersona('all')"
                 >
                   <span class="text-sm font-semibold">All tracks</span>
@@ -280,12 +376,8 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                   type="button"
                   role="tab"
                   :aria-selected="selectedPromptPersonaId === persona.id"
-                  class="border-border bg-surface text-fg hover:border-border-strong focus-visible:ring-border-strong grid gap-1 rounded-lg border px-3 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  :class="
-                    selectedPromptPersonaId === persona.id
-                      ? 'border-border-strong shadow-sm'
-                      : undefined
-                  "
+                  class="border-border bg-surface-2 text-fg hover:border-border-strong focus-visible:ring-border-strong grid gap-1 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  :style="personaTabStyle(persona.id)"
                   @click="selectPromptPersona(persona.id)"
                 >
                   <span class="inline-flex items-center gap-2 text-sm font-semibold">
@@ -303,7 +395,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
               </div>
             </section>
 
-            <section class="border-border/80 bg-page/45 overflow-hidden rounded-lg border">
+            <section class="border-border bg-surface overflow-hidden rounded-xl border shadow-sm">
               <div class="border-border grid gap-1 border-b px-4 py-3">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <h3 class="text-fg text-sm font-semibold">Saved prompts</h3>
@@ -318,7 +410,8 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                 <button
                   v-if="visibleSavedPrompts.length > 0"
                   type="button"
-                  class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                  class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface-2 mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors"
+                  :style="copyButtonStyle()"
                   @click="copyVisibleSavedPrompts"
                 >
                   <Copy :size="13" aria-hidden="true" />
@@ -334,7 +427,8 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                 <li
                   v-for="prompt in visibleSavedPrompts"
                   :key="prompt.id"
-                  class="grid gap-3 px-4 py-4"
+                  class="grid gap-3 border-l-4 px-4 py-4"
+                  :style="promptCardStyle(prompt.personaId)"
                 >
                   <div class="grid gap-1">
                     <p class="text-fg text-sm font-semibold">
@@ -351,7 +445,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                   <div class="flex flex-wrap justify-end gap-2">
                     <button
                       type="button"
-                      class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                      class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface-2 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
                       @click="copySavedPrompt(prompt.text)"
                     >
                       <Copy :size="13" aria-hidden="true" />
@@ -359,7 +453,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                     </button>
                     <button
                       type="button"
-                      class="border-border text-fg-muted hover:border-border-strong hover:text-fg bg-surface inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50/80 px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:border-red-300 hover:bg-red-100 hover:text-red-800 dark:border-red-900/70 dark:bg-red-950/30 dark:text-red-300 dark:hover:bg-red-950/50"
                       @click="promptLibrary.deletePrompt(prompt.id)"
                     >
                       <Trash2 :size="13" aria-hidden="true" />
@@ -370,7 +464,7 @@ async function copyVisibleSavedPrompts(): Promise<void> {
               </ul>
             </section>
 
-            <section class="border-border/80 bg-page/45 overflow-hidden rounded-lg border">
+            <section class="border-border bg-surface overflow-hidden rounded-xl border shadow-sm">
               <div class="border-border grid gap-1 border-b px-4 py-3">
                 <div class="flex items-center justify-between gap-3">
                   <h3 class="text-fg text-sm font-semibold">Prompt placeholders</h3>
@@ -385,16 +479,16 @@ async function copyVisibleSavedPrompts(): Promise<void> {
                 <label
                   v-for="row in rows"
                   :key="row.key"
-                  class="group grid gap-2 px-4 py-3 sm:grid-cols-[minmax(11rem,0.9fr)_minmax(0,1.35fr)] sm:items-center"
+                  class="group hover:bg-surface-2/70 grid gap-2 px-4 py-3 transition-colors sm:grid-cols-[minmax(11rem,0.9fr)_minmax(0,1.35fr)] sm:items-center"
                 >
-                  <span class="text-fg font-mono text-xs leading-5 font-semibold">
+                  <span class="text-fg-muted font-mono text-xs leading-5 font-semibold">
                     {{ placeholderLabel(row.label) }}
                   </span>
                   <span class="grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-2">
                     <input
                       :value="row.value"
                       type="text"
-                      class="border-border bg-surface text-fg placeholder:text-fg-subtle focus:border-border-strong focus:ring-border-strong/20 min-w-0 flex-1 rounded-md border px-2.5 py-2 text-sm transition-colors focus:ring-2 focus:outline-none"
+                      class="border-border bg-surface-2 text-fg placeholder:text-fg-subtle focus:border-border-strong focus:ring-border-strong/20 min-w-0 flex-1 rounded-lg border px-2.5 py-2 text-sm transition-colors focus:ring-2 focus:outline-none"
                       placeholder="Not set"
                       :aria-label="`Replacement text for ${placeholderLabel(row.label)}`"
                       @input="onPlaceholderInput(row.key, $event)"
