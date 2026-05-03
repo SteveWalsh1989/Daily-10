@@ -35,22 +35,16 @@ describe('sections', () => {
     expect(new Set(allDays).size).toBe(allDays.length)
   })
 
-  it('developer day sources are semantic and cover the expanded day 0–41 track', () => {
-    const sources = getDaySources('developer')
-    const expected = Array.from({ length: 42 }, (_, i) => i)
-
-    expect(sources.map((source) => source.day)).toEqual(expected)
-    expect(sources.every((source) => !/^day-\d{2}$/.test(source.source))).toBe(true)
-    expect(new Set(sources.map((source) => source.source)).size).toBe(sources.length)
-  })
-
-  it('non-developer day sources keep the numeric fallback', () => {
+  it('every persona maps days to semantic content sources', () => {
     for (const id of PERSONA_IDS) {
-      if (id === 'developer') continue
+      const sectionDays = getSections(id)
+        .flatMap((section) => section.days)
+        .sort((left, right) => left - right)
+      const daySources = getDaySources(id)
 
-      const sources = getDaySources(id)
-      expect(sources[0]).toEqual({ day: 0, source: 'day-00' })
-      expect(sources.at(-1)).toEqual({ day: 30, source: 'day-30' })
+      expect(daySources.map((source) => source.day)).toEqual(sectionDays)
+      expect(daySources.every((source) => !/^day-\d{2}$/.test(source.source))).toBe(true)
+      expect(new Set(daySources.map((source) => source.source)).size).toBe(daySources.length)
     }
   })
 

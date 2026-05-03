@@ -1,9 +1,3 @@
----
-title: 'Prepare a clean demo'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Tomorrow you will wrap the program. Today you will prepare a demo that shows the workflow without exposing private code, secrets, customer names, or internal strategy. A strong demo shows judgment and verification clearly; it does not need private details to feel credible.
 
 Good demos are specific and safe. Do the cleanup now.

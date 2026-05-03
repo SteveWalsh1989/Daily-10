@@ -1,19 +1,16 @@
-import { sections as developerSections } from '@/content/developer/meta'
 import type { PersonaId } from '@/content/personas'
-import { sections as productDesignerSections } from '@/content/product-designer/meta'
-import { sections as productManagerSections } from '@/content/product-manager/meta'
-import { sections as qaSections } from '@/content/qa/meta'
+import { PERSONA_CONTENT } from '@/content/personas-content'
 import { DEFAULT_SECTIONS, type Section } from '@/content/section-defaults'
 import { computeAreas, getDayMetas } from '@/lib/content'
 
 export { DEFAULT_SECTIONS, type Section }
 
-// Each persona's `meta.ts` owns its own sections; this just routes to them.
+// Each persona content module owns its own sections; this just routes to them.
 const PERSONA_SECTIONS: Record<PersonaId, readonly Section[]> = {
-  developer: developerSections,
-  'product-manager': productManagerSections,
-  'product-designer': productDesignerSections,
-  qa: qaSections,
+  developer: PERSONA_CONTENT.developer.sections,
+  'product-manager': PERSONA_CONTENT['product-manager'].sections,
+  'product-designer': PERSONA_CONTENT['product-designer'].sections,
+  qa: PERSONA_CONTENT.qa.sections,
 }
 
 export function getSections(personaId: PersonaId): readonly Section[] {
@@ -31,7 +28,7 @@ export function getSectionCount(personaId: PersonaId): number {
 
 // Auto-derived from `focus` tags. Same shape as `getSections` so downstream
 // components don't care which axis they're rendering. `getDayMetas` caches
-// the underlying frontmatter parse.
+// the underlying metadata read.
 export async function getAreas(personaId: PersonaId): Promise<readonly Section[]> {
   const metas = await getDayMetas(personaId)
   return computeAreas(metas)

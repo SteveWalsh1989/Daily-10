@@ -1,9 +1,3 @@
----
-title: 'Map your next 30 days'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 You started with browser prompts. You now have a workflow for context, scoping, tests, debugging, review, PR preparation, and small developer tools. The final day is about deciding what becomes part of normal engineering practice and what should stay as an experiment.
 
 Today is where you decide how Claude fits into your next 30 days of real developer work.

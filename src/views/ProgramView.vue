@@ -1,25 +1,23 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
 import ProgramAreaNav from '@/components/program/ProgramAreaNav.vue'
 import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
 import ProgramProgressBar from '@/components/program/ProgramProgressBar.vue'
-import ProgramSettingsPopover from '@/components/program/ProgramSettingsPopover.vue'
 import ProgramWeekNav from '@/components/program/ProgramWeekNav.vue'
 import { resolveDefaultAreaSlug } from '@/composables/useDefaultArea'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { getPersona, isPersonaId, type PersonaId } from '@/content/personas'
 import { getAreas, getSections, type Section } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
-import { listDays, type DayMeta } from '@/lib/content'
+import { listDays, searchDayMetas, type DayMeta } from '@/lib/content'
 import { accentStyle } from '@/lib/persona-style'
 import { useLastVisitedStore } from '@/stores/last-visited'
 import { useProgressStore } from '@/stores/progress'
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode'
 
 const route = useRoute()
-const router = useRouter()
 const progress = useProgressStore()
 const viewModeStore = useViewModeStore()
 const lastVisitedStore = useLastVisitedStore()
@@ -73,7 +71,7 @@ const activeWeekIndex = computed<number>(() => {
 
 const activeAreaSlug = ref<string | null>(null)
 
-// Mirrors `activeWeekIndex` but async — area derivation reads frontmatter.
+// Mirrors `activeWeekIndex` but async — area derivation reads lesson metadata.
 watch(
   [personaId, () => route.params['areaSlug'], areas, completedDays],
   async ([id, slugParam]) => {
@@ -112,6 +110,7 @@ const activeGroupIndex = computed<number>(() => {
 })
 
 const dayMetas = ref<readonly DayMeta[]>([])
+const searchQuery = ref('')
 
 watch(
   personaId,
@@ -136,22 +135,55 @@ const accordionDays = computed(() => {
   if (!section) return []
   return section.days.map((day) => {
     const meta = dayMetaIndex.value.get(day)
-    if (meta) {
-      return {
-        day: meta.day,
-        title: meta.title,
-        estimatedMinutes: meta.estimatedMinutes,
-        focus: meta.focus,
-      }
-    }
+    if (meta) return meta
+
     return {
       day,
+      source: `day-${day}`,
       title: day === 0 ? 'Setup' : `Day ${day}`,
       estimatedMinutes: 10,
       focus: section.title,
+      reviewedAt: '1970-01-01',
     }
   })
 })
+
+const trimmedSearchQuery = computed<string>(() => searchQuery.value.trim())
+
+const isSearching = computed<boolean>(() => trimmedSearchQuery.value.length > 0)
+
+const searchDays = computed<readonly DayMeta[]>(() =>
+  searchDayMetas(dayMetas.value, {
+    query: trimmedSearchQuery.value,
+  }),
+)
+
+const visibleDays = computed<readonly DayMeta[]>(() =>
+  isSearching.value ? searchDays.value : accordionDays.value,
+)
+
+const accordionKey = computed<string>(() =>
+  isSearching.value
+    ? `search-${trimmedSearchQuery.value}`
+    : `${currentMode.value}-${activeGroupIndex.value}`,
+)
+
+const searchResultLabel = computed<string>(() => {
+  const count = searchDays.value.length
+  return `${count} ${count === 1 ? 'lesson' : 'lessons'} found`
+})
+
+const searchPlaceholder = computed<string>(() => {
+  if (personaId.value === 'developer') return 'Try risk, model, review, test...'
+  if (personaId.value === 'product-manager') return 'Try risk, stakeholder, update, calendar...'
+  if (personaId.value === 'product-designer') return 'Try risk, figma, stakeholder, critique...'
+  if (personaId.value === 'qa') return 'Try risk, playwright, bug, accessibility...'
+  return 'Search this track...'
+})
+
+function clearSearch(): void {
+  searchQuery.value = ''
+}
 
 // Record explicit week/area routes per persona for the switcher to restore.
 watch(
@@ -172,29 +204,6 @@ watch(
   },
   { immediate: true },
 )
-
-async function onViewModeChange(next: ViewMode): Promise<void> {
-  // Router guard normalises `/:persona` upstream, so the route is always
-  // an explicit week or area by the time we get here.
-  if (next === currentMode.value) return
-  if (!personaId.value) return
-  viewModeStore.setMode(next)
-
-  if (next === 'area') {
-    const fallback = await resolveDefaultAreaSlug(personaId.value)
-    if (fallback === null) return
-    await router.push({
-      name: ROUTE_NAMES.programArea,
-      params: { persona: personaId.value, areaSlug: fallback },
-    })
-    return
-  }
-
-  await router.push({
-    name: ROUTE_NAMES.programWeek,
-    params: { persona: personaId.value, weekNum: String(resolveDefaultWeek(personaId.value)) },
-  })
-}
 
 function resetPersonaProgress(): void {
   if (!personaId.value) return
@@ -221,20 +230,50 @@ function resetPersonaProgress(): void {
       :grouping-noun="currentMode === 'area' ? 'category' : 'week'"
       @reset="resetPersonaProgress"
     >
-      <template #actions>
-        <ProgramSettingsPopover :model-value="currentMode" @update:model-value="onViewModeChange" />
-      </template>
     </ProgramProgressBar>
 
+    <section class="border-border bg-surface mt-6 rounded-xl border p-4">
+      <div class="grid gap-3" role="search">
+        <label class="grid gap-1" for="program-discovery-search">
+          <span class="text-fg text-sm font-semibold">Find a lesson</span>
+          <span class="text-fg-subtle text-xs">
+            Search this track by lesson title, topic, or tag.
+          </span>
+          <span class="relative mt-1 block">
+            <input
+              id="program-discovery-search"
+              v-model="searchQuery"
+              type="search"
+              class="border-border bg-page text-fg placeholder:text-fg-subtle focus:border-border-strong focus:ring-border-strong/20 w-full rounded-lg border px-3 py-2 pr-10 text-sm transition-colors focus:ring-2 focus:outline-none"
+              :placeholder="searchPlaceholder"
+            />
+            <button
+              v-if="searchQuery.length > 0 || isSearching"
+              type="button"
+              class="focus-visible:ring-border-strong absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-lg leading-none font-semibold transition-opacity hover:opacity-75 focus-visible:ring-2 focus-visible:outline-none"
+              :style="{ color: `var(${persona.accentVar})` }"
+              aria-label="Clear search"
+              @click="clearSearch"
+            >
+              x
+            </button>
+          </span>
+        </label>
+      </div>
+      <p v-if="isSearching" class="text-fg-muted mt-3 text-sm">
+        {{ searchResultLabel }}
+      </p>
+    </section>
+
     <ProgramWeekNav
-      v-if="currentMode === 'week'"
+      v-if="!isSearching && currentMode === 'week'"
       class="mt-3"
       :persona="persona"
       :sections="sections"
       :active-index="activeWeekIndex"
     />
     <ProgramAreaNav
-      v-else
+      v-else-if="!isSearching"
       class="mt-3"
       :persona="persona"
       :areas="areas"
@@ -242,7 +281,7 @@ function resetPersonaProgress(): void {
     />
 
     <p
-      v-if="currentMode === 'week' && activeSection?.theme"
+      v-if="!isSearching && currentMode === 'week' && activeSection?.theme"
       class="border-border text-fg-muted mt-4 border-l-2 pl-3 text-sm leading-6"
     >
       <span class="text-fg font-medium">Week focus:</span>
@@ -250,11 +289,15 @@ function resetPersonaProgress(): void {
     </p>
 
     <ProgramDayAccordion
-      v-if="accordionDays.length > 0"
+      v-if="visibleDays.length > 0"
+      :key="accordionKey"
       class="mt-6"
       :persona="persona"
-      :days="accordionDays"
+      :days="visibleDays"
+      :default-open="!isSearching"
     />
-    <p v-else class="text-fg-subtle mt-6 text-sm">No days in this group yet.</p>
+    <p v-else class="text-fg-subtle mt-6 text-sm">
+      {{ isSearching ? 'No lessons match this search.' : 'No days in this group yet.' }}
+    </p>
   </section>
 </template>

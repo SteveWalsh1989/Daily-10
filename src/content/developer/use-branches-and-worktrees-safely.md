@@ -1,9 +1,3 @@
----
-title: 'Use branches and worktrees safely'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Claude Code is easier to trust when its changes are contained. A scratch branch is enough for many tasks. A git worktree helps when you need a separate folder for a separate stream of work. The point is to make the experiment easy to review, keep, or throw away.
 
 Today you will decide which setup fits the risk and size of the task before Claude touches files.
@@ -36,7 +30,7 @@ Give me a short pre-flight checklist for Claude-assisted work in a branch or wor
 4. Save the checklist.
 5. Do not create a worktree today unless you already understand your repo's git setup. The skill is knowing when isolation matters.
 
-You're done for the day. Tomorrow: learning the local agent loop.
+You're done for the day. Tomorrow: setting up useful Claude instructions.
 
 ::: takeaway
 Isolate Claude's work before it starts. One task, one clear workspace, one diff you can explain.

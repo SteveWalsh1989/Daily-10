@@ -1,9 +1,3 @@
----
-title: 'Set up your Claude coding workspace'
-estimatedMinutes: 10
-focus: 'Foundations'
----
-
 Before you start, remove two sources of friction: unreliable Claude access and an unsafe repo. The rest of this track asks you to compare outputs, work in a real codebase, and eventually let Claude read and edit files. If you are fighting message limits or wondering what data is safe, the practice turns into setup anxiety instead of better engineering judgment. The free tier is useful for testing, but a paid Claude plan or your company's Claude access through Anthropic, AWS Bedrock, or GCP Vertex is a better fit for this program.
 
 ::: screenshot shared/claude-ai/usage-limits

@@ -1,9 +1,3 @@
----
-title: 'Make the narrow fix'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass. This is where discipline matters: Claude can turn a targeted fix into cleanup, redesign, or a broader refactor that hides the behavior change.
 
 Keep the test as the boundary. If the test does not require the cleanup, do not let the cleanup ride along.

@@ -1,9 +1,3 @@
----
-title: 'Debug with hypotheses'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 When something breaks, Claude can generate a pile of possible fixes. That is not debugging. Better debugging starts with hypotheses and evidence, so you know what signal actually explains the failure.
 
 Today you will make Claude build a hypothesis list before it edits anything.
@@ -40,7 +34,7 @@ Let's test hypothesis 1 only. Tell me the smallest thing to inspect or run. Do n
 Based on the evidence, propose the smallest fix plan. Separate confirmed facts from assumptions.
 :::
 
-You're done for the day. Tomorrow: turning debugging notes into durable knowledge.
+You're done for the day. Tomorrow: generating edge cases before writing tests.
 
 ::: takeaway
 Make Claude earn the fix with evidence. A ranked hypothesis list is more useful than a pile of plausible patches.

@@ -1,9 +1,3 @@
----
-title: 'Build a code review lens'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Claude can review code, but generic review comments are not enough. Your team has its own bar: certain risks matter more, certain patterns are discouraged, and certain tradeoffs are normal. A review lens tells Claude what your team actually looks for.
 
 Today you will build that lens from real review comments, so future self-reviews produce less generic feedback.

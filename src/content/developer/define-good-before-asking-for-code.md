@@ -1,9 +1,3 @@
----
-title: 'Define good before asking for code'
-estimatedMinutes: 8
-focus: 'Foundations'
----
-
 This week is about getting better software work out of Claude than you get from a quick, vague prompt. Today starts with a simple move: ask Claude to define the quality bar before it writes code. That forces the model to name constraints, edge cases, and standards before you are looking at an implementation that sounds convincing.
 
 You will compare a direct coding request against the same request after Claude has named what a strong solution should do.

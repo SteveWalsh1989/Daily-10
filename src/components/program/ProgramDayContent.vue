@@ -2,7 +2,9 @@
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, ref, watch, type CSSProperties } from 'vue'
 
+import type { PersonaId } from '@/content/personas'
 import { renderMarkdown } from '@/lib/markdown'
+import { usePromptLibraryStore } from '@/stores/prompt-library'
 import { usePromptPlaceholderStore } from '@/stores/prompt-placeholders'
 
 interface Props {
@@ -10,11 +12,15 @@ interface Props {
   html?: string
   // Raw markdown — rendered on demand. Convenient for tests / previews.
   source?: string
+  personaId?: PersonaId
+  day?: number
+  lessonTitle?: string
 }
 
 const props = defineProps<Props>()
 
 const placeholderStore = usePromptPlaceholderStore()
+const promptLibrary = usePromptLibraryStore()
 const { snapshot } = storeToRefs(placeholderStore)
 
 const renderedHtml = computed<string>(() => {
@@ -175,6 +181,8 @@ async function copyBlock(btn: HTMLButtonElement): Promise<void> {
   }
 
   const key = (nextKey += 1)
+  const actions = btn.parentElement
+  actions?.setAttribute('data-active-feedback', 'true')
   btn.dataset['copyKey'] = String(key)
   btn.dataset['copied'] = 'true'
   btn.textContent = 'Copied'
@@ -184,7 +192,37 @@ async function copyBlock(btn: HTMLButtonElement): Promise<void> {
     delete btn.dataset['copied']
     delete btn.dataset['copyKey']
     btn.textContent = 'Copy'
+    actions?.removeAttribute('data-active-feedback')
     if (copiedKey.value === key) copiedKey.value = null
+  }, 1500)
+}
+
+function saveBlock(btn: HTMLButtonElement): void {
+  if (props.personaId === undefined || props.day === undefined || props.lessonTitle === undefined) {
+    return
+  }
+
+  const block = btn.closest<HTMLElement>('[data-block]')
+  const body = block?.querySelector<HTMLElement>('.block-body')
+  const text = body?.innerText.trim() ?? ''
+  if (text.length === 0) return
+
+  const blockLabel = block?.querySelector<HTMLElement>('.block-label')?.innerText.trim() ?? 'Prompt'
+
+  promptLibrary.savePrompt({
+    personaId: props.personaId,
+    day: props.day,
+    lessonTitle: props.lessonTitle,
+    blockLabel,
+    text,
+  })
+
+  btn.parentElement?.setAttribute('data-active-feedback', 'true')
+  btn.textContent = 'Saved'
+  setTimeout(() => {
+    if (!document.contains(btn)) return
+    btn.textContent = 'Save'
+    btn.parentElement?.removeAttribute('data-active-feedback')
   }, 1500)
 }
 
@@ -199,9 +237,15 @@ async function onClick(event: MouseEvent): Promise<void> {
     return
   }
 
-  const btn = target.closest<HTMLButtonElement>('button.block-copy')
-  if (!btn) return
-  await copyBlock(btn)
+  const saveButton = target.closest<HTMLButtonElement>('button.block-save')
+  if (saveButton) {
+    saveBlock(saveButton)
+    return
+  }
+
+  const copyButton = target.closest<HTMLButtonElement>('button.block-copy')
+  if (!copyButton) return
+  await copyBlock(copyButton)
 }
 
 watch(
@@ -435,11 +479,16 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   background-color: var(--color-surface);
 }
 
-/* Copy button */
-.prose-day :deep(.block-copy) {
+/* Prompt actions */
+.prose-day :deep(.block-actions) {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+  display: flex;
+  gap: 0.35rem;
+}
+.prose-day :deep(.block-copy),
+.prose-day :deep(.block-save) {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -457,16 +506,19 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
     border-color 0.15s,
     background-color 0.15s;
 }
-.prose-day :deep(.block-copy:focus-visible) {
+.prose-day :deep(.block-copy:focus-visible),
+.prose-day :deep(.block-save:focus-visible) {
   color: var(--color-fg);
   border-color: var(--color-border-strong);
 }
-.prose-day :deep(.block-copy:hover) {
+.prose-day :deep(.block-copy:hover),
+.prose-day :deep(.block-save:hover) {
   color: var(--color-fg);
   border-color: var(--color-border-strong);
 }
-.prose-day :deep([data-block]:hover .block-copy),
-.prose-day :deep([data-block]:focus-within .block-copy) {
+.prose-day :deep([data-block]:hover .block-actions),
+.prose-day :deep([data-block]:focus-within .block-actions),
+.prose-day :deep(.block-actions[data-active-feedback='true']) {
   opacity: 1;
   transform: translateY(0);
 }
@@ -478,7 +530,7 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .prose-day :deep(.block-copy) {
+  .prose-day :deep(.block-actions) {
     opacity: 0;
     transform: translateY(-0.2rem);
   }

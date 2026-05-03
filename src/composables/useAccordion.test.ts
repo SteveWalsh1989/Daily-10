@@ -14,7 +14,7 @@ beforeEach(() => {
 async function mountWithDays(
   initialPath: string,
   days: readonly number[],
-  options?: { isCompleted?: (day: number) => boolean },
+  options?: { defaultOpen?: boolean; isCompleted?: (day: number) => boolean },
 ): Promise<{
   router: Router
   result: ReturnType<typeof useDayAccordion>
@@ -84,6 +84,13 @@ describe('useDayAccordion', () => {
     const {
       result: { open },
     } = await mountWithDays('/developer', [])
+    expect(open.value).toBe('')
+  })
+
+  it('can keep available days collapsed by default', async () => {
+    const {
+      result: { open },
+    } = await mountWithDays('/developer', [1, 2, 3], { defaultOpen: false })
     expect(open.value).toBe('')
   })
 

@@ -32,17 +32,17 @@
 @theme {
   /* Surfaces */
   --color-page: oklch(0.99 0 0);
-  --color-surface: oklch(0.97 0 0);
+  --color-surface: oklch(0.965 0.004 270);
   --color-surface-2: oklch(1 0 0);
 
   /* Foreground (text) */
   --color-fg: oklch(0.21 0.015 270);
-  --color-fg-muted: oklch(0.5 0.015 270);
-  --color-fg-subtle: oklch(0.65 0.012 270);
+  --color-fg-muted: oklch(0.45 0.016 270);
+  --color-fg-subtle: oklch(0.56 0.014 270);
 
   /* Borders */
-  --color-border: oklch(0.92 0.005 270);
-  --color-border-strong: oklch(0.84 0.008 270);
+  --color-border: oklch(0.88 0.008 270);
+  --color-border-strong: oklch(0.76 0.012 270);
 
   /*
    * Persona accents — Radix scales, hand-toned down from step-9 to feel

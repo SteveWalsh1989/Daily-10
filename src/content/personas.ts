@@ -1,6 +1,6 @@
 // Adding a persona: add an entry here + matching `src/content/<id>/`
-// folder with `meta.ts` and `day-NN.md` files. Router/UI pick it up
-// automatically.
+// folder with semantic markdown files and a `personas-content-*` module.
+// Register its content module in `src/content/personas-content.ts`.
 
 export const PERSONA_IDS = ['developer', 'product-manager', 'product-designer', 'qa'] as const
 
@@ -12,7 +12,7 @@ export interface Persona {
   readonly tagline: string
   // CSS custom property (e.g. `--color-accent-developer`).
   readonly accentVar: string
-  // Allowed `focus` values for this persona's day frontmatter — drives
+  // Allowed `focus` values for this persona's lesson metadata — drives
   // the category pill nav and is enforced by `validateFocus`.
   readonly categories: readonly string[]
 }

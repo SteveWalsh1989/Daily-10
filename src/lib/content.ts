@@ -1,13 +1,18 @@
 import { getDaySource, getDaySources } from '@/content/day-sources'
+import { applyContentVariables } from '@/content/content-variables'
 import { getPersona, type PersonaId } from '@/content/personas'
-import type { Section } from '@/content/section-defaults'
+import type { DaySource, LessonStrand, Section } from '@/content/section-defaults'
 import { renderMarkdown } from '@/lib/markdown'
 
 export interface DayMeta {
   readonly day: number
+  readonly source: string
   readonly title: string
   readonly estimatedMinutes: number
   readonly focus: string
+  readonly reviewedAt: string
+  readonly tags?: readonly string[]
+  readonly strands?: readonly LessonStrand[]
 }
 
 export interface DayContent extends DayMeta {
@@ -19,7 +24,7 @@ interface RawDay {
   readonly body: string
 }
 
-type RawDayMeta = Omit<DayMeta, 'day'> & {
+type RawDayMeta = Pick<DayMeta, 'title' | 'estimatedMinutes' | 'focus'> & {
   readonly day?: number
 }
 
@@ -89,20 +94,11 @@ function pathFor(personaId: PersonaId, source: string): string {
   return `/src/content/${personaId}/${source}.md`
 }
 
-function dayMetaFromSource(meta: RawDayMeta, sourceDay: number): DayMeta {
-  if (meta.day !== undefined && meta.day !== sourceDay) {
-    throw new TypeError(
-      `Invalid frontmatter: 'day' must match content source day ${sourceDay}, got ${meta.day}`,
-    )
-  }
-  return { ...meta, day: sourceDay }
-}
-
 function dayMetaFromFrontmatter(meta: RawDayMeta): DayMeta {
   if (meta.day === undefined) {
     throw new TypeError(`Invalid frontmatter: 'day' must be a non-negative integer, got undefined`)
   }
-  return { ...meta, day: meta.day }
+  return { ...meta, day: meta.day, source: `day-${meta.day}`, reviewedAt: '1970-01-01' }
 }
 
 // Persona-agnostic: only validates shape. Category-membership lives in
@@ -118,8 +114,30 @@ export function validateFocus(meta: DayMeta, personaId: PersonaId): void {
   const allowed = getPersona(personaId).categories
   if (!allowed.includes(meta.focus)) {
     throw new TypeError(
-      `Invalid frontmatter: 'focus' must be one of ${allowed.join(', ')} for persona '${personaId}', got '${meta.focus}' on day ${meta.day}`,
+      `Invalid lesson metadata: 'focus' must be one of ${allowed.join(', ')} for persona '${personaId}', got '${meta.focus}' on day ${meta.day}`,
     )
+  }
+}
+
+function stripFrontmatter(raw: string): string {
+  const match = FRONTMATTER_RE.exec(raw)
+  return (match ? (match[2] ?? '') : raw).trimStart()
+}
+
+function dayMetaFromDaySource(daySource: DaySource): DayMeta {
+  const meta = {
+    day: daySource.day,
+    source: daySource.source,
+    title: daySource.title,
+    estimatedMinutes: daySource.estimatedMinutes,
+    focus: daySource.focus,
+    reviewedAt: daySource.reviewedAt,
+  }
+
+  return {
+    ...meta,
+    ...(daySource.tags === undefined ? {} : { tags: daySource.tags }),
+    ...(daySource.strands === undefined ? {} : { strands: daySource.strands }),
   }
 }
 
@@ -131,27 +149,26 @@ export async function loadDay(personaId: PersonaId, day: number): Promise<DayCon
   const loader = sources[path]
   if (!loader) return null
   const raw = await loader()
-  const { meta, body } = parseFrontmatter(raw)
-  const content = { ...dayMetaFromSource(meta, daySource.day), bodyHtml: renderMarkdown(body) }
+  const content = {
+    ...dayMetaFromDaySource(daySource),
+    bodyHtml: renderMarkdown(applyContentVariables(stripFrontmatter(raw))),
+  }
   validateFocus(content, personaId)
   return content
 }
 
 export async function listDays(personaId: PersonaId): Promise<DayMeta[]> {
   const entries = getDaySources(personaId)
-  const metas = await Promise.all(
-    entries.map(async (daySource) => {
-      const path = pathFor(personaId, daySource.source)
-      const loader = sources[path]
-      if (!loader) {
-        throw new Error(`Missing content source: ${path}`)
-      }
-      const raw = await loader()
-      const meta = dayMetaFromSource(parseFrontmatter(raw).meta, daySource.day)
-      validateFocus(meta, personaId)
-      return meta
-    }),
-  )
+  const metas = entries.map((daySource) => {
+    const path = pathFor(personaId, daySource.source)
+    const loader = sources[path]
+    if (!loader) {
+      throw new Error(`Missing content source: ${path}`)
+    }
+    const meta = dayMetaFromDaySource(daySource)
+    validateFocus(meta, personaId)
+    return meta
+  })
   return metas.sort((a, b) => a.day - b.day)
 }
 
@@ -195,5 +212,46 @@ export function computeAreas(metas: readonly DayMeta[]): readonly Section[] {
       title: focus,
       days: [...days].sort((a, b) => a - b),
     }
+  })
+}
+
+interface DaySearchOptions {
+  readonly query: string
+  readonly strands?: readonly LessonStrand[]
+}
+
+function normalizeSearchValue(value: string): string {
+  return value.trim().toLowerCase()
+}
+
+function includesEveryTerm(searchable: string, terms: readonly string[]): boolean {
+  return terms.every((term) => searchable.includes(term))
+}
+
+export function searchDayMetas(
+  metas: readonly DayMeta[],
+  { query, strands = [] }: DaySearchOptions,
+): readonly DayMeta[] {
+  const terms = normalizeSearchValue(query).split(/\s+/).filter(Boolean)
+
+  return metas.filter((meta) => {
+    if (strands.length > 0) {
+      const metaStrands = new Set(meta.strands ?? [])
+      if (!strands.every((strand) => metaStrands.has(strand))) return false
+    }
+
+    if (terms.length === 0) return true
+
+    const searchable = normalizeSearchValue(
+      [
+        meta.title,
+        meta.focus,
+        meta.source,
+        meta.reviewedAt,
+        ...(meta.tags ?? []),
+        ...(meta.strands ?? []),
+      ].join(' '),
+    )
+    return includesEveryTerm(searchable, terms)
   })
 }

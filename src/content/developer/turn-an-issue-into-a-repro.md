@@ -1,9 +1,3 @@
----
-title: 'Turn an issue into a repro'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Bug reports often arrive as symptoms: "the page freezes", "the button does nothing", "it broke after the refactor." If you jump straight to a fix, you may debug the wrong thing. A good reproduction turns the symptom into steps, expected behavior, actual behavior, and missing evidence.
 
 Today you will use Claude as a triage partner, not an implementer. The goal is to make the next coding step less speculative.
@@ -42,7 +36,7 @@ If you were debugging this in the repo, what files would you inspect first and w
 
 5. Save the refined reproduction somewhere useful.
 
-You're done for the day. Tomorrow: writing the failing test before asking for the fix.
+You're done for the day. Tomorrow: debugging with hypotheses before asking for the fix.
 
 ::: takeaway
 A good reproduction shrinks the fix. Use Claude to separate symptoms, facts, assumptions, and the next evidence to collect.

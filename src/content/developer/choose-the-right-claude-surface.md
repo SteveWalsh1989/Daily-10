@@ -1,9 +1,3 @@
----
-title: 'Choose the right Claude surface'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Claude is not one workspace. Claude.ai, Claude Code, saved prompts, slash commands, and approved integrations all change what Claude can see and do. Picking the surface first prevents a common waste of time: trying to solve file-and-command work in a browser chat, or using a local agent when you only needed a quick comparison.
 
 Today you will build a short decision rule for where each kind of developer task belongs.

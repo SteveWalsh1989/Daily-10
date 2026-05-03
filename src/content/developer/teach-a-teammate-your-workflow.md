@@ -1,9 +1,3 @@
----
-title: 'Teach a teammate your workflow'
-estimatedMinutes: 10
-focus: 'Communication'
----
-
 Teaching forces clarity. If you cannot explain your Claude workflow to another developer, it is probably too fuzzy or too dependent on hidden context. A short walkthrough shows what is durable and what only works because you know the hidden context.
 
 Today you will prepare a five-minute walkthrough and show it to one person.
@@ -34,7 +28,7 @@ What questions or objections might a senior developer raise after seeing this? G
 5. Ask what felt useful and what felt unsafe or unclear.
 6. Save the feedback.
 
-You're done for the day. Tomorrow: preparing a clean final demo.
+You're done for the day. Tomorrow: triaging a CI failure with Claude.
 
 ::: takeaway
 If another developer can understand the workflow quickly, you have built more than a private prompt collection.

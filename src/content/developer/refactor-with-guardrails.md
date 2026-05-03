@@ -1,9 +1,3 @@
----
-title: 'Refactor with guardrails'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Claude is good at refactoring, but it can also change behavior while calling it cleanup. A useful refactor should make the code easier to read without making the branch harder to trust.
 
 Today you will set the guardrails before asking for a refactor. Pick a small file with duplication, unclear names, or a function that has grown too large.
@@ -37,7 +31,7 @@ Run the relevant verification. Then explain the diff in terms of behavior-preser
 
 6. Read the diff yourself. If you cannot explain it, it is not ready.
 
-You're done for the day. Tomorrow: reviewing commands before you let the agent run them.
+You're done for the day. Tomorrow: turning the fix into a note.
 
 ::: takeaway
 A refactor prompt should say what must stay the same as clearly as what should improve.

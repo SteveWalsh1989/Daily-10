@@ -1,9 +1,3 @@
----
-title: 'Choose what to automate'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 Not every developer task should be automated. Some tasks are low-leverage repetition. Others are the work that makes you a better engineer: debugging, design judgment, review, communication, and tradeoffs.
 
 Today you will split your ideas into two lists: things Claude should help automate, and skills Claude should help you practice.

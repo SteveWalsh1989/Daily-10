@@ -1,9 +1,3 @@
----
-title: 'Build the first version'
-estimatedMinutes: 10
-focus: 'Tools'
----
-
 Today you will build the simplest version of the workflow tool you scoped yesterday. The goal is to get from idea to something you can try, because real usage will tell you more than another planning pass.
 
 Keep the build constrained. If the tool is useful only as a script, build a script. If it is useful as a markdown command, build that. If it needs UI, make the first UI plain.

@@ -35,7 +35,16 @@ function mountAccordion(): VueWrapper {
     },
     props: {
       persona: getPersona('developer'),
-      days: [{ day: 1, title: 'Day 1', estimatedMinutes: 5, focus: 'Foundations' }],
+      days: [
+        {
+          day: 1,
+          source: 'day-1',
+          title: 'Day 1',
+          estimatedMinutes: 5,
+          focus: 'Foundations',
+          reviewedAt: '2026-05-03',
+        },
+      ],
     },
   })
   currentWrapper = wrapper
@@ -85,9 +94,11 @@ describe('ProgramDayAccordion error handling', () => {
   it('renders body content on the success path', async () => {
     loadDayMock.mockResolvedValueOnce({
       day: 1,
+      source: 'day-1',
       title: 'Day 1',
       estimatedMinutes: 5,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
       bodyHtml: '<p>Hello</p>',
     })
 

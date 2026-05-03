@@ -1,14 +1,8 @@
----
-title: 'Write the failing test first'
-estimatedMinutes: 10
-focus: 'Implementation'
----
-
 Claude is more useful when the target is precise. For a bug fix, that target is often a failing test that captures the behavior you want. Without it, Claude can produce a fix that looks reasonable but does not prove the right thing changed.
 
 Today you will ask for the test before the implementation, giving the fix a guardrail before production code changes.
 
-1. Use the reproduction from yesterday or pick a small behavior in your repo.
+1. Use the reproduction and edge-case list from earlier this week, or pick a small behavior in your repo.
 2. Open Claude Code.
 
 ::: prompt Paste this in Claude Code

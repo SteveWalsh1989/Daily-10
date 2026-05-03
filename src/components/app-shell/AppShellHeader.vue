@@ -1,6 +1,32 @@
 <script setup lang="ts">
+import { Settings2 } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
 import AppShellPersonaSwitcher from '@/components/app-shell/AppShellPersonaSwitcher.vue'
+import UiTooltip from '@/components/ui/UiTooltip.vue'
+import { isPersonaId, type PersonaId } from '@/content/personas'
 import { ROUTE_NAMES } from '@/constants'
+
+const route = useRoute()
+
+const activePersonaId = computed<PersonaId | null>(() => {
+  const value = route.params['persona']
+  return typeof value === 'string' && isPersonaId(value) ? value : null
+})
+
+const settingsRoute = computed(() => ({
+  name: ROUTE_NAMES.settings,
+  query: {
+    returnTo: route.fullPath,
+    ...(activePersonaId.value === null
+      ? {}
+      : {
+          persona: activePersonaId.value,
+          section: 'prompts',
+        }),
+  },
+}))
 </script>
 
 <template>
@@ -21,6 +47,15 @@ import { ROUTE_NAMES } from '@/constants'
       </div>
       <div class="flex shrink-0 items-center gap-1">
         <AppShellPersonaSwitcher />
+        <UiTooltip text="Settings">
+          <RouterLink
+            :to="settingsRoute"
+            class="border-border text-fg-muted hover:border-border-strong hover:text-fg focus-visible:ring-border-strong inline-flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none"
+            aria-label="Settings"
+          >
+            <Settings2 :size="15" aria-hidden="true" />
+          </RouterLink>
+        </UiTooltip>
       </div>
     </div>
   </header>

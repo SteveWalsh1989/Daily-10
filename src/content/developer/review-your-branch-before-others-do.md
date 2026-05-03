@@ -1,9 +1,3 @@
----
-title: 'Review your branch before others do'
-estimatedMinutes: 10
-focus: 'Quality'
----
-
 Today you will use yesterday's review lens on your own branch. The point is not to get Claude to approve your work. The point is to catch the avoidable issue before another developer spends review attention on it.
 
 1. Open a branch with a small diff.
@@ -34,7 +28,7 @@ Fix only the first real issue. Keep the change scoped to the affected files and 
 5. Run the relevant verification.
 6. Ask Claude to update the PR description if the fix changes the story.
 
-You're done for the day. Tomorrow: debugging with hypotheses instead of guesses.
+You're done for the day. Tomorrow: cleaning up the diff before PR readiness.
 
 ::: takeaway
 Use Claude before human review to catch avoidable issues and tighten the branch story.

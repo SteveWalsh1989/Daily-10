@@ -1,9 +1,3 @@
----
-title: 'Improve it with a self-review'
-estimatedMinutes: 10
-focus: 'Delivery'
----
-
 The first version of a tool is a draft. Today you will run it on real input, make Claude critique the result, and then apply your own judgment. That is where confusing output, missing context, and weak assumptions become visible.
 
 This is where the tool starts becoming yours instead of a generic output.
