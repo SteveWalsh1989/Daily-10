@@ -31,15 +31,26 @@ src/
 ├── constants.ts
 ├── assets/                 # Tailwind entry + design tokens
 ├── components/
-│   ├── app-shell/          # Header, footer, persona switcher, theme toggle
-│   ├── program/             # Week/area nav, day accordion, settings, complete button
+│   ├── app-shell/          # Header, footer, persona switcher, settings link, theme toggle
+│   ├── program/             # Week/area nav, day accordion, progress, complete button
 │   └── ui/                  # Reusable primitives (UiTooltip)
 ├── composables/             # useAccordion, useDefaultWeek, useDefaultArea
 ├── content/                 # Persona registry, source maps, per-persona markdown
 ├── lib/                     # markdown.ts, content.ts (parser + day-source loader)
-├── stores/                  # Pinia stores (progress, theme, view mode, placeholders)
-└── views/                   # HomeView, ProgramView
+├── stores/                  # Pinia stores (progress, theme, view mode, prompts)
+└── views/                   # HomeView, ProgramView, SettingsView
 ```
+
+## Current app surfaces
+
+- Track pages support week and category navigation, progress persistence, lesson
+  search, and single-open day accordions.
+- Prompt and follow-up blocks can be copied or saved to a local prompt library.
+- `/settings` contains Appearance, Program, and Prompts sections. Opening it
+  from a track defaults the prompt library to that active persona and includes a
+  back affordance to return to the previous route.
+- Settings, progress, placeholders, and saved prompts are stored locally in the
+  browser; there is no backend or account system.
 
 ## Adding content
 
