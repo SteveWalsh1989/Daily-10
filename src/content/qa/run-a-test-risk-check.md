@@ -25,10 +25,15 @@ Which suggested automated tests are likely to be flaky or low-value? Which manua
 What evidence would convince me this feature is ready to release?
 :::
 
-4. Update the plan based on the useful answers.
+::: followup Check 5: safe test data
+What sensitive, production-like, or customer-identifying data should not be used in this plan? Suggest synthetic or anonymized alternatives that still test the same risks.
+:::
+
+4. Remove unsafe data assumptions from the plan.
+5. Update the plan based on the useful answers.
 
 You're done for the day. Tomorrow: teaching Claude your bug-reporting standard.
 
 ::: takeaway
-Do not accept a Claude test plan until you have challenged missing risk, false confidence, automation fit, and release evidence.
+Do not accept a Claude test plan until you have challenged missing risk, false confidence, automation fit, release evidence, and test-data safety.
 :::

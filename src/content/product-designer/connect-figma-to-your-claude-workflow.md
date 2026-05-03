@@ -3,6 +3,11 @@ Figma context makes Claude more useful, but setup varies by team and tool permis
 1. Check whether your environment supports Figma MCP or another approved way to share Figma context with Claude.
 2. If it does, connect it to a safe file or duplicated playground file.
 3. If it does not, export a screenshot or copy a short frame description.
+
+::: note Safe design context
+Prefer a duplicate file, cropped screenshot, or redacted frame when the source contains customer names, private research, unreleased strategy, or broad workspace access. Claude usually needs the screen, task, constraints, and question; it rarely needs the whole file.
+:::
+
 4. Ask Claude to inspect the design context without making changes.
 
 ::: prompt Paste this with Figma context or a screenshot
@@ -14,6 +19,7 @@ Tell me:
 
 - What screen or flow you think this is
 - What information is missing before critique
+- What context I should remove or redact before continuing
 - Which visible design decisions matter most
 - What you would need from me before recommending changes
   :::

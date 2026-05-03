@@ -39,6 +39,7 @@ describe('seed content (Phase F)', () => {
           expect(day.title.length).toBeGreaterThan(0)
           expect(day.estimatedMinutes).toBeGreaterThan(0)
           expect(day.focus.length).toBeGreaterThan(0)
+          expect(day.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
         }
       })
 

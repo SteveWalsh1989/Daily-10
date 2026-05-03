@@ -22,11 +22,17 @@ Write three versions:
 
 4. Pick the version that fits your culture.
 5. Make it sound like you.
-6. Save it in your PM operating folder.
+6. Add one boundary line that names what you did not share with Claude.
 
 ::: followup Follow up with this
 Turn the version I chose into a short reusable note I can include when relevant. Keep it transparent without over-explaining.
 :::
+
+::: followup Add a boundary line
+Add one plain-language sentence that says I did not share sensitive customer data, private commercial details, or confidential strategy unless policy allowed it. Keep the sentence calm, not legalistic.
+:::
+
+7. Save it in your PM operating folder.
 
 You're done for the day. Tomorrow: seeing what Claude has learned from your notes.
 

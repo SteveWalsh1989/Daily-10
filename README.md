@@ -82,6 +82,7 @@ export const personasContentDeveloper = {
       title: 'Catch AI mistakes',
       estimatedMinutes: 8,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
       tags: ['verification'],
       strands: ['responsible-use'],
     },
@@ -94,10 +95,11 @@ comes from the persona content module, not the filename or markdown frontmatter.
 That makes reordering cheap: edit the `days` entries and the relevant `sections`
 day arrays in the same module; keep the markdown filenames stable.
 
-Required lesson metadata fields are `title`, `estimatedMinutes`, and `focus`.
-`focus` must be one of the persona's allowed categories in
-`src/content/personas.ts`. Optional `tags` and `strands` live beside the lesson
-metadata, not in Markdown.
+Required lesson metadata fields are `title`, `estimatedMinutes`, `focus`, and
+`reviewedAt`. Use `reviewedAt` as an ISO date (`YYYY-MM-DD`) for the most recent
+review of model/tool/UI-specific guidance. `focus` must be one of the persona's
+allowed categories in `src/content/personas.ts`. Optional `tags` and `strands`
+live beside the lesson metadata, not in Markdown.
 
 Container directives are: `prompt`, `followup`, `takeaway`, `note`, `bonus` —
 plus `tab` for inline section dividers. Inline `[lowercase placeholder]` becomes

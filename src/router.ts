@@ -13,6 +13,7 @@ import { ROUTE_NAMES } from '@/constants'
 import { useViewModeStore } from '@/stores/view-mode'
 
 const HomeView = () => import('@/views/HomeView.vue')
+const SettingsView = () => import('@/views/SettingsView.vue')
 const ProgramView = () => import('@/views/ProgramView.vue')
 
 const routes: readonly RouteRecordRaw[] = [
@@ -20,6 +21,11 @@ const routes: readonly RouteRecordRaw[] = [
     path: '/',
     name: ROUTE_NAMES.home,
     component: HomeView,
+  },
+  {
+    path: '/settings',
+    name: ROUTE_NAMES.settings,
+    component: SettingsView,
   },
   {
     path: '/:persona',

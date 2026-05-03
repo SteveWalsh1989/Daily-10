@@ -11,6 +11,7 @@ export const personasContentQa = {
       title: 'Set up your QA Claude workspace',
       estimatedMinutes: 10,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 1,
@@ -18,6 +19,7 @@ export const personasContentQa = {
       title: 'Define good testing before writing tests',
       estimatedMinutes: 8,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 2,
@@ -25,6 +27,7 @@ export const personasContentQa = {
       title: 'Give Claude the test context',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 3,
@@ -32,6 +35,7 @@ export const personasContentQa = {
       title: 'Research common failure modes',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -40,6 +44,8 @@ export const personasContentQa = {
       title: 'Run a test-risk check',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
+      tags: ['risk', 'evidence', 'test-data'],
       strands: ['responsible-use'],
     },
     {
@@ -48,6 +54,7 @@ export const personasContentQa = {
       title: 'Teach your bug-reporting standard',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 6,
@@ -55,6 +62,7 @@ export const personasContentQa = {
       title: 'Set up Playwright with Claude',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 7,
@@ -62,6 +70,7 @@ export const personasContentQa = {
       title: 'Write one tiny Playwright smoke test',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 8,
@@ -69,6 +78,7 @@ export const personasContentQa = {
       title: 'Create a QA operating folder',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 9,
@@ -76,6 +86,7 @@ export const personasContentQa = {
       title: 'Create an exploratory test charter',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 10,
@@ -83,6 +94,7 @@ export const personasContentQa = {
       title: 'Turn findings into bug reports',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 11,
@@ -90,6 +102,7 @@ export const personasContentQa = {
       title: 'Use Playwright traces as evidence',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 12,
@@ -97,6 +110,7 @@ export const personasContentQa = {
       title: 'Choose stable Playwright locators',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 13,
@@ -104,6 +118,7 @@ export const personasContentQa = {
       title: 'Plan a QA day',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 14,
@@ -111,6 +126,7 @@ export const personasContentQa = {
       title: 'Build a release-risk tracker',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 15,
@@ -118,6 +134,7 @@ export const personasContentQa = {
       title: 'Triage bugs with evidence',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -126,6 +143,7 @@ export const personasContentQa = {
       title: 'Choose the right regression tests',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 17,
@@ -133,6 +151,7 @@ export const personasContentQa = {
       title: 'Diagnose a failing Playwright test',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 18,
@@ -140,6 +159,8 @@ export const personasContentQa = {
       title: 'Design better test data',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
+      tags: ['test-data', 'privacy', 'fixtures'],
       strands: ['responsible-use'],
     },
     {
@@ -148,6 +169,7 @@ export const personasContentQa = {
       title: 'Add accessibility to your QA pass',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -156,6 +178,7 @@ export const personasContentQa = {
       title: 'Test below the UI',
       estimatedMinutes: 10,
       focus: 'Testing & Debugging',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -164,6 +187,7 @@ export const personasContentQa = {
       title: 'Choose what QA should automate',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -172,6 +196,7 @@ export const personasContentQa = {
       title: 'Scope a QA workflow',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 23,
@@ -179,6 +204,7 @@ export const personasContentQa = {
       title: 'Build the first QA workflow',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 24,
@@ -186,6 +212,7 @@ export const personasContentQa = {
       title: 'Improve from failure evidence',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 25,
@@ -193,6 +220,7 @@ export const personasContentQa = {
       title: 'Draft QA feedback in your voice',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 26,
@@ -200,6 +228,7 @@ export const personasContentQa = {
       title: 'Build a small QA utility',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 27,
@@ -207,6 +236,7 @@ export const personasContentQa = {
       title: 'Add a QA improvement loop',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 28,
@@ -214,6 +244,7 @@ export const personasContentQa = {
       title: 'Teach your QA workflow',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 29,
@@ -221,6 +252,7 @@ export const personasContentQa = {
       title: 'Prepare a QA demo',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -229,6 +261,7 @@ export const personasContentQa = {
       title: 'Map your next 30 days',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
   ],
 } as const satisfies PersonaContent

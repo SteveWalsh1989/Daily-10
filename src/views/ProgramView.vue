@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
 import ProgramAreaNav from '@/components/program/ProgramAreaNav.vue'
 import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
 import ProgramProgressBar from '@/components/program/ProgramProgressBar.vue'
-import ProgramSettingsPopover from '@/components/program/ProgramSettingsPopover.vue'
 import ProgramWeekNav from '@/components/program/ProgramWeekNav.vue'
 import { resolveDefaultAreaSlug } from '@/composables/useDefaultArea'
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
@@ -19,7 +18,6 @@ import { useProgressStore } from '@/stores/progress'
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode'
 
 const route = useRoute()
-const router = useRouter()
 const progress = useProgressStore()
 const viewModeStore = useViewModeStore()
 const lastVisitedStore = useLastVisitedStore()
@@ -145,6 +143,7 @@ const accordionDays = computed(() => {
       title: day === 0 ? 'Setup' : `Day ${day}`,
       estimatedMinutes: 10,
       focus: section.title,
+      reviewedAt: '1970-01-01',
     }
   })
 })
@@ -206,29 +205,6 @@ watch(
   { immediate: true },
 )
 
-async function onViewModeChange(next: ViewMode): Promise<void> {
-  // Router guard normalises `/:persona` upstream, so the route is always
-  // an explicit week or area by the time we get here.
-  if (next === currentMode.value) return
-  if (!personaId.value) return
-  viewModeStore.setMode(next)
-
-  if (next === 'area') {
-    const fallback = await resolveDefaultAreaSlug(personaId.value)
-    if (fallback === null) return
-    await router.push({
-      name: ROUTE_NAMES.programArea,
-      params: { persona: personaId.value, areaSlug: fallback },
-    })
-    return
-  }
-
-  await router.push({
-    name: ROUTE_NAMES.programWeek,
-    params: { persona: personaId.value, weekNum: String(resolveDefaultWeek(personaId.value)) },
-  })
-}
-
 function resetPersonaProgress(): void {
   if (!personaId.value) return
   progress.reset(personaId.value)
@@ -254,9 +230,6 @@ function resetPersonaProgress(): void {
       :grouping-noun="currentMode === 'area' ? 'category' : 'week'"
       @reset="resetPersonaProgress"
     >
-      <template #actions>
-        <ProgramSettingsPopover :model-value="currentMode" @update:model-value="onViewModeChange" />
-      </template>
     </ProgramProgressBar>
 
     <section class="border-border bg-surface mt-6 rounded-xl border p-4">

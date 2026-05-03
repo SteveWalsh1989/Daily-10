@@ -20,6 +20,7 @@ describe('content — parseDay', () => {
     expect(result.title).toBe('Align on what good looks like')
     expect(result.estimatedMinutes).toBe(5)
     expect(result.focus).toBe('Prompting')
+    expect(result.reviewedAt).toBe('1970-01-01')
     expect(result.bodyHtml).toContain('<p>This week is about prompting.</p>')
   })
 
@@ -117,7 +118,14 @@ describe('content — parseDay', () => {
 })
 
 function meta(day: number, focus: string): DayMeta {
-  return { day, source: `day-${day}`, title: `Day ${day}`, estimatedMinutes: 10, focus }
+  return {
+    day,
+    source: `day-${day}`,
+    title: `Day ${day}`,
+    estimatedMinutes: 10,
+    focus,
+    reviewedAt: '2026-05-03',
+  }
 }
 
 describe('content — computeAreas', () => {
@@ -197,6 +205,7 @@ describe('content — searchDayMetas', () => {
       title: 'Choose the right model',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
       tags: ['models'],
     },
     {
@@ -205,6 +214,7 @@ describe('content — searchDayMetas', () => {
       title: 'Run a risk check',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
   ]

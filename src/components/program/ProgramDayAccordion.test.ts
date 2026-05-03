@@ -42,6 +42,7 @@ function mountAccordion(): VueWrapper {
           title: 'Day 1',
           estimatedMinutes: 5,
           focus: 'Foundations',
+          reviewedAt: '2026-05-03',
         },
       ],
     },
@@ -97,6 +98,7 @@ describe('ProgramDayAccordion error handling', () => {
       title: 'Day 1',
       estimatedMinutes: 5,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
       bodyHtml: '<p>Hello</p>',
     })
 

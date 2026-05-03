@@ -11,6 +11,7 @@ export const personasContentProductManager = {
       title: 'Set up your Claude workbench',
       estimatedMinutes: 10,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 1,
@@ -18,6 +19,7 @@ export const personasContentProductManager = {
       title: 'Define good before drafting',
       estimatedMinutes: 8,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 2,
@@ -25,6 +27,7 @@ export const personasContentProductManager = {
       title: 'Ground advice in your actual week',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 3,
@@ -32,6 +35,7 @@ export const personasContentProductManager = {
       title: 'Research before recommending',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -40,6 +44,7 @@ export const personasContentProductManager = {
       title: 'Run a decision-risk check',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -48,6 +53,7 @@ export const personasContentProductManager = {
       title: 'Teach your product standards',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 6,
@@ -55,6 +61,7 @@ export const personasContentProductManager = {
       title: 'Set up your local Claude workspace',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 7,
@@ -62,6 +69,7 @@ export const personasContentProductManager = {
       title: 'Create your first working note',
       estimatedMinutes: 10,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 8,
@@ -69,6 +77,7 @@ export const personasContentProductManager = {
       title: 'Create your PM operating folder',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 9,
@@ -76,6 +85,7 @@ export const personasContentProductManager = {
       title: 'Capture context by talking',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 10,
@@ -83,6 +93,7 @@ export const personasContentProductManager = {
       title: 'Track open loops',
       estimatedMinutes: 10,
       focus: 'Planning',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 11,
@@ -90,6 +101,7 @@ export const personasContentProductManager = {
       title: 'Use calendar context',
       estimatedMinutes: 10,
       focus: 'Planning',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -98,6 +110,7 @@ export const personasContentProductManager = {
       title: 'Teach Claude to plan your day',
       estimatedMinutes: 10,
       focus: 'Planning',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 13,
@@ -105,6 +118,7 @@ export const personasContentProductManager = {
       title: 'Create an end-of-day sweep',
       estimatedMinutes: 10,
       focus: 'Planning',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 14,
@@ -112,6 +126,7 @@ export const personasContentProductManager = {
       title: 'Add inbox review to the sweep',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 15,
@@ -119,6 +134,7 @@ export const personasContentProductManager = {
       title: 'Profile a key stakeholder',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 16,
@@ -126,6 +142,7 @@ export const personasContentProductManager = {
       title: 'Profile your decision-maker',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -134,6 +151,7 @@ export const personasContentProductManager = {
       title: 'Build your weekly update flow',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 18,
@@ -141,6 +159,7 @@ export const personasContentProductManager = {
       title: 'Improve the update with your edits',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 19,
@@ -148,6 +167,8 @@ export const personasContentProductManager = {
       title: 'Disclose Claude use responsibly',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
+      tags: ['disclosure', 'privacy', 'accountability'],
       strands: ['responsible-use'],
     },
     {
@@ -156,6 +177,7 @@ export const personasContentProductManager = {
       title: 'Find patterns in your PM work',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 21,
@@ -163,6 +185,7 @@ export const personasContentProductManager = {
       title: 'Choose PM automations and coaching tools',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 22,
@@ -170,6 +193,7 @@ export const personasContentProductManager = {
       title: 'Scope a PM workflow tool',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 23,
@@ -177,6 +201,7 @@ export const personasContentProductManager = {
       title: 'Build the PM workflow',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 24,
@@ -184,6 +209,7 @@ export const personasContentProductManager = {
       title: 'Improve it from real use',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 25,
@@ -191,6 +217,7 @@ export const personasContentProductManager = {
       title: 'Draft feedback in your PM voice',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 26,
@@ -198,6 +225,7 @@ export const personasContentProductManager = {
       title: 'Build a small PM utility',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 27,
@@ -205,6 +233,7 @@ export const personasContentProductManager = {
       title: 'Add a weekly improvement loop',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 28,
@@ -212,6 +241,7 @@ export const personasContentProductManager = {
       title: 'Teach a teammate your system',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 29,
@@ -219,6 +249,7 @@ export const personasContentProductManager = {
       title: 'Prepare a safe demo',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -227,6 +258,7 @@ export const personasContentProductManager = {
       title: 'Map your next 30 days',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
   ],
 } as const satisfies PersonaContent

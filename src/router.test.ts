@@ -16,6 +16,11 @@ describe('router guards', () => {
     expect(router.currentRoute.value.name).toBe('home')
   })
 
+  it('routes /settings to the settings page before persona matching', async () => {
+    await router.push('/settings')
+    expect(router.currentRoute.value.name).toBe('settings')
+  })
+
   it('redirects bare /:persona to default week (week mode)', async () => {
     await router.push('/developer')
     expect(router.currentRoute.value.name).toBe('program-week')

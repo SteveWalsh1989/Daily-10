@@ -34,6 +34,12 @@ Draft a simple disclosure note for this situation:
 Make it clear, normal, and not defensive.
 :::
 
+::: followup Add a boundary line
+Add one plain-language sentence that names what design context, research data, or customer-identifying detail I did not share with Claude.
+:::
+
+4. Save the disclosure line with your design operating notes.
+
 You're done for the day. Tomorrow: finding patterns in your design work.
 
 ::: takeaway

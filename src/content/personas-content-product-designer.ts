@@ -11,6 +11,7 @@ export const personasContentProductDesigner = {
       title: 'Set up your design Claude workspace',
       estimatedMinutes: 10,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 1,
@@ -18,6 +19,7 @@ export const personasContentProductDesigner = {
       title: 'Define good before critiquing',
       estimatedMinutes: 8,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 2,
@@ -25,6 +27,7 @@ export const personasContentProductDesigner = {
       title: 'Give Claude the right design context',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 3,
@@ -32,6 +35,7 @@ export const personasContentProductDesigner = {
       title: 'Research before choosing a direction',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -40,6 +44,7 @@ export const personasContentProductDesigner = {
       title: 'Run a design-risk check',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -48,6 +53,7 @@ export const personasContentProductDesigner = {
       title: 'Teach your design standards',
       estimatedMinutes: 10,
       focus: 'Quality',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 6,
@@ -55,6 +61,8 @@ export const personasContentProductDesigner = {
       title: 'Connect Figma to your Claude workflow',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
+      tags: ['figma', 'privacy', 'permissions'],
       strands: ['responsible-use'],
     },
     {
@@ -63,6 +71,7 @@ export const personasContentProductDesigner = {
       title: 'Create your first design working note',
       estimatedMinutes: 10,
       focus: 'Foundations',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 8,
@@ -70,6 +79,7 @@ export const personasContentProductDesigner = {
       title: 'Create a designer operating folder',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 9,
@@ -77,6 +87,7 @@ export const personasContentProductDesigner = {
       title: 'Capture context by talking',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 10,
@@ -84,6 +95,7 @@ export const personasContentProductDesigner = {
       title: 'Turn research into insight themes',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 11,
@@ -91,6 +103,7 @@ export const personasContentProductDesigner = {
       title: 'Find gaps in a user journey',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 12,
@@ -98,6 +111,7 @@ export const personasContentProductDesigner = {
       title: 'Plan a focused design day',
       estimatedMinutes: 10,
       focus: 'Planning',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 13,
@@ -105,6 +119,7 @@ export const personasContentProductDesigner = {
       title: 'Create an end-of-day design sweep',
       estimatedMinutes: 10,
       focus: 'Planning',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 14,
@@ -112,6 +127,7 @@ export const personasContentProductDesigner = {
       title: 'Audit the inbox for design signals',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 15,
@@ -119,6 +135,7 @@ export const personasContentProductDesigner = {
       title: 'Profile a key stakeholder',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 16,
@@ -126,6 +143,7 @@ export const personasContentProductDesigner = {
       title: 'Profile the user behind the screen',
       estimatedMinutes: 10,
       focus: 'Context',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -134,6 +152,7 @@ export const personasContentProductDesigner = {
       title: 'Build your weekly design update flow',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 18,
@@ -141,6 +160,7 @@ export const personasContentProductDesigner = {
       title: 'Improve the update with your edits',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 19,
@@ -148,6 +168,8 @@ export const personasContentProductDesigner = {
       title: 'Disclose Claude use responsibly',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
+      tags: ['disclosure', 'privacy', 'design-context'],
       strands: ['responsible-use'],
     },
     {
@@ -156,6 +178,7 @@ export const personasContentProductDesigner = {
       title: 'Find patterns in your design work',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 21,
@@ -163,6 +186,7 @@ export const personasContentProductDesigner = {
       title: 'Choose designer automations and coaching tools',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 22,
@@ -170,6 +194,7 @@ export const personasContentProductDesigner = {
       title: 'Scope a design workflow tool',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 23,
@@ -177,6 +202,7 @@ export const personasContentProductDesigner = {
       title: 'Build the design workflow',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 24,
@@ -184,6 +210,7 @@ export const personasContentProductDesigner = {
       title: 'Improve it from real use',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 25,
@@ -191,6 +218,7 @@ export const personasContentProductDesigner = {
       title: 'Draft design feedback in your voice',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 26,
@@ -198,6 +226,7 @@ export const personasContentProductDesigner = {
       title: 'Build a small design utility',
       estimatedMinutes: 10,
       focus: 'Tools',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 27,
@@ -205,6 +234,7 @@ export const personasContentProductDesigner = {
       title: 'Add a weekly improvement loop',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 28,
@@ -212,6 +242,7 @@ export const personasContentProductDesigner = {
       title: 'Teach a teammate your system',
       estimatedMinutes: 10,
       focus: 'Communication',
+      reviewedAt: '2026-05-03',
     },
     {
       day: 29,
@@ -219,6 +250,7 @@ export const personasContentProductDesigner = {
       title: 'Prepare a safe design demo',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
       strands: ['responsible-use'],
     },
     {
@@ -227,6 +259,7 @@ export const personasContentProductDesigner = {
       title: 'Map your next 30 days',
       estimatedMinutes: 10,
       focus: 'Delivery',
+      reviewedAt: '2026-05-03',
     },
   ],
 } as const satisfies PersonaContent

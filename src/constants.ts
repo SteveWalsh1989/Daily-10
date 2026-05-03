@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
 
 export const ROUTE_NAMES = {
   home: 'home',
+  settings: 'settings',
   program: 'program',
   programWeek: 'program-week',
   programArea: 'program-area',

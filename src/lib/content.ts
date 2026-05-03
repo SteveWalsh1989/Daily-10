@@ -10,6 +10,7 @@ export interface DayMeta {
   readonly title: string
   readonly estimatedMinutes: number
   readonly focus: string
+  readonly reviewedAt: string
   readonly tags?: readonly string[]
   readonly strands?: readonly LessonStrand[]
 }
@@ -97,7 +98,7 @@ function dayMetaFromFrontmatter(meta: RawDayMeta): DayMeta {
   if (meta.day === undefined) {
     throw new TypeError(`Invalid frontmatter: 'day' must be a non-negative integer, got undefined`)
   }
-  return { ...meta, day: meta.day, source: `day-${meta.day}` }
+  return { ...meta, day: meta.day, source: `day-${meta.day}`, reviewedAt: '1970-01-01' }
 }
 
 // Persona-agnostic: only validates shape. Category-membership lives in
@@ -130,6 +131,7 @@ function dayMetaFromDaySource(daySource: DaySource): DayMeta {
     title: daySource.title,
     estimatedMinutes: daySource.estimatedMinutes,
     focus: daySource.focus,
+    reviewedAt: daySource.reviewedAt,
   }
 
   return {
@@ -241,9 +243,14 @@ export function searchDayMetas(
     if (terms.length === 0) return true
 
     const searchable = normalizeSearchValue(
-      [meta.title, meta.focus, meta.source, ...(meta.tags ?? []), ...(meta.strands ?? [])].join(
-        ' ',
-      ),
+      [
+        meta.title,
+        meta.focus,
+        meta.source,
+        meta.reviewedAt,
+        ...(meta.tags ?? []),
+        ...(meta.strands ?? []),
+      ].join(' '),
     )
     return includesEveryTerm(searchable, terms)
   })

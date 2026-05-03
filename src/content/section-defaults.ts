@@ -16,6 +16,7 @@ export interface DaySource {
   readonly title: string
   readonly estimatedMinutes: number
   readonly focus: string
+  readonly reviewedAt: string
   readonly tags?: readonly string[]
   readonly strands?: readonly LessonStrand[]
 }
