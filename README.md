@@ -6,9 +6,16 @@ A short daily program that takes someone from "I chat with Claude sometimes" to 
 
 Four personas at launch: **Software Developer**, **Product Manager**, **Product Designer**, and **QA**.
 
-## Stack
+<img width="1359" height="972" alt="image" src="https://github.com/user-attachments/assets/e81c08de-17ea-460f-8747-b49b7eff203f" />
 
-Vue 3 + Vite + TypeScript · Tailwind v4 · Pinia (`@vueuse/core` `useStorage`) · vue-router · `reka-ui` for accessible primitives · `markdown-it` + `markdown-it-container` for content · oxlint + Prettier · Vitest. Package manager: `pnpm`.
+
+
+Each person has different tips tailored tips
+
+<img width="1377" height="1213" alt="image" src="https://github.com/user-attachments/assets/537f4ba8-a7fa-4728-8e50-4d8226b9c672" />
+
+
+
 
 ## Local development
 
