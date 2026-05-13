@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Analytics } from '@vercel/analytics/vue'
 import { TooltipProvider } from 'reka-ui'
 
 import AppShellFooter from '@/components/app-shell/AppShellFooter.vue'
@@ -20,5 +21,6 @@ import AppShellHeader from '@/components/app-shell/AppShellHeader.vue'
       </main>
       <AppShellFooter />
     </div>
+    <Analytics />
   </TooltipProvider>
 </template>
