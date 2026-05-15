@@ -8,14 +8,9 @@ Four personas at launch: **Software Developer**, **Product Manager**, **Product 
 
 <img width="1359" height="972" alt="image" src="https://github.com/user-attachments/assets/e81c08de-17ea-460f-8747-b49b7eff203f" />
 
-
-
 Each person has different tips tailored tips
 
 <img width="1377" height="1213" alt="image" src="https://github.com/user-attachments/assets/537f4ba8-a7fa-4728-8e50-4d8226b9c672" />
-
-
-
 
 ## Local development
 
