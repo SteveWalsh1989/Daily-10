@@ -60,6 +60,17 @@ describe('seed content (Phase F)', () => {
           expect(content?.bodyHtml).toContain('Haiku, Sonnet, and')
           expect(content?.bodyHtml).not.toContain('{{CLAUDE_MODEL_FAMILY_EXAMPLES}}')
         })
+
+        it.each([
+          [8, 'claude-code-version'],
+          [18, 'archived-task-failing-test'],
+          [19, 'archived-task-passing-test'],
+        ])('renders the practice download and screenshot on day %i', async (day, screenshot) => {
+          const content = await loadDay('developer', day)
+
+          expect(content?.bodyHtml).toContain('href="/practice/developer-task-list.zip"')
+          expect(content?.bodyHtml).toContain(`src="/screenshots/developer/${screenshot}.png"`)
+        })
       }
 
       it('the final declared day loads and renders without throwing', async () => {

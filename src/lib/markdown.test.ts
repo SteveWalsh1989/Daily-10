@@ -134,6 +134,17 @@ describe('markdown — inline placeholders', () => {
   it('does not interfere with markdown links', () => {
     const html = renderMarkdown('[click here](https://example.com)')
     expect(html).toContain('<a href="https://example.com"')
+    expect(html).toContain('>click here</a>')
+    expect(html).not.toContain('class="placeholder"')
+  })
+
+  it('renders a relative download link alongside an editable placeholder', () => {
+    const html = renderMarkdown(
+      'Open the [practice task list](/practice/developer-task-list.zip) and record [test result].',
+    )
+    expect(html).toContain('<a href="/practice/developer-task-list.zip">practice task list</a>')
+    expect(html).toContain('data-placeholder-key="test result"')
+    expect(html).not.toContain('data-placeholder-key="practice task list"')
   })
 
   it('escapes html in placeholder content', () => {
