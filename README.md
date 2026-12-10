@@ -17,6 +17,21 @@ A free, role-based practice program for Claude.ai and Claude Code. Each lesson g
 
 Use the [practice task list](examples/developer-task-list/README.md) or an approved repo of your own. The first week includes a small code change you can verify locally. In Week 3, you reproduce a bug where archived tasks inflate the active total, write a failing test, and run the same check after a one-line fix.
 
+| Try a lesson                                                                            | What to look for                                                                                                                           |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Set up the workspace](src/content/developer/set-up-your-claude-coding-workspace.md)    | Recognise the practice files and run the two starter tests.                                                                                |
+| [Define acceptance checks](src/content/developer/define-good-before-asking-for-code.md) | Use [Matt Pocock’s grill-me](https://github.com/mattpocock/skills) to turn an archive request into an observable change in the task count. |
+| [Cut response noise](src/content/developer/give-the-smallest-useful-context.md)         | Compare answers to the same bug report with [ayghri’s i-have-adhd](https://github.com/ayghri/i-have-adhd).                                 |
+| [Install Claude Code](src/content/developer/install-claude-code.md)                     | Walk through first launch and the account picker, then locate the counting rule.                                                           |
+| [Review a permission](src/content/developer/set-permissions-and-boundaries.md)          | Inspect a proposed file write, decline it, and verify the outcome.                                                                         |
+| [Create a project skill](src/content/developer/use-your-first-developer-skill.md)       | Write a review skill and find it in the project's slash-command menu.                                                                      |
+
+**Day 9 · Decide whether a file write should run**
+
+<img width="687" alt="Claude Code shows the proposed contents of practice-note.txt with No selected." src="public/screenshots/developer/first-write-approval.png" />
+
+The walkthrough uses Claude Code in Manual mode with a local test provider. Declining the proposed write leaves the practice folder unchanged.
+
 **Day 18 · Write the failing test first**
 
 <img width="720" alt="The archived-task regression test fails. The actual count is two, the expected count is one, and the two starter tests pass." src="public/screenshots/developer/archived-task-failing-test.png" />
@@ -25,7 +40,7 @@ Use the [practice task list](examples/developer-task-list/README.md) or an appro
 
 <img width="720" alt="After counting only open tasks, the archived-task regression test and both starter tests pass." src="public/screenshots/developer/archived-task-passing-test.png" />
 
-The images show excerpts from the actual practice runs. Run `node --test task-count.test.mjs` in the practice folder on Node.js 22.18 or later to try the same check.
+The Day 18 and 19 images show excerpts from the practice test runs. Run `node --test task-count.test.mjs` in the practice folder on Node.js 22.18 or later to try the same check.
 
 ## Local development
 
