@@ -1,3 +1,7 @@
+/// <reference types="node" />
+
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { PERSONA_IDS, type PersonaId } from '@/content/personas'
@@ -59,6 +63,24 @@ describe('seed content (Phase F)', () => {
           const content = await loadDay('developer', 1)
           expect(content?.bodyHtml).toContain('Haiku, Sonnet, and')
           expect(content?.bodyHtml).not.toContain('{{CLAUDE_MODEL_FAMILY_EXAMPLES}}')
+        })
+
+        it.each([0, 3, 4, 8, 9, 14])('loads the walkthrough images for day %i', async (day) => {
+          const content = await loadDay('developer', day)
+          const page = document.createElement('section')
+          page.innerHTML = content?.bodyHtml ?? ''
+          expect(page.querySelector('[data-error]')).toBeNull()
+
+          const images = page.querySelectorAll<HTMLImageElement>('figure[data-screenshot] img')
+          expect(images.length).toBeGreaterThan(0)
+          for (const image of images) {
+            const src = image.getAttribute('src') ?? ''
+            expect(src).toMatch(/^\/screenshots\/developer\/[a-z0-9-]+\.png$/)
+            const png = readFileSync(resolve('public', src.slice(1)))
+            expect(png.toString('ascii', 1, 4)).toBe('PNG')
+            expect(png.readUInt32BE(16)).toBe(Number(image.getAttribute('width')))
+            expect(png.readUInt32BE(20)).toBe(Number(image.getAttribute('height')))
+          }
         })
 
         it.each([

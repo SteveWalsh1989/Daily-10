@@ -1,17 +1,23 @@
-Use the practice task-list wording change from Day 2, or a small change from your own repo. Give Claude the one example, implementation detail, and check it needs to reason about the task.
+Use the wording bug from Day 2. The app displays `1 open tasks`. Your job is to give Claude just enough evidence to propose a fix and make its answer easy to act on.
 
-::: prompt Describe the smallest useful slice
-Change: [task]
-Example input and expected output: [example]
-Relevant code excerpt: [relevant excerpt]
-Known check: [verification command]
-Tell me whether you have enough context to propose a small change. Name any missing fact and which file would answer it before asking for more code.
+::: prompt Try a small, reproducible brief
+The app displays "1 open tasks". I expect "1 open task". The formatter is describeOpenCount(count), which currently returns the count followed by " open tasks". The existing test checks a count of two. Give me the likely cause, the next edit, and one check that would prove the fix. Keep the response read-only.
 :::
 
-For the singular label, start with `describeOpenCount`, the existing plural test, and the expected text `1 open task`. Leave the UI and task-counting rules out of the brief unless the answer shows why they are needed.
+Read the reply once. Can you point to the function, the missing case, and the check? In the starter, `task-count.ts` contains the formatter and `task-count.test.mjs` contains the plural case. If the reply asks for the whole app, ask what specific uncertainty the extra files would resolve.
 
-Save the brief when you can point to the evidence behind every request in it.
+::: screenshot developer/label-input-comparison
+
+### Try an action-first response
+
+[ayghri's i-have-adhd](https://github.com/ayghri/i-have-adhd) is a community skill for shorter, action-first replies. Keep your first answer. In a fresh chat, try the same brief with the skill enabled and compare how quickly you can find the next edit and the test. Keep an eye on accuracy too: both answers should preserve the plural case.
+
+If Claude Code is already installed, follow [ayghri's setup instructions](https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md). After installation, run `claude plugin list` in your terminal to verify it. In the new chat, prefix the brief with `/i-have-adhd`. To switch the plugin off later, run `claude plugin disable i-have-adhd` in the terminal.
+
+For the browser exercise, try this formatting instruction at the end of the brief: “Lead with the next edit. Give me one line of evidence and one test.” Save whichever format makes the next action easiest to identify.
+
+::: screenshot developer/i-have-adhd-menu
 
 ::: takeaway
-Add context when it resolves a specific uncertainty. A concrete example often does more than another file.
+Give the agent the smallest example that exposes the problem. Keep the answer format that helps you find the action and check its evidence.
 :::

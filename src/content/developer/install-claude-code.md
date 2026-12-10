@@ -1,21 +1,35 @@
-Use the [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) to install the CLI for your operating system. Follow your organisation's approved access route. Browser sign-in and CLI access can have different requirements.
+### Install and verify
 
-1. Open a new terminal and run `claude --version`. A working installation prints a version number.
-2. In your extracted [practice task list](/practice/developer-task-list.zip) or an approved scratch repo, run `claude`. Complete the first-run sign-in if it appears and confirm the working directory is your practice folder.
-3. Paste the inspection prompt below. Compare the reply with the files you can see.
+Open the [Claude Code quickstart](https://code.claude.com/docs/en/quickstart). Select the installer for the shell you actually have open. On Windows, a prompt starting with `PS` means PowerShell. Use your organisation's installation route if it manages Claude Code.
+
+After installation, **open a new terminal** and run `claude --version`. Read the version from your own output. The number in the example will change as Claude updates.
 
 ::: screenshot developer/claude-code-version
 
-::: prompt Inspect the repo in Claude Code
-Inspect this folder without editing files or installing dependencies. Name the main language, one application file, and the smallest check I can run. Tell me where each answer came from.
+### Start a session in the practice folder
+
+Open the extracted [practice task list](/practice/developer-task-list.zip) in your editor. In a terminal opened from that folder, run `node --test task-count.test.mjs`. Two passing tests confirm you have the starter files.
+
+In that same terminal, run `claude`. If this is your first launch, you may see a theme picker. Choose a readable theme and continue.
+
+::: screenshot developer/first-run-theme
+
+Select the account or provider your team uses. If a browser sign-in opens, complete it and return to the terminal. An existing login can skip this step.
+
+::: screenshot developer/first-run-login
+
+Find the working directory in the Claude Code session. It should end in your practice folder. If it points somewhere else, type `/exit`, open the correct folder in your terminal, and run `claude` there.
+
+::: prompt Ask your first repository question
+Where does this app decide which tasks count as open? Show me the file, the function, and the condition. Read only. I want to check the answer myself.
 :::
 
-For the practice folder, a useful reply names TypeScript, `App.vue`, and `node --test task-count.test.mjs`. Run the check yourself and expect two passing starter tests in a fresh copy.
+Open `task-count.ts`, find `countOpenTasks`, and compare its filter with the reply. In the starter, any status other than `done` passes the filter. That includes `archived`, a detail you'll investigate later.
 
-::: note Installation trouble
-Use the troubleshooting link in the official quickstart for your operating system. Time spent installing or getting access is setup time. You can work through the example in a browser while you sort it out.
+::: note If the CLI doesn't start
+A “command not found” or “not recognized” message happens before sign-in. Follow the PATH troubleshooting link in the quickstart and retry the version check in a new terminal. While access is being arranged, paste the function into browser chat and do the same inspection there.
 :::
 
 ::: takeaway
-Verify the CLI opens in the intended folder and that its answers match files you can inspect yourself.
+A version number verifies the installation. Finding the exact counting condition verifies that your first session can inspect the intended project.
 :::
