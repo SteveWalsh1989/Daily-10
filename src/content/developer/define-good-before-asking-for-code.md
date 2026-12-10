@@ -1,13 +1,25 @@
-Write acceptance checks for a task before asking Claude to implement it. Use a small change from your own repo or the practice task-list label from Day 2.
+“Add an archive feature” sounds implementable. Two developers can agree to it and still disagree about the number in the task list header. Today you'll settle that decision before writing code.
 
-::: prompt Ask for acceptance checks
-Here is the change I want: [task]. Give me two observable acceptance checks and one behaviour that must stay the same. Include a concrete input and expected output for each check. Wait for me to approve the criteria before proposing code.
+### Get interviewed about the requirement
+
+Matt Pocock's [grill-me skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) interviews you about a plan. If you have it installed, start with `/grill-me I want to add an archive feature to a task list.` For an interview in a repository where the decisions should be recorded, Matt provides [grill-with-docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md). Both are available in [Matt Pocock's skills collection](https://github.com/mattpocock/skills).
+
+::: screenshot developer/grill-me-menu
+
+For today's browser exercise, try the same technique with this prompt:
+
+::: prompt Find the missing product decision
+I want to add an archive feature to a task list. Interview me one question at a time. Start with what the user should see change, and wait for my answer before suggesting implementation.
 :::
 
-For the practice label, a useful answer checks `1 open task` and a plural case like `2 open tasks`. The wording change should leave the task-counting rules alone.
+### Turn one answer into a check
 
-Pick the two checks you would actually run, correct any guesses, and save them in your brief. For a live task, give them to Claude before asking for the smallest implementation plan.
+Suppose the interviewer asks, “When I archive an open task, should the open count change?” Choose a rule. For this course, archiving removes the task from the open count. Start with two open tasks and one completed task. Archive one open task. **The displayed count should fall from two to one.** The completed task should stay completed.
+
+Write a second check for a boundary case such as archiving the last open task. Include the starting state, action, and visible result. If you're working on Day 2's wording change instead, make those checks cover `1 open task` and `2 open tasks` while keeping the counting rule unchanged.
+
+::: screenshot developer/archive-acceptance-checks
 
 ::: takeaway
-A useful acceptance check names an input and expected behaviour you can verify.
+An interview earns its time when one answer becomes a testable product decision. Keep the question and its acceptance check together.
 :::

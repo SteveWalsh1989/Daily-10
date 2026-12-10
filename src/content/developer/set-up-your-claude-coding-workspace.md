@@ -1,6 +1,25 @@
-1. Sign in to [Claude.ai](https://claude.ai/) for browser exercises. Check whether your organisation provides a separate Claude Code login or an approved provider for local coding.
-2. [Download the practice task list](/practice/developer-task-list.zip) and unzip it into a disposable folder. You can also use an approved repo with a small task and a check command you already know. Use synthetic data for exercises involving screenshots, logs, or prompts.
-3. For the practice project, use Node.js 22.18 or later and run `node --test task-count.test.mjs` from the extracted folder. You should see two passing tests. For your own repo, run its smallest relevant check and record the result.
+### 1. Open a project you can recognise
+
+[Download the practice task list](/practice/developer-task-list.zip). Extract it into a folder named `developer-task-list`. In your editor choose **Open Folder** and select the folder that contains `App.vue`, `package.json`, and `task-count.ts`. If you only see another folder, open that folder first. The exercises use synthetic tasks so you can share a screenshot of the result.
+
+::: screenshot developer/practice-project-files
+
+### 2. Run the starter check
+
+Open the editor's terminal in that folder. Run these commands one at a time:
+
+```sh
+node --version
+node --test task-count.test.mjs
+```
+
+Use Node.js 22.18 or later. This check needs no dependency installation. Look for **two passing tests**: one counts open tasks and one checks the plural label. If Node cannot find the test file, locate it in your editor and reopen the terminal in its containing folder. Keep the two-test result to compare with later changes.
+
+::: screenshot developer/practice-baseline
+
+### 3. Choose where to ask your first question
+
+Sign in to [Claude in the browser](https://claude.ai/) for the Week 1 exercises. Open `task-count.ts` in your editor and copy the short `countOpenTasks` function into a chat. Ask which task statuses it excludes. Check the answer against the comparison in the function. Browser chat can reason about the snippet you supply. On Day 8 you'll open Claude Code inside the project and ask it to find the file itself.
 
 ::: prompt Keep this in your program notes
 Practice repo: [repo name]
@@ -9,10 +28,6 @@ Starting result: [what passed or failed]
 What I must keep out of Claude: [sensitive data or files]
 :::
 
-::: note When Claude Code is unavailable
-The browser exercises and supplied examples still work. For local exercises, use the expected output to review a proposed change, apply it manually in your practice copy, and run the check yourself.
-:::
-
 ::: takeaway
-You're ready when you have an approved place to practise and can run one check you understand.
+You can find the counting rule, run a check from the same folder, and recognise a clean starting result.
 :::

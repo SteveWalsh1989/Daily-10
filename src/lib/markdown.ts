@@ -150,11 +150,10 @@ function screenshotRule(
 /**
  * Inline rule for user-fillable placeholders like `[your job title]`.
  *
- * Only matches lowercase-leading bracketed text, which avoids accidentally
- * eating reference-style markdown links (`[label][ref]`) or normal
- * sentences with bracketed annotations.
+ * Runs after standard links so `[lowercase label](path)` stays a link.
  */
-function placeholderRule(state: StateInline, silent: boolean): boolean {
+function placeholderRule(state: StateInline & { linkLevel?: number }, silent: boolean): boolean {
+  if ((state.linkLevel ?? 0) > 0) return false
   if (state.src.charCodeAt(state.pos) !== 0x5b /* [ */) return false
   const slice = state.src.slice(state.pos)
   const match = PLACEHOLDER_RE.exec(slice)
@@ -252,7 +251,7 @@ export function createMarkdown(): MarkdownIt {
   }
 
   // Inline rules
-  md.inline.ruler.before('emphasis', 'placeholder', placeholderRule)
+  md.inline.ruler.after('link', 'placeholder', placeholderRule)
 
   // Renderers for our custom tokens
   md.renderer.rules['tab_divider'] = (tokens, idx) => {
