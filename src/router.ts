@@ -55,9 +55,18 @@ const routes: readonly RouteRecordRaw[] = [
 export const router = createRouter({
   history: createWebHistory(),
   routes: [...routes],
-  scrollBehavior(to, _from, savedPosition) {
+  async scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    if (to.hash) {
+      const id = to.hash.slice(1)
+      if (id.startsWith('day-') && !document.getElementById(id)) {
+        // Category lessons arrive after their metadata resolves.
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+      }
+      const el = document.getElementById(id)
+      return el ? { el, top: 72 } : false
+    }
+    if (to.path === from.path && from.hash) return false
     return { top: 0 }
   },
 })

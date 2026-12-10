@@ -271,15 +271,17 @@ export function createMarkdown(): MarkdownIt {
     const screenshot = getScreenshot(id)
     if (!screenshot) return renderScreenshotError(md, id)
 
-    const safeId = escapeHtml(md, screenshot.id)
+    const safeId = escapeHtml(md, id)
     const safeSrc = escapeHtml(md, screenshot.src)
     const safeAlt = escapeHtml(md, screenshot.alt)
     const safeCaption = escapeHtml(md, screenshot.caption)
+    const { width, height, displayWidth } = screenshot
 
     return [
-      `<figure class="content-screenshot" data-screenshot="${safeId}">`,
-      `<img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async">`,
-      `<figcaption>${safeCaption}</figcaption>`,
+      `<figure class="content-screenshot" data-screenshot="${safeId}" style="--screenshot-width: ${displayWidth}px">`,
+      `<img src="${safeSrc}" alt="${safeAlt}" width="${width}" height="${height}" loading="lazy" decoding="async">`,
+      `<figcaption>${safeCaption} `,
+      `<a href="${safeSrc}" target="_blank" rel="noopener noreferrer" aria-label="View full-size image: ${safeAlt}">View full size</a></figcaption>`,
       `</figure>\n`,
     ].join('')
   }

@@ -1,37 +1,36 @@
 interface ContentScreenshot {
-  readonly id: string
   readonly src: string
   readonly alt: string
   readonly caption: string
+  readonly width: number
+  readonly height: number
+  readonly displayWidth: number
 }
 
 const SCREENSHOTS = {
-  'shared/claude-ai/empty-prompt': {
-    id: 'shared/claude-ai/empty-prompt',
-    src: '/screenshots/shared/claude-ai/empty-prompt.png',
-    alt: 'Claude prompt screen with an empty message box.',
-    caption: 'Start from a clean Claude prompt before adding the notes and context for the day.',
+  'developer/claude-code-version': {
+    src: '/screenshots/developer/claude-code-version.png',
+    alt: 'The claude --version command returns a version followed by Claude Code.',
+    caption: 'Example from the practice run. A version number confirms the CLI can start.',
+    width: 1440,
+    height: 274,
+    displayWidth: 720,
   },
-  'shared/claude-ai/model-selector': {
-    id: 'shared/claude-ai/model-selector',
-    src: '/screenshots/shared/claude-ai/model-selector.png',
-    alt: 'Claude model selector showing model and effort options.',
-    caption:
-      'Use the model selector to choose the smallest model and effort level that can reliably do the job.',
+  'developer/archived-task-failing-test': {
+    src: '/screenshots/developer/archived-task-failing-test.png',
+    alt: 'The archived-task test fails with actual count 2 and expected count 1. Two tests pass.',
+    caption: 'Before the fix, the archived task raises the active count from one to two.',
+    width: 1440,
+    height: 382,
+    displayWidth: 720,
   },
-  'shared/claude-ai/usage-limits': {
-    id: 'shared/claude-ai/usage-limits',
-    src: '/screenshots/shared/claude-ai/usage-limits.png',
-    alt: 'Claude usage limits page showing current and weekly usage.',
-    caption:
-      'Check usage limits when Claude starts feeling like the bottleneck rather than the work itself.',
-  },
-  'shared/claude-code/slash-command-menu': {
-    id: 'shared/claude-code/slash-command-menu',
-    src: '/screenshots/shared/claude-code/slash-command-menu.png',
-    alt: 'Claude Code slash command menu with PR-related commands.',
-    caption:
-      'Slash commands turn repeated Claude Code workflows into something you can run consistently.',
+  'developer/archived-task-passing-test': {
+    src: '/screenshots/developer/archived-task-passing-test.png',
+    alt: 'The archived-task test and the two starter tests all pass after the filter change.',
+    caption: 'After narrowing the filter, the same command reports three passing tests.',
+    width: 1440,
+    height: 328,
+    displayWidth: 720,
   },
 } as const satisfies Record<string, ContentScreenshot>
 

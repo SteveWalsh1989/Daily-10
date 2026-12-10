@@ -370,9 +370,22 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   border-radius: 4px;
   padding: 0.05em 0.35em;
 }
+.prose-day :deep(pre) {
+  overflow-x: auto;
+  margin-block: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  padding: 0.75rem;
+}
+.prose-day :deep(pre code) {
+  border: 0;
+  padding: 0;
+}
 
 /* Content screenshots */
 .prose-day :deep(.content-screenshot) {
+  max-inline-size: var(--screenshot-width);
   margin-block: 1.5rem;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -392,6 +405,10 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   font-size: 0.82rem;
   line-height: 1.45;
   padding: 0.7rem 0.85rem;
+}
+.prose-day :deep(.content-screenshot figcaption a) {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
 }
 
 /* Own token so dark mode stays readable against the cool prompt-block bg. */

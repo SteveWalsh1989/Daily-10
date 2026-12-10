@@ -1,30 +1,15 @@
-Claude is more useful when the target is precise. For a bug fix, that target is often a failing test that captures the behavior you want. Without it, Claude can produce a fix that looks reasonable but does not prove the right thing changed.
+Open a fresh [practice task list](/practice/developer-task-list.zip), or use the reproduction from your own repo. The example should count one open task when there is also one archived task.
 
-Today you will ask for the test before the implementation, giving the fix a guardrail before production code changes.
-
-1. Use the reproduction and edge-case list from earlier this week, or pick a small behavior in your repo.
-2. Open Claude Code.
-
-::: prompt Paste this in Claude Code
-I want to fix this behavior:
-
-[paste the reproduction or expected behavior]
-
-Do not implement the fix yet. Inspect the existing test patterns and propose the smallest failing test that would prove the bug exists. Tell me which test file should change and why.
+::: prompt Add only the regression test
+Add one case in `task-count.test.mjs` with one open task and one archived task. Expect `countOpenTasks` to return `1`. Follow the existing test style, leave `task-count.ts` alone, and run `node --test task-count.test.mjs`.
 :::
 
-3. Review the proposed test. Make sure it tests behavior, not implementation details.
-4. Let it add only the test.
+On the starter code, the new case should fail because the actual count is `2` and the expected count is `1`. The two starter cases should still pass. If your result fails for a missing import or invalid fixture, fix the test setup first.
 
-::: followup Follow up with this
-Add only the failing test. Do not change production code. Then run the relevant test command and show me the failure.
-:::
+::: screenshot developer/archived-task-failing-test
 
-5. If the test passes unexpectedly, ask why. The test may be wrong, or the bug may not be reproducible.
-6. Stop once you have a meaningful red test.
-
-You're done for the day. Tomorrow: making the smallest fix that turns the test green.
+Keep the failure output and the test for the next lesson.
 
 ::: takeaway
-A failing test gives Claude a target and gives you proof that the fix changes the behavior you care about.
+The red test is ready when it fails for the same behaviour the issue describes.
 :::

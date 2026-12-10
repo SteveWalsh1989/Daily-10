@@ -98,11 +98,15 @@ describe('markdown — tab divider', () => {
 
 describe('markdown — screenshot directive', () => {
   it('renders a registered screenshot with alt text and caption', () => {
-    const html = renderMarkdown('::: screenshot shared/claude-ai/model-selector')
+    const html = renderMarkdown('::: screenshot developer/archived-task-failing-test')
     expect(html).toContain('class="content-screenshot"')
-    expect(html).toContain('data-screenshot="shared/claude-ai/model-selector"')
-    expect(html).toContain('src="/screenshots/shared/claude-ai/model-selector.png"')
-    expect(html).toContain('alt="Claude model selector showing model and effort options."')
+    expect(html).toContain('data-screenshot="developer/archived-task-failing-test"')
+    expect(html).toContain('src="/screenshots/developer/archived-task-failing-test.png"')
+    expect(html).toContain(
+      'alt="The archived-task test fails with actual count 2 and expected count 1. Two tests pass."',
+    )
+    expect(html).toContain('width="1440" height="382"')
+    expect(html).toContain('href="/screenshots/developer/archived-task-failing-test.png"')
     expect(html).toContain('<figcaption>')
   })
 
@@ -166,7 +170,7 @@ describe('markdown — full sample day', () => {
       'I am a [your job title]. Define quality first.',
       ':::',
       '',
-      '::: screenshot shared/claude-ai/model-selector',
+      '::: screenshot developer/archived-task-failing-test',
       '',
       '::: followup Follow up with this',
       'Now produce the work.',

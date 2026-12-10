@@ -1,44 +1,13 @@
-When you ask Claude for an implementation too early, it fills gaps with plausible defaults. That is risky when you are choosing between patterns, libraries, or framework APIs. A confident first answer can push you toward a path your repo does not want, or toward an API that changed since the model learned it.
+Pick one claim that affects whether you can use the proposed approach. For the practice task list, check how the installed Node version runs a `.ts` import from a test.
 
-Today you will make Claude map the options before it recommends one. You leave with a decision you can defend in review, not just a plan that sounds complete.
-
-1. Pick a small technical decision in your repo. Good examples: form validation, state persistence, route guards, markdown parsing, date handling, or test setup.
-2. Open two browser tabs.
-
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I need to add [feature] to a [language and framework] app. What approach should I use? Give me the implementation plan. Do not ask follow-up questions.
+::: prompt Identify one claim to verify
+Here is the proposed approach and my environment: [proposal and version]. Identify the compatibility claim most likely to change the plan. Tell me the primary source or small local check I should use to confirm it.
 :::
 
-3. Do not read the output yet. Switch to Tab 2.
+For the practice project, check `node --version` against the requirement in the practice README and run `node --test task-count.test.mjs`. The command's result verifies the actual setup you have. If you're considering a different tool or API, use documentation for the version in your repo and run a small check when possible.
 
-::: tab Tab 2
-
-::: prompt Paste this prompt and hit Enter
-I need to add [feature] to a [language and framework] app. Before recommending an approach, help me research the decision.
-
-Compare:
-
-- The common framework-native approach
-- A small library approach
-- A custom implementation
-
-For each one, cover maintainability, testability, bundle/runtime cost, and how easy it is for another developer to understand. Then recommend the simplest approach that is likely to hold up.
-
-If your recommendation depends on a specific framework, package, or API, name the version or documentation assumption you are making and tell me what I should verify against official docs or this repo before implementing.
-:::
-
-::: followup Follow up with this
-Now turn that recommendation into a short implementation plan for my repo. Include what files you would inspect before editing anything.
-:::
-
-4. Compare both plans.
-5. Check any framework or package claim that would be expensive to unwind if it were wrong. Prefer official docs, repo source, or existing local patterns over model memory.
-6. Decide which plan you would actually trust more in a code review.
-
-You're done for the day. Tomorrow: checking Claude's work when you are outside your comfort zone.
+Add one line to your brief recording what you checked and how it affected the decision.
 
 ::: takeaway
-Ask for the tradeoffs before the plan, and verify claims that depend on current APIs. You are less likely to inherit a confident choice that does not fit the repo.
+Verify consequential claims against the actual version, repo, or behaviour before choosing a plan.
 :::

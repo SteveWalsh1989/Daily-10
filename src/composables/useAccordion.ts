@@ -24,6 +24,7 @@ interface UseDayAccordionOptions {
   // the first day if every day is complete.
   isCompleted?: (day: number) => boolean
   defaultOpen?: boolean
+  syncHash?: boolean
 }
 
 // Single-open accordion synced with the URL hash. `setOpen('')` keeps
@@ -36,13 +37,14 @@ export function useDayAccordion(
   const route = useRoute()
   const router = useRouter()
   const open = ref('')
+  const syncHash = options.syncHash ?? true
 
   function pickInitialDay(days: readonly number[]): string {
     if (days.length === 0) return ''
     if (options.defaultOpen === false) return ''
 
     const hashDay = dayFromHash(route.hash)
-    if (hashDay !== null && days.includes(hashDay)) {
+    if (syncHash && hashDay !== null && days.includes(hashDay)) {
       return dayAccordionValue(hashDay)
     }
 
@@ -56,7 +58,7 @@ export function useDayAccordion(
     (days) => {
       // Strip stale `#day-N` if the day isn't in the new grouping.
       const hashDay = dayFromHash(route.hash)
-      if (hashDay !== null && !days.includes(hashDay) && route.hash.length > 0) {
+      if (syncHash && hashDay !== null && !days.includes(hashDay)) {
         void router.replace({ ...route, hash: '' })
       }
       open.value = pickInitialDay(days)
@@ -68,6 +70,7 @@ export function useDayAccordion(
   watch(
     () => route.hash,
     (hash) => {
+      if (!syncHash) return
       const hashDay = dayFromHash(hash)
       if (hashDay === null) return
       if (!availableDays.value.includes(hashDay)) return
@@ -77,6 +80,7 @@ export function useDayAccordion(
 
   function setOpen(value: string): void {
     open.value = value
+    if (!syncHash) return
     const targetHash = value.length > 0 ? `#${value}` : ''
     if (route.hash === targetHash) return
     void router.replace({ ...route, hash: targetHash })

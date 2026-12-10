@@ -1,37 +1,14 @@
-Claude is not one workspace. Claude.ai, Claude Code, saved prompts, slash commands, and approved integrations all change what Claude can see and do. Picking the surface first prevents a common waste of time: trying to solve file-and-command work in a browser chat, or using a local agent when you only needed a quick comparison.
+Use the same task on two surfaces. The practice task list shows `1 open tasks` when the count is one. The goal is to fix that label and keep `0 open tasks` and `2 open tasks` valid.
 
-Today you will build a short decision rule for where each kind of developer task belongs.
+1. In [Claude.ai](https://claude.ai/), ask for acceptance criteria and an example test. Give it only the description above.
+2. In Claude Code, open the extracted [practice task list](/practice/developer-task-list.zip) and try the prompt below. If you need to install Claude Code, use the [Day 8 setup lesson](/developer/week/2#day-8). In a browser-only session, paste the two small practice files and compare the proposed change against the same criteria.
 
-1. Note which Claude surfaces you can use. At minimum that's claude.ai (browser) and Claude Code (terminal). Add any company-approved integrations on top — Claude in Slack, an IDE plugin, scripts that call the API, etc.
-2. Ask Claude to classify the surfaces by job.
-
-::: prompt Paste this prompt and hit Enter
-I want to choose the right Claude surface for developer work.
-
-The surfaces I have access to are:
-
-[your approved Claude surfaces]
-
-Build a practical guide for when to use:
-
-- Claude.ai in the browser
-- Claude Code in the terminal
-- A saved prompt, slash command, script, or workflow file
-
-Cover which surface is best for thinking, comparing outputs, inspecting repo files, running commands, editing code, reviewing diffs, and building repeatable workflows.
+::: prompt Try this on the practice task list
+When there is one open task, the label should read `1 open task`. Keep the plural labels for zero and two. Inspect `task-count.ts` and `task-count.test.mjs`, then show the proposed change and test before editing. Wait for my approval.
 :::
 
-3. Ask for a short decision rule.
-
-::: followup Follow up with this
-Reduce this to a decision tree I can use before starting a task. Keep it short and developer-specific.
-:::
-
-4. Save the decision tree.
-5. Pick one task from your normal work and decide which surface you would use.
-
-You're done for the day. Tomorrow: asking Claude to define good before asking for code.
+3. In a disposable copy, approve the small change or apply it yourself. Read the diff and run `node --test task-count.test.mjs`. Expect three passing tests if you added one singular-label case to the two starter checks.
 
 ::: takeaway
-Match the surface to the work. Use browser chat for thinking and comparison; use Claude Code when files, commands, diffs, and verification matter.
+Use browser chat to sharpen a brief. Use the local coding surface when the decision depends on actual files, a diff, or a runnable check.
 :::

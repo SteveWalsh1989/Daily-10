@@ -54,7 +54,7 @@ export const personasContentDeveloper = {
       title: 'Set up your Claude coding workspace',
       estimatedMinutes: 10,
       focus: 'Foundations',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 1,
@@ -62,7 +62,7 @@ export const personasContentDeveloper = {
       title: 'Choose the right model for the job',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 2,
@@ -70,7 +70,7 @@ export const personasContentDeveloper = {
       title: 'Choose the right Claude surface',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 3,
@@ -78,7 +78,7 @@ export const personasContentDeveloper = {
       title: 'Define good before asking for code',
       estimatedMinutes: 8,
       focus: 'Foundations',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 4,
@@ -86,7 +86,7 @@ export const personasContentDeveloper = {
       title: 'Give the smallest useful context',
       estimatedMinutes: 10,
       focus: 'Context',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 5,
@@ -94,7 +94,7 @@ export const personasContentDeveloper = {
       title: 'Research before choosing an approach',
       estimatedMinutes: 10,
       focus: 'Context',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       strands: ['responsible-use'],
     },
     {
@@ -103,7 +103,7 @@ export const personasContentDeveloper = {
       title: 'Run a code-risk check',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       tags: ['risk', 'verification', 'privacy'],
       strands: ['responsible-use'],
     },
@@ -113,7 +113,7 @@ export const personasContentDeveloper = {
       title: 'Teach your code standards with examples',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 8,
@@ -121,7 +121,7 @@ export const personasContentDeveloper = {
       title: 'Install Claude Code',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 9,
@@ -129,7 +129,7 @@ export const personasContentDeveloper = {
       title: 'Set permissions and boundaries',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       strands: ['responsible-use'],
     },
     {
@@ -138,7 +138,7 @@ export const personasContentDeveloper = {
       title: 'Review commands before they run',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       strands: ['responsible-use'],
     },
     {
@@ -147,7 +147,7 @@ export const personasContentDeveloper = {
       title: 'Use branches and worktrees safely',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       strands: ['responsible-use'],
     },
     {
@@ -156,8 +156,8 @@ export const personasContentDeveloper = {
       title: 'Set up useful Claude instructions',
       estimatedMinutes: 10,
       focus: 'Context',
-      reviewedAt: '2026-05-03',
-      tags: ['claude-instructions', 'memory'],
+      reviewedAt: '2026-12-10',
+      tags: ['claude-instructions', 'CLAUDE.md', 'memory'],
     },
     {
       day: 13,
@@ -165,7 +165,7 @@ export const personasContentDeveloper = {
       title: 'Slice the task and make one tiny edit',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 14,
@@ -173,7 +173,7 @@ export const personasContentDeveloper = {
       title: 'Use your first developer skill',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       tags: ['skills', 'pr-review'],
     },
     {
@@ -182,7 +182,7 @@ export const personasContentDeveloper = {
       title: 'Turn an issue into a repro',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 16,
@@ -190,7 +190,7 @@ export const personasContentDeveloper = {
       title: 'Debug with hypotheses',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 17,
@@ -198,7 +198,7 @@ export const personasContentDeveloper = {
       title: 'Generate edge cases before tests',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 18,
@@ -206,7 +206,7 @@ export const personasContentDeveloper = {
       title: 'Write the failing test first',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 19,
@@ -214,7 +214,7 @@ export const personasContentDeveloper = {
       title: 'Make the narrow fix',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
     },
     {
       day: 20,
@@ -272,7 +272,7 @@ export const personasContentDeveloper = {
       title: 'Turn PR readiness into a reusable skill',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-10',
       tags: ['skills', 'pr-readiness'],
     },
     {

@@ -1,36 +1,21 @@
-So far, Claude has mostly been an advisor. That is useful, but local development needs more than advice: file inspection, commands, diffs, edits, and verification. Claude Code gives you that local loop.
+Use the [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) to install the CLI for your operating system. Follow your organisation's approved access route. Browser sign-in and CLI access can have different requirements.
 
-Today is about getting the tool running without guessing through setup screens. If something unfamiliar appears, show it to Claude and make the next step deliberately.
+1. Open a new terminal and run `claude --version`. A working installation prints a version number.
+2. In your extracted [practice task list](/practice/developer-task-list.zip) or an approved scratch repo, run `claude`. Complete the first-run sign-in if it appears and confirm the working directory is your practice folder.
+3. Paste the inspection prompt below. Compare the reply with the files you can see.
 
-1. Install Claude Code. Follow the instructions at <https://docs.claude.com/en/docs/claude-code>.
-2. Sign in with the same account you used in the browser.
-3. Open your safe repo or scratch repo from Day 0 in Claude Code.
-4. Confirm Claude Code can see the files in that folder.
-5. If you hit an unfamiliar installer, permission prompt, terminal error, or setup page, use this move:
+::: screenshot developer/claude-code-version
 
-::: prompt Paste this with a screenshot
-I'm setting up Claude Code for a local development repo. I hit this screen/error and I do not want to guess.
-
-First, tell me what I am looking at.
-Then tell me what decision I need to make.
-Then walk me through the safest next step.
-
-Assume I am a developer, but I have not seen this specific setup flow before.
+::: prompt Inspect the repo in Claude Code
+Inspect this folder without editing files or installing dependencies. Name the main language, one application file, and the smallest check I can run. Tell me where each answer came from.
 :::
 
-6. Once setup is complete, ask Claude Code to inspect the repo without editing anything.
+For the practice folder, a useful reply names TypeScript, `App.vue`, and `node --test task-count.test.mjs`. Run the check yourself and expect two passing starter tests in a fresh copy.
 
-::: prompt Paste this in Claude Code
-Inspect this repo without changing files. Tell me:
-
-- The main framework and language
-- How the app appears to run
-- How tests, lint, or type checks appear to run
-- The first files you would read before making a small UI or utility change
-  :::
-
-You're done for the day. Tomorrow: setting permissions and boundaries before Claude Code does real work.
+::: note Installation trouble
+Use the troubleshooting link in the official quickstart for your operating system. Time spent installing or getting access is setup time. You can work through the example in a browser while you sort it out.
+:::
 
 ::: takeaway
-You do not need to recognize every setup screen. The durable habit is stopping, showing Claude what you see, and choosing the next step deliberately.
+Verify the CLI opens in the intended folder and that its answers match files you can inspect yourself.
 :::

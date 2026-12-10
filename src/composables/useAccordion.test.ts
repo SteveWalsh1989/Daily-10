@@ -14,7 +14,7 @@ beforeEach(() => {
 async function mountWithDays(
   initialPath: string,
   days: readonly number[],
-  options?: { defaultOpen?: boolean; isCompleted?: (day: number) => boolean },
+  options?: { defaultOpen?: boolean; syncHash?: boolean; isCompleted?: (day: number) => boolean },
 ): Promise<{
   router: Router
   result: ReturnType<typeof useDayAccordion>
@@ -92,6 +92,18 @@ describe('useDayAccordion', () => {
       result: { open },
     } = await mountWithDays('/developer', [1, 2, 3], { defaultOpen: false })
     expect(open.value).toBe('')
+  })
+
+  it('lets filtered lessons open without replacing the underlying lesson link', async () => {
+    const { router, result } = await mountWithDays('/developer#day-5', [1, 2, 3], {
+      defaultOpen: false,
+      syncHash: false,
+    })
+    result.setOpen('day-2')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(result.open.value).toBe('day-2')
+    expect(router.currentRoute.value.hash).toBe('#day-5')
   })
 
   it('updates the URL hash when setOpen is called', async () => {

@@ -221,7 +221,10 @@ interface DaySearchOptions {
 }
 
 function normalizeSearchValue(value: string): string {
-  return value.trim().toLowerCase()
+  return value
+    .toLowerCase()
+    .replace(/[._-]+/g, ' ')
+    .trim()
 }
 
 function includesEveryTerm(searchable: string, terms: readonly string[]): boolean {
@@ -240,7 +243,7 @@ export function searchDayMetas(
       if (!strands.every((strand) => metaStrands.has(strand))) return false
     }
 
-    if (terms.length === 0) return true
+    if (terms.length === 0) return query.trim().length === 0
 
     const searchable = normalizeSearchValue(
       [

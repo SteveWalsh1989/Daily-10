@@ -1,45 +1,16 @@
-The strongest model is not automatically the right model. Stronger models help with ambiguity and risk, but they can also slow you down or overthink routine work. A simple selection rule saves you from using expensive reasoning where a fast answer is enough.
+Try a small task with a known answer. Use two models you can access in [Claude.ai](https://claude.ai/), or use the supplied responses below. Model families include {{CLAUDE_MODEL_FAMILY_EXAMPLES}}. Send the same prompt in fresh chats and keep the effort setting the same if both models expose it.
 
-Today you will write that rule for your own developer tasks. By the end, you should know when to move quickly and when a task deserves a stronger model.
-
-1. Open claude.ai and look at the model selector. Note which Claude models your plan gives you (typically {{CLAUDE_MODEL_FAMILY_EXAMPLES}}). You do not need to understand every benchmark.
-
-::: screenshot shared/claude-ai/model-selector
-
-2. Ask for a practical guide.
-
-::: prompt Paste this prompt and hit Enter
-I want to choose the right Claude model for developer work.
-
-My available model options are:
-
-[Claude model names from your plan]
-
-Help me build a practical model-selection guide for these task types:
-
-- Quick explanation or summary
-- Naming, comments, or copy cleanup
-- Small test generation
-- Routine implementation in familiar code
-- Debugging an unfamiliar failure
-- Architecture or library tradeoff
-- Security, auth, payments, migrations, data loss, or production risk
-- Large refactor or broad branch review
-
-For each task type, recommend fast, balanced, or strongest/deep-reasoning model. Explain the tradeoff in plain language.
+::: prompt Run this in two fresh chats
+A task list contains one open task, one archived task, and one done task. Only open tasks count toward the active total. Give the active count, then suggest one test that would catch a mistakenly included archived task.
 :::
 
-3. Reduce the answer to a rule you can actually remember.
+**Expected result:** one active task. A useful test includes one open task and one archived task and expects `1`.
 
-::: followup Follow up with this
-Turn this into five short rules I can keep in my Claude coding notes. Include when to escalate to a stronger model and when to de-escalate back to a faster one.
-:::
+- **Sample A:** “One active task. Check that one open task plus one archived task still counts as one.”
+- **Sample B:** “One active task. Check that an empty list returns zero.”
 
-4. Save the rules near your program notes from Day 0.
-5. Use these rules for the rest of the track. Do not default to the strongest model just because it exists.
-
-You're done for the day. Tomorrow: choosing the right surface for the task.
+Score each response for the correct count and whether its test would catch the reported mistake. Both samples get the count right. Only sample A tests what happens when an archived task is present. If both live answers pass, use the faster one for this task and record when you would try a stronger model or higher effort.
 
 ::: takeaway
-Use the fastest model you can still trust. Escalate when risk, ambiguity, or unfamiliar code demands it; step back down once the path is clear.
+Choose a model after checking its output against a concrete answer. Save one short rule for routine work and one reason to escalate.
 :::

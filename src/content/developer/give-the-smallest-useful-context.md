@@ -1,47 +1,17 @@
-Claude can only reason from the context it has. The trap is swinging between almost no context and a giant paste that hides the task. The useful skill is choosing the few details that let Claude make repo-specific decisions.
+Use the practice task-list wording change from Day 2, or a small change from your own repo. Give Claude the one example, implementation detail, and check it needs to reason about the task.
 
-Today you will practice giving the smallest useful slice: the goal, the relevant files, the constraints, and the command that proves the answer works. A smaller, sharper prompt gives you an answer you can actually review.
-
-1. Open two browser tabs.
-
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I need to add loading and error states to a data-fetching component in a Vue app. How should I do it? Do not ask follow-up questions.
+::: prompt Describe the smallest useful slice
+Change: [task]
+Example input and expected output: [example]
+Relevant code excerpt: [relevant excerpt]
+Known check: [verification command]
+Tell me whether you have enough context to propose a small change. Name any missing fact and which file would answer it before asking for more code.
 :::
 
-2. Do not read the output yet. In your repo, identify one small component, composable, or utility that has a nearby pattern you could reference.
-3. Copy the relevant file or a short excerpt. Do not include secrets.
+For the singular label, start with `describeOpenCount`, the existing plural test, and the expected text `1 open task`. Leave the UI and task-counting rules out of the brief unless the answer shows why they are needed.
 
-::: tab Tab 2
-
-::: prompt Paste this prompt and hit Enter
-I need to add loading and error states to [component or feature]. Here is the relevant context:
-
-Goal:
-
-- [what should change]
-
-Existing pattern:
-[paste a short nearby example]
-
-Current file:
-[paste the current file or relevant excerpt]
-
-Constraints:
-
-- Keep the existing component API unless there is a strong reason to change it.
-- Match the local naming and state-management pattern.
-- The change should pass [test or typecheck command].
-
-Before suggesting code, tell me what context is missing, if any. If the context is enough, propose the smallest safe change.
-:::
-
-4. Compare the two answers.
-5. Keep a note of what context made the second answer better.
-
-You're done for the day. Tomorrow: asking Claude to research patterns before recommending an approach.
+Save the brief when you can point to the evidence behind every request in it.
 
 ::: takeaway
-Good context is not more context. It is the smallest set of details that lets Claude stop guessing and start fitting the repo.
+Add context when it resolves a specific uncertainty. A concrete example often does more than another file.
 :::

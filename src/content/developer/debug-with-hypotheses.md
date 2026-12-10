@@ -1,41 +1,13 @@
-When something breaks, Claude can generate a pile of possible fixes. That is not debugging. Better debugging starts with hypotheses and evidence, so you know what signal actually explains the failure.
+Turn one reproduction into a small experiment. In the [practice task list](/practice/developer-task-list.zip), the active total could be wrong because the task status fails to change or because the counting rule includes archived tasks.
 
-Today you will make Claude build a hypothesis list before it edits anything.
-
-1. Pick a bug, failing test, console error, or log line.
-2. Open Claude Code.
-
-::: prompt Paste this in Claude Code
-I am debugging this problem:
-
-[paste error, failing test, log, or symptom]
-
-Do not suggest code changes yet. Build a ranked hypothesis list.
-
-For each hypothesis, include:
-
-- Why it could explain the symptom
-- What evidence would confirm it
-- What evidence would rule it out
-- The smallest command, log, or file inspection to check it
-  :::
-
-3. Pick the top hypothesis and run the smallest check.
-
-::: followup Follow up with this
-Let's test hypothesis 1 only. Tell me the smallest thing to inspect or run. Do not edit files.
+::: prompt Choose one decisive check
+Here is the reproduction: [reproduction]. Give me two plausible causes and one check that would distinguish them. Tell me what each result would imply. Wait for the result before proposing a fix.
 :::
 
-4. Paste back the result.
-5. Continue until one hypothesis is clearly supported.
-6. Only then ask for a fix plan.
+For the sample, call the counting function directly with one open and one archived task. A return value of `2` isolates the issue to the count without relying on the Vue click handler. Inspect `task-count.ts` to confirm what it includes.
 
-::: followup Follow up with this
-Based on the evidence, propose the smallest fix plan. Separate confirmed facts from assumptions.
-:::
-
-You're done for the day. Tomorrow: generating edge cases before writing tests.
+Save the observation and the supported hypothesis in two lines.
 
 ::: takeaway
-Make Claude earn the fix with evidence. A ranked hypothesis list is more useful than a pile of plausible patches.
+Choose a check that distinguishes between explanations before changing code.
 :::

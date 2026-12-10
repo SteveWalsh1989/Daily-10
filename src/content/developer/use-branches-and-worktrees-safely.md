@@ -1,37 +1,9 @@
-Claude Code is easier to trust when its changes are contained. A scratch branch is enough for many tasks. A git worktree helps when you need a separate folder for a separate stream of work. The point is to make the experiment easy to review, keep, or throw away.
+Use a disposable folder for practice or isolate one approved change from your normal work. A branch separates commits. A worktree gives a branch its own working directory and is useful when two changes need separate checkouts.
 
-Today you will decide which setup fits the risk and size of the task before Claude touches files.
-
-1. Pick a small task you may use later in the program.
-2. Ask Claude Code to help choose the safest setup.
-
-::: prompt Paste this in Claude Code
-I am about to use Claude Code on this repo for this task:
-
-[task]
-
-Do not edit files yet.
-
-Help me choose between:
-
-- Staying on the current branch
-- Creating a scratch branch
-- Creating a separate git worktree
-
-For each option, explain the risk, when it is appropriate, and what I should check before starting. If you need git status, ask before running anything.
-:::
-
-3. Ask for the checklist you would follow.
-
-::: followup Follow up with this
-Give me a short pre-flight checklist for Claude-assisted work in a branch or worktree. Include clean status, base branch, task ownership, files to avoid, and how to discard the experiment if it goes wrong.
-:::
-
-4. Save the checklist.
-5. Do not create a worktree today unless you already understand your repo's git setup. The skill is knowing when isolation matters.
-
-You're done for the day. Tomorrow: setting up useful Claude instructions.
+1. In a Git repo, run `git status --short --branch`. Check the current branch and any uncommitted changes. The practice ZIP can be used as a disposable folder, or you can create a baseline commit using its README.
+2. If you have a clean disposable repo, set up a scratch branch with `git switch -c practice/first-edit`. If you already need two independent checkouts, review the [Claude Code worktree guidance](https://code.claude.com/docs/en/common-workflows#run-parallel-sessions-with-worktrees) and verify your worktrees with `git worktree list`.
+3. Run `git status --short --branch` again. Confirm the branch or worktree and the files Claude should own before asking for edits.
 
 ::: takeaway
-Isolate Claude's work before it starts. One task, one clear workspace, one diff you can explain.
+Write down the checkout, base, and expected files before handing work to an agent. For one disposable exercise, a single workspace is enough.
 :::

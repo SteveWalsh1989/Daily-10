@@ -2,15 +2,30 @@
 
 > Ten minutes a day to do better work with Claude.
 
-A short daily program that takes someone from "I chat with Claude sometimes" to "Claude is a real, daily part of how I do my job." The format is **role-tailored** — daily examples, prompts, and exercises are written for a specific persona rather than a generic audience. Exercises are built around Claude.ai and Claude Code; the underlying techniques transfer, but the program is written for Claude specifically.
+A free, role-based practice program for Claude.ai and Claude Code. Each lesson gives you a small task, a prompt you can adapt, and something concrete to check. The site stores progress and saved prompts in your browser.
 
-Four personas at launch: **Software Developer**, **Product Manager**, **Product Designer**, and **QA**.
+[Open Daily 10](https://daily-10.vercel.app/) · [Start the Software Developer track](https://daily-10.vercel.app/developer)
 
-<img width="1359" height="972" alt="image" src="https://github.com/user-attachments/assets/e81c08de-17ea-460f-8747-b49b7eff203f" />
+| Track              | What you practise                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| Software Developer | Scope a change, review permissions, debug with evidence, and prepare a verified PR. |
+| Product Manager    | Build research, decision, and stakeholder update workflows.                         |
+| Product Designer   | Ground critique in context and improve research, prototypes, and handoffs.          |
+| QA                 | Reproduce issues, plan risk-based coverage, and collect useful test evidence.       |
 
-Each person has different tips tailored tips
+## Try the Developer workflow
 
-<img width="1377" height="1213" alt="image" src="https://github.com/user-attachments/assets/537f4ba8-a7fa-4728-8e50-4d8226b9c672" />
+Use the [practice task list](examples/developer-task-list/README.md) or an approved repo of your own. The first week includes a small code change you can verify locally. In Week 3, you reproduce a bug where archived tasks inflate the active total, write a failing test, and run the same check after a one-line fix.
+
+**Day 18 · Write the failing test first**
+
+<img width="720" alt="The archived-task regression test fails. The actual count is two, the expected count is one, and the two starter tests pass." src="public/screenshots/developer/archived-task-failing-test.png" />
+
+**Day 19 · Make the narrow fix**
+
+<img width="720" alt="After counting only open tasks, the archived-task regression test and both starter tests pass." src="public/screenshots/developer/archived-task-passing-test.png" />
+
+The images show excerpts from the actual practice runs. Run `node --test task-count.test.mjs` in the practice folder on Node.js 22.18 or later to try the same check.
 
 ## Local development
 
@@ -34,13 +49,13 @@ src/
 ├── assets/                 # Tailwind entry + design tokens
 ├── components/
 │   ├── app-shell/          # Header, footer, persona switcher, theme toggle
-│   ├── program/             # Week/area nav, day accordion, settings, complete button
+│   ├── program/             # Week/area nav, day accordion, progress, complete button
 │   └── ui/                  # Reusable primitives (UiTooltip)
 ├── composables/             # useAccordion, useDefaultWeek, useDefaultArea
 ├── content/                 # Persona registry, source maps, per-persona markdown
 ├── lib/                     # markdown.ts, content.ts (parser + day-source loader)
 ├── stores/                  # Pinia stores (progress, theme, view mode, placeholders)
-└── views/                   # HomeView, ProgramView
+└── views/                   # Home, program, and settings views
 ```
 
 ## Adding content
@@ -103,9 +118,14 @@ review of model/tool/UI-specific guidance. `focus` must be one of the persona's
 allowed categories in `src/content/personas.ts`. Optional `tags` and `strands`
 live beside the lesson metadata, not in Markdown.
 
-Container directives are: `prompt`, `followup`, `takeaway`, `note`, `bonus` —
-plus `tab` for inline section dividers. Inline `[lowercase placeholder]` becomes
-a highlighted user-fillable span.
+Container directives are `prompt`, `followup`, `takeaway`, `note`, and `bonus`.
+Use single-line `::: tab` for section dividers and `::: screenshot <id>` for a
+registered figure. Inline `[lowercase placeholder]` becomes a user-editable control.
+
+Store lesson images in `public/screenshots/`. Register each asset in
+`src/content/screenshots.ts` with its exact pixel dimensions, intended display
+width, useful alt text, and a caption. Keep the corresponding step readable as
+text. The lesson offers a full-size link for the image.
 
 Fast-changing Claude model-family labels live in `src/content/claude-models.ts`.
 Use content variables such as `{{CLAUDE_MODEL_FAMILY_EXAMPLES}}` in Markdown

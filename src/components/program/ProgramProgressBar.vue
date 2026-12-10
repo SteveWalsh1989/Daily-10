@@ -77,7 +77,7 @@ const progressMessage = computed<string>(() =>
             day{{ total === 1 ? '' : 's' }} complete
           </span>
         </p>
-        <p class="text-fg-subtle mt-1 text-sm">{{ progressMessage }}</p>
+        <p class="text-fg-muted mt-1 text-sm">{{ progressMessage }}</p>
       </div>
 
       <div class="flex shrink-0 items-center gap-2">
@@ -99,15 +99,14 @@ const progressMessage = computed<string>(() =>
       <div
         class="bg-page h-3 flex-1 overflow-hidden rounded-full"
         role="progressbar"
+        aria-label="Days completed"
         :aria-valuenow="completed"
         :aria-valuemin="0"
         :aria-valuemax="total"
       >
-        <div class="h-full rounded-full transition-[width]" :style="fillStyle" />
+        <div class="h-full rounded-full motion-safe:transition-[width]" :style="fillStyle" />
       </div>
-      <span class="text-fg-subtle w-11 text-right text-xs tabular-nums"
-        >{{ Math.round(pct) }}%</span
-      >
+      <span class="text-fg-muted w-11 text-right text-xs tabular-nums">{{ Math.round(pct) }}%</span>
     </div>
   </div>
 </template>

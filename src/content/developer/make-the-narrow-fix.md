@@ -1,41 +1,13 @@
-Yesterday you asked for a failing test. Today you will ask for the smallest production change that makes it pass. This is where discipline matters: Claude can turn a targeted fix into cleanup, redesign, or a broader refactor that hides the behavior change.
+Use the failing check from Day 18. If you are starting here, [download the practice task list](/practice/developer-task-list.zip), then add a test for one open and one archived task that expects `1`.
 
-Keep the test as the boundary. If the test does not require the cleanup, do not let the cleanup ride along.
-
-1. Open the repo with yesterday's failing test.
-2. Ask for a constrained implementation.
-
-::: prompt Paste this in Claude Code
-We have a failing test for this behavior:
-
-[paste test name or failure summary]
-
-Make the smallest production-code change that makes this test pass.
-
-Rules:
-
-- Do not change the test unless it is clearly wrong.
-- Do not refactor unrelated code.
-- Keep the public API stable unless the test requires otherwise.
-- After editing, run the targeted test first.
-  :::
-
-3. Review the diff.
-4. If the diff is larger than expected, push back.
-
-::: followup Follow up with this
-This diff is larger than I expected. Explain which changes are strictly required for the failing test and which are cleanup. Remove any cleanup that is not required.
+::: prompt Make the smallest verified fix
+The new archived-task test expects `1` but gets `2`. Propose a change confined to `countOpenTasks` in `task-count.ts`. Wait for my approval, keep the regression test intact, and run the same `node --test task-count.test.mjs` check after the edit.
 :::
 
-5. Once the targeted test passes, run the nearest broader check the repo supports.
-6. Ask for a concise explanation you could paste into a PR.
+On the sample, the filter should count only `status === 'open'`. Check that the added test and the two starter tests pass. Review why the prior condition included archived tasks and make sure the diff does not include unrelated edits.
 
-::: followup Follow up with this
-Explain the fix in three bullets: root cause, what changed, and how it was verified.
-:::
-
-You're done for the day. Tomorrow: refactoring safely.
+::: screenshot developer/archived-task-passing-test
 
 ::: takeaway
-Use the failing test as the boundary. The best fix is usually the smallest change that explains the observed behavior.
+Keep the regression test intact and use the same check before and after the smallest fix.
 :::

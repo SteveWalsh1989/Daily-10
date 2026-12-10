@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref, useTemplateRef, watch } from 'vue'
+import { useRoute, type RouteLocationRaw } from 'vue-router'
 
 import ProgramAreaNav from '@/components/program/ProgramAreaNav.vue'
 import ProgramDayAccordion from '@/components/program/ProgramDayAccordion.vue'
@@ -33,6 +33,27 @@ const persona = computed(() => (personaId.value ? getPersona(personaId.value) : 
 const sections = computed<readonly Section[]>(() =>
   personaId.value ? getSections(personaId.value) : [],
 )
+
+const nextLessonLinks = computed<ReadonlyMap<number, RouteLocationRaw>>(() => {
+  const links = new Map<number, RouteLocationRaw>()
+  const trackId = personaId.value
+  if (!trackId) return links
+
+  let previousDay: number | undefined
+  for (const [week, section] of sections.value.entries()) {
+    for (const day of section.days) {
+      if (previousDay !== undefined) {
+        links.set(previousDay, {
+          name: ROUTE_NAMES.programWeek,
+          params: { persona: trackId, weekNum: String(week) },
+          hash: `#day-${day}`,
+        })
+      }
+      previousDay = day
+    }
+  }
+  return links
+})
 
 const completedDays = computed<readonly number[]>(() =>
   personaId.value ? progress.getDays(personaId.value) : [],
@@ -111,6 +132,7 @@ const activeGroupIndex = computed<number>(() => {
 
 const dayMetas = ref<readonly DayMeta[]>([])
 const searchQuery = ref('')
+const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 
 watch(
   personaId,
@@ -183,6 +205,7 @@ const searchPlaceholder = computed<string>(() => {
 
 function clearSearch(): void {
   searchQuery.value = ''
+  searchInput.value?.focus()
 }
 
 // Record explicit week/area routes per persona for the switcher to restore.
@@ -206,8 +229,10 @@ watch(
 )
 
 function resetPersonaProgress(): void {
-  if (!personaId.value) return
-  progress.reset(personaId.value)
+  const track = persona.value
+  if (track && window.confirm(`Reset all progress for ${track.label}?`)) {
+    progress.reset(track.id)
+  }
 }
 </script>
 
@@ -233,35 +258,36 @@ function resetPersonaProgress(): void {
     </ProgramProgressBar>
 
     <section class="border-border bg-surface mt-6 rounded-xl border p-4">
-      <div class="grid gap-3" role="search">
-        <label class="grid gap-1" for="program-discovery-search">
-          <span class="text-fg text-sm font-semibold">Find a lesson</span>
-          <span class="text-fg-subtle text-xs">
-            Search this track by lesson title, topic, or tag.
-          </span>
-          <span class="relative mt-1 block">
-            <input
-              id="program-discovery-search"
-              v-model="searchQuery"
-              type="search"
-              class="border-border bg-page text-fg placeholder:text-fg-subtle focus:border-border-strong focus:ring-border-strong/20 w-full rounded-lg border px-3 py-2 pr-10 text-sm transition-colors focus:ring-2 focus:outline-none"
-              :placeholder="searchPlaceholder"
-            />
-            <button
-              v-if="searchQuery.length > 0 || isSearching"
-              type="button"
-              class="focus-visible:ring-border-strong absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-lg leading-none font-semibold transition-opacity hover:opacity-75 focus-visible:ring-2 focus-visible:outline-none"
-              :style="{ color: `var(${persona.accentVar})` }"
-              aria-label="Clear search"
-              @click="clearSearch"
-            >
-              x
-            </button>
-          </span>
+      <div class="grid gap-1" role="search">
+        <label class="text-fg text-sm font-semibold" for="program-discovery-search">
+          Find a lesson
         </label>
+        <p id="program-discovery-help" class="text-fg-muted text-xs">
+          Search this track by lesson title, topic, or tag.
+        </p>
+        <div class="relative mt-1">
+          <input
+            id="program-discovery-search"
+            ref="searchInput"
+            v-model="searchQuery"
+            type="search"
+            aria-describedby="program-discovery-help"
+            class="border-border bg-page text-fg placeholder:text-fg-muted focus:border-border-strong focus:ring-border-strong/20 w-full rounded-lg border px-3 py-2 pr-10 text-sm transition-colors focus:ring-2 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            :placeholder="searchPlaceholder"
+          />
+          <button
+            v-if="searchQuery.length > 0"
+            type="button"
+            class="text-fg-muted focus-visible:ring-border-strong hover:text-fg absolute inset-y-0 right-0 grid w-10 place-items-center rounded-md text-lg leading-none font-semibold focus-visible:ring-2 focus-visible:outline-none"
+            aria-label="Clear search"
+            @click="clearSearch"
+          >
+            ×
+          </button>
+        </div>
       </div>
-      <p v-if="isSearching" class="text-fg-muted mt-3 text-sm">
-        {{ searchResultLabel }}
+      <p role="status" class="text-fg-muted mt-3 text-sm empty:sr-only">
+        {{ isSearching ? searchResultLabel : '' }}
       </p>
     </section>
 
@@ -295,7 +321,18 @@ function resetPersonaProgress(): void {
       :persona="persona"
       :days="visibleDays"
       :default-open="!isSearching"
-    />
+    >
+      <template #completed-actions="{ day }">
+        <RouterLink
+          v-if="nextLessonLinks.get(day)"
+          :to="nextLessonLinks.get(day)!"
+          class="border-border text-fg hover:bg-surface-2 inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-medium"
+          @click="searchQuery = ''"
+        >
+          Next lesson
+        </RouterLink>
+      </template>
+    </ProgramDayAccordion>
     <p v-else class="text-fg-subtle mt-6 text-sm">
       {{ isSearching ? 'No lessons match this search.' : 'No days in this group yet.' }}
     </p>

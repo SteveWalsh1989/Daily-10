@@ -108,6 +108,7 @@ describe('ProgramDayAccordion error handling', () => {
 
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.html()).toContain('<p>Hello</p>')
+    expect(wrapper.get('#day-1').get('button[aria-expanded="true"]').text()).toContain('Day 1')
   })
 
   it("renders the 'Coming soon' panel when loadDay returns null", async () => {

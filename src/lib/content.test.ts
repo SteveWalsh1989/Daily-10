@@ -206,7 +206,7 @@ describe('content — searchDayMetas', () => {
       estimatedMinutes: 10,
       focus: 'Tools',
       reviewedAt: '2026-05-03',
-      tags: ['models'],
+      tags: ['models', 'CLAUDE.md'],
     },
     {
       day: 2,
@@ -233,5 +233,11 @@ describe('content — searchDayMetas', () => {
     expect(
       searchDayMetas(days, { query: '', strands: ['responsible-use'] }).map((day) => day.day),
     ).toEqual([2])
+  })
+
+  it('finds aliases with or without punctuation', () => {
+    for (const query of ['claude.md', 'CLAUDE MD', 'claude-md']) {
+      expect(searchDayMetas(days, { query }).map((day) => day.day)).toEqual([1])
+    }
   })
 })

@@ -28,11 +28,16 @@ const props = withDefaults(defineProps<Props>(), {
   defaultOpen: true,
 })
 
+defineSlots<{
+  'completed-actions'?: (props: { day: number }) => unknown
+}>()
+
 const progress = useProgressStore()
 
 const dayNumbers = computed<readonly number[]>(() => props.days.map((d) => d.day))
 const { open, setOpen } = useDayAccordion(toRef(dayNumbers), {
   defaultOpen: props.defaultOpen,
+  syncHash: props.defaultOpen,
   isCompleted: (day) => progress.isComplete(props.persona.id, day),
 })
 
@@ -117,6 +122,7 @@ function onValueChange(value: string | string[]): void {
   >
     <AccordionItem
       v-for="day in days"
+      :id="dayAccordionValue(day.day)"
       :key="day.day"
       :value="dayAccordionValue(day.day)"
       class="border-border bg-surface overflow-hidden rounded-xl border"
@@ -137,23 +143,23 @@ function onValueChange(value: string | string[]): void {
               <Check v-if="progress.isComplete(persona.id, day.day)" :size="14" />
               <template v-else>{{ day.day }}</template>
             </span>
-            <span class="flex-1">
-              <span class="text-fg block truncate">{{ day.title }}</span>
-              <span class="text-fg-subtle mt-0.5 block text-xs font-normal">
+            <span class="min-w-0 flex-1">
+              <span class="text-fg block wrap-break-word">{{ day.title }}</span>
+              <span class="text-fg-muted mt-0.5 block text-xs font-normal">
                 {{ day.focus }} · ~{{ day.estimatedMinutes }} min
               </span>
             </span>
             <ChevronDown
               :size="20"
               aria-hidden="true"
-              class="text-fg-muted shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
+              class="text-fg-muted shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
             />
           </AccordionTrigger>
         </h3>
       </AccordionHeader>
 
       <AccordionContent
-        class="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden"
+        class="data-[state=closed]:motion-safe:animate-accordion-up data-[state=open]:motion-safe:animate-accordion-down overflow-hidden"
       >
         <div class="border-border border-t px-5 py-5">
           <template v-if="isLoading(day.day)">
@@ -193,12 +199,17 @@ function onValueChange(value: string | string[]): void {
             />
           </template>
 
-          <div class="mt-6 flex justify-end">
+          <div class="mt-6 flex flex-wrap justify-end gap-2">
             <ProgramDayCompleteButton
               :persona="persona"
               :day="day.day"
               :is-complete="progress.isComplete(persona.id, day.day)"
               @toggle="progress.toggle(persona.id, day.day)"
+            />
+            <slot
+              v-if="progress.isComplete(persona.id, day.day)"
+              name="completed-actions"
+              :day="day.day"
             />
           </div>
         </div>
