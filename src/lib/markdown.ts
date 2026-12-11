@@ -315,8 +315,31 @@ export function createMarkdown(): MarkdownIt {
 
 /** Render a markdown string to HTML using the shared instance. */
 export function renderMarkdown(source: string): string {
-  if (sharedInstance === null) {
-    sharedInstance = createMarkdown()
-  }
-  return sharedInstance.render(source)
+  return (sharedInstance ??= createMarkdown()).render(source)
+}
+
+export function extractLessonPreview(
+  source: string,
+  promptKind: 'prompt' | 'followup',
+  promptIndex: number,
+): { takeaway: string; prompt: string } | null {
+  const markdown = (sharedInstance ??= createMarkdown())
+  const tokens = markdown.parse(source, {})
+  const lines = source.split(/\r\n?|\n/)
+  const takeawayRange = tokens.find((token) => token.type === 'container_takeaway_open')?.map
+  const promptRange = tokens.filter((token) => token.type === `container_${promptKind}_open`)[
+    promptIndex
+  ]?.map
+  if (!takeawayRange || !promptRange) return null
+
+  // Container ranges omit the closing fence. Keep the original line breaks and placeholders.
+  const takeaway = lines
+    .slice(takeawayRange[0] + 1, takeawayRange[1])
+    .join('\n')
+    .trim()
+  const prompt = lines
+    .slice(promptRange[0] + 1, promptRange[1])
+    .join('\n')
+    .trim()
+  return takeaway && prompt ? { takeaway, prompt } : null
 }

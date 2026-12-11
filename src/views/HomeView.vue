@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next'
 
+import HomeTipAccordion from '@/components/home/HomeTipAccordion.vue'
 import { PERSONAS } from '@/content/personas'
 import { getSections } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
@@ -26,7 +27,9 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
       You'll need a Claude account — Day 0 of any track walks you through it.
     </p>
 
-    <ul role="list" class="mt-10 grid gap-4 sm:grid-cols-2">
+    <HomeTipAccordion class="mt-6" />
+
+    <ul role="list" class="mt-6 grid gap-4 sm:grid-cols-2">
       <li v-for="persona in PERSONAS" :key="persona.id">
         <RouterLink
           :to="{ name: ROUTE_NAMES.program, params: { persona: persona.id } }"

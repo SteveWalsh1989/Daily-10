@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { computeAreas, parseDay, searchDayMetas, validateFocus, type DayMeta } from '@/lib/content'
+import {
+  computeAreas,
+  loadDayPreview,
+  parseDay,
+  searchDayMetas,
+  validateFocus,
+  type DayMeta,
+} from '@/lib/content'
 
 describe('content — parseDay', () => {
   it('parses well-formed frontmatter and body', () => {
@@ -114,6 +121,32 @@ describe('content — parseDay', () => {
     ].join('\n')
     const result = parseDay(raw)
     expect(result.day).toBe(0)
+  })
+})
+
+describe('content — loadDayPreview', () => {
+  it('keeps the selected prompt, its line breaks, and its literal placeholders', async () => {
+    const preview = await loadDayPreview(
+      'product-designer',
+      'define-good-before-critiquing',
+      'prompt',
+      1,
+    )
+
+    expect(preview?.takeaway).toBe(
+      'Ask Claude to name the design standard before it critiques the design.',
+    )
+    expect(preview?.prompt).toContain('Before critiquing this screen')
+    expect(preview?.prompt).toContain('\n- User: [target user]\n')
+    expect(preview?.prompt).not.toContain(':::')
+  })
+
+  it('loads follow-up prompts and reports missing selections', async () => {
+    const preview = await loadDayPreview('product-manager', 'track-open-loops', 'followup', 0)
+    expect(preview?.prompt).toContain('add it to open-loops.md with a category and date')
+    await expect(
+      loadDayPreview('product-manager', 'track-open-loops', 'followup', 1),
+    ).resolves.toBeNull()
   })
 })
 

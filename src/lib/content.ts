@@ -2,7 +2,7 @@ import { getDaySource, getDaySources } from '@/content/day-sources'
 import { applyContentVariables } from '@/content/content-variables'
 import { getPersona, type PersonaId } from '@/content/personas'
 import type { DaySource, LessonStrand, Section } from '@/content/section-defaults'
-import { renderMarkdown } from '@/lib/markdown'
+import { extractLessonPreview, renderMarkdown } from '@/lib/markdown'
 
 export interface DayMeta {
   readonly day: number
@@ -141,17 +141,31 @@ function dayMetaFromDaySource(daySource: DaySource): DayMeta {
   }
 }
 
+async function loadDayBody(personaId: PersonaId, source: string): Promise<string | null> {
+  const loader = sources[pathFor(personaId, source)]
+  if (!loader) return null
+  return applyContentVariables(stripFrontmatter(await loader()))
+}
+
+export async function loadDayPreview(
+  personaId: PersonaId,
+  source: string,
+  promptKind: 'prompt' | 'followup',
+  promptIndex: number,
+): Promise<{ takeaway: string; prompt: string } | null> {
+  const body = await loadDayBody(personaId, source)
+  return body === null ? null : extractLessonPreview(body, promptKind, promptIndex)
+}
+
 export async function loadDay(personaId: PersonaId, day: number): Promise<DayContent | null> {
   const daySource = getDaySource(personaId, day)
   if (daySource === null) return null
 
-  const path = pathFor(personaId, daySource.source)
-  const loader = sources[path]
-  if (!loader) return null
-  const raw = await loader()
+  const body = await loadDayBody(personaId, daySource.source)
+  if (body === null) return null
   const content = {
     ...dayMetaFromDaySource(daySource),
-    bodyHtml: renderMarkdown(applyContentVariables(stripFrontmatter(raw))),
+    bodyHtml: renderMarkdown(body),
   }
   validateFocus(content, personaId)
   return content
