@@ -7,6 +7,8 @@ on:
       - 'scripts/capture-designer-screenshots.cjs'
       - 'examples/designer-studio-booking/**'
       - '.github/workflows/qa-practice.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
   workflow_dispatch:
 
 permissions:
@@ -21,9 +23,13 @@ jobs:
         working-directory: examples/qa-quality-bot
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install course dependencies for Roomline rendering
+        working-directory: .
+        run: pnpm install --frozen-lockfile
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Check scoring against labelled fixtures
@@ -33,6 +39,7 @@ jobs:
         continue-on-error: true
         run: npm run browser
       - name: Compare observed outcomes with the exercise answers
+        id: outcomes
         env:
           BROWSER_RESULT: ${{ steps.browser.outcome }}
         run: |
@@ -53,9 +60,11 @@ jobs:
           retention-days: 7
 
       - name: Capture the Roomline walkthrough
+        if: ${{ !cancelled() && steps.outcomes.outcome == 'success' }}
         working-directory: .
         run: NODE_PATH="$GITHUB_WORKSPACE/examples/qa-quality-bot/node_modules" node scripts/capture-designer-screenshots.cjs
       - name: Capture the QA practice screens
+        if: ${{ !cancelled() && steps.outcomes.outcome == 'success' }}
         run: node capture-course-screenshots.mjs
       - uses: actions/upload-artifact@v4
         if: always()
