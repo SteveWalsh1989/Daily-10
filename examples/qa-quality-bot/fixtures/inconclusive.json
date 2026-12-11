@@ -1,0 +1,12 @@
+{
+  "scenario": "inconclusive",
+  "runComplete": true,
+  "attempts": [
+    {
+      "retry": 0,
+      "status": "skipped",
+      "responseStatus": null,
+      "preferenceAfterReload": null
+    }
+  ]
+}

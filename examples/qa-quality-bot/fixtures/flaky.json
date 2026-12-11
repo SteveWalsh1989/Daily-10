@@ -1,0 +1,18 @@
+{
+  "scenario": "flaky",
+  "runComplete": true,
+  "attempts": [
+    {
+      "retry": 0,
+      "status": "failed",
+      "responseStatus": 503,
+      "preferenceAfterReload": false
+    },
+    {
+      "retry": 1,
+      "status": "passed",
+      "responseStatus": 200,
+      "preferenceAfterReload": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "daily-10-qa-quality-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node server.mjs",
+    "browser": "playwright test",
+    "trace": "playwright show-trace"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.58.1"
+  }
+}

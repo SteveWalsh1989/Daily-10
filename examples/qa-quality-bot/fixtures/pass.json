@@ -1,0 +1,12 @@
+{
+  "scenario": "pass",
+  "runComplete": true,
+  "attempts": [
+    {
+      "retry": 0,
+      "status": "passed",
+      "responseStatus": 200,
+      "preferenceAfterReload": true
+    }
+  ]
+}

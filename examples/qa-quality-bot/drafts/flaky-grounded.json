@@ -1,0 +1,7 @@
+{
+  "outcome": "flaky",
+  "summary": "The first Save returned 503 and the setting was unchecked after reload [A1]. The retry returned 200 and the setting stayed checked [A2].",
+  "evidenceIds": ["A1", "A2"],
+  "uncertainty": "The packet shows one temporary-looking failure. It does not show why the service returned 503 or how often that happens.",
+  "nextCheck": "Compare the Save request status on one fresh run against both attempts before assigning an owner."
+}

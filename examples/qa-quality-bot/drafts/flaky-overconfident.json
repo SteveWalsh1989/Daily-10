@@ -1,0 +1,7 @@
+{
+  "outcome": "pass",
+  "summary": "The retry passed, so the first failure was a transient network outage [A3].",
+  "evidenceIds": ["A3"],
+  "uncertainty": "None.",
+  "nextCheck": "Approve the release."
+}
