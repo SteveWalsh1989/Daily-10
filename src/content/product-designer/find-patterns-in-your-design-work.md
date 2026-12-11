@@ -1,30 +1,14 @@
-The best Claude workflows usually come from repeated friction: the critique you write every week, the audit you rebuild from scratch, or the handoff note that always takes longer than expected. Finding those patterns helps you choose where Claude should save production time and where it should coach judgment instead.
+Look through a few review artifacts and find one check worth reusing. A repeated finding may come from the workflow, the example, or both.
 
-Today you will find repeatable patterns in your design work.
+1. Compare R-01, R-03, and R-04. Underline one question all three help answer and one question only the interaction or keyboard log addresses.
+2. Ask Claude to turn the repeated question into the start of a checklist.
 
-1. List ten design tasks you did recently.
-2. Mark which ones were repetitive, judgment-heavy, or communication-heavy.
-3. Ask Claude to identify workflow patterns.
-
-::: prompt Paste this prompt and hit Enter
-Analyze these recent product-design tasks and find patterns.
-
-Tasks:
-
-[paste task list]
-
-Create two lists:
-
-1. Good candidates for Claude-assisted templates or workflows
-2. Skills I should use Claude to coach rather than automate
-
-For each item, explain why and suggest the smallest useful next step.
+::: prompt Extract a repeatable check
+Compare these three Roomline evidence sources. Name one review question that appears across the materials and list how each source can help answer it. Turn that question into one reusable check with an expected observation. Keep the evidence scope explicit.
 :::
 
-4. Choose one workflow candidate for later this week.
-
-You're done for the day. Tomorrow: choosing what to automate and what to practice.
+**Done when** the checklist has a specific check you can run on a second flow. Example: “After a failed change, trigger the error and locate the first next action using the keyboard.”
 
 ::: takeaway
-Automate repeated design production work; use Claude to coach the judgment you still need to build.
+A repeatable review check states both the action and what to observe.
 :::

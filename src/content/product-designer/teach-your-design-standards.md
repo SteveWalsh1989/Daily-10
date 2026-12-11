@@ -1,39 +1,21 @@
-Claude gives better design help when it understands what your team values. Today you will teach Claude your critique style, product principles, design system habits, and examples of good feedback. This makes future critique less generic because Claude can anchor its suggestions in your standards instead of guessing what your team considers good.
+Write one design standard that a reviewer can apply in minutes. This will become the core of your **design-review** skill.
 
-1. Gather one or two safe examples: a critique you wrote, a design principle, or a public design system guideline.
-2. Paste them into Claude.
+1. Compare `screens/S-03-baseline-conflict.png` with `screens/S-04-recovery-conflict.png`.
+2. Save this standard in your notes: a failed change names the unavailable choice, states whether the existing booking is safe, and makes the next valid action available.
+3. Ask Claude to grade both screens. Supply the screen filenames with the images so it can cite them.
 
-::: prompt Paste this prompt and hit Enter
-I'm going to teach you my design standards.
+::: screenshot product-designer/recovery-standard
 
-Examples:
-
-[paste safe examples]
-
-Extract my standards. Cover:
-
-- How I judge hierarchy and clarity
-- How I think about interaction states
-- How direct my critique should be
-- How I separate product concerns from visual polish
-- What kind of feedback I avoid
-- What you should ask before giving design advice
-  :::
-
-3. Test the standards on a new screen or design decision.
-
-::: followup Follow up with this
-Use these standards to critique this design. Keep the feedback specific, prioritize the top issues, and avoid redesigning everything at once.
-
-Design context:
-
-[paste context]
+::: prompt Apply the same standard to both screens
+Use the supplied standard to score each Roomline screen. For each criterion, give Met, Missing, or Unverified, and cite the text or control that led to that rating. For Unverified, tell me the interaction I should run. End with the highest-impact difference.
 :::
 
-4. Save the extracted standards in `briefs/design-standards.md`.
+**Done when** you can point to one criterion that the baseline fails and a visible change in the variant. Keep any check about successful saving for the interactive exercise.
 
-You're done for the day. Tomorrow: connecting Figma context.
+::: bonus Try the practice skill now
+If your approved setup includes Claude Code, open the extracted Roomline folder in it and run `/design-review evidence/R-01-screen-inventory.md`. Day 23 walks through this setup and also works with a browser-only copy of the instructions.
+:::
 
 ::: takeaway
-Claude becomes a better design partner when it learns your team's standards instead of guessing them.
+A design standard is reusable when reviewers can point to evidence for every rating.
 :::

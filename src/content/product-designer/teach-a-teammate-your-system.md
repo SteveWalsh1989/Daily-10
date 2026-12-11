@@ -1,39 +1,16 @@
-Teaching your workflow forces clarity. If you cannot explain when to use it, what it needs, and where it fails, it is not ready to rely on. A short walkthrough helps you find weak assumptions before the workflow becomes part of someone else's work.
+Write a handoff for a teammate who has never seen Roomline. They should be able to run the check and compare their result with yours without asking how to open the project.
 
-Today you will prepare a short walkthrough for another designer, PM, researcher, or engineer.
+1. Point to the [practice pack](/practice/designer-studio-booking.zip), describe how to start the prototype, and include the short review command or browser route from Day 23.
+2. Draft the handoff in a fresh chat or give it to a teammate to try.
 
-1. Pick one workflow or utility from this track.
-2. Ask Claude to help you prepare a five-minute walkthrough.
+::: screenshot product-designer/review-handoff
 
-::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough of this product-design Claude workflow.
-
-Workflow:
-
-[paste workflow summary]
-
-Create:
-
-- What problem it solves
-- When I use it
-- What inputs it needs
-- What output it creates
-- One example
-- What it does not do
-- How I review the output
-- Risks or limits I should mention
-  :::
-
-3. Ask for likely objections.
-
-::: followup Follow up with this
-What questions or objections might a senior designer, PM, researcher, or engineer raise? Give direct answers that do not oversell the workflow.
+::: prompt Turn my notes into a handoff
+Write a short handoff with the entry point, attached evidence, steps to reproduce the conflict, expected recovery, and a clearly labelled open check. Assume the reader has no previous thread. Include one way they can verify the review output.
 :::
 
-4. Trim the walkthrough to the parts a teammate would actually need.
-
-You're done for the day. Tomorrow: preparing a safe demo.
+**Done when** the reader can reach the same 13:00 conflict and 15:00 success using the note alone. Repair the first missing instruction before sharing the handoff.
 
 ::: takeaway
-A workflow is more durable when another person can understand its purpose, inputs, limits, and review process.
+A handoff is complete when a new reviewer can reproduce the evidence and find the next check.
 :::

@@ -1,36 +1,14 @@
-Not every design task should become an automation. If the task builds judgment, Claude should coach you. If the task is repetitive and low-risk, Claude can help create a reusable workflow. This distinction protects design craft while still removing drag from repeated production work.
+Choose one part of your review to assist. For Roomline, organising observations by evidence ID is repeatable. Deciding whether a failure matters to a member requires judgment.
 
-Today you will split your Claude ideas into automation and coaching.
+1. Pick two tasks from your notes. If you are new to the track, use “format the case log” and “decide whether the recovery path is adequate.”
+2. Compare the tasks on how often you do them, how easily you can check the output, and where a person needs to make the decision.
 
-1. Open yesterday's pattern list.
-2. Ask Claude to sort the ideas.
+::: prompt Choose where to assist the workflow
+Compare these two design-review tasks. Recommend one for repeatable assistance and one for discussion or human review. For the repeatable task, name the input, output and one check that would catch a bad result. Keep the choice in chat.
+:::
 
-::: prompt Paste this prompt and hit Enter
-Sort these product-design Claude workflow ideas.
-
-Ideas:
-
-[paste ideas]
-
-Create two lists:
-
-- Automate: repetitive, low-risk, template-friendly work
-- Coach: design judgment, critique, facilitation, storytelling, research interpretation, or stakeholder skill
-
-For each item, include:
-
-- Value
-- Risk
-- Context needed
-- First small version
-- How I stay responsible for the final decision
-  :::
-
-3. Pick one automation idea for Day 22.
-4. Pick one coaching habit to keep practicing manually.
-
-You're done for the day. Tomorrow: scoping a design workflow tool.
+**Done when** you select one task with a checkable result. In Roomline, a well-formed case log keeps the case IDs and separates observed behavior from planned tests.
 
 ::: takeaway
-Use Claude for automation in low-risk repetition and for coaching in design judgment.
+Choose assistance where you can verify the output quickly and preserve design judgment.
 :::

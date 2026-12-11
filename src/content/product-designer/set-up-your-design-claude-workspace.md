@@ -1,24 +1,17 @@
-This track works best when Claude can see enough design context to be useful without seeing anything sensitive. Today you will set up a safe design workspace for prompts, research notes, critique examples, and sanitized screenshots. The value is immediate: you get a place to practice with real design shape while keeping customer, company, and roadmap details out of the workflow.
+You will review Roomline, a fictional studio-booking product. A member can move their session until the slot they chose is taken. In the first exercise, you'll reproduce that conflict yourself.
 
-You do not need every tool working today. You just need a deliberate place to practice.
+1. [Download the Roomline practice pack](/practice/designer-studio-booking.zip). Extract it and open `index.html`. The prototype runs in your browser without an account or installation.
+2. In **Baseline**, choose **13:00–14:00** and click **Save new time**. Record the message and the time on the booking card.
+3. Sign in to your approved Claude workspace. Attach `screens/S-03-baseline-conflict.png` from the pack to a new chat. Use synthetic material or approved, sanitized examples for the entire track.
 
-1. Create a local folder called `design-claude-workspace`.
-2. Inside it, create folders called `briefs`, `research`, `audits`, `prototypes`, and `handoff`.
-3. Add one safe design example: a public product screen, a dummy flow, or a sanitized screenshot.
-4. Open claude.ai in the browser and sign in with your approved account.
-5. If you use Figma, check whether Figma MCP or another approved Figma-to-Claude connection is available in your setup. If not, screenshots and short frame descriptions are enough for this track.
-6. Ask Claude to help you inspect the workspace without changing anything.
+::: screenshot product-designer/baseline-start
 
-::: prompt Paste this prompt and hit Enter
-I'm a product designer setting up a safe Claude workspace for design practice.
-
-I want to use Claude for critique, research synthesis, prototypes, audits, presentations, and handoff without exposing private customer or company data.
-
-Suggest a simple folder structure, what I should keep out of it, and how to sanitize design examples before using them with Claude.
+::: prompt Inventory the evidence
+I reproduced a booking conflict in a practice prototype. Inventory only what you can see in the attached image. Quote the error, identify the available action, and tell me one thing this image cannot prove.
 :::
 
-You're done for setup. Tomorrow: defining what good design critique looks like before asking Claude for feedback.
+**Done when** your note includes “Something went wrong” and the original **10:00–11:00** booking card. Save the note as `baseline-check.md` or keep it in your design notebook.
 
 ::: takeaway
-Claude is more useful for design work when it has real-but-safe context and clear boundaries.
+A five-minute interaction check gives Claude a concrete starting point for review.
 :::

@@ -1,43 +1,14 @@
-Personas can get generic fast. Today you will use actual evidence to describe the user situation behind a screen or flow. This is useful because better user context changes the questions you ask of the design: what supports the user's situation, what creates friction, and what is still unknown.
+Write a task profile that will help the next reviewer understand the member's situation. Use evidence about the circumstance and trade-offs, and avoid inventing demographic traits.
 
-The goal is not to invent a fictional user. It is to sharpen the context around the design decision.
+1. Read the user and task in `evidence/brief.md`. Choose one contextual detail from R-02, such as a member rescheduling before a train.
+2. Write one sentence each for goal, constraint, fallback and what remains unknown.
 
-1. Pick a flow and gather safe research notes, support snippets, or product context.
-2. Ask Claude to build an evidence-backed user profile.
-
-::: prompt Paste this prompt and hit Enter
-Build an evidence-backed user profile for this product-design problem.
-
-Evidence and context:
-
-[paste safe evidence and context]
-
-Create:
-
-- User situation
-- User goal
-- Current workaround or pain
-- Motivations
-- Objections or anxieties
-- Decision criteria
-- Accessibility or environment considerations
-- What we do not know yet
-
-Rules:
-
-- Tie claims to evidence.
-- Do not invent demographics.
-- Separate observed behavior from interpretation.
-  :::
-
-3. Use the profile to review the design from that user's perspective.
-
-::: followup Follow up with this
-Using this user profile, review the flow and identify where the design supports or fails the user's actual situation.
+::: prompt Draft a task profile
+Use the Roomline brief and the supplied excerpt. Describe the member's immediate goal, the booking they need to preserve, and one acceptable fallback. Cite the source of each detail. Leave behavior outside the excerpt unverified.
 :::
 
-You're done for the day. Tomorrow: building your weekly design update flow.
+**Done when** your profile resolves a design question. The assumed member can take 15:00, so the variant should expose an available replacement after conflict. Keep any assumption about all users preferring the same fallback out of the profile.
 
 ::: takeaway
-Claude-assisted user profiles should sharpen evidence, not replace research.
+A useful task profile is grounded in the situation and changes a design decision.
 :::

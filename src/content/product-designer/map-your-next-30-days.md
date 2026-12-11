@@ -1,43 +1,15 @@
-You started with basic prompting and now have ways to use Claude for design critique, context capture, research synthesis, Figma review, planning, communication, workflow building, and demos. The final step is deciding what actually belongs in your design practice, so Claude improves clarity and quality instead of becoming another tool to maintain.
+Choose one design habit from this track to use on real work. Decide where it fits in your existing process and how you'll know it helped.
 
-Today you will decide what stays in your real design practice.
+1. Pick a flow with a consequential failed or interrupted action. Redact examples and confirm your workspace is approved before sharing them.
+2. Use the same sequence you practised with Roomline: write the brief, collect static and interaction evidence, review against criteria, and run one acceptance check.
+3. Pick one week to try it and one person to review the resulting handoff.
 
-1. List the workflows, prompts, and habits from this track that felt useful.
-2. List anything that felt weak, risky, or not worth keeping.
-3. Ask Claude to turn that into a practical next plan.
-
-::: prompt Paste this prompt and hit Enter
-Based on this 30-day product-design Claude track, help me plan my next 30 days.
-
-What I tried:
-
-[paste list]
-
-What worked:
-
-[paste list]
-
-What did not work:
-
-[paste list]
-
-Create:
-
-- Habits to keep
-- Workflows to improve
-- Workflows to stop using
-- One skill to practice manually with Claude coaching
-- One small automation to build or refine
-- A weekly review loop
-- A responsible-use reminder
-
-Keep the plan realistic for a working product designer.
+::: prompt Plan one design habit to carry forward
+Help me turn the Roomline review method into one habit for my next month. Specify when I will use it, what evidence I will capture, who will review it, and one result I can check. Keep the scope to one flow and one consequential state.
 :::
 
-4. Choose one habit to use this week and one workflow to improve later.
-
-You're done with the track.
+**Done when** you have a named project, the state to check, and a review date. Example: “At the next review, show an account recovery attempt, record the failed-code retry, and ask a teammate to reproduce it from the handoff.”
 
 ::: takeaway
-The goal is not to use Claude everywhere. The goal is to build a design practice where Claude improves clarity, speed, and quality without replacing your judgment.
+A design review habit sticks when it has a trigger, a small output, and a person who can use it.
 :::

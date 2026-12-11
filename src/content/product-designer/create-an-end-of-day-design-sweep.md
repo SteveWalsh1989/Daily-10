@@ -1,36 +1,16 @@
-The end of a design day is a good moment to capture decisions, open questions, stakeholder asks, and what should not be forgotten tomorrow. A sweep is useful because it turns scattered work into a record you can continue from, share, or hand off.
+At the end of a review, keep one confirmed result, one unresolved check, and one next action. Use the same format after your next design session.
 
-Today you will create a repeatable end-of-day sweep.
+1. Open `evidence/R-03-interaction-log.md` and `evidence/R-04-keyboard-log.md`. Pick one result you can point to.
+2. Ask Claude to draft your three-line sweep. Save the verified result with its case ID.
 
-1. Open a current design note or write a quick summary of today.
-2. Ask Claude to extract the loose ends.
+::: screenshot product-designer/review-sweep
 
-::: prompt Paste this prompt and hit Enter
-Create an end-of-day design sweep from these notes.
-
-Notes:
-
-[paste notes]
-
-Extract:
-
-- Decisions made
-- Open questions
-- Risks or concerns
-- Stakeholder follow-ups
-- Research or evidence needed
-- Figma cleanup needed
-- Handoff notes to capture
-- Tomorrow's first useful action
-
-Keep it concise and do not invent progress.
+::: prompt Close out one review session
+From the supplied notes, produce a daily sweep with three lines: Verified today, Still open, and Next action. Cite a case ID for the verified item. Keep screen-reader verification open unless the notes say it was actually checked.
 :::
 
-3. Save the sweep to your workspace.
-4. Pick one follow-up and send or schedule it.
-
-You're done for the day. Tomorrow: reviewing inbox signals.
+**Done when** someone can act on the next line without reading the whole history. For example, “Run a screen-reader smoke test for the conflict message in Recovery variant.”
 
 ::: takeaway
-An end-of-day sweep keeps design work from disappearing into memory and scattered messages.
+A closing sweep carries forward the evidence and the next unresolved check.
 :::

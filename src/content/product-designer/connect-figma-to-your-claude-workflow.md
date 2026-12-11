@@ -1,39 +1,16 @@
-Figma context makes Claude more useful, but setup varies by team and tool permissions. Today you will connect what you can and learn a safe fallback if direct Figma access is not available. The practical benefit is knowing how to give Claude enough design context for critique without granting broad access or blocking the workflow on tooling.
+Send Claude one frame and one question. The lesson works with a screenshot, so you can practice this today even if your team's integration needs approval.
 
-1. Check whether your environment supports Figma MCP or another approved way to share Figma context with Claude.
-2. If it does, connect it to a safe file or duplicated playground file.
-3. If it does not, export a screenshot or copy a short frame description.
+1. **Screenshot path.** Attach `screens/S-02-baseline-selection.png`. If you use your own design, export a single approved Figma frame, then review the export for unrelated work, names, and private text.
+2. **Approved Figma connection.** In a safe playground file, select the frame and copy its link to selection. Use the link in your connected Claude surface. Ask for inspection only. Confirm that the tool request targets the selected frame before granting access.
 
-::: note Safe design context
-Prefer a duplicate file, cropped screenshot, or redacted frame when the source contains customer names, private research, unreleased strategy, or broad workspace access. Claude usually needs the screen, task, constraints, and question; it rarely needs the whole file.
+::: screenshot product-designer/baseline-selection
+
+::: prompt Check the selected frame
+Inspect the supplied Roomline frame. Identify the selected time, the existing booking, and the primary action using only the attached capture or linked frame. Tell me one part of the save behavior I would need to demonstrate separately. Return your answer in chat.
 :::
 
-4. Ask Claude to inspect the design context without making changes.
-
-::: prompt Paste this with Figma context or a screenshot
-I'm setting up a Claude workflow for product design critique.
-
-Inspect this Figma context or screenshot without suggesting a full redesign yet.
-
-Tell me:
-
-- What screen or flow you think this is
-- What information is missing before critique
-- What context I should remove or redact before continuing
-- Which visible design decisions matter most
-- What you would need from me before recommending changes
-  :::
-
-5. If setup is confusing, use a screenshot of the setup screen.
-
-::: followup Follow up with this
-I hit this setup screen or error while trying to connect Figma context.
-
-Tell me what I am looking at, what decision I need to make, and the safest next step. Do not assume I should grant broad permissions.
-:::
-
-You're done for the day. Tomorrow: creating your first design working note.
+**Done when** Claude identifies the selected **13:00** time and the existing **10:00** booking separately. Use the [official Claude and Figma setup guide](https://help.figma.com/hc/en-us/articles/39888612464151-Claude-and-Figma-Set-up-the-MCP-server) if you need to connect an approved workspace.
 
 ::: takeaway
-Direct Figma context is useful, but a clear screenshot plus a short brief can still support strong design work.
+A scoped frame can ground visual critique. A save outcome needs its own evidence.
 :::

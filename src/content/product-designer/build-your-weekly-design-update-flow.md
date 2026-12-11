@@ -1,35 +1,16 @@
-A strong design update reduces ambiguity. It tells people what changed, what decision is needed, what evidence supports it, and where risk remains. The value is giving cross-functional partners the context they need to review, decide, or unblock the work without another meeting.
+Draft a weekly update about one design decision. Show your evidence and the remaining work so the reader can tell what they are being asked to decide.
 
-Today you will create a weekly update flow for design work.
+1. Open R-03 cases V1–V3 and R-04 from the [Roomline pack](/practice/designer-studio-booking.zip).
+2. Ask Claude to draft an update for the product lead. Check each outcome against the recorded case.
 
-1. Gather rough notes from the week: design progress, decisions, open questions, blockers, and review needs.
-2. Ask Claude to draft a concise update.
+::: screenshot product-designer/weekly-update
 
-::: prompt Paste this prompt and hit Enter
-Draft a weekly product-design update from these notes.
-
-Notes:
-
-[paste notes]
-
-Structure it as:
-
-- What changed
-- Decisions made
-- Decisions needed
-- Evidence or user signals
-- Risks or open questions
-- What I need from PM, engineering, research, or leadership
-- Next design focus
-
-Keep it clear, direct, and useful for a cross-functional team.
+::: prompt Draft the weekly design update
+Draft a four-line Roomline update for the product lead: Design change, Evidence, Open check, Decision requested. Cite the relevant run IDs. Ask for approval to run a focused usability check, and keep production release outside the scope. Return the draft in chat.
 :::
 
-3. Edit the draft so it sounds like you.
-4. Save the final version as an example for tomorrow.
-
-You're done for the day. Tomorrow: improving drafts with your edits.
+**Done when** the update names the new recovery action, the observed **15:00** outcome, the unverified announcement, and a decision the product lead can make.
 
 ::: takeaway
-Design updates are strongest when they focus on decisions, evidence, risks, and asks.
+A weekly update can be brief when the design change, evidence, and decision are explicit.
 :::

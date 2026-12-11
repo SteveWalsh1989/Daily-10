@@ -1,38 +1,18 @@
-Polished designs can still fail because of unclear states, missing edge cases, inaccessible interactions, or trust gaps. Today you will run a quick risk check before investing more design time. The value is catching the issues that are cheaper to address while the direction is still flexible.
+Review the harm that would be hardest for a studio member to undo. Finding another time matters, but losing a confirmed booking in the process would matter more.
 
-1. Choose a design direction, wireframe, or flow.
-2. Paste the brief and describe the main screens.
-3. Ask Claude to identify the highest-risk parts.
+1. Open `evidence/brief.md` and `evidence/R-03-interaction-log.md`. Find two checks for the original booking: immediately after conflict, and after cancellation.
+2. Ask Claude to rank one risk and suggest evidence that could rule it out.
 
-::: prompt Paste this prompt and hit Enter
-Act as a senior product designer reviewing this design direction before I invest more time.
+::: screenshot product-designer/recovery-risks
 
-Context:
-
-[paste brief or screen description]
-
-Find the biggest risks across:
-
-- User comprehension
-- Task completion
-- Empty, loading, and error states
-- Accessibility
-- Trust and privacy
-- Mobile constraints
-- Engineering complexity
-- Stakeholder misunderstanding
-
-For each risk, explain why it matters and the smallest design check I should run next.
+::: prompt Rank the highest-impact risk
+Use the Roomline brief and interaction log. Identify the most consequential risk for a member who tries 13:00 and then cancels. Separate what the local interaction log supports from what the shipped service would still need to demonstrate. Write one action and expected result I could test.
 :::
 
-4. Pick the top two risks and turn them into next actions.
+3. In **Baseline**, trigger the 13:00 conflict and select **Cancel**. Check **10:00–11:00** or compare your expected result with R-03 case B2.
 
-::: followup Follow up with this
-Turn the two highest risks into a short design validation plan I can run this week. Keep it lightweight and specific.
-:::
-
-You're done for the day. Tomorrow: teaching Claude your design standards.
+**Done when** you have a named risk, a fixture result, and a separate production check. The fixture verifies the cancellation outcome locally. The actual service needs its own booking-state check after concurrent changes.
 
 ::: takeaway
-Early design-risk checks keep you from polishing a direction that has unresolved problems.
+Rank risks by user consequence and name the evidence needed for each.
 :::

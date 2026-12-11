@@ -1,38 +1,20 @@
-A good demo shows value without exposing private research, roadmap details, or customer data. Today you will prepare a safe version of your Claude-assisted design workflow. The value is showing the workflow, human review, and limits clearly without relying on sensitive context to make the demo impressive.
+Show the before and after without relying on live reservations. The Roomline fixture makes the conflict deterministic and leaves real customer information out of the demo.
 
-1. Choose a workflow to demo.
-2. Replace private inputs with a public product example, dummy data, or sanitized screenshots.
-3. Ask Claude to help you script the demo.
+1. Open Baseline and Recovery variant in separate tabs. Trigger the 13:00 conflict in Baseline, then repeat in the variant. Choose 15:00 and save in the variant.
+2. Set aside the confirmation screenshots for success and cancellation as backups. Show what you observed and state which research or accessibility checks remain open.
 
-::: prompt Paste this prompt and hit Enter
-Help me prepare a safe demo of my Claude-assisted product-design workflow.
+::: screenshot product-designer/recovery-conflict
 
-Workflow:
+::: screenshot product-designer/new-time-confirmation
 
-[paste workflow summary]
+::: screenshot product-designer/original-time-confirmation
 
-Demo input:
-
-[paste sanitized input]
-
-Create:
-
-- A two-minute demo script
-- What to show first
-- What to avoid showing
-- How to explain the human review step
-- A simple before-and-after story
-- A backup plan if the live demo fails
-  :::
-
-4. If you need slides, ask for a concise outline.
-
-::: followup Follow up with this
-Turn this into a short presentation outline with 4 slides: problem, workflow, example, and limits.
+::: prompt Draft a 60-second demo script
+Use the supplied Roomline brief and interaction log. Draft a 60-second demo that moves from the original 10:00 booking to the 13:00 conflict to a successful 15:00 replacement. End with the separately verified cancellation result and one available next check. Label the conflict as simulated.
 :::
 
-You're done for the day. Tomorrow: mapping your next 30 days.
+**Done when** you can run the demo from a fresh start and show how the variant preserves the original booking while giving the member a route forward.
 
 ::: takeaway
-Safe design demos show the workflow's value while protecting sensitive context and making human review visible.
+A safe design demo makes the case reproducible and says how far the evidence goes.
 :::

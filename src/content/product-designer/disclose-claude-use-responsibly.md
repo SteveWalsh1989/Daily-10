@@ -1,47 +1,14 @@
-Designers often work with sensitive research, customer context, brand expression, and strategic product decisions. Responsible Claude use is part of the craft. Clear disclosure and data boundaries protect trust while making Claude assistance normal and reviewable.
+Write a short disclosure someone receiving the review could act on. Explain which inputs Claude used, which decisions a person checked, and any relevant limitations.
 
-Today you will decide when and how to disclose Claude assistance.
+1. Use your Roomline review or the supplied scenario. Claude helped structure a critique from a fictional brief and static capture. You verified the conflict and retry locally.
+2. Check your organization's sharing and disclosure rules before applying this to work material.
 
-1. List the Claude-assisted design activities you might use: critique, research synthesis, UX audits, prototype drafts, presentation outlines, and handoff notes.
-2. Ask Claude to help you create a disclosure guide.
-
-::: prompt Paste this prompt and hit Enter
-Help me create a responsible Claude-use guide for product design work.
-
-Activities:
-
-[paste activities]
-
-For each activity, recommend:
-
-- Whether Claude use should be disclosed
-- Who should know
-- What I should say
-- What data I should avoid sharing
-- What requires human review before use
-- Where Claude should not be used
-
-Keep the guidance practical and conservative.
+::: prompt Draft a disclosure for the review
+Draft a two-sentence disclosure for this design review. State what Claude helped with, that the inputs were synthetic, and which local interactions I personally checked. Keep any unverified behavior explicit and leave company policy for me to confirm.
 :::
 
-3. Pick one current workflow and write a short disclosure line.
-
-::: followup Follow up with this
-Draft a simple disclosure note for this situation:
-
-[describe situation]
-
-Make it clear, normal, and not defensive.
-:::
-
-::: followup Add a boundary line
-Add one plain-language sentence that names what design context, research data, or customer-identifying detail I did not share with Claude.
-:::
-
-4. Save the disclosure line with your design operating notes.
-
-You're done for the day. Tomorrow: finding patterns in your design work.
+**Done when** the reader can tell AI assistance, human checks, and evidence scope apart. Example: “Claude helped organise the critique from the Roomline practice materials. I reproduced the conflict and the replacement save locally; the screen-reader announcement is still open.”
 
 ::: takeaway
-Responsible Claude use in design means protecting sensitive context and staying clear about where Claude helped.
+Disclose AI involvement at the level readers need to interpret the review.
 :::

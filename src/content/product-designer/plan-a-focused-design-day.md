@@ -1,32 +1,14 @@
-Design days get consumed by vague open loops: review this, think about that, explore options, answer a stakeholder. Today you will use Claude to turn those loops into a realistic plan. The value is making each block produce a concrete design output, so the plan protects craft time instead of becoming a tidy task list.
+Convert an open review into a small block of design work. Start with one question and decide what would count as evidence that you answered it.
 
-1. List your current design tasks, meetings, and blockers.
-2. Include any deadline or review pressure.
-3. Ask Claude to make a focused plan.
+1. In Roomline, your next question is whether a keyboard user can find an available time after the failed 13:00 save.
+2. Ask Claude to help time-box a check. Then run one step using **Tab**, arrow keys in the time group, and **Space** or **Enter** on buttons.
 
-::: prompt Paste this prompt and hit Enter
-Help me plan a focused product-design day.
-
-Current work:
-
-[paste tasks, meetings, blockers, and deadlines]
-
-Create a plan that separates:
-
-- Deep design work
-- Review or critique work
-- Research or synthesis work
-- Stakeholder communication
-- Small admin tasks
-
-For each block, state the intended output. Keep the plan realistic and protect at least one focused design block.
+::: prompt Plan a check I can finish today
+I have ten minutes. I need to check where keyboard focus goes after a Roomline booking conflict and whether I can reach 15:00 from there. Give me one setup step, a short reproducible pass, and the exact observation I should save. Keep screen-reader and production testing for separate work.
 :::
 
-4. Remove anything that feels performative or too ambitious.
-5. Save the plan or copy the useful parts into your daily note.
-
-You're done for the day. Tomorrow: creating an end-of-day design sweep.
+**Done when** you write where focus lands and whether you can reach 15:00. If you need a baseline to compare against, use R-04 from the [Roomline pack](/practice/designer-studio-booking.zip).
 
 ::: takeaway
-Claude is useful for planning when every time block has a concrete design output.
+Plan design work around an observation you can finish and save.
 :::

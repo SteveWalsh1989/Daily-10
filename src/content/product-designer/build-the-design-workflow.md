@@ -1,38 +1,20 @@
-Today you will build the first version of the workflow you scoped yesterday. It can be a saved prompt, a markdown template, a lightweight prototype, a presentation outline helper, or a small local utility. The value is proving the workflow against a real design artifact before spending time polishing the system around it.
+Run the supplied project-local **design-review** skill. Its instructions apply the Roomline rubric, cite the supplied evidence, and return a check you can run.
 
-Choose the simplest form that creates value.
+1. Extract the [Roomline pack](/practice/designer-studio-booking.zip) and open `.claude/skills/design-review/SKILL.md` in your editor. The `.claude` directory may be hidden. Learners can reuse this skill in approved projects by placing the file at the same path.
+2. With Claude Code available, start `claude` from the extracted folder and enter the command below. If the command is missing, verify your working folder and reopen the session. See the [Claude Code skill guide](https://code.claude.com/docs/en/skills).
 
-1. Open Claude (claude.ai for prompts and templates, Claude Code if the workflow lives in a local repo).
-2. Paste the build brief.
+::: screenshot product-designer/design-review-skill
 
-::: prompt Paste this in Claude
-Build the first version of this product-design workflow:
-
-[paste build brief]
-
-Rules:
-
-- Use the simplest form that works.
-- Ask before creating or editing files.
-- Keep me responsible for final design judgment.
-- Include a short usage note.
-- Include one example input and output.
-- Avoid storing private customer or company data.
-  :::
-
-3. Review the proposed plan before letting Claude create anything.
-4. Try the workflow with a real or sanitized design artifact.
-
-::: followup Follow up with this
-I tried the workflow with this input and output:
-
-[paste input and output]
-
-What is working, what is not, and what is the smallest fix?
+::: prompt Run in Claude Code
+/design-review evidence/R-03-interaction-log.md
 :::
 
-You're done for the day. Tomorrow: improving it from real use.
+::: note Browser-only route
+In a fresh Claude chat, paste the skill instructions below the frontmatter. Replace the `$ARGUMENTS` line with “Review R-03 for the missing baseline recovery path.” Attach `evidence/brief.md` and `evidence/R-03-interaction-log.md` from the pack.
+:::
+
+**Done when** the result cites R-03 B1 or B2 for the baseline recovery gap and includes one runnable acceptance check. Compare your output with `evidence/R-06-worked-review.md`. A successful pass keeps the screen-reader announcement open.
 
 ::: takeaway
-A design workflow is useful only if it survives contact with a real design artifact.
+A working skill has a location, an invocation, and an output you can validate.
 :::

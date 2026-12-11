@@ -1,42 +1,16 @@
-A useful design Claude workflow starts as a small, clear tool: a critique template, audit checklist, prototype prompt, research synthesis format, presentation outline, or handoff note generator. Scoping first matters because design helpers become vague quickly if you do not define the input, output, quality bar, and what stays manual.
+Write a tiny contract for a design-review assistant. Give it one decision and a visible way to detect unsupported claims.
 
-Today you will scope one workflow before trying to build it.
+1. For Roomline, choose `evidence/brief.md` and one evidence file as inputs. Use only R-01 for your first pass, which describes screenshots.
+2. Define the output as one finding with a criterion, evidence, user consequence, and next check. Add what the assistant should do when evidence is missing.
 
-1. Choose one idea from yesterday.
-2. Describe the current manual version.
-3. Ask Claude to write a build brief.
+::: screenshot product-designer/assistant-scope
 
-::: prompt Paste this prompt and hit Enter
-Help me scope a small product-design workflow tool.
-
-Workflow idea:
-
-[paste idea]
-
-Current manual process:
-
-[paste current process]
-
-Write a build brief with:
-
-- Problem
-- User
-- Inputs
-- Output
-- Steps
-- What the tool should not do
-- Quality bar
-- Risks
-- First version that is small enough to build quickly
-
-Keep it practical for a product designer. Do not over-engineer it.
+::: prompt Draft a contract for the assistant
+Write a short contract for a review assistant that receives the Roomline brief and one evidence file. It should report up to three findings citing sources, mark unverified interactions, and give one acceptance check. Show an example of a claim it should mark unverified when all it has is R-01.
 :::
 
-4. Edit the brief until it feels small and usable.
-5. Save it in `prototypes/design-workflow-brief.md`.
-
-You're done for the day. Tomorrow: building the workflow.
+**Done when** your contract forbids a concrete error. Example: the assistant may use S-04 to say two alternatives are visible. It needs a run to say selecting 15:00 successfully saves.
 
 ::: takeaway
-Small workflow briefs keep Claude from turning a useful design helper into a vague product idea.
+A scoped assistant needs an explicit rule for when it cannot support a claim.
 :::

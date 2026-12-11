@@ -1,36 +1,16 @@
-A chat is easy to lose. A working note turns the design problem, context, critique, and next actions into something you can reuse. This matters because design work often evolves over multiple reviews, and a durable note keeps the reasoning attached to the artifact.
+Create a handoff note someone could pick up tomorrow without replaying the whole discussion.
 
-Today you will create one durable note from a design artifact.
+1. Copy N1 from `evidence/R-05-review-materials.md` or use your own notes from the baseline run. Open S-03 and R-03 case B1 to check the details.
+2. Ask Claude to turn the rough note into a record of what you saw and what you still need to test.
 
-1. Choose a screen, flow, or design question.
-2. Open your `design-claude-workspace`.
-3. Ask Claude to create a working note.
+::: screenshot product-designer/working-note
 
-::: prompt Paste this in your local Claude workspace
-Create a design working note for this problem.
-
-Context:
-
-[paste brief, screenshot description, or Figma notes]
-
-The note should include:
-
-- Problem
-- User goal
-- Current design state
-- Constraints
-- Open questions
-- Critique summary
-- Next design actions
-- Evidence needed
-
-Save it as briefs/design-working-note.md if you can edit files. If you cannot edit files, draft the note for me to save.
+::: prompt Draft a compact working note
+Turn my rough note into four lines: task, observation with evidence ID, open question, and next check. Use S-03 for visible copy and R-03 case B1 for the failed save. Preserve any uncertainty about whether a member understands the original booking's status.
 :::
 
-4. Read the note and remove anything speculative or unsafe.
-
-You're done for the day. Tomorrow: creating a designer operating folder.
+**Done when** your saved note distinguishes “the card shows 10:00” from “the member understood the original booking was safe.” Retain the former as an observation and turn the latter into a question for usability testing.
 
 ::: takeaway
-A working note turns Claude's output from a one-off chat into a design artifact you can keep improving.
+A short note earns its place when it preserves the evidence and the next decision.
 :::

@@ -1,43 +1,16 @@
-Your edits are the best way to teach Claude your communication style. Today you will compare Claude's draft with your revised version and extract reusable guidance. This helps future drafts start closer to your standard because Claude learns what you cut, sharpen, reorder, and make more direct.
+Improve your update by correcting a claim that goes beyond the evidence. A keyboard pass can establish focus movement. It does not record what a screen reader announces.
 
-1. Open yesterday's Claude draft and your edited final update.
-2. Paste both into Claude.
+1. Start with this draft line: “Accessibility is confirmed for the conflict flow.” Then read N5 in `evidence/R-05-review-materials.md` and the checks in R-04.
+2. Rewrite the line yourself before asking Claude to carry your correction through the draft.
 
-::: prompt Paste this prompt and hit Enter
-Compare this Claude-drafted design update with my edited version.
+::: screenshot product-designer/update-correction
 
-Claude draft:
-
-[paste Claude draft]
-
-My edited version:
-
-[paste edited version]
-
-Extract what changed across:
-
-- Tone
-- Specificity
-- Structure
-- Directness
-- How I describe risk
-- How I make asks
-- What I removed
-
-Turn this into style guidance for future design updates.
+::: prompt Apply an evidence correction
+Revise this design update using my correction. Preserve the observed keyboard check and state that the screen-reader announcement is open. Keep the decision request and evidence IDs. Show the amended sentence first so I can check it.
 :::
 
-3. Save the guidance in `briefs/design-communication-style.md`.
-4. Test it on a new rough note.
-
-::: followup Follow up with this
-Use this style guidance to draft a new design update from these rough notes:
-
-[paste rough notes]
-:::
-
-You're done for the day. Tomorrow: disclosing Claude use responsibly.
+**Done when** the draft reports where keyboard focus moved and what remains open. Save a review instruction for next time: name the interaction checked before claiming an accessibility result.
 
 ::: takeaway
-Treat your edits as feedback data so Claude learns your design communication style.
+A precise human edit can become a review rule for future updates.
 :::

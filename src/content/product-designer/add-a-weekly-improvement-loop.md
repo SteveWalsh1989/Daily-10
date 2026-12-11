@@ -1,32 +1,16 @@
-Claude workflows decay when prompts, examples, and templates stop matching how you actually work. Today you will create a weekly review loop for your design Claude system. The goal is one useful improvement from real usage, not a maintenance ritual that becomes its own project.
+Rerun one important check every time the recovery design changes. The test should be short enough that a reviewer can do it during handoff.
 
-1. Open your design workspace.
-2. List the Claude workflows, templates, and examples you created during the track.
-3. Ask Claude to create a maintenance checklist.
+1. Open the **Recovery variant**, choose 13:00, save, then choose 15:00 and save again. Keep the expected outcome from R-03 V2 next to your observation.
+2. Ask Claude to format a reusable weekly check. Include what would make you reopen the ticket.
 
-::: prompt Paste this prompt and hit Enter
-Create a weekly improvement loop for my product-design Claude workflows.
+::: screenshot product-designer/interaction-log
 
-Current workflows and files:
-
-[paste list]
-
-The loop should help me:
-
-- Remove stale prompts
-- Add better examples
-- Check for unsafe data
-- Improve one workflow from real use
-- Notice where Claude is hurting design judgment
-- Decide what to keep, pause, or delete
-
-Keep it to 10 minutes per week.
+::: prompt Write a one-check review routine
+Turn this Roomline scenario into one manually runnable check with a starting state, exact actions, expected result and last observed result. Include the evidence ID and one failure condition that should reopen the review. Return a short note I can reuse next week.
 :::
 
-4. Schedule or save the checklist somewhere you will see it.
-
-You're done for the day. Tomorrow: teaching a teammate your system.
+**Done when** the repeat check identifies **15:00** as the new confirmed time under the same booking ID. If the technical behavior changes, record the actual result and attach fresh evidence.
 
 ::: takeaway
-Claude design workflows need maintenance in the same way design systems and templates do.
+A weekly improvement loop is easier to sustain when it replays one consequential check.
 :::

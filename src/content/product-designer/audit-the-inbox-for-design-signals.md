@@ -1,33 +1,14 @@
-Design signals often hide inside Slack threads, tickets, support notes, sales comments, and stakeholder feedback. Today you will separate useful signals from noise. This helps you catch patterns and design opportunities that would otherwise stay buried as one-off messages.
+Turn a pair of messages into actions for the design review. This works from pasted snippets and requires no inbox connection.
 
-1. Gather a small set of safe messages or notes.
-2. Remove names and sensitive customer details.
-3. Ask Claude to extract design-relevant signals.
+1. Use N2 and N3 from `evidence/R-05-review-materials.md` or paste two approved, redacted requests.
+2. Mark which message needs an evidence check and which needs someone to make or schedule a decision.
 
-::: prompt Paste this prompt and hit Enter
-Review these messages and notes for product-design signals.
-
-Input:
-
-[paste sanitized messages or notes]
-
-Extract:
-
-- Usability issues
-- Repeated user needs
-- Confusing copy or concepts
-- Stakeholder concerns
-- Product risks
-- Design opportunities
-- Items that need more evidence before action
-
-Group related items and suggest the next design action for the top three.
+::: prompt Find signals in two requests
+Extract only explicit requests from these two design messages. For each, record the sender role, request, evidence needed, and proposed next action. Leave owner or deadline unknown unless the message gives it. Return a draft in chat.
 :::
 
-4. Decide which signals belong in a research note, design brief, or backlog item.
-
-You're done for the day. Tomorrow: profiling a key stakeholder.
+**Done when** you can route the booking-ID question to a named check in R-03, and the preview request to an actual prototype run with the decision maker. Review the draft before sharing it.
 
 ::: takeaway
-Inbox review gets useful when Claude groups design signals and separates evidence from opinion.
+Read for the decision, action, or evidence request behind each message.
 :::

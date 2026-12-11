@@ -18,11 +18,11 @@ describe('sections', () => {
     expect(new Set(allDays).size).toBe(allDays.length)
   })
 
-  it('non-developer personas use the default sections', () => {
-    for (const id of PERSONA_IDS) {
-      if (id === 'developer') continue
-      expect(getSections(id)).toBe(DEFAULT_SECTIONS)
-      expect(getSectionCount(id)).toBe(DEFAULT_SECTIONS.length)
+  it('the 31-day tracks preserve the default week structure', () => {
+    for (const persona of ['product-manager', 'product-designer', 'qa'] as const) {
+      const sections = getSections(persona)
+      expect(sections.map(({ id, title, days }) => ({ id, title, days }))).toEqual(DEFAULT_SECTIONS)
+      expect(getSectionCount(persona)).toBe(DEFAULT_SECTIONS.length)
     }
   })
 

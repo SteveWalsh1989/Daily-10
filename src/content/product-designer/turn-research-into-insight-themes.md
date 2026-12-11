@@ -1,37 +1,16 @@
-Research synthesis is not just summarizing quotes. The value is finding patterns, contradictions, user needs, and design implications without losing the evidence. Claude can speed up the first clustering pass, but the real benefit is a clearer trail from raw note to insight.
+Synthesize four fictional usability excerpts into themes you can trace back to what people said. Keep a dissenting observation visible.
 
-Today you will use Claude to cluster raw notes into usable insight themes.
+1. Attach `evidence/R-02-research-excerpts.md` from the [Roomline pack](/practice/designer-studio-booking.zip).
+2. Ask for two themes, then check every supplied evidence ID against the source.
 
-1. Choose a small safe research sample: five interview notes, survey comments, support tickets, or feedback snippets.
-2. Remove names, customer identifiers, and sensitive details.
-3. Ask Claude to cluster themes without overclaiming.
+::: screenshot product-designer/research-themes
 
-::: prompt Paste this prompt and hit Enter
-Analyze these research notes for a product design project.
+::: prompt Group observations with source IDs
+Group the four supplied excerpts into at most two themes. For each theme give the participant concern, supporting IDs, one exception if present, and a design question. Treat these synthetic notes as examples, and leave prevalence unknown.
+:::
 
-Notes:
-
-[paste sanitized notes]
-
-Create:
-
-- 3 to 5 evidence-backed themes
-- Supporting quotes or snippets for each theme
-- Contradictions or minority signals
-- Design implications
-- Questions we should not answer yet
-
-Rules:
-
-- Do not pretend the sample is representative.
-- Keep evidence tied to each theme.
-- Separate observation from recommendation.
-  :::
-
-4. Review the themes and delete any that are not supported by the notes.
-
-You're done for the day. Tomorrow: finding gaps in a user journey.
+**Done when** “uncertainty about the original booking” cites U-01 or U-04, “choose another time” cites U-02, and U-03 stays available as a counterexample. Save only themes you can trace back to the excerpts.
 
 ::: takeaway
-Claude can speed up synthesis, but the designer still owns whether the evidence supports the insight.
+Themes stay useful when a reviewer can inspect both the supporting and conflicting evidence.
 :::

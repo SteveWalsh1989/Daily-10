@@ -1,35 +1,16 @@
-Claude cannot infer product strategy, constraints, or user intent from pixels alone. Today you will build a compact design brief that gives Claude the minimum useful context before it gives advice. The value is sharper critique: it can focus on the real user goal, product tradeoff, and feedback scope instead of reacting only to the visible screen.
+Turn a loose request for feedback into a brief a reviewer can use. Keep the decision visible and give the reviewer the smallest set of facts needed to make it.
 
-1. Pick a screen or flow you are allowed to discuss.
-2. Write three rough bullets: who it is for, what they are trying to do, and what feels unresolved.
-3. Ask Claude to turn those bullets into a sharper brief.
+1. Open `evidence/brief.md` and `screens/S-03-baseline-conflict.png` in the [Roomline pack](/practice/designer-studio-booking.zip). Read the user task and the original-booking constraint aloud.
+2. Attach the brief and screenshot in a fresh chat. Ask Claude to identify the evidence needed to answer the brief's decision.
 
-::: prompt Paste this prompt and hit Enter
-Turn these rough notes into a compact design brief for Claude-assisted critique.
+::: screenshot product-designer/review-brief
 
-Rough notes:
-
-[paste your rough notes]
-
-The brief should include:
-
-- User and situation
-- User goal
-- Business or product goal
-- Design constraints
-- Known tradeoffs
-- What kind of feedback I want
-- What feedback would be out of scope
-  :::
-
-4. Use the brief with the screen or flow.
-
-::: followup Follow up with this
-Use this brief to critique the screen or flow. Focus on the most important design decisions, not small visual preferences.
+::: prompt Check that the brief is answerable
+Use the attached brief and conflict screenshot. Write a three-line reviewer brief with the decision, the user task, and the constraint. Then identify the one missing observation that would most affect the decision. Cite your inputs.
 :::
 
-You're done for the day. Tomorrow: researching before choosing a direction.
+**Done when** a reviewer has enough context to ask for a specific interaction check. A strong answer asks whether someone can select 15:00 after the failed save while the original booking stays intact. A collection of all the app's screens would still leave that transition unverified.
 
 ::: takeaway
-The smallest useful design context usually beats a long, vague prompt.
+A decision, user task, constraint, and evidence reference give a critique its scope.
 :::

@@ -1,34 +1,16 @@
-Design work spreads across Figma, research notes, Slack, tickets, documents, and meetings. Claude becomes more useful when you give it a simple place to find the current working context. The value is reuse: briefs, critique notes, research themes, and handoff context stop living only in scattered chats.
+Set up a small folder that keeps review inputs findable. A new teammate should be able to locate the brief, the screen, and the run that produced it.
 
-Today you will create a lightweight operating folder for design work.
+1. Start with the extracted [Roomline pack](/practice/designer-studio-booking.zip). Locate `evidence/brief.md`, the numbered notes in `evidence/`, and the images in `screens/`.
+2. Make a `review-notes.md` in the extracted folder or your approved design workspace. Link the brief, the two conflict captures and R-03. Record which capture belongs to each variant.
 
-1. Open `design-claude-workspace`.
-2. Create or confirm these folders: `briefs`, `research`, `audits`, `prototypes`, `handoff`, and `presentations`.
-3. Ask Claude to propose a simple file set.
+::: screenshot product-designer/screen-inventory
 
-::: prompt Paste this in your local Claude workspace
-Inspect this design workspace without editing files.
-
-Suggest a simple operating structure for a product designer using Claude day to day.
-
-I want to support:
-
-- Design briefs
-- Research synthesis
-- Figma critique notes
-- UX audits
-- Prototype prompts
-- Handoff notes
-- Presentation outlines
-
-Keep the structure small. Tell me which files you would create and why before creating anything.
+::: prompt Check the evidence index
+This is my short index for a Roomline review. For each linked item, label whether it provides task context, visible evidence, or recorded behavior. Ask for the exact file that is missing if you cannot connect a finding to an input.
 :::
 
-4. Approve only the files you actually expect to use this month.
-5. Add a short `README.md` that explains what belongs in the folder.
-
-You're done for the day. Tomorrow: capturing design context by talking.
+**Done when** you can locate S-03 and S-04 without opening both images. Use filename labels such as “baseline conflict” and “recovery variant conflict” so the next reviewer can rerun your comparison.
 
 ::: takeaway
-Claude-assisted design work gets easier when the workspace mirrors the real artifacts you use.
+Evidence IDs and descriptive labels make a design review reproducible.
 :::

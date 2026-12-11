@@ -1,0 +1,217 @@
+export const designerScreenshots = {
+  'product-designer/baseline-start': {
+    src: '/screenshots/product-designer/baseline-start.png',
+    alt: 'The Roomline baseline shows Studio B confirmed for 10:00, three available alternatives, and an inactive Save button.',
+    caption:
+      'Use the Baseline tab. The current booking and the proposed change appear in separate panels.',
+    width: 1800,
+    height: 1196,
+    displayWidth: 720,
+  },
+  'product-designer/baseline-selection': {
+    src: '/screenshots/product-designer/baseline-selection.png',
+    alt: 'The 13:00 to 14:00 radio option is selected in Roomline and Save new time is enabled.',
+    caption:
+      'Quote the selected time and the existing 10:00 booking when sharing this state with a reviewer.',
+    width: 1800,
+    height: 1196,
+    displayWidth: 720,
+  },
+  'product-designer/baseline-conflict': {
+    src: '/screenshots/product-designer/baseline-conflict.png',
+    alt: 'The baseline shows a generic error, the 13:00 slot marked Taken, and the original booking at 10:00. Cancel is available.',
+    caption:
+      'Compare the available next action with the original booking the member needs to keep.',
+    width: 1800,
+    height: 1156,
+    displayWidth: 720,
+  },
+  'product-designer/recovery-conflict': {
+    src: '/screenshots/product-designer/recovery-conflict.png',
+    alt: 'The recovery variant names the 13:00 conflict, confirms the original 10:00 booking, and shows 11:00 and 15:00 as available.',
+    caption:
+      'The capture follows keyboard verification that focus moves to the first available alternative.',
+    width: 1800,
+    height: 1200,
+    displayWidth: 720,
+  },
+  'product-designer/new-time-confirmation': {
+    src: '/screenshots/product-designer/new-time-confirmation.png',
+    alt: 'Roomline confirms the move to 15:00 and the booking card retains the Studio B booking ID.',
+    caption:
+      'After choosing 15:00, verify that the confirmation and the booking card show the same replacement time.',
+    width: 1800,
+    height: 1156,
+    displayWidth: 720,
+  },
+  'product-designer/original-time-confirmation': {
+    src: '/screenshots/product-designer/original-time-confirmation.png',
+    alt: 'The cancellation screen confirms the original 10:00 booking and shows the unchanged booking card.',
+    caption:
+      'Cancel the proposed change after a conflict and check that the original time stays confirmed.',
+    width: 1800,
+    height: 1156,
+    displayWidth: 720,
+  },
+  'product-designer/recovery-mobile': {
+    src: '/screenshots/product-designer/recovery-mobile.png',
+    alt: 'At mobile width, the original 10:00 booking appears above the recovery message and alternative time choices.',
+    caption:
+      'Scroll through the recovery state at narrow width and repeat the keyboard check to establish where focus lands.',
+    width: 780,
+    height: 1564,
+    displayWidth: 390,
+  },
+  'product-designer/review-brief': {
+    src: '/screenshots/product-designer/review-brief.png',
+    alt: 'The Roomline brief describes the time change, the original-booking constraint, and the decision for the product team.',
+    caption: 'Use the brief to give Claude one member goal, one constraint, and one decision.',
+    width: 1488,
+    height: 988,
+    displayWidth: 720,
+  },
+  'product-designer/screen-inventory': {
+    src: '/screenshots/product-designer/screen-inventory.png',
+    alt: 'The Roomline inventory maps seven screen IDs to their visible booking states and source images.',
+    caption: 'Use the screen ID in a finding so a teammate can locate the same evidence.',
+    width: 1488,
+    height: 1330,
+    displayWidth: 720,
+  },
+  'product-designer/research-excerpts': {
+    src: '/screenshots/product-designer/research-excerpts.png',
+    alt: 'Four fictional usability observations describe how members interpreted the error and looked for other times.',
+    caption:
+      'These synthetic notes support a question for the next design check. They establish no production frequency.',
+    width: 1488,
+    height: 992,
+    displayWidth: 720,
+  },
+  'product-designer/interaction-log': {
+    src: '/screenshots/product-designer/interaction-log.png',
+    alt: 'The interaction log lists actions and observed outcomes for two baseline cases and three recovery cases.',
+    caption: 'Consult the run log to support claims about saving or cancellation.',
+    width: 1488,
+    height: 1218,
+    displayWidth: 720,
+  },
+  'product-designer/recovery-risks': {
+    src: '/screenshots/product-designer/recovery-risks.png',
+    alt: 'A worked risk review pairs the preserved booking and missing recovery action with checks and further evidence.',
+    caption:
+      'Prioritise confirming the original booking because the member already holds a reservation.',
+    width: 1488,
+    height: 818,
+    displayWidth: 720,
+  },
+  'product-designer/recovery-standard': {
+    src: '/screenshots/product-designer/recovery-standard.png',
+    alt: 'A comparison rates the baseline and recovery screens on naming the conflict, preserving the original, and offering a next action.',
+    caption: 'Apply the same three criteria to both variants before attempting the replacement.',
+    width: 1488,
+    height: 806,
+    displayWidth: 720,
+  },
+  'product-designer/working-note': {
+    src: '/screenshots/product-designer/working-note.png',
+    alt: 'A worked design note records the failed save, the visible booking, an open question, and a usability check.',
+    caption:
+      'Keep the observation distinct from what you still need to learn about the member’s interpretation.',
+    width: 1488,
+    height: 676,
+    displayWidth: 720,
+  },
+  'product-designer/research-themes': {
+    src: '/screenshots/product-designer/research-themes.png',
+    alt: 'A worked synthesis ties two themes to observation IDs and includes a participant who read the card correctly.',
+    caption:
+      'Keep the counterexample when you ask whether revised error copy improves understanding.',
+    width: 1488,
+    height: 818,
+    displayWidth: 720,
+  },
+  'product-designer/booking-journey': {
+    src: '/screenshots/product-designer/booking-journey.png',
+    alt: 'A journey comparison shows where the baseline loses in-place recovery and the variant offers another time.',
+    caption: 'Mark the missing transition from a conflict to selecting a replacement.',
+    width: 1488,
+    height: 852,
+    displayWidth: 720,
+  },
+  'product-designer/review-sweep': {
+    src: '/screenshots/product-designer/review-sweep.png',
+    alt: 'A worked sweep records the confirmed 15:00 replacement and a remaining screen-reader check.',
+    caption: 'Record the evidence you gathered and name the next interaction to test.',
+    width: 1488,
+    height: 612,
+    displayWidth: 720,
+  },
+  'product-designer/stakeholder-decision': {
+    src: '/screenshots/product-designer/stakeholder-decision.png',
+    alt: 'A worked decision request asks the product lead to approve a focused usability check of the recovery variant.',
+    caption:
+      'Separate the decision to study the prototype from engineering verification of booking state.',
+    width: 1488,
+    height: 722,
+    displayWidth: 720,
+  },
+  'product-designer/weekly-update': {
+    src: '/screenshots/product-designer/weekly-update.png',
+    alt: 'A worked weekly update gives the change, interaction evidence, open check, and decision request.',
+    caption: 'Use the two verified outcomes to support the request for the next usability round.',
+    width: 1488,
+    height: 630,
+    displayWidth: 720,
+  },
+  'product-designer/update-correction': {
+    src: '/screenshots/product-designer/update-correction.png',
+    alt: 'A worked edit replaces a broad accessibility claim with the observed keyboard focus movement and an open screen-reader check.',
+    caption: 'Name the specific interaction and its source when you revise a status claim.',
+    width: 1488,
+    height: 672,
+    displayWidth: 720,
+  },
+  'product-designer/assistant-scope': {
+    src: '/screenshots/product-designer/assistant-scope.png',
+    alt: 'A worked skill brief lists its input, output, evidence gap handling, and criteria for a screenshot-only test.',
+    caption:
+      'Use the screenshot-only test to check how the assistant handles an unverified outcome.',
+    width: 1488,
+    height: 736,
+    displayWidth: 720,
+  },
+  'product-designer/review-comment': {
+    src: '/screenshots/product-designer/review-comment.png',
+    alt: 'A worked frame comment identifies the generic error and adds a check for saving 15:00 under the existing booking ID.',
+    caption: 'Give the teammate a specific outcome they can reproduce in the fixture.',
+    width: 1488,
+    height: 658,
+    displayWidth: 720,
+  },
+  'product-designer/evidence-checker': {
+    src: '/screenshots/product-designer/evidence-checker.png',
+    alt: 'A worked spreadsheet marks an uncited screen-reader claim as needing evidence and shows the formula.',
+    caption:
+      'Review whether the cited source supports the claim after the spreadsheet checks for a source ID.',
+    width: 1488,
+    height: 732,
+    displayWidth: 720,
+  },
+  'product-designer/review-handoff': {
+    src: '/screenshots/product-designer/review-handoff.png',
+    alt: 'A worked handoff lists reproduction steps, evidence IDs, the review skill, and an open screen-reader check.',
+    caption:
+      'Have a teammate use this handoff from a fresh workspace and compare their observation with the run log.',
+    width: 1488,
+    height: 852,
+    displayWidth: 720,
+  },
+  'product-designer/design-review-skill': {
+    src: '/screenshots/product-designer/design-review-skill.png',
+    alt: 'The Roomline capture shows the skill front matter, its project-local path, and the invocation using the interaction log.',
+    caption: 'Check the installed path and pass a named evidence file when invoking the skill.',
+    width: 1488,
+    height: 776,
+    displayWidth: 720,
+  },
+} as const

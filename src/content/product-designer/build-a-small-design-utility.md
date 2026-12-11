@@ -1,38 +1,16 @@
-Small utilities can remove drag from everyday design work. A utility might generate a UX audit checklist, turn research themes into a presentation outline, draft a handoff note, or create a prototype prompt. The value is reducing repeated setup work without turning the utility into a design decision-maker.
+Build a small check for design handoff notes. It should flag claims that lack a source before the notes reach a reviewer.
 
-Today you will build one small helper.
+1. In a spreadsheet with columns **Claim**, **Evidence ID**, and **Status**, enter “Save at 15:00 succeeds in the recovery prototype” and “A screen reader announces the conflict.” Enter **R-03 V2** for the first row and leave the second evidence cell empty.
+2. In the first status cell, enter `=IF(B2="","Needs evidence","Source listed")` and copy it to the second row.
 
-1. Choose a repeated task from this list or your own work:
-   - UX audit checklist
-   - Research-to-presentation outline
-   - Prototype brief generator
-   - Design QA checklist
-   - Handoff note template
-2. Ask Claude to create the first version.
+::: screenshot product-designer/evidence-checker
 
-::: prompt Paste this prompt and hit Enter
-Create a small product-design utility for this repeated task:
-
-[paste task]
-
-The utility should include:
-
-- When to use it
-- Inputs required
-- Step-by-step prompt or template
-- Output format
-- Quality checklist
-- A short example
-
-Keep it lightweight enough that I would actually use it.
+::: prompt Check the utility against the example
+Review this three-column claim checker. Give me one sample row it should flag and one row it should accept, using the Roomline cases. State what “Source listed” establishes and what a person still has to verify.
 :::
 
-3. Test it on one small input.
-4. Remove any step that feels unnecessary.
-5. Save it in `prototypes` or `handoff`.
-
-You're done for the day. Tomorrow: adding a weekly improvement loop.
+**Done when** the second row shows **Needs evidence**. Change the first evidence ID to **S-04** and see that the formula still shows **Source listed**. The formula catches missing references. You still need to decide whether the source proves the claim.
 
 ::: takeaway
-The best design utilities are small enough to use during real work, not just admire later.
+A small utility can catch omissions while leaving evidence quality to a reviewer.
 :::

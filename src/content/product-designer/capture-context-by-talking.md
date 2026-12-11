@@ -1,37 +1,14 @@
-Design problems often start messy. You might have half a stakeholder comment, a user complaint, a screen in progress, and a feeling that something is off. Capturing that mess early is useful because Claude can help separate the problem, evidence, uncertainty, and next actions before the context gets lost.
+Describe one interaction in a 30-second voice note. This is most useful when an observation, an assumption, and an action are tangled together in your first draft.
 
-Today you will speak or type messy context and ask Claude to structure it.
+1. Run the baseline conflict, or open R-03 case B1 as the practice transcript. Record locally if you use dictation. State what you did, what appeared, and what you want to test; omit customer or company details.
+2. Read the transcript once and fix misheard times or control names before you share it with Claude.
 
-1. Pick a design problem you can describe safely.
-2. Record a voice note or type a rough brain dump.
-3. Paste the transcript or messy notes into Claude.
-
-::: prompt Paste this prompt and hit Enter
-Turn this messy product-design brain dump into a clear design brief.
-
-Raw notes:
-
-[paste messy notes]
-
-Extract:
-
-- The design problem
-- User goal
-- Business goal
-- Known constraints
-- Stakeholders involved
-- Open questions
-- What evidence is missing
-- The next three design actions
-
-Do not invent facts. Mark uncertainty clearly.
+::: prompt Turn a spoken walkthrough into evidence
+Turn this transcript into Action, Observed outcome, and Next check. Quote the control label and time exactly as supplied. Put guesses about the member's reaction under Question. Ask me to confirm any time that sounds inconsistent.
 :::
 
-4. Edit the brief until it accurately represents the problem.
-5. Save it in `briefs`.
-
-You're done for the day. Tomorrow: turning research into themes.
+**Done when** the note says **13:00** was attempted and **10:00** remained on the card. Read the note back against the prototype or R-03 before you save it.
 
 ::: takeaway
-Claude can turn messy spoken context into a usable design brief if you force it to separate facts from uncertainty.
+Voice captures context quickly. Reviewing names, times, and claims makes it suitable for a design handoff.
 :::
