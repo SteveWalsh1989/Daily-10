@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'examples/qa-quality-bot/**'
+      - 'scripts/capture-designer-screenshots.cjs'
+      - 'examples/designer-studio-booking/**'
       - '.github/workflows/qa-practice.yml'
   workflow_dispatch:
 
@@ -49,3 +51,15 @@ jobs:
             examples/qa-quality-bot/evidence/
             examples/qa-quality-bot/playwright-report/
           retention-days: 7
+
+      - name: Capture the QA practice screens
+        run: node capture-course-screenshots.mjs
+      - name: Capture the Roomline walkthrough
+        working-directory: .
+        run: NODE_PATH="$GITHUB_WORKSPACE/examples/qa-quality-bot/node_modules" node scripts/capture-designer-screenshots.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-screens
+          path: |
+            public/screenshots/product-designer/
+            public/screenshots/qa/
