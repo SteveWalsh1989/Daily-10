@@ -1,12 +1,4 @@
-import {
-  CLAUDE_MODEL_COMPARISON_EXAMPLES,
-  CLAUDE_MODEL_FAMILY_EXAMPLES,
-} from '@/content/claude-models'
-
-const CONTENT_VARIABLES = {
-  CLAUDE_MODEL_COMPARISON_EXAMPLES,
-  CLAUDE_MODEL_FAMILY_EXAMPLES,
-} as const
+import { CLAUDE_MODELS as CONTENT_VARIABLES } from '@/content/claude-models'
 
 type ContentVariableName = keyof typeof CONTENT_VARIABLES
 
