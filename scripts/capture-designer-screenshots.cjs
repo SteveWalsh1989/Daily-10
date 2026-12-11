@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs/promises')
+const { createRequire } = require('node:module')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const root = process.cwd()
-const { chromium } = require('playwright')
+const requirePractice = createRequire(path.join(root, 'examples/qa-quality-bot/package.json'))
+const { chromium } = requirePractice('playwright')
 const MarkdownIt = require('markdown-it')
 const md = new MarkdownIt()
 const fixture = path.join(root, 'examples/designer-studio-booking')
@@ -49,7 +51,7 @@ async function capture(page, name, scale = 2, locator = null) {
 
 async function shotStates(browser) {
   const page = await browser.newPage({
-    viewport: { width: 900, height: 600 },
+    viewport: { width: 900, height: 780 },
     deviceScaleFactor: 2,
     colorScheme: 'light',
     reducedMotion: 'reduce',

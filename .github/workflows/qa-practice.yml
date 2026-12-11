@@ -62,7 +62,7 @@ jobs:
       - name: Capture the Roomline walkthrough
         if: ${{ !cancelled() && steps.outcomes.outcome == 'success' }}
         working-directory: .
-        run: NODE_PATH="$GITHUB_WORKSPACE/examples/qa-quality-bot/node_modules" node scripts/capture-designer-screenshots.cjs
+        run: node scripts/capture-designer-screenshots.cjs
       - name: Capture the QA practice screens
         if: ${{ !cancelled() && steps.outcomes.outcome == 'success' }}
         run: node capture-course-screenshots.mjs
