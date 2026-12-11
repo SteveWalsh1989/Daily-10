@@ -1,32 +1,17 @@
-Your QA system should improve from real testing, bugs, flakes, and releases. Today you will add a weekly improvement routine. The goal is one change that reduces real testing friction or release risk, not a maintenance process that creates more work.
+Review the bot with a fixture and rubric each week. Start with a concrete failure from the practice drafts.
 
-1. Open your QA operating folder.
+1. Run `node qa-bot.mjs verify`, then compare the two flaky drafts again. Pick one issue worth tracking, such as an unsupported root-cause claim or a missing original attempt.
+2. In your notes, record the fixture, prompt version, outcome match, citation result and whether a human found an unsupported claim.
+3. Change one prompt instruction or one rubric criterion. Rerun the same packet and compare before and after. Keep a second fixture, such as inconclusive, aside to check for regressions in the prompt.
 
-::: prompt Paste this in your local Claude workspace
-Add a weekly QA improvement routine to my workspace instructions.
+::: prompt Review a QA improvement experiment
+Here are the results of my QA draft evaluation:
 
-When I ask for a weekly QA improvement review:
+[paste the two rubric records]
 
-1. Review daily notes, bug reports, release risks, test charters, Playwright notes, automation notes, and toolkit notes.
-2. Identify one improvement that would increase quality or reduce repeated work.
-3. Recommend one concrete change only.
-4. Explain why it matters and what risk it reduces.
-5. Wait for my approval before editing anything.
-
-Show me the instruction before saving it.
+Recommend one next change. Name the fixture and the observable rubric result that would show improvement. Preserve human review for whether the claims follow from the evidence.
 :::
-
-2. Approve the instruction.
-3. Run it.
-
-::: followup Follow up with this
-Run the weekly QA improvement review now. Recommend one improvement only.
-:::
-
-4. Accept, reject, or refine the suggestion.
-
-You're done for the day. Tomorrow: teaching someone your Claude-powered QA workflow.
 
 ::: takeaway
-A QA improvement loop should reduce real testing friction or real release risk, one change at a time.
+Change one part of the workflow at a time and compare it on a fixed case and a second case.
 :::

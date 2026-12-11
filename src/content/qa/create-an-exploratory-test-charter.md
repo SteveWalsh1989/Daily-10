@@ -1,43 +1,19 @@
-Exploratory testing is stronger when it has a mission. A charter tells you what to explore, what risks to watch, and what evidence to collect. This makes the session easier to run and easier to explain afterward because the goal, risk, and stopping point are explicit.
+The smoke test checks the normal path. Today you’ll investigate what a person experiences when Save fails.
 
-Today you will create a charter with Claude.
+1. Write a five-minute charter: “Explore recovery after a failed Save using the local flaky fixture to discover whether feedback is clear and whether the attempted setting persists.”
+2. Start the app with `npm run demo`. Open [the flaky first attempt](http://127.0.0.1:4174/?fixture=flaky&attempt=0) using your browser, turn on the checkbox, save, then reload. Use a fresh browser window without stored state. If you’re following the offline path, use the screenshot and `node qa-bot.mjs report flaky`.
+3. Capture three notes: action, observation and next question. The fixture returns an error on that fixed URL. The Playwright project separately exercises the retry.
 
-1. Pick a feature or flow.
-2. Open your QA operating folder.
+::: screenshot qa/preferences-error
 
-::: prompt Paste this prompt and hit Enter
-Create an exploratory test charter for [feature or flow].
+::: prompt Turn notes into a second charter
+Here are my short exploratory notes about failed Save:
 
-Context:
+[paste your notes]
 
-- Feature goal: [goal]
-- Recent changes: [changes]
-- Known risks: [risks]
-- Platforms: [browsers/devices]
-- Test data available: [data]
-
-The charter should include:
-
-- Mission
-- Areas to explore
-- Risks to target
-- Data variations
-- Accessibility checks
-- Evidence to collect
-- Stop conditions
-  :::
-
-3. Review the charter.
-4. Ask Claude to turn it into a timed session.
-
-::: followup Follow up with this
-Turn this into a 30-minute test session plan with checkpoints at 10, 20, and 30 minutes. Include what notes I should capture.
+Give me one five-minute follow-up charter about recovery. Name the user risk, test conditions and an observation I should record. Identify anything you are assuming.
 :::
 
-5. Save the charter.
-
-You're done for the day. Tomorrow: turning findings into clean bug reports.
-
 ::: takeaway
-Exploratory testing works better when Claude helps you define the mission, risks, and evidence before you start clicking.
+A narrow exploratory charter gives you room to investigate while keeping the session focused on one user risk.
 :::

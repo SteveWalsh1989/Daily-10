@@ -1,7 +1,10 @@
 import { expect, test } from 'playwright/test'
 
-test.beforeEach(({}, testInfo) => {
-  test.skip(testInfo.project.name === 'inconclusive', 'The practice environment is marked unavailable.')
+test.beforeEach(() => {
+  test.skip(
+    test.info().project.name === 'inconclusive',
+    'The practice environment is marked unavailable.',
+  )
 })
 
 test('keeps the weekly summary enabled after reload', async ({ page }, testInfo) => {

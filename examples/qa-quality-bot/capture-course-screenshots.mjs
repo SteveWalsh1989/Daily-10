@@ -3,7 +3,12 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright'
+
+if (process.platform !== 'linux' || process.env.GITHUB_ACTIONS !== 'true') {
+  throw new Error('Run this capture script in GitHub Actions on hosted Ubuntu.')
+}
 
 const images = resolve('../../public/screenshots/qa')
 const report = resolve('playwright-report')
@@ -45,13 +50,18 @@ await new Promise((ready) => traceServer.listen(4175, '127.0.0.1', ready))
 const demo = spawn(process.execPath, ['server.mjs'], { stdio: 'inherit' })
 try {
   const origin = 'http://127.0.0.1:4174'
+  let ready = false
+  /* eslint-disable no-await-in-loop -- Poll the demo until it starts listening. */
   for (let attempt = 0; attempt < 30; attempt += 1) {
-    try {
-      if ((await fetch(origin)).ok) break
-    } catch {
-      await new Promise((ready) => setTimeout(ready, 100))
+    const response = await fetch(origin, { signal: AbortSignal.timeout(1000) }).catch(() => null)
+    if (response?.ok) {
+      ready = true
+      break
     }
+    await delay(100)
   }
+  /* eslint-enable no-await-in-loop */
+  if (!ready) throw new Error('The QA demo did not start.')
 
   await mkdir(images, { recursive: true })
   const browser = await chromium.launch()
@@ -62,7 +72,7 @@ try {
     })
     async function capture(name) {
       await page.screenshot({ path: resolve(images, name + '.png'), animations: 'disabled' })
-      console.log(name)
+      process.stdout.write(`${name}\n`)
     }
 
     await page.goto(origin)

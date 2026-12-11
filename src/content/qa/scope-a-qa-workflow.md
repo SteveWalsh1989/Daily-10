@@ -1,43 +1,19 @@
-Last week you picked a QA automation or workflow idea. Today you will scope the smallest useful version before building. This matters because QA automation can become flaky or misleading when the goal, evidence, inputs, and manual boundaries are not defined first.
+Write a contract for the small bot you’ll run tomorrow. It should classify one check using completed attempt evidence and make its evidence available for triage.
 
-1. Open `automation/qa-claude-backlog.md`.
-2. Choose one idea.
+1. Write four inputs in `notes/bot-contract.md`: pass, regression, flaky and inconclusive. For each, outline what must appear in the evidence. A valid pass contains a first passing attempt with HTTP 200 and a checked preference after reload.
+2. Open one fixture and list the bot’s exact inputs: run completeness, attempt order, result status, Save response status and the observed checkbox state.
+3. Write the output: contract, outcome, run completeness and evidence IDs. Make a missing or invalid packet produce an inconclusive outcome.
 
-::: prompt Paste this prompt and hit Enter
-I want to build this QA workflow:
+::: prompt Find a gap in my bot contract
+Review this QA bot contract:
 
-[paste idea]
+[paste your draft contract]
 
-Scope it before building.
-
-Tell me:
-
-- The ideal version
-- The simplest useful version
-- Whether Playwright is the right tool
-- Inputs needed
-- Output produced
-- What evidence it should collect
-- What could make it flaky or misleading
-- What should stay manual
-
-Do not build yet.
+Propose one edge case where a weak classifier might report a pass. State the minimum evidence required to avoid it and what outcome the bot should return if that evidence is absent.
 :::
 
-3. Push for a smaller first version.
-
-::: followup Follow up with this
-Cut this down to a first version I can build and try this week. What should be excluded for now?
-:::
-
-4. Save the build brief.
-
-::: followup Follow up with this
-Write a build brief with goal, non-goals, inputs, outputs, files likely involved, Playwright commands if relevant, and validation.
-:::
-
-You're done for the day. Tomorrow: building the first version.
+Use an incomplete or skipped run as your first edge case. That gives you a concrete result to verify tomorrow.
 
 ::: takeaway
-QA automation should start with a small, stable workflow that collects useful evidence.
+A narrow bot contract makes it easy to check whether the classification follows the recorded inputs.
 :::

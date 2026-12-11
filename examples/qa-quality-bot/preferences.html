@@ -5,16 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Notification preferences</title>
     <style>
-      * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
         background: #e9f1ef;
         color: #172f2c;
-        font: 16px/1.5 system-ui, sans-serif;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
       }
-      main { width: min(100% - 32px, 580px); margin: clamp(24px, 8vh, 60px) auto; }
-      h1 { font-size: clamp(26px, 6vw, 36px); letter-spacing: -0.035em; margin: 0 0 8px; }
-      p { margin: 0; color: #46605a; }
+      main {
+        width: min(100% - 32px, 580px);
+        margin: clamp(24px, 8vh, 60px) auto;
+      }
+      h1 {
+        font-size: clamp(26px, 6vw, 36px);
+        letter-spacing: -0.035em;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0;
+        color: #46605a;
+      }
       form {
         display: grid;
         gap: 20px;
@@ -24,9 +38,21 @@
         border-radius: 16px;
         background: #fff;
       }
-      label { display: flex; align-items: flex-start; gap: 10px; font-weight: 650; }
-      input { accent-color: #145a4d; width: 20px; height: 20px; margin: 2px 0 0; }
-      label + p { padding-left: 30px; }
+      label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-weight: 650;
+      }
+      input {
+        accent-color: #145a4d;
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+      }
+      label + p {
+        padding-left: 30px;
+      }
       button {
         justify-self: start;
         padding: 10px 18px;
@@ -37,10 +63,20 @@
         font: inherit;
         font-weight: 650;
       }
-      button[aria-disabled='true'] { opacity: 0.6; }
-      :focus-visible { outline: 3px solid #875400; outline-offset: 4px; }
-      [role='status'] { min-height: 1.5em; color: #315947; }
-      [role='status'][data-state='error'] { color: #992b2b; }
+      button[aria-disabled='true'] {
+        opacity: 0.6;
+      }
+      :focus-visible {
+        outline: 3px solid #875400;
+        outline-offset: 4px;
+      }
+      [role='status'] {
+        min-height: 1.5em;
+        color: #315947;
+      }
+      [role='status'][data-state='error'] {
+        color: #992b2b;
+      }
     </style>
   </head>
   <body>

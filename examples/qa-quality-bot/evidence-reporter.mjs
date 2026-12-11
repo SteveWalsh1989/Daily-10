@@ -1,8 +1,22 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 
+function writeEvidence(scenario, runComplete, attempts) {
+  writeFileSync(
+    `evidence/${scenario}.json`,
+    JSON.stringify({ scenario, runComplete, attempts }, null, 2) + '\n',
+  )
+}
+
 export default class EvidenceReporter {
   attemptsByScenario = new Map()
   hadRunnerError = false
+
+  onBegin(_config, suite) {
+    mkdirSync('evidence', { recursive: true })
+    for (const project of suite.suites) {
+      writeEvidence(project.title, false, [])
+    }
+  }
 
   onError() {
     this.hadRunnerError = true
@@ -23,13 +37,9 @@ export default class EvidenceReporter {
   }
 
   onEnd(result) {
-    mkdirSync('evidence', { recursive: true })
     const runComplete = !this.hadRunnerError && ['passed', 'failed'].includes(result.status)
     for (const [scenario, attempts] of this.attemptsByScenario) {
-      writeFileSync(
-        `evidence/${scenario}.json`,
-        JSON.stringify({ scenario, runComplete, attempts }, null, 2) + '\n',
-      )
+      writeEvidence(scenario, runComplete, attempts)
     }
   }
 }

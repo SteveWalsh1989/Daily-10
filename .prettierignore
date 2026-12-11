@@ -22,3 +22,9 @@ screenshots/
 
 # CI / version control
 .git/
+
+# Generated Playwright output and npm's lockfile for the standalone QA exercise
+examples/qa-quality-bot/playwright-report/
+examples/qa-quality-bot/test-results/
+examples/qa-quality-bot/evidence/
+examples/qa-quality-bot/package-lock.json

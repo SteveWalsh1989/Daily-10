@@ -1,39 +1,17 @@
-Small QA utilities can save a lot of time: test data generators, bug title cleaners, release-risk summarizers, locator reviewers, screenshot checklists, or test matrix builders. The value is removing repeated formatting or setup work while keeping quality judgment visible.
+Practise a safe change to the bot using a packet that cannot be trusted. The practice bot should surface missing evidence instead of letting an ambiguous input look like a pass.
 
-Today you will build one.
+1. Run `node qa-bot.mjs report pass missing.json` from the practice folder. Expect `INCONCLUSIVE` and no usable evidence.
+2. Copy `fixtures/pass.json` to `partial-pass.json`, change `"runComplete": true` to `false`, and run `node qa-bot.mjs report pass partial-pass.json`. The attempt is still visible, but the result is inconclusive.
+3. Add a check to `verify()` for the incomplete case or document it as a manual check if you are following the lesson without editing code. Run `node qa-bot.mjs verify` afterwards.
 
-1. Ask Claude for ideas.
+::: prompt Review my fail-closed change
+Review this small change to the QA bot:
 
-::: prompt Paste this prompt and hit Enter
-Based on QA work, suggest five small utility tools that would be genuinely useful.
+[paste your check or diff]
 
-Examples:
-
-- Test data matrix generator
-- Bug report cleaner
-- Playwright locator reviewer
-- Release-risk summary builder
-- Cross-browser checklist generator
-
-For each one, explain when I would use it, what input it needs, and whether it should be a saved prompt, script, or Playwright helper.
+Explain how the incomplete run is detected. Confirm that the completed pass still passes and that the incomplete packet leaves the verdict inconclusive.
 :::
-
-2. Pick one.
-3. Build the simplest version.
-
-::: followup Follow up with this
-Build the simplest useful version. Do not over-engineer it. Include a short usage note and one example input.
-:::
-
-4. Try it.
-5. Save it in a `qa-toolkit/` or `automation/` note.
-
-::: followup Follow up with this
-Create or update a QA toolkit note listing this utility, when to use it, expected input, and known limitations.
-:::
-
-You're done for the day. Tomorrow: adding a weekly improvement loop.
 
 ::: takeaway
-Small QA utilities are worth building when they reduce repeat work without hiding quality judgment.
+A reporting utility should preserve usable observations and make a missing prerequisite visible.
 :::

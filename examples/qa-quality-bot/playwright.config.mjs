@@ -8,11 +8,7 @@ export default defineConfig({
   workers: 1,
   retries: 1,
   expect: { timeout: 1000 },
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }],
-    ['./evidence-reporter.mjs'],
-  ],
+  reporter: [['list'], ['html', { open: 'never' }], ['./evidence-reporter.mjs']],
   projects: scenarios.map((name) => ({ name })),
   use: {
     baseURL: `http://127.0.0.1:${port}`,

@@ -1,23 +1,22 @@
-Before you start, make sure you have Claude access and a safe product or test environment to practice in. QA work often involves customer data, production issues, screenshots, logs, and credentials, so the boundaries matter. Getting this right upfront lets you practice evidence-driven QA workflows without accidentally pulling sensitive data into the wrong place.
+Start with a local practice app and a bot you can run without an account. Over this track, you’ll test a notification setting, collect browser evidence, ask Claude to draft a handoff, and check its draft against the evidence.
 
-This track is written for QA testers, QA engineers, and quality-minded engineers. It uses Playwright in several examples because it is a strong default for browser automation, screenshots, traces, and repeatable regression checks.
+1. [Download the QA practice project](/practice/qa-quality-bot.zip) and unzip it. Open a terminal in the `qa-quality-bot` folder. This is the folder that contains `qa-bot.mjs`.
+2. Run `node --version` and check for Node.js 20 or later. Then run:
 
-1. Confirm your Claude access — a paid claude.ai plan, a company-provided account, or both. Follow your company policy on what data you can paste into Claude.
-2. Choose a safe app, staging environment, demo app, or local repo for practice.
-3. Confirm what test data you can use. Avoid real customer data unless company policy explicitly allows it.
-4. Create a short QA profile note:
+```sh
+node qa-bot.mjs verify
+```
 
-::: prompt Copy this into your notes
-Role: [your QA role]
-Product or area I test: [product area]
-Main platforms: [web, mobile, API, desktop]
-Automation tools I use or want to learn: [Playwright, Cypress, Postman, etc.]
-Quality risks I care about: [regression, accessibility, flaky tests, release confidence]
-Data I must not paste into Claude: [sensitive data boundaries]
+::: screenshot qa/fixture-baseline
+
+3. Open Claude with whichever account you’re approved to use and try the prompt below. If you have no Claude access, use the worked drafts in `drafts/` for the model exercises. Playwright setup comes later.
+
+::: prompt Set up a practice chat
+I’m learning QA with a local notification-preferences app. The bot will report a pass, a confirmed fixture regression, a flaky retry, or an inconclusive run. Use the supplied test evidence for any factual claims. When an observation is missing, tell me what would establish it.
 :::
 
-You're done for setup. Tomorrow: defining what good testing looks like before Claude suggests tests.
+Write down the practice folder location and one boundary for anything you transfer to Claude, such as “share only the synthetic attempt rows.”
 
 ::: takeaway
-Start with approved Claude access, safe test data, and a clear practice target before using Claude in QA work.
+The verification command is your baseline. An approved Claude session helps draft explanations, and the sample drafts let you practise without one.
 :::

@@ -1,41 +1,21 @@
-Accessibility should not be an afterthought. QA can catch many issues early by checking keyboard flow, labels, focus order, contrast, and screen-reader-friendly names. A small repeatable pass is useful because it brings accessibility into normal QA work instead of leaving it for late specialist review.
+Test whether someone can operate the same flow with a keyboard and tell whether Save worked.
 
-Today you will build an accessibility mini-check.
+1. Start `npm run demo` and open [the practice form](http://127.0.0.1:4174/). Use **Tab** to reach the checkbox, **Space** to change it, **Tab** to reach Save, and **Enter** to submit.
+2. Look for focus on each control and verify you can return with **Shift+Tab**. If you have a screen reader available, listen for the checkbox name, checked state and Save status. The result appears in an element with `role="status"`.
+3. If you cannot open the demo, use the screenshot to identify where the focus outline appears and mark keyboard behaviour and announcements as unverified. If your project already uses axe, run it alongside the manual sequence and record the results separately.
 
-1. Pick a page or flow.
-2. Ask Claude for a practical checklist.
+::: screenshot qa/keyboard-focus
 
-::: prompt Paste this prompt and hit Enter
-Create a practical accessibility QA checklist for [page or flow].
+::: prompt Draft a focused accessibility finding
+Here are observations from a keyboard or screen-reader pass:
 
-Focus on checks a QA tester can run without being an accessibility specialist:
+[paste your observations]
 
-- Keyboard navigation
-- Focus visibility and order
-- Form labels and errors
-- Button/link names
-- Modal or dropdown behavior
-- Color contrast signals
-- Screen-reader-friendly page structure
-- What Playwright can help check
-  :::
-
-3. If you have Playwright, ask for automation candidates.
-
-::: followup Follow up with this
-Which of these checks can be supported with Playwright, and which should remain manual? Suggest one small Playwright accessibility smoke check.
+Draft a finding with the control, input method, expected behavior, actual behavior and user impact. Identify which part of the sequence I still need to verify.
 :::
 
-4. Run one manual keyboard pass and record findings.
-
-::: followup Follow up with this
-Turn these accessibility findings into clear bug reports or follow-up notes:
-
-[paste findings]
-:::
-
-You're done for the day. Tomorrow: adding API or network checks.
+See [Playwright’s accessibility testing guide](https://playwright.dev/docs/accessibility-testing) for an automated scan example.
 
 ::: takeaway
-QA accessibility checks become easier when they are concrete, repeatable, and split between manual observation and automation support.
+Keyboard behaviour, accessible names and live feedback each need evidence from the interaction you tested.
 :::

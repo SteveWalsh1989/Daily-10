@@ -1,37 +1,23 @@
-Today you will build the first version of the QA workflow you scoped yesterday. Keep it practical and testable. The value is proving the workflow produces evidence you can inspect, not just another pass/fail result.
+Run the two-part workflow. Playwright or a fixture supplies the evidence. The bot assigns an outcome from that evidence and prepares a small packet for review.
 
-1. Open the relevant repo or QA workspace.
-2. Paste the build brief.
+1. From the practice folder, verify the fixtures and inspect the regression report.
 
-::: prompt Paste this in Claude Code
-Build the first version of this QA workflow:
+```sh
+node qa-bot.mjs verify
+node qa-bot.mjs report regression
+```
 
-[paste build brief]
+::: screenshot qa/fixture-baseline
 
-Rules:
+2. If you have Playwright set up, run `npm run browser -- --project=regression`, then `node qa-bot.mjs report regression evidence/regression.json`. The test exits nonzero because both attempts fail. The evidence file should still show both attempts.
+3. Prepare the model’s input with `node qa-bot.mjs prompt flaky`. Read it before sharing. Paste the synthetic packet into Claude or inspect `drafts/flaky-grounded.json` for a worked handoff.
 
-- Inspect existing test or workspace patterns first.
-- Keep the first version small.
-- If using Playwright, prefer stable locators and focused assertions.
-- Collect useful evidence such as screenshot, trace, log, or report when appropriate.
-- Run the targeted command after building.
-  :::
-
-3. Review the plan before edits.
-4. Let Claude build it.
-5. Run it on a real or safe target.
-6. Paste back the result.
-
-::: followup Follow up with this
-This is what happened when I ran it:
-
-[paste output, failure, trace notes, or screenshot description]
-
-Diagnose before changing anything. What is the smallest fix?
+::: prompt Check the workflow wiring
+My practice bot classifies recorded Playwright attempts and prepares a draft prompt from those fields. Explain how I can verify that the report describes the intended run and that the model received the same evidence IDs.
 :::
 
-You're done for the day. Tomorrow: improving the workflow from real failure.
+The classifier stores observations and labels. Keep the model’s draft in its own file so you can compare it against the source.
 
 ::: takeaway
-The first QA workflow should produce evidence you can inspect, not just a pass/fail signal.
+Separate the repeatable verdict from the drafted interpretation so each can be verified.
 :::

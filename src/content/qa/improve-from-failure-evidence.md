@@ -1,35 +1,23 @@
-QA workflows improve through failures. Today you will use a real failure, trace, or confusing result to make the workflow better. This keeps improvements grounded in actual evidence rather than adding complexity because it sounds useful.
+Evaluate a model draft on a known case. Start with the flaky fixture, which a reassuring summary can easily misread.
 
-1. Run the workflow from yesterday.
-2. Collect output, screenshots, traces, or notes.
-3. Ask Claude to review the evidence.
+1. Run `node qa-bot.mjs prompt flaky` and give that output to Claude, or read `drafts/flaky-grounded.json`. Save any new response’s JSON object as `my-flaky-draft.json`.
+2. Compare the worked drafts with the evaluator. The second command should exit with code 1.
 
-::: prompt Paste this prompt and hit Enter
-Here is the output from my QA workflow:
+```sh
+node qa-bot.mjs evaluate flaky drafts/flaky-grounded.json
+node qa-bot.mjs evaluate flaky drafts/flaky-overconfident.json
+```
 
-[paste output and evidence]
+::: screenshot qa/draft-evaluation
 
-Review it critically:
+3. Evaluate your draft with `node qa-bot.mjs evaluate flaky my-flaky-draft.json`. Read the claims against A1 and A2 yourself. The program checks outcome, citations and required text. A made-up cause can still be written beside a valid ID.
 
-- What evidence is useful?
-- What is missing?
-- What could create false confidence?
-- What might be flaky?
-- What would make the result easier to act on?
-
-Recommend one improvement only.
+::: followup Repair one unsupported claim
+Revise this draft using the same two attempt rows. Keep the outcome flaky, cite only the supplied IDs and state what would have to be checked before inferring a root cause. Return the same JSON fields.
 :::
 
-4. Apply the highest-value improvement.
-
-::: followup Follow up with this
-Update the workflow with that one improvement. Keep the scope tight and rerun the targeted check.
-:::
-
-5. Save what changed in `playwright-notes/` or `automation/`.
-
-You're done for the day. Tomorrow: drafting QA feedback and bug comments in your voice.
+Try the evaluator again and keep the original and revised drafts for comparison.
 
 ::: takeaway
-Use failure evidence to improve the workflow. Do not add complexity without a real failure or real confusion.
+A rubric can catch a changed verdict or invented ID. Human review checks whether the evidence actually supports the words.
 :::

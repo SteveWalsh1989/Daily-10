@@ -1,34 +1,17 @@
-Teaching your workflow will show whether it is clear enough to reuse and safe enough to trust. A short walkthrough helps you explain where Claude helps, where evidence comes from, and where human QA judgment still leads.
+Have another tester run the practice project and explain the result back to you. Their first run will show where your instructions rely on context only you have.
 
-Today you will prepare a five-minute walkthrough for another QA tester, developer, PM, or manager.
+1. Write a short handoff with four commands: `node qa-bot.mjs verify`, `node qa-bot.mjs report flaky`, `node qa-bot.mjs prompt flaky`, and `node qa-bot.mjs evaluate flaky drafts/flaky-grounded.json`.
+2. Include Node 20 or later, the practice folder, the expected output and what requires a human to review. A teammate can use the offline draft when they lack Claude access.
+3. Ask them to identify the first failure and the retry, then tell you what they would check next. If you are practising alone, open a fresh terminal and follow only your written instructions.
 
-1. Open your QA operating folder.
+::: prompt Find a missing handoff step
+Review these QA bot run instructions as a teammate opening the practice folder for the first time:
 
-::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough of my Claude-assisted QA workflow.
+[paste your run instructions]
 
-I want to show:
-
-- How I create risk-based test plans
-- How I turn findings into bug reports
-- How I use Playwright tests, traces, or locators
-- How I track release risk
-- One utility or workflow I built
-
-Draft a clear, practical talk track. Be honest about what still needs human judgment.
+Find the first prerequisite, command or expected result that is unclear, and suggest one direct edit.
 :::
-
-2. Ask for likely objections.
-
-::: followup Follow up with this
-What questions might a QA lead, developer, PM, or engineering manager ask? Give direct answers that do not oversell Claude or automation.
-:::
-
-3. Show one person.
-4. Save their feedback.
-
-You're done for the day. Tomorrow: preparing a clean demo.
 
 ::: takeaway
-If you can explain the QA workflow clearly, it is more likely to become a real team practice.
+A good handoff lets a new reader run the tool and explain what its evidence actually establishes.
 :::

@@ -1,42 +1,19 @@
-A good bug report saves time. A bad one creates back-and-forth. Today you will teach Claude what a strong report looks like in your team. This is useful because Claude can then turn rough findings into reports that developers can reproduce, evaluate, and fix with less clarification.
+Use a bug-report format that makes the report runnable by a teammate. Take yesterday’s risks and turn the repeatable case into a report your team could actually triage.
 
-1. Gather two or three bug reports you consider useful. Remove sensitive details.
-2. Paste them into Claude.
+1. Run `node qa-bot.mjs report regression`.
+2. Save this skeleton in `qa-report-template.md`: title, environment and fixture, precondition, steps, expected, actual, reproducibility, evidence IDs, impact and open question.
+3. Fill it once by hand. A useful title is “Weekly summary is unchecked after saving and reloading.” The synthetic setup is `fixture=regression` in the local practice app.
 
-::: prompt Paste this prompt and hit Enter
-Here are examples of bug reports I think are strong. Extract the standard they imply.
+::: prompt Review my bug template
+Here is my QA bug-report template and a worked synthetic example:
 
-Look for:
+[paste the template and example]
 
-- Title quality
-- Environment detail
-- Steps to reproduce
-- Expected versus actual behavior
-- Evidence such as screenshots, videos, logs, or traces
-- Severity and priority language
-- Notes for developers
-
-Example 1:
-[paste report]
-
-Example 2:
-[paste report]
-
-Example 3:
-[paste report]
+Review it as someone trying to reproduce the bug. Ask for the single missing detail that would most slow you down. Keep the environment, expected behavior, actual behavior, attempt count and cited evidence visible.
 :::
 
-3. Correct the extracted standard.
-4. Turn it into a template.
-
-::: followup Follow up with this
-Turn this into a bug-report template I can reuse. Include placeholders and guidance for when to attach a Playwright trace, screenshot, console log, or network log.
-:::
-
-5. Save the template.
-
-You're done for the day. Tomorrow: setting up a local QA automation workspace.
+Ask someone to follow the steps literally, or follow them yourself in a private window. If they cannot reach the expected start state, clarify the precondition.
 
 ::: takeaway
-Examples teach Claude your team's reporting standard so it can help turn messy findings into actionable bugs.
+A bug report earns trust when a teammate can replay it and verify the same user-visible failure.
 :::

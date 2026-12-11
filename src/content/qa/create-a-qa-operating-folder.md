@@ -1,33 +1,19 @@
-Today you will create a folder where Claude can keep test context, bug patterns, charters, automation notes, and release risks. This is not a replacement for your test management tool. It is a working notebook that helps Claude remember product behavior and risk patterns across QA sessions.
+Set up a place where tomorrow’s evidence will be easy to find. Start by keeping the stable expectations near the test and your working notes outside the generated artifacts.
 
-1. Open your local Claude workspace in a safe folder.
-2. Ask it to create a QA structure.
+1. Put `qa-contract.md` and `qa-report-template.md` in a local `notes/` folder next to the practice scripts.
+2. Create `notes/index.md` with four links or paths. Include the acceptance contract, the bug template, `fixtures/` for known inputs, and `evidence/` for generated attempt packets. Playwright also writes its local artifacts to `test-results/` and `playwright-report/`.
+3. Run `node qa-bot.mjs report pass` and add a single dated entry to the index. Record which packet you used and who could rerun it.
 
-::: prompt Paste this in your local Claude workspace
-Set up this folder as my QA operating folder with these directories:
+::: prompt Review my evidence index
+This is my small QA folder index:
 
-- product-context/
-- test-charters/
-- bug-reports/
-- automation/
-- playwright-notes/
-- release-risks/
-- daily-notes/
-- test-data/
+[paste your folder index]
 
-Before creating anything, explain what each folder is for. Then ask me three questions that would help you create useful starter notes.
+Mark which items another tester needs to rerun the check and which items are ephemeral. Suggest the smallest change that would help someone find the source of a handoff claim.
 :::
 
-3. Answer the questions.
-4. Let Claude create the structure.
-5. Ask for a summary.
-
-::: followup Follow up with this
-Summarize what you created and tell me what context would make this folder immediately useful for QA work.
-:::
-
-You're done for the day. Tomorrow: creating an exploratory test charter.
+Keep any notes you want to reuse out of Playwright’s generated output folders.
 
 ::: takeaway
-A QA operating folder gives Claude stable context about product behavior, risks, automation, and release confidence.
+A handoff is faster to verify when people can find the contract, the test and the underlying attempt.
 :::

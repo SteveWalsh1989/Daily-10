@@ -1,42 +1,19 @@
-You started with Claude-generated test ideas. You now have a QA operating folder, test charters, bug-report help, Playwright practices, release-risk tracking, and a way to improve your workflow. The final step is deciding what belongs in your real QA practice so Claude improves evidence and focus without replacing judgment.
+Choose one low-risk flow to carry forward from the practice bot. Pick a flow with a clear contract, reproducible data and a reviewer who can act on the findings.
 
-Today you will decide what continues.
+1. Review your contract, one test packet and your two draft evaluations. Pick one thing that was hard to verify.
+2. Plan four small steps: baseline the real test, gather two known outcomes, pilot a reviewed model draft and compare the results with your old handoff process.
+3. Choose one measure. Useful examples are the number of handoff claims a reviewer can trace to evidence or the number of flaky results where the first failure was preserved.
 
-1. Open your QA operating folder.
+::: prompt Plan a small QA pilot
+My proposed pilot flow, test evidence and current handoff process are:
 
-::: prompt Paste this in your local Claude workspace
-Based on what I built during this 30-day QA Claude program, write two lists:
+[paste a short description]
 
-1. Before Claude - how my QA workflow worked before this program
-2. After Claude - how my QA workflow can work now when Claude is integrated responsibly
+Give me a four-week plan with one measurable outcome, one reviewer, and a stop rule for unreliable or sensitive evidence. Keep release decisions with our release owner.
+:::
 
-Be specific about test planning, exploratory testing, Playwright automation, bug reporting, release-risk tracking, accessibility, and communication.
-
-Then write a practical next-30-days roadmap:
-
-- What to keep doing daily
-- What to practice weekly
-- What automation to improve next
-- What should stay manual or judgment-led
-- What would prove this is improving quality
-  :::
-
-2. Edit the roadmap until it feels realistic.
-3. Turn it into a commitment.
-
-::: followup Follow up with this
-Turn this into a simple commitment:
-
-- Tomorrow I will...
-- This week I will...
-- I will stop doing...
-- I will measure progress by...
-  :::
-
-4. Put the commitment somewhere visible.
-
-The goal is not to replace QA judgment. It is to sharpen risk analysis, reduce repeat work, improve evidence, and communicate quality more clearly.
+Write your first action, owner and date where you plan QA work. Start with a baseline you can reproduce.
 
 ::: takeaway
-Claude should make QA more evidence-driven and more focused, while keeping human judgment at the center of release confidence.
+Carry forward a workflow you can explain, rerun and improve with evidence your team trusts.
 :::

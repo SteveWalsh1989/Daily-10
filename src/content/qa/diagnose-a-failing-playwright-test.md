@@ -1,42 +1,19 @@
-When an automated test fails, the first question is not "how do we make it pass?" The first question is "what kind of failure is this?" Classification matters because a quick test fix can hide a real product bug, data issue, or environment problem.
+Use the first failed action to decide where to look. A timeout is a symptom. The locator, request status and page state help distinguish product behavior from test or environment setup.
 
-Today you will classify a Playwright failure before fixing it.
+1. Run `node qa-bot.mjs report regression` and `node qa-bot.mjs report flaky`. For the browser path, run `npm run browser -- --project=flaky` and compare the original attempt to its retry.
+2. For the repeated regression, locate the failed checkbox assertion after reload. For the flaky case, find the Save status mismatch. Locators found both controls in these attempts.
+3. Compare the first failed run to the retry before you increase a timeout or add a retry. The failed attempt’s trace is retained by the practice configuration.
 
-1. Run or find a failing Playwright test.
-2. Paste the failure output into Claude.
+::: screenshot qa/flaky-attempts
 
-::: prompt Paste this in Claude Code
-This Playwright test failed:
+::: prompt Diagnose before editing
+Here are the first failing assertion and the nearby observations:
 
-[paste failure output]
+[paste the failure and attempt rows]
 
-Do not edit files yet. Classify the failure:
-
-- Product bug
-- Test locator issue
-- Timing/wait issue
-- Test data issue
-- Environment issue
-- Assertion is wrong or too strict
-
-For each possible cause, name the evidence that supports or weakens it. Then recommend the smallest next check.
+List the strongest observed clue, the most likely category and one targeted check that would tell a product behavior apart from a locator, test-data or environment problem.
 :::
-
-3. Run the smallest next check.
-4. If you have a trace, include it.
-
-::: followup Follow up with this
-Here is the trace or additional evidence:
-
-[paste trace notes, screenshot description, console/network details]
-
-Update the diagnosis and propose the smallest fix or bug report.
-:::
-
-5. Only fix the test if the evidence says the test is wrong.
-
-You're done for the day. Tomorrow: improving test data.
 
 ::: takeaway
-Classify automation failures before fixing them, or you may hide a product bug by making the test weaker.
+Keep the failure visible while you gather the smallest observation that distinguishes possible causes.
 :::

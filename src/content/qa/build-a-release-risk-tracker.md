@@ -1,38 +1,23 @@
-QA is often asked a deceptively simple question: are we good to release? A useful answer needs evidence, known risks, unresolved bugs, and confidence level. A release-risk tracker gives you a clearer way to answer with scope, status, and uncertainty instead of a vague yes or no.
+Turn test outcomes into reviewable follow-up. Make a short release note with a row for each of the practice scenarios. Include outcome, evidence, remaining question, owner and next action.
 
-Today you will build a lightweight release-risk tracker.
+| Practice run | Outcome                            | Remaining question                                                   | Next action                                   |
+| ------------ | ---------------------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| Pass         | Pass on first attempt              | Does the setting also persist on supported browsers beyond this run? | Check the release browser matrix              |
+| Regression   | Repeated mismatch after reload     | Where does the returned value diverge?                               | Compare the response body and displayed state |
+| Flaky        | Failed first attempt, passed retry | How often does the initial 503 occur outside the fixture?            | Ask the owner to check comparable runs        |
+| Inconclusive | Check was skipped                  | What would let the check run?                                        | Restore availability and rerun                |
 
-1. Open your QA operating folder.
+1. Add attempt IDs and one owner to two rows. `A1` is local to each report, so write `flaky/A1` in your tracker when rows share a page.
+2. Add the practice app and the precise acceptance criterion at the top. That context keeps a narrow pass in scope.
 
-::: prompt Paste this in your local Claude workspace
-Create a release-risk tracker for [release or feature].
+::: prompt Review the release-risk tracker
+Here is my QA tracker:
 
-Include sections for:
+[paste your tracker]
 
-- Scope under test
-- Must-pass checks
-- Known bugs
-- Blockers
-- Open questions
-- Automation status
-- Exploratory testing status
-- Accessibility or cross-browser risks
-- Current release confidence
-
-Ask me for missing context before saving.
+Flag any row that implies broader coverage than the evidence supports. For each unresolved item, check that the next action has an owner and an observable result.
 :::
-
-2. Fill in the missing context.
-3. Ask Claude to turn it into a concise status update.
-
-::: followup Follow up with this
-Turn this into a concise QA release status update for Product and Engineering. Be clear about what is tested, what is not tested, known risks, and recommendation.
-:::
-
-4. Save the tracker and update.
-
-You're done for the day. Next week: using Claude for triage, regression strategy, and automation judgment.
 
 ::: takeaway
-Release confidence is a claim backed by evidence. Track scope, risks, bugs, and automation status explicitly.
+A useful tracker makes the outstanding evidence and the next owner easy to see.
 :::

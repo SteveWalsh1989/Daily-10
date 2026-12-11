@@ -1,29 +1,23 @@
-Playwright traces are one of the most useful artifacts in QA automation. They show actions, snapshots, network calls, console logs, and timing around a failure. Traces are valuable because they move the conversation from "the test failed" to inspectable evidence about what happened.
+Use Trace Viewer to inspect the specific action that failed and the UI around it. The practice configuration retains traces for failed attempts.
 
-Today you will learn to use a trace as evidence.
+1. Run `npm run browser -- --project=regression`. The expected exit is nonzero. Near the failure, Playwright prints a path to `trace.zip`.
+2. Run `npm run trace -- path/to/trace.zip`, substituting the path from the failure output. Pick the original attempt to match evidence `A1`.
+3. In the action list, select the failed `toBeChecked` assertion and look at the page after reload. Compare it to the earlier Save and status steps.
 
-1. Run a Playwright test with trace enabled, or use an existing failing trace.
-2. If you have command access, ask Claude for the right command first.
+::: screenshot qa/regression-trace
 
-::: prompt Paste this in Claude Code
-Show me how to run the relevant Playwright test with trace capture enabled in this repo. Do not edit files. Explain where the trace will be saved and how to open it.
+4. Record the first point where the observed result diverges from the contract. If you cannot run Trace Viewer, use the screenshot and `node qa-bot.mjs report regression`.
+
+::: prompt Extract a trace-backed fact
+Here is an approved excerpt from a synthetic trace:
+
+[paste one action, its visible result and the assertion]
+
+Name one supported observation, identify the step that supports it and state one question the trace cannot answer.
 :::
 
-3. Open the trace viewer.
-4. Describe or screenshot the relevant failure.
-
-::: followup Follow up with this
-Here is what I see in the Playwright trace:
-
-[paste description or screenshot context]
-
-Help me interpret it. Is the likely issue in the app, the test locator, test data, timing, network behavior, or environment setup? Separate evidence from guesses.
-:::
-
-5. Add the trace summary to your bug report or automation note.
-
-You're done for the day. Tomorrow: choosing stable locators.
+Traces can contain page snapshots and request data. Use the local viewer and share a reviewed excerpt. See [Playwright’s Trace Viewer guide](https://playwright.dev/docs/trace-viewer-intro).
 
 ::: takeaway
-Playwright traces turn flaky or confusing failures into evidence you can inspect and share.
+A trace turns a failed assertion into an inspectable point in the user journey.
 :::

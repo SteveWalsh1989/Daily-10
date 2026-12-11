@@ -1,39 +1,21 @@
-Tomorrow you wrap the program. Today you will prepare a safe demo that shows how Claude improves QA work without exposing sensitive product data. The value is showing evidence, risk thinking, and boundaries clearly rather than relying on private logs or product details.
+Prepare a five-minute demo in which someone can tell where the test ends and the reviewed interpretation begins.
 
-1. Choose what to demo: risk-based test planning, bug report cleanup, Playwright trace diagnosis, locator improvement, release-risk tracking, or your QA utility.
-2. Ask Claude to help choose.
+1. Run `node qa-bot.mjs report pass` as your baseline. Follow it with the regression, flaky and inconclusive reports. For each, explain what changed in the evidence.
+2. Open the network view for the regression trace, or point to the trace screenshot from Day 11. Explain how a successful Save response can coexist with an unchecked preference after reload.
+3. Show the overconfident draft and its failed evaluator output. Finish by opening the grounded handoff and naming one detail a person still has to verify.
 
-::: prompt Paste this prompt and hit Enter
-I need to demo my Claude-assisted QA workflow safely.
+::: screenshot qa/regression-report
 
-Options I could show:
-[list options]
+::: prompt Rehearse a five-minute QA demo
+Here is my QA demo outline:
 
-Recommend the strongest demo based on clarity, safety, QA credibility, and whether it shows evidence rather than just output.
+[paste your outline]
+
+Find the first place I imply more coverage than the local test established. Suggest one short sentence that explains the evidence boundary while keeping the demo moving.
 :::
 
-3. Sanitize the demo.
-
-::: followup Follow up with this
-List every detail I should anonymize or replace before demoing: customer data, URLs, screenshots, account names, bug IDs, logs, API payloads, and internal release names. Suggest safe replacements.
-:::
-
-4. Draft the talk track.
-
-::: followup Follow up with this
-Draft a short talk track:
-
-- The QA problem
-- How Claude helped
-- What evidence was collected
-- Where human judgment stayed in the loop
-- What boundaries I keep
-  :::
-
-5. Rehearse once.
-
-You're done for the day. Tomorrow: mapping your next 30 days.
+Use the synthetic fixtures and the worked draft if your browser or Claude account is unavailable during the demo.
 
 ::: takeaway
-A strong Claude-assisted QA demo shows evidence, judgment, and release-risk thinking, not just generated text.
+Demonstrate the evidence, the verdict and the human review together so the audience can see the boundaries of each.
 :::

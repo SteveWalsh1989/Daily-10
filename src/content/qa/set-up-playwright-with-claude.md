@@ -1,41 +1,34 @@
-Playwright is useful for QA because it can automate browser flows, take screenshots, record traces, inspect locators, and run tests across browsers. Today you will set up or inspect a Playwright workspace. The value is learning the setup through inspection first, so you know what exists before installing packages or changing test infrastructure.
+The practice bot already reads the bundled fixtures. Today you can generate your own packet and inspect the browser output.
 
-Use a local demo app, staging-safe repo, or existing test repo. Do not point automation at production unless your team already supports that.
+1. In the practice folder, install the pinned Playwright dependency and Chromium.
 
-1. Open Claude Code in the test repo or demo app.
-2. Ask it to inspect first.
+```sh
+npm ci
+npx playwright install chromium
+```
 
-::: prompt Paste this in Claude Code
-Inspect this repo without changing files.
+2. Check that Playwright loads the four configured projects.
 
-Tell me:
+```sh
+npm run browser -- --list
+```
 
-- Whether Playwright is already installed
-- Where tests live
-- How tests are run
-- Whether there is a Playwright config
-- What command I should use for a safe smoke test
-- What you would need before adding a new test
-  :::
+::: screenshot qa/browser-projects
 
-3. If Playwright is not installed, ask for a setup plan before editing.
+3. Open `playwright.config.mjs` and find `webServer`. The test runner starts the local app for you. Stop any manually started demo first so port 4174 is free.
 
-::: followup Follow up with this
-Playwright is not set up yet. Propose the smallest safe setup for this repo, including install command, config, folder structure, and one smoke test. Do not edit files until I approve.
+::: prompt Review the practice setup
+I’m running the local notification-preferences practice app. Review this Playwright configuration for the server command, origin, retry count and trace mode. Explain what happens when I run only the pass project.
+
+[paste the relevant configuration]
 :::
 
-4. If setup errors appear, screenshot or paste the exact error.
-
-::: followup Follow up with this
-This setup error appeared:
-
-[paste error]
-
-Explain what it means and the safest next step.
+::: note If you cannot install a browser
+Use the pre-recorded fixtures and the lesson screenshots. The offline commands in `qa-bot.mjs` require only Node. If Playwright lists the projects but Chromium cannot start, that is an environment problem to resolve separately.
 :::
 
-You're done for the day. Tomorrow: writing your first tiny Playwright check.
+See [Playwright’s installation guide](https://playwright.dev/docs/intro) for browser and host prerequisites.
 
 ::: takeaway
-Use Claude to inspect the test setup before installing or changing anything. Playwright is powerful, but setup should stay intentional.
+Confirm test discovery separately from browser startup so you can locate setup failures.
 :::

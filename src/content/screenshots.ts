@@ -1,3 +1,4 @@
+import { qaScreenshots } from './qa-screenshots'
 import { pmScreenshots } from './pm-screenshots'
 import { developerExtraScreenshots } from './developer-extra-screenshots'
 interface ContentScreenshot {
@@ -10,6 +11,7 @@ interface ContentScreenshot {
 }
 
 const SCREENSHOTS = {
+  ...qaScreenshots,
   ...pmScreenshots,
   ...developerExtraScreenshots,
   'developer/practice-project-files': {

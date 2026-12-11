@@ -1,35 +1,19 @@
-Raw QA notes are often messy. Claude can help turn them into clear bug reports without inventing facts. The value is preserving what you observed while making the report easier for a developer to reproduce and act on.
+A bug report should let a teammate see what you saw. Write a report for the synthetic regression, where the success message appears but the preference disappears after reload.
 
-Today you will convert rough findings into one strong report.
+1. Start the demo with `npm run demo`, then open [the regression case](http://127.0.0.1:4174/?fixture=regression). Start with an unchecked preference, enable it, save and wait for confirmation. Reload and check the setting. Use the bundled regression report if you are following offline.
+2. Write numbered steps and cite the two attempts from `node qa-bot.mjs report regression`.
+3. State the actual setting and one concrete user impact. Someone may believe the summary is enabled when the app has discarded their setting.
 
-1. Run a short test session or use existing notes.
-2. Paste the raw notes into Claude.
+::: prompt Turn an observation into a bug report
+Draft a bug report from this reproduction and evidence:
 
-::: prompt Paste this prompt and hit Enter
-Turn these raw QA notes into actionable bug reports.
+[paste your steps and evidence]
 
-Raw notes:
-[paste notes, screenshots descriptions, logs, URLs, environment, and steps]
-
-Rules:
-
-- Do not invent missing facts.
-- Separate confirmed behavior from guesses.
-- If steps are unclear, ask me questions.
-- Write a concise title, environment, steps to reproduce, expected behavior, actual behavior, evidence, severity suggestion, and developer notes.
-  :::
-
-3. Review the report.
-4. Ask Claude what evidence is missing.
-
-::: followup Follow up with this
-What evidence would make this bug easier for a developer to reproduce and fix? Tell me whether I should attach a screenshot, video, console log, network log, or Playwright trace.
+Use a short title, preconditions, steps, expected, actual, reproducibility and impact. Keep the practice environment explicit. Leave root cause open unless the supplied observations establish it.
 :::
 
-5. Add the missing evidence if you can.
-
-You're done for the day. Tomorrow: using Playwright traces to debug failures.
+Compare the draft to your reproduction. If it says that an email was missed, change it to describe the observed preference state.
 
 ::: takeaway
-Claude can clean up rough findings, but it must not fill in facts you did not observe.
+A report can be urgent and actionable without claiming downstream impact you never observed.
 :::

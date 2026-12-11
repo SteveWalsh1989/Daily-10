@@ -54,7 +54,9 @@ coverage/
 .claude/settings.local.json
 
 # Project planning/reference material — local only
-docs/
+/docs/*
+!/docs/model-and-visual-audit.md
+!/docs/*-curriculum.md
 example-tips/
 /screenshots/
 screenshot-wip/

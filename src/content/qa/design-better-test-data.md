@@ -1,50 +1,19 @@
-Weak test data creates weak testing. QA often needs users, accounts, permissions, feature flags, empty states, edge values, and realistic messy data. A test data matrix helps you choose meaningful coverage instead of relying on whichever account happens to be available, but realistic should not mean copied from production.
+Design each fixture so its initial conditions are small and reproducible. The practice app uses one boolean and a scenario name. Playwright creates a fresh browser context for each test, so the browser-stored preference starts empty.
 
-Today you will ask Claude to design a test data matrix.
+1. Inspect `fixtures/pass.json` and `fixtures/inconclusive.json`. Find what is observed and what stays `null`.
+2. Run `npm run browser -- --project=pass` twice, or compare the checked-in pass packet to its contract. The first state should be unchecked for both browser runs. For manual repeats, use a fresh private session or clear the demo site’s storage.
+3. Write a fixture card for the unchecked starting state: value, setup, expected transition, reset and whether it is safe to share.
 
-1. Pick a feature.
+::: prompt Review my test fixture
+Here is a proposed synthetic fixture:
 
-::: prompt Paste this prompt and hit Enter
-Design a test data matrix for [feature].
+[paste fixture and reset steps]
 
-Include:
-
-- User roles and permissions
-- Account states
-- Empty, single, many, and max-like data states
-- Invalid or edge values
-- Synthetic or anonymized values for names, emails, free text, and identifiers
-- Localization or formatting cases
-- Feature flag states
-- Payment/subscription states if relevant
-- Data setup notes for manual and Playwright tests
-
-Mark which data combinations are must-have versus nice-to-have.
+Check that it has one purpose, establishes the initial state, can be safely shared, and is repeatable after a failure or retry. Point out any dependency on data left by a previous test.
 :::
 
-2. Add your product constraints.
-
-::: followup Follow up with this
-Given these constraints, reduce the matrix to the smallest useful set:
-
-[paste constraints, environment limits, or data setup limitations]
-:::
-
-3. Ask Claude to remove unsafe data assumptions.
-
-::: followup Follow up with this
-Review this matrix for privacy and data-safety risk. Replace production-like customer data, private identifiers, and sensitive free-text examples with safe synthetic fixtures while preserving the test value.
-:::
-
-4. Save the matrix in `test-data/`.
-5. Ask what should be automated.
-
-::: followup Follow up with this
-Which of these data states should become stable automated fixtures for Playwright, and which should stay manual or exploratory?
-:::
-
-You're done for the day. Tomorrow: using Claude for accessibility checks.
+The null fields in the skipped fixture reflect missing evidence. Keep that distinction when you make your own case.
 
 ::: takeaway
-Good test data makes both manual testing and automation more meaningful.
+Synthetic data works best when the setup and reset make the starting state repeatable.
 :::

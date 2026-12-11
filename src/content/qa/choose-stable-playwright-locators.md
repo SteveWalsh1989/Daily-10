@@ -1,35 +1,29 @@
-Many flaky browser tests start with brittle selectors. Playwright encourages locators that match how users and assistive technologies understand the page: roles, labels, names, and text. Better locator choices reduce flake and often reveal accessibility gaps that deserve product attention.
+Give the test a locator that describes the control users interact with. The practice app exposes a checkbox named “Weekly activity summary” and a button named “Save preferences.”
 
-Today you will use Claude to improve locator choices.
+1. Open `preferences.spec.mjs`. Compare the checkbox locator with a CSS chain that depends on the control being the first input in a form.
+2. Try the role and accessible name together.
 
-1. Pick a Playwright test or a page you want to test.
-2. Paste the relevant markup or test snippet.
+```js
+const weekly = page.getByRole('checkbox', { name: 'Weekly activity summary' })
+await expect(weekly).toBeChecked()
+```
 
-::: prompt Paste this prompt and hit Enter
-Review these Playwright locators or this page markup:
+3. If two controls match, scope the locator to the right form or region and keep the name specific. Use an agreed `data-testid` where an explicit test contract is helpful. A missing accessible name on a user-facing control is a finding worth recording.
 
-[paste test or markup]
+::: prompt Review one locator
+Review this Playwright locator and the relevant markup:
 
-Recommend stable locator strategies. Prefer:
+[paste one locator and its markup]
 
-- getByRole
-- getByLabel
-- getByText where appropriate
-- getByTestId only when user-facing locators are not stable enough
-
-Explain which selectors are brittle and why.
+Give me a stable version using the role and accessible name where possible. If the locator matches multiple controls, suggest a user-meaningful scope.
 :::
 
-3. If you are in the repo, ask Claude to update one test.
-
-::: followup Follow up with this
-Update one Playwright test to use more stable locators. Keep behavior the same and run the targeted test.
+::: followup Tighten a locator without hiding a failure
+Update one Playwright test to use a stable, user-facing locator. Keep the assertion and run the targeted test. If the accessible name is missing, show me that evidence before proposing a test ID.
 :::
 
-4. If the app needs better accessible names, note that as a product or dev follow-up rather than hiding it with a brittle selector.
-
-You're done for the day. Tomorrow: making daily QA planning repeatable.
+Run `npm run browser -- --project=pass` after a change. See [Playwright’s locator guide](https://playwright.dev/docs/locators).
 
 ::: takeaway
-Stable locators make tests less flaky and often reveal accessibility gaps in the product.
+A meaningful locator makes the test more precise and can reveal a control whose name needs fixing.
 :::

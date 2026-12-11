@@ -1,40 +1,19 @@
-Bug triage gets messy when severity, priority, reproducibility, and release risk are mixed together. Claude can help separate them. This is valuable because a cleaner triage note makes the decision easier without pretending priority is purely a QA call.
+Make a first triage decision based on what happened in each attempt. For the practice bot, a flaky result means the same check failed first and passed on retry. It leaves the original failure open for investigation.
 
-Today you will use Claude to prepare a bug for triage.
+1. Run `node qa-bot.mjs report flaky` and label each sentence you write as **observed** or **hypothesis**.
+2. Write an observed sentence that names both attempts and their HTTP responses. Write a hypothesis that stays tentative, such as “The first failure may have come from the Save service.”
+3. Decide what evidence would justify routing it. A useful next check is to inspect the first Save request and compare the retry on the same contract.
 
-1. Pick one bug report.
-2. Paste it into Claude.
+::: prompt Triage the two attempts
+Here are two synthetic attempt rows for the same check:
 
-::: prompt Paste this prompt and hit Enter
-Help me triage this bug report:
+[paste the first attempt and retry]
 
-[paste bug report]
-
-Separate:
-
-- Confirmed facts
-- Missing evidence
-- Reproducibility
-- User impact
-- Severity
-- Priority factors
-- Release risk
-- Questions for Product, Engineering, or Support
-
-Do not decide priority for me. Give me a recommendation with reasoning.
+Draft a handoff with observed behavior, one tentative hypothesis, one owner to ask and one discriminating check. Cite the attempt IDs and keep the original failure visible.
 :::
 
-3. Add any missing context.
-4. Ask Claude to draft a triage comment.
-
-::: followup Follow up with this
-Draft a concise triage comment I can add to the ticket. Include evidence, impact, recommendation, and open questions.
-:::
-
-5. Edit before posting.
-
-You're done for the day. Tomorrow: choosing a regression set.
+A 503 supplies a clue about this request. A broader service or network incident takes additional evidence.
 
 ::: takeaway
-Good triage separates evidence, impact, severity, priority, and open questions instead of blending them into one opinion.
+A passing retry changes the classification. Both attempts still belong in the handoff.
 :::

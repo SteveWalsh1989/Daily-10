@@ -1,30 +1,15 @@
-Claude can generate many test cases quickly. That is not the same as generating good tests. Today's technique is to ask Claude to define the quality bar before it writes any test cases. This helps immediately because you can judge whether the generated set covers real risk, automation value, and release confidence instead of just producing a long checklist.
+“Click Save” tells a tester what to do. Today you’ll specify what a user should still see after Save has finished.
 
-1. Open claude.ai in two browser tabs.
+1. Create a local note named `qa-contract.md`. Write this rule: “Turning on Weekly activity summary and saving keeps it checked after reload.”
+2. Write the starting state, action and expected result as a single scenario. Start with the setting unchecked in a fresh browser session. Check it, save, wait for the confirmation, reload and inspect the checkbox again.
+3. Run `node qa-bot.mjs report pass`. In the first attempt, find both the successful Save response and the checked setting after reload.
 
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your QA role] testing a login flow for a web app. Write test cases for it. Do not ask follow-up questions.
+::: prompt Find a false positive
+The intended behavior is that turning on Weekly activity summary and saving keeps it checked after reload. The status can say “Preferences saved” even when the value is wrong. Give me one assertion that could still pass in that situation and one assertion that would catch the user-visible problem.
 :::
 
-2. Do not read the output yet. Switch to Tab 2.
-
-::: tab Tab 2
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your QA role] testing a login flow for a web app. Before writing test cases, define what a high-quality test set should cover. Include happy path, negative cases, security-sensitive behavior, accessibility, edge cases, and what should be automated versus manually explored.
-:::
-
-::: followup Follow up with this
-Now write the test cases using that quality bar. Keep them grouped by risk and mark which ones are best suited for Playwright automation.
-:::
-
-3. Compare the two outputs.
-4. Notice whether the second version is better organized by risk and automation value.
-
-You're done for the day. Tomorrow: giving Claude the product context it needs.
+Add your stronger assertion to the note. For example, “After reloading, the checkbox is checked.”
 
 ::: takeaway
-Claude's test generation improves when it first has to name what good coverage means.
+An assertion earns its place by observing the user outcome that can break.
 :::

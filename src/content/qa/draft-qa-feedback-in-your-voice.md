@@ -1,42 +1,23 @@
-QA feedback needs to be precise and constructive. You are often communicating risk, not just reporting defects. Teaching Claude your style helps it draft comments that keep evidence, blocker status, and recommended next steps clear.
+Turn a checked triage draft into a short handoff a teammate can act on. Keep the uncertainty intact while making the tone your own.
 
-Today you will teach Claude your style for bug comments, release notes, and test feedback.
+1. Read the grounded flaky draft in `drafts/` and write the opening sentence you would use in your team’s bug tracker.
+2. Keep the two attempts, scope and next check visible. Ask for the missing evidence in one sentence and identify who can get it.
+3. Read the draft aloud and remove any phrases implying the incident is resolved solely because the retry passed.
 
-1. Gather two or three examples of QA feedback you would send.
-2. Paste them into Claude.
+::: prompt Draft a QA handoff in my voice
+Use this short sample as a tone guide:
 
-::: prompt Paste this prompt and hit Enter
-I want help drafting QA feedback in my voice.
+[paste an approved writing sample]
 
-Here are examples:
+Rewrite this reviewed practice triage draft:
 
-Example 1:
-[paste feedback]
+[paste the checked draft]
 
-Example 2:
-[paste feedback]
-
-Example 3:
-[paste feedback]
-
-Extract my style. Cover tone, directness, how I describe risk, how I separate blockers from observations, and how I ask for help from developers or PMs.
+Keep the first-attempt failure, retry, evidence IDs and unresolved question. End with a concrete next step for the owner.
 :::
 
-3. Correct the style guide.
-4. Try it on a real finding.
-
-::: followup Follow up with this
-Using that style, draft feedback for this finding:
-
-[paste finding, bug, release risk, or test failure]
-
-Separate blocker, risk, evidence, and recommended next step.
-:::
-
-5. Edit before sending and feed your rewrite back.
-
-You're done for the day. Tomorrow: building a small QA utility.
+Use the result as a draft for review. In this practice exercise your deliverable is the local note.
 
 ::: takeaway
-Claude can help QA communication land better when it understands your tone and how you frame evidence.
+Tone can make a handoff easier to read. The evidence and remaining uncertainty still need to survive the edit.
 :::

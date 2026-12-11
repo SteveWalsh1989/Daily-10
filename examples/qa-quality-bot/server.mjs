@@ -50,5 +50,5 @@ createServer(async (request, response) => {
   }
   respond(response, 200, { weeklySummary: fixture === 'regression' ? false : body.weeklySummary })
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Notification preferences at http://127.0.0.1:${port}`)
+  process.stdout.write(`Notification preferences at http://127.0.0.1:${port}\n`)
 })
