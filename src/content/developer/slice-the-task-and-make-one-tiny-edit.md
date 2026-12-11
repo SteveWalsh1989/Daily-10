@@ -6,6 +6,8 @@ Task: [small change]. State which file you need to inspect, the one file you exp
 
 Approve only after you can explain the edit in one sentence. If using the sample task, adding one test to `task-count.test.mjs` is enough. Run `node --test task-count.test.mjs` and expect one more passing test than before. Review the diff for unexpected files.
 
+::: screenshot developer/zero-label-check
+
 ::: takeaway
 A small edit is complete when you know what changed, why it is in scope, and which check passed.
 :::

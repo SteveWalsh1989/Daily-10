@@ -1,40 +1,18 @@
-Multiple Claude sessions or worktrees can save time when tasks are independent. They can also create merge conflicts, duplicated work, and inconsistent decisions. Parallel work only helps when ownership is clear.
+Split one task only if the two parts can proceed from a shared baseline. Use a disposable practice project and plan a read-only review alongside one implementation.
 
-Today you will learn when splitting work reduces waiting time and when it just moves the hard part into integration.
+| Session     | Inputs                                       | Output                                           |
+| ----------- | -------------------------------------------- | ------------------------------------------------ |
+| Implementer | Starter repo and the archived-task assertion | Count change and test output in its own worktree |
+| Reviewer    | Acceptance checks and the same base commit   | A read-only list of cases to verify              |
 
-1. List two or three tasks from a real project or imagined branch.
-2. Ask Claude whether they can be split safely.
-
-::: prompt Paste this prompt and hit Enter
-I have these developer tasks:
-
-[tasks]
-
-Tell me whether any of them should be split across separate Claude sessions, branches, or worktrees.
-
-For each possible split, define:
-
-- What each session owns
-- Files or areas each session must avoid
-- Shared decisions that must be made first
-- Verification each session should run
-- Integration order
-- Why parallel work is or is not worth it
-
-If the tasks are too coupled, say so clearly.
+::: prompt Check whether the split is worth it
+Given [task], [base commit or starting state], and [two proposed work lanes], identify any overlap in files or decisions. Describe one integration order and who should run the final check. If the second lane would wait on the first, suggest one sequential pass.
 :::
 
-3. Look for overlap. If two sessions would touch the same files, the split is probably not worth it.
-4. Ask for a safer version.
+For the example, integrate the implementation first, then compare its diff with the review notes and run `node --test task-count.test.mjs` once against the integrated state. Confirm each working directory and branch with `git worktree list` before editing. [Anthropic's session and worktree guidance](https://code.claude.com/docs/en/how-claude-code-works#work-across-branches)
 
-::: followup Follow up with this
-Reduce this to the safest useful split. If the safest option is one session doing the work sequentially, recommend that instead.
-:::
-
-5. Save the rule for later. Do not run parallel sessions today unless the work is genuinely independent.
-
-You're done for the day. Tomorrow: deciding when not to reach for Claude.
+::: screenshot developer/parallel-worktrees
 
 ::: takeaway
-Parallel Claude sessions help when ownership is clear and files do not overlap. If coordination is the hard part, keep the work in one lane.
+Parallel sessions need an agreed baseline, clear ownership, and one check after integration.
 :::

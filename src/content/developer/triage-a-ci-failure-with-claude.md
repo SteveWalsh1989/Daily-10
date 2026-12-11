@@ -1,47 +1,21 @@
-CI failures are one of the most practical places to use Claude carefully. The trap is pasting a log and asking for a fix. Good triage separates noisy output from the first meaningful failure, finds a local reproduction command, and avoids changing code before the evidence points somewhere.
+Find the first actionable failure in one CI job. Use a sanitized log from an approved repo or this practice excerpt from the Node test reporter:
 
-Today you will use Claude to turn a failing job into a clear next step.
+```text
+✖ excludes archived tasks when counting open tasks
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2 !== 1
+ℹ pass 2
+ℹ fail 1
+```
 
-1. Open a failed CI job, test run, or build log. Use a safe repo or sanitized output.
-2. Copy only the relevant section: command, failing step, error, stack trace, and nearby context. Remove secrets, customer data, tokens, internal URLs, and private branch names.
-3. Ask Claude to triage before proposing fixes.
-
-::: prompt Paste this prompt and hit Enter
-I need to triage this CI failure.
-
-CI context:
-[paste job name, command, and relevant log excerpt]
-
-Do not suggest code changes yet. First tell me:
-
-- The first meaningful failure in the log
-- What output is likely noise
-- The likely failing area of the codebase
-- The smallest local command I should run to reproduce it
-- What extra context would change your diagnosis
-- Whether this looks like a code issue, test issue, environment issue, dependency issue, or flaky failure
-  :::
-
-4. Run or inspect only the smallest next check.
-
-::: followup Follow up with this
-Here is the local result:
-
-[paste command output or inspection result]
-
-Update the diagnosis. Separate confirmed facts from assumptions. If a code change is needed, propose the smallest fix plan only.
+::: prompt Triage the first actionable failure
+Read [failing step and short log excerpt]. Identify the first application or test failure, quote the line that proves it, and suggest one safe command to reproduce it. Separate any setup or version difference I still need to check. Keep the investigation read-only.
 :::
 
-5. If the failure is flaky or environmental, ask for evidence before changing code.
+For the sample, reproduce it with `node --test task-count.test.mjs` and the regression fixture from Day 18. Check the CI job's working directory and runtime if your local result differs. Keep the failing assertion and environment detail together before deciding what to fix.
 
-::: followup Optional follow up
-This may be flaky or environment-related. What evidence would prove that, and what should I avoid changing until we know?
-:::
-
-6. Save the final diagnosis as a PR comment or issue note if it would help reviewers.
-
-You're done for the day. Tomorrow: preparing a clean demo.
+::: screenshot developer/archived-task-failing-test
 
 ::: takeaway
-Use Claude to shrink CI noise into a reproducible signal. Do not let a failing log turn into a speculative patch.
+Follow the first actionable assertion back to a reproducible check and verify any environment difference before changing code.
 :::

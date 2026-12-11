@@ -1,42 +1,17 @@
-Claude sessions get long. Context windows fill up. Agents restart. A good handoff note keeps the next session from rediscovering the same facts or repeating the same mistakes. It is especially useful when a task spans days, branches, or debugging sessions.
+Make a fresh Claude session useful in one turn. Write a note with the goal, the repository state, the last verification, and the next step. Use a practice change or your own approved repo.
 
-Today you will write a context handoff for future-you or a fresh Claude session.
-
-1. Open a recent Claude-assisted task, branch, debugging note, or tool you built.
-2. Ask Claude to create a handoff note.
-
-::: prompt Paste this prompt and hit Enter
-Create a context handoff note for the next Claude coding session.
-
-Current work:
-
-[paste task, branch notes, or rough status]
-
-Write:
-
-- Goal
-- Current state
-- Files or areas involved
-- Decisions already made
-- Commands or tests already run
-- Known risks or open questions
-- What not to change
-- Best next step
-
-Keep it factual. Do not invent progress.
+::: prompt Write a handoff for a fresh session
+Turn [goal], [current branch and files], [last command and observed result], and [next decision] into a four-line handoff. Mark anything you did not observe. Return a note that a new session can use without the previous chat.
 :::
 
-3. Correct anything that sounds more certain than the evidence supports.
-4. Ask for the shortest useful version.
+Paste the note into a fresh session and ask it to restate the next check before editing. The practice handoff should point it to the count fix and the archived-case assertion. If it asks which branch or what failed before, add that specific missing detail.
 
-::: followup Follow up with this
-Compress this into a handoff note I could paste at the start of a new Claude Code or claude.ai session. Keep only what would prevent wasted time or mistakes.
+::: screenshot developer/archive-session-handoff
+
+::: bonus Resume with the right context
+In a local Claude Code terminal, `claude --resume` reopens a saved session. `/compact` summarises the current conversation and accepts a focus like `/compact keep the regression test result and open decisions`. A file you can open in a fresh session keeps the handoff independently useful. [Anthropic's session guide](https://code.claude.com/docs/en/how-claude-code-works)
 :::
-
-5. Save it somewhere useful if the task will continue.
-
-You're done for the day. Tomorrow: comparing models without guessing which one is better.
 
 ::: takeaway
-A handoff note turns messy session history into the context the next session actually needs: goal, state, decisions, verification, risks, and next step.
+Test a handoff in a fresh session and add only the detail it needs to continue correctly.
 :::

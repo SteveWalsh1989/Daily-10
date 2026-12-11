@@ -11,3 +11,7 @@ If you are working in browser chat, reuse the skill text as a prompt and paste a
 ::: takeaway
 A reusable review should make it easier for the next reviewer to trace the change back to evidence.
 :::
+
+::: bonus Separate readiness from publishing
+Keep the project skill read-only. Decide whether to publish after checking the exact diff, the test result, and the intended branch. Day 25 explains what the native /ship and gstack workflows can do after that decision.
+:::

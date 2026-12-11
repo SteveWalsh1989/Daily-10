@@ -1,48 +1,13 @@
-Code review is one of the highest-leverage places to use Claude carefully. The goal is not to outsource judgment. It is to turn your judgment into feedback that is clearer, faster, and easier to act on.
+Turn one verified finding into a review comment someone can act on. Use a comment you have permission to share as a style reference, or use these cues: brief, specific, and open to a better fix.
 
-Today you will teach Claude how you want review comments to sound, then test whether it can draft feedback without softening the engineering concern.
-
-1. Find two or three review comments you have written or would be willing to send.
-2. Paste them into a new chat.
-
-::: prompt Paste this prompt and hit Enter
-I want help drafting code review feedback in my voice.
-
-Here are examples of review comments I would send:
-
-Example 1:
-[paste comment]
-
-Example 2:
-[paste comment]
-
-Example 3:
-[paste comment]
-
-Extract my review style. Cover tone, directness, structure, when I ask questions, when I make recommendations, and how I explain risk.
+::: prompt Draft a review comment from evidence
+Use my style cues [style cues] to draft a review comment for [verified finding]. Name the affected behaviour, the exact case that shows it, and one proposed next step. Keep the wording concrete and mark whether the issue blocks this PR.
 :::
 
-3. Correct anything that is not how you want to show up in review.
-4. Try it on a real diff or small code excerpt.
+Practice finding: the archive fix changes the count rule, but the starter test still covers only open plus done. A concise blocking comment could read: “Could we add one open task and one archived task to the count test? The old filter returns 2 for that case, so an assertion for 1 would prove this fix.”
 
-::: followup Follow up with this
-Using that style, draft review feedback on this code. Separate true blockers from suggestions.
-
-[paste code or diff]
-:::
-
-5. Edit the draft before you send anything. If you rewrite it heavily, feed that back.
-
-::: followup Follow up with this
-I rewrote your draft like this:
-
-[paste rewrite]
-
-What should you change about the review style guide to get closer next time?
-:::
-
-You're done for the day. Tomorrow: adding a weekly improvement loop.
+Confirm the finding against the diff before saving the draft for your review.
 
 ::: takeaway
-Claude can draft review comments faster. Your judgment still decides what is true, what matters, and what should be sent.
+Give a reviewer the behaviour, the evidence, and one clear next action.
 :::

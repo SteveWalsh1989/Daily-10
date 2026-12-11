@@ -1,38 +1,17 @@
-Claude is good at refactoring, but it can also change behavior while calling it cleanup. A useful refactor should make the code easier to read without making the branch harder to trust.
+Start with the green archived-task test from Day 19. If you are starting here, [download the practice task list](/practice/developer-task-list.zip) and use the worked result below to rehearse the decision in chat.
 
-Today you will set the guardrails before asking for a refactor. Pick a small file with duplication, unclear names, or a function that has grown too large.
+1. Run `node --test task-count.test.mjs` to record your baseline.
+2. Ask Claude to preview one refactor. Compare the preview against the three statuses `open`, `done`, and `archived`.
+3. If the change makes the rule easier to read, apply it in your practice copy and rerun the same check. Keep the two outputs with the diff.
 
-1. Open Claude Code in your repo.
-2. Ask for a refactor plan only.
-
-::: prompt Paste this in Claude Code
-I want to refactor [file or function].
-
-Do not edit yet. First:
-
-- Explain what behavior must stay exactly the same
-- Identify the smallest refactor that improves readability
-- List what tests or checks protect this behavior
-- Tell me what you will not change
-  :::
-
-3. Review the plan. Make it smaller if needed.
-
-::: followup Follow up with this
-Make the refactor smaller. Limit it to naming, extraction, or local control-flow cleanup. Do not introduce a new abstraction unless the existing code already points to one.
+::: prompt Preview a behaviour-preserving refactor
+Show how you would extract the open-task predicate into a named function in task-count.ts. Keep the public functions and their behaviour intact. Show the proposed diff and explain what the test covers. Wait before editing.
 :::
 
-4. Let it edit.
-5. Ask it to verify and explain the diff.
+A possible result is an `isOpenTask` predicate that still checks exactly `task.status === 'open'`. In the small starter, the inline comparison already reads clearly, so keeping it is a reasonable review decision. Either way, confirm the test set still passes.
 
-::: followup Follow up with this
-Run the relevant verification. Then explain the diff in terms of behavior-preserving changes only.
-:::
-
-6. Read the diff yourself. If you cannot explain it, it is not ready.
-
-You're done for the day. Tomorrow: turning the fix into a note.
+::: screenshot developer/refactor-check
 
 ::: takeaway
-A refactor prompt should say what must stay the same as clearly as what should improve.
+Run the same check on both sides of a refactor and keep the edit only if it improves the code you have to maintain.
 :::

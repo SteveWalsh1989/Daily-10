@@ -1,45 +1,20 @@
-A good PR is not just a diff. It is the problem, the approach, the risk, and the verification in a form another developer can challenge. Claude can help find gaps before a reviewer has to spend time on them.
+Draft the pull request while you still remember what you verified. In the practice project, the change fixes the active count when an archive is present. Use the actual test output from your change or the worked result shown below.
 
-Today you will use Claude to prepare the branch story before opening the PR.
-
-1. Open Claude Code on a branch with a small change. If you do not have one, use the test/fix from this track's bug-fix sequence.
-2. Ask for a pre-PR pass.
-
-::: prompt Paste this in Claude Code
-Review the current branch diff against the base branch.
-
-Do not edit yet. I want:
-
-- A one-paragraph PR summary
-- The user-visible or developer-visible behavior change
-- The riskiest part of the diff
-- Tests/checks already run
-- Tests/checks still missing
-- Any unrelated changes that should be split out
-- Ticket, issue, or PR links that should be included
-- Follow-up work that should be named separately from completed work
-  :::
-
-3. Read the risks and missing checks. Run or add what is reasonable.
-4. Ask for the final PR description.
-
-::: followup Follow up with this
-Write a concise PR description with these sections:
-
-Problem
-Solution
-Validation
-Risks
-Links
-Follow-up
-
-Keep it factual and avoid hype.
+::: prompt Draft a local PR description
+Write a short pull request draft from [problem], [diff summary], and [test command and observed result]. Use headings for Change and Verification. Include any real gap in the checks. Return the draft here for me to review.
 :::
 
-5. Compare the description to the diff. If it overclaims, correct it.
+For the practice fix, the verification should name the open-plus-archived case and `node --test task-count.test.mjs`. Read the draft against the diff and save the text locally. That completes the exercise.
 
-You're done for the day. Tomorrow: turning PR readiness into a reusable skill.
+::: screenshot developer/archive-pr-draft
+
+### Know what the ship commands do
+
+- **Native Claude Code `/ship`** can commit local changes, push your branch, open a GitHub pull request, run review, and watch the PR for checks and feedback. Review branch rules and any existing auto-merge settings before starting. Inspect all new and changed files. Check the current CLI and GitHub prerequisites. [Anthropic's /ship guide](https://code.claude.com/docs/en/ship-command)
+- **Garry Tan's gstack** offers the third-party `/gstack-ship` skill. Its workflow runs tests and review and can update release files, push, and open a PR with evidence. Read the installed skill and check which external reviewers your setup enables. [gstack repository](https://github.com/garrytan/gstack) · [gstack ship skill source](https://github.com/garrytan/gstack/blob/main/ship/SKILL.md)
+
+Both can publish work under your account, so keep this exercise local. On a real change, start either only when the repository and branch are approved for publication.
 
 ::: takeaway
-Before human review, make the branch easier to understand and easier to challenge.
+Finish the evidence-backed draft before giving a ship workflow permission to act on your branch.
 :::

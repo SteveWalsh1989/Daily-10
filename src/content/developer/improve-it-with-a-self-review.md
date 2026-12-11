@@ -1,42 +1,13 @@
-The first version of a tool is a draft. Today you will run it on real input, make Claude critique the result, and then apply your own judgment. That is where confusing output, missing context, and weak assumptions become visible.
+Use the test-summary helper from Day 30, or review this flawed starting rule in chat: “If the fail count is missing, use zero.” A partial transcript containing only `ℹ pass 3` could then be reported as a successful run. Write your expected result before asking Claude: `Unknown test result`.
 
-This is where the tool starts becoming yours instead of a generic output.
-
-1. Open the tool from yesterday.
-2. Run it on a real example.
-3. Paste the result into Claude.
-
-::: prompt Paste this prompt and hit Enter
-Here is the tool we built and a real result from using it:
-
-[paste tool description and output]
-
-Review it critically:
-
-- What did it do well?
-- What is confusing?
-- What would make the output more useful?
-- What edge cases are likely to fail?
-- What should stay out of scope?
-
-Then suggest the one highest-value improvement.
+::: prompt Review the helper against a partial transcript
+Inspect [helper code]. For a transcript containing only “ℹ pass 3”, identify whether the output can imply a green run. Show one local check and the smallest correction if it fails. Preserve the output for the original complete transcript.
 :::
 
-4. Add your own feedback. Be specific about what felt off.
+Try both inputs. You are done when the complete summary still says `3 passed, 0 failed` and the partial one prints `Unknown test result`. If you are reviewing in chat, check the proposed logic on paper and ask which line prevents the false green result.
 
-::: followup Follow up with this
-My feedback is:
-
-[paste your feedback]
-
-Update the improvement recommendation. Keep it to one change unless two are tightly connected.
-:::
-
-5. If the improvement is worth it, ask Claude Code to make only that change.
-6. Try the tool again.
-
-You're done for the day. Tomorrow: teaching Claude to draft review feedback in your voice.
+::: screenshot developer/test-summary-missing-count
 
 ::: takeaway
-Iterate from real usage. Claude can critique the output, but your judgment decides which improvement is worth making.
+Test the input that would produce a misleading success message before you trust a helper's output.
 :::

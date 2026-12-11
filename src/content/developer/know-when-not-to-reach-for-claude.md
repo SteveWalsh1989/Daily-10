@@ -1,47 +1,17 @@
-A mature Claude workflow includes restraint. Some tasks should be done manually, discussed with a human, or handled with Claude only as a coach. Stop rules protect sensitive work, high-risk changes, and the moments where doing the work yourself makes you better.
+Pick a stop rule you can recognise mid-session. For example, stop and use the approved incident route if the next step needs production credentials or real customer records. Use a local fixture if you only need to understand a format or reproduce behaviour.
 
-Today you will define your own stop rules so Claude usage stays deliberate instead of becoming a reflex.
+Consider these three cases:
 
-1. Pick three tasks: one low-risk, one ambiguous, and one sensitive or high-stakes.
-2. Before you paste anything, write down the context you would need and the context you should not share.
+1. One failing assertion in the synthetic task list, with a local command you can rerun.
+2. A production export with customer identifiers, with no approved way to share it.
+3. A proposed write to a shared system whose effect you cannot verify.
 
-::: note Sensitive context boundary
-For sensitive tasks, use a sanitized summary first. Do not paste secrets, credentials, private customer records, unreleased incidents, or internal material that your company policy does not allow in AI tools.
+::: prompt Pick a safe next step
+Given [sanitized situation], [data I am allowed to use], and [checks available], recommend one local check, a smaller synthetic exercise, or a handoff to the responsible human. Give the specific condition that determines the choice.
 :::
 
-3. Ask Claude to classify whether it belongs in the workflow.
-
-::: prompt Paste this prompt and hit Enter
-Classify these tasks by how I should use Claude:
-
-[tasks]
-
-Use these categories:
-
-- Use Claude directly
-- Use Claude as a coach or reviewer only
-- Do the work manually first, then use Claude to improve clarity
-- Do not use Claude for this task
-- Ask a human before using Claude
-
-For each task, explain the reason. Consider privacy, secrets, customer data, production risk, learning value, unclear requirements, and whether a human conversation would be faster.
-:::
-
-4. Turn the result into personal stop rules.
-
-::: followup Follow up with this
-Turn this into a short "when not to use Claude" checklist for my developer workflow. Keep it practical and strict.
-:::
-
-::: followup Follow up with this
-For each rule, add a safe alternative: use a sanitized summary, ask a human, do the first pass manually, or use Claude only as a reviewer.
-:::
-
-5. Save the checklist in your notes or repo instructions if appropriate.
-6. Use it before demos, high-risk changes, and anything involving sensitive information.
-
-You're done for the day. Tomorrow: teaching another developer what you built.
+For the practice cases, continue locally for the first, use a synthetic example or an approved human route for the second, and stop before the third write. Save one stop condition that applies to your work.
 
 ::: takeaway
-The goal is not maximum Claude usage. The goal is better engineering judgment.
+Decide how to stop before the task reaches sensitive data, shared-system changes, or an outcome you cannot verify.
 :::

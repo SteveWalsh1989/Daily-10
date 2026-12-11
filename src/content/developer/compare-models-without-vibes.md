@@ -1,37 +1,22 @@
-Model comparisons are easy to do badly. The answer that sounds more confident is not always better. Today you will compare two Claude tiers, for example {{CLAUDE_MODEL_COMPARISON_EXAMPLES}}, against a rubric instead of vibes. You are trying to learn which output you can trust for a specific developer task, not which model sounds more polished.
+Compare two models you can access, such as {{CLAUDE_MODEL_COMPARISON_EXAMPLES}}. Keep the prompt, tools, and source context the same in fresh sessions. Record the exact model and effort shown. In Claude Code, use `/model` and `/effort`. In Claude.ai, use the model menu beside Send, where an effort option may also be available. [Claude Code model settings](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 
-1. Choose two Claude tiers your plan supports.
-2. Pick one small developer task that can be judged without touching sensitive code.
-3. Send the same prompt to both tiers — easiest in two browser tabs on claude.ai with the model selector set differently in each.
-
-::: prompt Paste the same prompt into both tabs
-I need help with this developer task:
-
-[task]
-
-Before giving the answer, state your assumptions. Then provide the smallest useful response and the verification I should use before trusting it.
+::: prompt Run this challenge in both sessions
+The task list counts items whose status is not 'done'. Only 'open' should count. Give the smallest predicate change and one regression fixture that would fail on the old predicate. State the expected and actual old counts. Read-only.
 :::
 
-4. Paste both outputs into one chat and ask for a rubric-based comparison.
+Score each response against the reference **before** comparing time or usage. The predicate is `status === 'open'`. With one open and one archived task, the old count is `2` and the correct count is `1`. Record correctness, turn time, and usage if your interface shows it. Label unknown values accordingly.
 
-::: followup Follow up with this
-Compare these two outputs using this rubric:
+Only one model available? Use the same model at two supported effort levels, or score these two sample answers:
 
-- Correctness
-- Clear assumptions
-- Fit for the task
-- Simplicity
-- Risk awareness
-- Verification quality
-- Things I would need to check myself
+- **Sample A** uses `status === 'open'` and checks open plus archived, expecting `1` instead of the old `2`.
+- **Sample B** proposes the same predicate but checks open plus done, where both versions return `1`.
 
-Do not choose the more confident answer by default. Choose the answer I should trust more and explain why.
+::: screenshot developer/archive-model-reference
+
+::: bonus Try one deliberate escalation
+If {{CLAUDE_OPUS_EXAMPLE}} or another available model misses a fixture, retry it in a fresh session at a different effort while keeping everything else fixed. Record whether the specific failure disappears and whether the extra time or reported usage is worthwhile. In the Claude API, effort is set through `output_config.effort`, and the example Opus model ID is `{{CLAUDE_OPUS_API_ID}}`. [Anthropic's latest model lineup](https://platform.claude.com/docs/en/models/overview)
 :::
-
-5. Save what you learned in your model-selection rules.
-
-You're done for the day. Tomorrow: splitting work across agents only when it is worth it.
 
 ::: takeaway
-Judge model output by task fit, assumptions, risk handling, and verification. Confidence is not evidence.
+Pick the quickest setup that clears your correctness checks and record when you would increase effort or switch models.
 :::

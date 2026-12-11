@@ -1,35 +1,13 @@
-Teaching forces clarity. If you cannot explain your Claude workflow to another developer, it is probably too fuzzy or too dependent on hidden context. A short walkthrough shows what is durable and what only works because you know the hidden context.
+Prepare a five-minute handoff so someone else can try the workflow. Use this sequence: define the behaviour, make a red check, make the smallest change, and rerun the same check.
 
-Today you will prepare a five-minute walkthrough and show it to one person.
-
-1. Open your notes, repo brief, or local tool.
-
-::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough for another developer.
-
-I want to show:
-
-- How I use Claude to scope tasks before editing
-- How I use tests and verification as guardrails
-- How I use Claude review before opening a PR
-- One concrete tool or workflow I built
-
-Draft a talk track that is clear, technical, and honest about limitations.
+::: prompt Draft a short practice handoff
+Write three steps a teammate can follow in five minutes using [safe starter], [expected before and after results], and [one verification command]. Identify the one decision they should make themselves and supply the expected test result.
 :::
 
-2. Choose the most concrete demo. Avoid showing everything.
-3. Ask for likely questions.
+For the [practice task list](/practice/developer-task-list.zip), point them to `task-count.ts`, `task-count.test.mjs`, and `node --test task-count.test.mjs`. Ask them to choose the fixture that distinguishes the old behaviour. One open and one archived task should change from `2` to `1`. Try the instructions yourself in a fresh copy or have a willing colleague read through them.
 
-::: followup Follow up with this
-What questions or objections might a senior developer raise after seeing this? Give me direct answers that do not oversell the workflow.
-:::
-
-4. Walk one teammate, friend, or past-you through the workflow.
-5. Ask what felt useful and what felt unsafe or unclear.
-6. Save the feedback.
-
-You're done for the day. Tomorrow: triaging a CI failure with Claude.
+::: screenshot developer/archived-task-failing-test
 
 ::: takeaway
-If another developer can understand the workflow quickly, you have built more than a private prompt collection.
+A repeatable handoff gives a teammate safe inputs, one meaningful choice, and a result they can check.
 :::

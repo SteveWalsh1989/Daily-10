@@ -1,39 +1,13 @@
-Fixes disappear into git history unless you write down what you learned. Today you will turn a debugging session into a short engineering note. The point is not documentation for its own sake; it is preserving the symptom, root cause, dead ends, final fix, and verification while the details are still fresh.
+Save enough evidence for the next person who sees the same symptom. Use your own fix or this practice result: one open task and one archived task displayed a count of `2`, the rule changed to count only `status === 'open'`, and all three tests then passed.
 
-This is especially useful for flaky tests, confusing framework behavior, production incidents, and "we should remember this" moments.
-
-1. Open the chat or terminal history from a recent debugging session.
-2. Paste the important parts into Claude.
-
-::: prompt Paste this prompt and hit Enter
-Turn this debugging session into a short engineering note.
-
-Raw notes:
-[paste logs, commands, failed hypotheses, and final fix]
-
-Write:
-
-- Symptom
-- Root cause
-- What we tried that did not work
-- Final fix
-- How to verify it
-- What to watch for next time
-
-Keep it factual and concise.
+::: prompt Write a four-line fix note
+Draft a note from [symptom and input], [cause], [small change], and [observed verification]. Use one line each for Symptom, Cause, Change, and Evidence. Flag any missing reproduction or result.
 :::
 
-3. Read the note. Correct any overconfident wording.
-4. Ask where it should live.
+For the starter, a complete evidence line reads: “`node --test task-count.test.mjs` passed three tests, including the open-plus-archived case.” Check the note against the actual output and save it alongside the issue or your local practice notes.
 
-::: followup Follow up with this
-Where should this note live so it is useful later? Give me the best option for a repo doc, an issue comment, a PR comment, or a team note. Explain the tradeoff.
-:::
-
-5. Save it in the appropriate place if it is useful.
-
-You're done for the day. Tomorrow: building a code review lens.
+::: screenshot developer/archived-task-passing-test
 
 ::: takeaway
-Turn a messy debugging session into a note future-you can use. Keep it grounded in confirmed facts, not the story you wish had happened.
+A durable fix note connects one reproducible symptom to the change and the check that proved it.
 :::

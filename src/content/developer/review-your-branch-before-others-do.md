@@ -1,35 +1,13 @@
-Today you will use yesterday's review lens on your own branch. The point is not to get Claude to approve your work. The point is to catch the avoidable issue before another developer spends review attention on it.
+Review the change a teammate will receive. Use an approved branch or [the practice task list](/practice/developer-task-list.zip) with the archived-task fix. In a committed branch, substitute the actual target branch for `main` in `git diff main...HEAD`. Use `git diff HEAD` for uncommitted changes to tracked files and `git status --short` to see any new files.
 
-1. Open a branch with a small diff.
-2. Open Claude Code.
-
-::: prompt Paste this in Claude Code
-Review the current branch diff using this review lens:
-
-[paste your checklist from yesterday]
-
-Start with findings only. For each finding, include:
-
-- The file and line if you can identify it
-- The risk
-- Why it matters
-- A suggested fix
-
-If there are no findings, say that and list remaining test gaps.
+::: prompt Run one read-only branch review
+Read [the diff against the target base] and [verification output]. Check whether the described behaviour, the files changed, and the test evidence agree. Return one concrete blocker or the strongest missing check. For each point, cite the affected file and the input or output that confirms it.
 :::
 
-3. Read the findings like a reviewer, not like a defendant. Decide what is real.
-4. For one real issue, ask for a focused fix.
+Confirm the finding yourself. In the example, `git diff --stat` shows only `task-count.ts`, so open `task-count.test.mjs` and check for the archived case. A passing starter suite can still miss the changed behaviour.
 
-::: followup Follow up with this
-Fix only the first real issue. Keep the change scoped to the affected files and preserve the rest of the branch.
-:::
-
-5. Run the relevant verification.
-6. Ask Claude to update the PR description if the fix changes the story.
-
-You're done for the day. Tomorrow: cleaning up the diff before PR readiness.
+::: screenshot developer/review-code-only
 
 ::: takeaway
-Use Claude before human review to catch avoidable issues and tighten the branch story.
+Review the intended comparison base and independently verify the one finding that would change your next action.
 :::

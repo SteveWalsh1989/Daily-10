@@ -1,39 +1,23 @@
-Today you will build the simplest version of the workflow tool you scoped yesterday. The goal is to get from idea to something you can try, because real usage will tell you more than another planning pass.
+Implement the smallest part of the Day 29 contract. Use a disposable folder and a two-line text fixture. Start here if you have no prior notes:
 
-Keep the build constrained. If the tool is useful only as a script, build a script. If it is useful as a markdown command, build that. If it needs UI, make the first UI plain.
+```text
+ℹ pass 3
+ℹ fail 0
+```
 
-1. Open Claude Code in the repo or folder where this tool should live.
-2. Paste the build brief from yesterday.
+Save those lines to `test-output.txt`. The output for this exercise is exactly `3 passed, 0 failed`.
 
-::: prompt Paste this in Claude Code
-Build the first version of this developer workflow tool:
+::: prompt Build the local test-summary helper
+Propose a dependency-free summarize-checks.mjs that reads Node spec-reporter output from standard input. Read the ℹ pass and ℹ fail summary lines and print “3 passed, 0 failed” for the sample below. Print “Unknown test result” if either count is missing. Show the code and a command I can run before writing any file.
 
-[paste build brief]
-
-Rules:
-
-- Start by inspecting the repo and naming the files you expect to edit.
-- Keep the implementation to the simplest useful version.
-- Do not add dependencies unless you explain why the standard library or existing dependencies are not enough.
-- Add a small usage note.
-- Run the relevant verification.
-  :::
-
-3. Review the plan before edits.
-4. Let it build.
-5. Try the tool yourself with a real input.
-6. If something fails, paste the exact error back.
-
-::: followup Follow up with this
-This is what happened when I tried it:
-
-[paste output, error, or what felt wrong]
-
-Diagnose the issue first, then make the smallest fix.
+ℹ pass 3
+ℹ fail 0
 :::
 
-You're done for the day. Tomorrow: improving it with feedback.
+Save the script, review its input handling, and run `node summarize-checks.mjs < test-output.txt`. Compare its output with the expected line. Keep the fixture for Day 31.
+
+::: screenshot developer/test-summary-tool
 
 ::: takeaway
-The first version should prove the workflow, not the architecture. Build the smallest thing you can run on a real input.
+Build one complete input-to-output path and verify it against the example before expanding the tool.
 :::

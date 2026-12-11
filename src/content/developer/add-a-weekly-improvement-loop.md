@@ -1,35 +1,11 @@
-Your Claude workflow will get stale if it only changes when you remember to improve it. Today you will add a lightweight weekly loop that suggests one improvement based on how you actually worked. The goal is to improve from real friction, not from abstract process ideas.
+Review three artifacts from this week. A useful practice set is the issue note, the PR draft, and the test summary. Mark where you had to repeat a check, look up missing context, or correct Claude.
 
-Keep this modest. One useful improvement beats ten vague ideas.
-
-1. Open the repo or notes folder where your Claude instructions, memory notes, slash commands, and skills live.
-
-::: prompt Paste this in Claude Code
-Add a weekly improvement workflow to my Claude coding instructions.
-
-When I ask for a weekly improvement review, do this:
-
-1. Review recent PR notes, debugging notes, reusable prompts, skills, `CLAUDE.md`, and `MEMORY.md` notes that are available in this folder.
-2. Identify one workflow that is stale, repetitive, confusing, or not strict enough.
-3. Recommend one concrete improvement.
-4. Explain why it matters.
-5. Wait for my approval before editing anything.
-
-First show me the exact instruction you would add. Do not edit yet.
+::: prompt Find one workflow improvement
+Look at [three short artifacts] and [friction I noticed]. Pick one problem I can reduce next week. Give me the single change to try and one observable measure I can record when I use it again.
 :::
 
-2. Review the instruction. Make sure it waits for approval before changing files.
-3. Save it.
-4. Try it immediately.
-
-::: followup Follow up with this
-Run the weekly improvement review now. Recommend one improvement only.
-:::
-
-5. Accept, reject, or refine the recommendation.
-
-You're done for the day. Tomorrow: handing off context between sessions.
+For the practice set, suppose the PR draft named the test command but lost the test result. Add one line to your PR template for the observed result. On the next two PRs, record whether a teammate can locate the command and its result without asking.
 
 ::: takeaway
-Let the workflow improve from real usage, but keep human approval in front of rule changes.
+Run one small workflow experiment and keep it only if the next real use shows an improvement.
 :::

@@ -1,42 +1,19 @@
-Not every developer task should be automated. Some tasks are low-leverage repetition. Others are the work that makes you a better engineer: debugging, design judgment, review, communication, and tradeoffs.
+Compare two recurring jobs from your week and choose one you can verify. For example, turning test output into a PR evidence line happens often and has a visible input and expected output. Automatically resolving review threads changes a shared record and needs human judgement.
 
-Today you will split your ideas into two lists: things Claude should help automate, and skills Claude should help you practice.
-
-1. Open Claude with your repo brief, recent notes, or a description of your work.
-
-::: prompt Paste this prompt and hit Enter
-Based on my developer work, suggest two lists:
-
-1. Automations - repetitive tasks where being 10x better at the task would not meaningfully improve me as an engineer. Claude should reduce or remove the work.
-
-2. Coaching tools - skills where getting 10x better would make me a stronger engineer. Claude should help me practice, review, or raise my bar rather than doing the work for me.
-
-For each idea, include:
-
-- What it would do
-- What context it needs
-- What risk it creates
-- The simplest first version
-
-My work context:
-[describe your role, stack, and common tasks]
+::: prompt Rank two jobs for automation
+Compare [first recurring job] and [second recurring job] for frequency, ability to check the result, and side effects. Choose one small step to automate. Give one realistic input, its expected output, and a reason to stop for a person.
 :::
 
-2. Read both lists. Mark the ones that would genuinely save attention or improve your craft.
-3. Pick one automation and one coaching tool.
+Keep the result as one input-output example for Day 29. A saved prompt, a local script, or a Claude Code skill can each be enough depending on where the job runs.
 
-::: followup Follow up with this
-For my two picks, what context do you already have and what context would you still need? Do not build anything yet.
-:::
+### Inspect a Claude Code mod
 
-4. Save the ideas somewhere you can revisit.
+A mod is a plugin whose JavaScript or TypeScript runs inside Claude Code. It can change the interface or react to events in the session. Anthropic's sample `token-weather` draws a context forecast above the prompt. Read its source to identify the interface event it handles and the information it displays. [Anthropic's token-weather example](https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/token-weather)
 
-::: followup Follow up with this
-Turn this into a backlog note with columns for idea, type, value, risk, needed context, and first version.
-:::
+With a local copy and Claude Code 2.1.287 or later, run `claude plugin validate ./token-weather` from the directory above the mod. It lists hooks and API calls without loading the mod. Compare the output against the source before deciding whether it belongs in your setup. Mods run with your account's permissions. [Claude Code mods documentation](https://code.claude.com/docs/en/plugins/mods/overview)
 
-You're done for the day. Tomorrow: scoping one of these tools.
+::: screenshot developer/mod-validation
 
 ::: takeaway
-Automate low-leverage repetition. Use Claude as a coach for the skills that raise your engineering ceiling.
+Start with a checkable task. Inspect a runtime extension's source and access before you choose to load it.
 :::

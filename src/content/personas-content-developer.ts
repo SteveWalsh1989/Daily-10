@@ -29,21 +29,21 @@ export const personasContentDeveloper = {
       id: 'week-4',
       title: 'Week 4',
       theme:
-        'Use Claude for review lenses, branch self-review, diff hygiene, PR readiness, decision records, and choosing what deserves automation.',
+        'Review a branch, prepare a PR with evidence, map open decisions, and choose what to automate.',
       days: [22, 23, 24, 25, 26, 27, 28],
     },
     {
       id: 'week-5',
       title: 'Week 5',
       theme:
-        'Build and improve a small workflow tool, draft review feedback in your voice, improve your system, and preserve context across sessions.',
+        'Build a small workflow tool, write actionable feedback, preserve context, and compare models against a known answer.',
       days: [29, 30, 31, 32, 33, 34, 35],
     },
     {
       id: 'week-6',
       title: 'Week 6',
       theme:
-        'Compare models with evidence, use parallel agents carefully, define stop rules, teach the workflow, triage CI, demo safely, and plan what comes next.',
+        'Coordinate parallel work, set stop rules, teach the workflow, triage CI, and use your results to plan the next month.',
       days: [36, 37, 38, 39, 40, 41],
     },
   ],
@@ -62,7 +62,8 @@ export const personasContentDeveloper = {
       title: 'Choose the right model for the job',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
+      tags: ['model selection', 'effort'],
     },
     {
       day: 2,
@@ -70,7 +71,8 @@ export const personasContentDeveloper = {
       title: 'Choose the right Claude surface',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
+      tags: ['Claude.ai', 'Claude Code'],
     },
     {
       day: 3,
@@ -147,7 +149,8 @@ export const personasContentDeveloper = {
       title: 'Use branches and worktrees safely',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
+      tags: ['git worktree', 'branches'],
       strands: ['responsible-use'],
     },
     {
@@ -165,7 +168,8 @@ export const personasContentDeveloper = {
       title: 'Slice the task and make one tiny edit',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
+      tags: ['diff', 'verification'],
     },
     {
       day: 14,
@@ -182,7 +186,8 @@ export const personasContentDeveloper = {
       title: 'Turn an issue into a repro',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
+      tags: ['reproduction', 'bug reports'],
     },
     {
       day: 16,
@@ -190,7 +195,8 @@ export const personasContentDeveloper = {
       title: 'Debug with hypotheses',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
+      tags: ['debugging', 'hypotheses'],
     },
     {
       day: 17,
@@ -222,7 +228,8 @@ export const personasContentDeveloper = {
       title: 'Refactor with guardrails',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['refactoring', 'regression tests'],
     },
     {
       day: 21,
@@ -230,7 +237,8 @@ export const personasContentDeveloper = {
       title: 'Turn the fix into a note',
       estimatedMinutes: 10,
       focus: 'Implementation',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['fix notes', 'evidence'],
     },
     {
       day: 22,
@@ -238,7 +246,8 @@ export const personasContentDeveloper = {
       title: 'Build a code review lens',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['review rubric', 'evidence'],
       strands: ['responsible-use'],
     },
     {
@@ -247,7 +256,8 @@ export const personasContentDeveloper = {
       title: 'Review your branch before others do',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['git diff', 'verification'],
       strands: ['responsible-use'],
     },
     {
@@ -256,7 +266,8 @@ export const personasContentDeveloper = {
       title: 'Clean up a Claude diff',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['diff cleanup', 'git diff'],
     },
     {
       day: 25,
@@ -264,7 +275,9 @@ export const personasContentDeveloper = {
       title: 'Write the PR before opening it',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['PR evidence', 'ship', 'gstack'],
+      strands: ['responsible-use'],
     },
     {
       day: 26,
@@ -272,7 +285,7 @@ export const personasContentDeveloper = {
       title: 'Turn PR readiness into a reusable skill',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-12-10',
+      reviewedAt: '2026-12-11',
       tags: ['skills', 'pr-readiness'],
     },
     {
@@ -281,7 +294,8 @@ export const personasContentDeveloper = {
       title: 'Write a tiny decision record',
       estimatedMinutes: 10,
       focus: 'Communication',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['ADR', 'wayfinder', 'decision tickets'],
     },
     {
       day: 28,
@@ -289,7 +303,9 @@ export const personasContentDeveloper = {
       title: 'Choose what to automate',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['automation', 'mods', 'plugins'],
+      strands: ['responsible-use'],
     },
     {
       day: 29,
@@ -297,7 +313,8 @@ export const personasContentDeveloper = {
       title: 'Scope a developer workflow tool',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['scope', 'acceptance checks'],
     },
     {
       day: 30,
@@ -305,7 +322,8 @@ export const personasContentDeveloper = {
       title: 'Build the first version',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['workflow tool', 'test transcript'],
     },
     {
       day: 31,
@@ -313,7 +331,9 @@ export const personasContentDeveloper = {
       title: 'Improve it with a self-review',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['self-review', 'test fixtures'],
+      strands: ['responsible-use'],
     },
     {
       day: 32,
@@ -321,7 +341,8 @@ export const personasContentDeveloper = {
       title: 'Draft code review feedback in your voice',
       estimatedMinutes: 10,
       focus: 'Communication',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['code review comments', 'feedback'],
     },
     {
       day: 33,
@@ -329,7 +350,8 @@ export const personasContentDeveloper = {
       title: 'Add a weekly improvement loop',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['weekly review', 'workflow'],
     },
     {
       day: 34,
@@ -337,7 +359,8 @@ export const personasContentDeveloper = {
       title: 'Hand off context between sessions',
       estimatedMinutes: 10,
       focus: 'Context',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['handoff', 'resume', 'compact'],
     },
     {
       day: 35,
@@ -345,7 +368,8 @@ export const personasContentDeveloper = {
       title: 'Compare models without vibes',
       estimatedMinutes: 10,
       focus: 'Tools',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['model comparison', 'effort', 'evaluation'],
       strands: ['responsible-use'],
     },
     {
@@ -354,7 +378,8 @@ export const personasContentDeveloper = {
       title: 'Use parallel Claude sessions carefully',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['parallel sessions', 'git worktree'],
       strands: ['responsible-use'],
     },
     {
@@ -363,7 +388,7 @@ export const personasContentDeveloper = {
       title: 'Know when not to reach for Claude',
       estimatedMinutes: 10,
       focus: 'Quality',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
       tags: ['stop-rules', 'privacy', 'human-review'],
       strands: ['responsible-use'],
     },
@@ -373,7 +398,8 @@ export const personasContentDeveloper = {
       title: 'Teach a teammate your workflow',
       estimatedMinutes: 10,
       focus: 'Communication',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['handoff', 'onboarding'],
     },
     {
       day: 39,
@@ -381,7 +407,9 @@ export const personasContentDeveloper = {
       title: 'Triage a CI failure with Claude',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['CI', 'logs', 'reproduction'],
+      strands: ['responsible-use'],
     },
     {
       day: 40,
@@ -389,7 +417,8 @@ export const personasContentDeveloper = {
       title: 'Prepare a clean demo',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['demo', 'synthetic data'],
       strands: ['responsible-use'],
     },
     {
@@ -398,7 +427,8 @@ export const personasContentDeveloper = {
       title: 'Map your next 30 days',
       estimatedMinutes: 10,
       focus: 'Delivery',
-      reviewedAt: '2026-05-03',
+      reviewedAt: '2026-12-11',
+      tags: ['practice plan', 'measurement'],
     },
   ],
 } as const satisfies PersonaContent

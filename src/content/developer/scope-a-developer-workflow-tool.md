@@ -1,44 +1,24 @@
-Last week you made a backlog. Today you will pick one idea and shrink it until it can be tested quickly. An ambitious tool that never reaches daily use is just another unfinished branch.
+Scope one local helper with an input and an output you can check in a glance. The practice helper reads the Node test reporter's text and turns its summary into a line you can paste into a PR.
 
-The trap is asking Claude to build the ideal system first. Start with the version you could use tomorrow.
+```text
+Input:
+ℹ pass 3
+ℹ fail 0
 
-1. Open the backlog from yesterday.
-2. Choose one automation or coaching tool.
+Expected output:
+3 passed, 0 failed
+```
 
-::: prompt Paste this prompt and hit Enter
-I want to build this developer workflow tool:
+::: prompt Define the first slice
+I want a local Node.js helper that reads a saved test transcript and prints one summary line. Given the input and expected output below, write the smallest contract and one acceptance check. List what the helper should return if a count is missing. Keep the tool local and dependency-free.
 
-[paste the idea]
-
-Let's scope it before building.
-
-Tell me:
-
-- The ideal version
-- The simplest useful version
-- What the user flow looks like
-- What input it needs
-- What output it produces
-- What could go wrong
-- Why the simple version is or is not enough
-
-Do not write code yet.
+ℹ pass 3
+ℹ fail 0
+Expected output: 3 passed, 0 failed
 :::
 
-3. Push for a smaller first version if the plan feels heavy.
-
-::: followup Follow up with this
-Cut this down to a first version I can build and test in under an hour. What should be excluded for now?
-:::
-
-4. Save the scope.
-
-::: followup Follow up with this
-Write a short build brief I can give to Claude Code tomorrow. Include goal, non-goals, inputs, outputs, files likely involved, and verification.
-:::
-
-You're done for the day. Tomorrow: building the first version.
+Agree on one missing-data response, such as `Unknown test result`, and write it next to the green fixture. Keep that contract for Day 30. If using a different tool, save one equally concrete pair of input and expected output.
 
 ::: takeaway
-Shrink the workflow before building it. A small useful tool beats an ambitious unfinished one.
+Start with one input, one expected result, and a clear answer for missing evidence.
 :::

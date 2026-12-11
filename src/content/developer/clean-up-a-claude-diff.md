@@ -1,37 +1,13 @@
-Claude-generated branches often mix useful work with noise: broad formatting, unnecessary renames, extra comments, speculative helpers, or files outside the task. Reviewers should not have to separate the real change from the mess.
+Choose one unrelated hunk in a small working diff and remove only that edit. In a disposable copy of the practice task list, imagine the archive fix arrived with a headline change in `App.vue`. The expected change covers the count rule and its regression test.
 
-Today you will practice diff hygiene before PR readiness, so the branch becomes easier to explain and easier to review.
-
-1. Open a branch with a small Claude-assisted diff. If you do not have one, use a previous exercise branch.
-2. Ask Claude Code to review the diff for hygiene only.
-
-::: prompt Paste this in Claude Code
-Review the current branch diff for hygiene only.
-
-Do not judge whether the feature is good yet. First identify:
-
-- Unrelated file changes
-- Formatting-only noise mixed with behavior changes
-- Over-broad refactors
-- Speculative abstractions
-- Renames or comments that do not improve clarity
-- Generated files or lockfile changes that need explanation
-- Missing tests or verification notes caused by the diff shape
-
-For each issue, tell me whether to keep, revert, split, or explain it.
+::: prompt Identify one hunk to remove
+Compare [diff] with [acceptance check]. Identify one unrelated hunk I can remove while preserving the regression test and any existing work. Explain why it is out of scope and show the result I should expect from git status. Keep the review read-only.
 :::
 
-3. Pick one real hygiene issue.
-4. Ask Claude to fix only that issue.
+Run `git status --short` and read the proposed hunk. In your editor, undo only the headline change you introduced for practice. Run `git diff --check` and `node --test task-count.test.mjs`. Look for two intended files in the practice diff and a passing archived-task assertion.
 
-::: followup Follow up with this
-Fix only the first real hygiene issue. Do not change the intended behavior. Show me the diff after the cleanup.
-:::
-
-5. Read the cleaned diff yourself. If you cannot explain every changed file, keep cleaning.
-
-You're done for the day. Tomorrow: writing the PR before opening it.
+::: screenshot developer/diff-after-cleanup
 
 ::: takeaway
-A good Claude-assisted diff should be boring to review: scoped files, clear intent, minimal noise, and verification that matches the change.
+A clean diff makes it possible to review the intended behaviour and its evidence together.
 :::

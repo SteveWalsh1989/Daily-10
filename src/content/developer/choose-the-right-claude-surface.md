@@ -9,6 +9,8 @@ When there is one open task, the label should read `1 open task`. Keep the plura
 
 3. In a disposable copy, approve the small change or apply it yourself. Read the diff and run `node --test task-count.test.mjs`. Expect three passing tests if you added one singular-label case to the two starter checks.
 
+::: screenshot developer/singular-label-check
+
 ::: takeaway
 Use browser chat to sharpen a brief. Use the local coding surface when the decision depends on actual files, a diff, or a runnable check.
 :::

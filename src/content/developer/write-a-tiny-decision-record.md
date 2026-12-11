@@ -1,47 +1,25 @@
-Many engineering decisions are small but expensive to rediscover: why a dependency was chosen, why a route shape changed, why an abstraction was avoided. A tiny decision record keeps the tradeoff attached to the work so future reviewers do not have to reverse-engineer it.
+Record one choice that someone might otherwise reopen. For the practice task list, the choice is where to define which statuses count as open.
 
-Today you will draft one with Claude, then decide whether it belongs in the repo, a PR comment, or nowhere permanent.
-
-1. Pick a decision from recent work. It can be small.
-2. Open a chat.
-
-::: prompt Paste this prompt and hit Enter
-Help me write a tiny engineering decision record.
-
-Decision:
-[what was decided]
-
-Context:
-[why this came up]
-
-Options considered:
-[option 1]
-[option 2]
-[option 3]
-
-Constraints:
-[technical, product, team, or time constraints]
-
-Write a concise note with:
-
-- Decision
-- Why
-- Alternatives considered
-- Consequences and tradeoffs
-- When to revisit
-  :::
-
-3. Edit the note so it sounds like your team, not a formal committee.
-4. Ask if the decision is important enough to commit.
-
-::: followup Follow up with this
-Challenge whether this is worth documenting. If yes, where should it live? If no, compress it into a PR comment instead.
+::: prompt Record the counting decision
+Draft a tiny decision record for [question]. Include the chosen rule and its owner, one alternative with a trade-off, and the observation that would make us revisit it. Use [evidence] and mark unresolved questions.
 :::
 
-5. Save it only if it will prevent real confusion later.
+A useful practice record chooses `countOpenTasks` in `task-count.ts` as the owner of the counting rule. The alternative puts the status logic directly in `App.vue`, where the component can still render the result but the rule is harder to exercise in a focused dependency-free test. Keep the record to four lines.
 
-You're done for the day. Tomorrow: deciding what to automate and what to practice.
+### Map larger decisions with Wayfinder
+
+[Matt Pocock's Wayfinder](https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/wayfinder/SKILL.md) uses the manually invoked `/wayfinder` skill to plan work that spans several sessions. It gives the effort a destination and tracks the decisions that must be resolved first. Rehearse the workflow locally with a synthetic project.
+
+| Item               | Practice example                                                               |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Destination        | Agree on an archive policy shared by the task list and an upcoming CSV export. |
+| First decision     | Which task statuses count in the export summary?                               |
+| Dependant decision | Where should the list and export share the approved rule?                      |
+
+Write the first decision locally. Keep the second open until the counting rule is agreed. The real skill can write to a configured issue tracker, so use a local rehearsal or an approved tracker.
+
+::: screenshot developer/archive-decision-record
 
 ::: takeaway
-Decision notes earn their place when they prevent future confusion. Claude can draft the note; you decide whether the decision is worth preserving.
+Write down one decision and its revisit trigger. Map dependencies when several decisions have to be made in order.
 :::
