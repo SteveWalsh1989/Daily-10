@@ -49,7 +49,7 @@ try {
     try {
       if ((await fetch(origin)).ok) break
     } catch {
-      await new Promise((ready) => setTimeout(100, ready))
+      await new Promise((ready) => setTimeout(ready, 100))
     }
   }
 

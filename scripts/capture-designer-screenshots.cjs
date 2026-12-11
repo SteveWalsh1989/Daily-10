@@ -44,7 +44,7 @@ async function capture(page, name, scale = 2, locator = null) {
   const width = bytes.readUInt32BE(16)
   const height = bytes.readUInt32BE(20)
   dimensions[name] = { width, height, displayWidth: Math.min(720, Math.round(width / scale)) }
-  console.log(name, width, height)
+  process.stdout.write(`${name} ${width} × ${height}\n`)
 }
 
 async function shotStates(browser) {
@@ -62,7 +62,7 @@ async function shotStates(browser) {
     await page.mouse.move(1, 1)
     const bottom = await page
       .locator('main')
-      .evaluate((main) => Math.ceil(main.getBoundingClientRect().bottom))
+      .evaluate((content) => Math.ceil(content.getBoundingClientRect().bottom))
     const bytes = await page.screenshot({
       path: path.join(output, name + '.png'),
       clip: { x: 0, y: 0, width: page.viewportSize().width, height: bottom },
@@ -70,7 +70,7 @@ async function shotStates(browser) {
     const width = bytes.readUInt32BE(16)
     const height = bytes.readUInt32BE(20)
     dimensions[name] = { width, height, displayWidth: width > 900 ? 720 : 390 }
-    console.log(name, width, height)
+    process.stdout.write(`${name} ${width} × ${height}\n`)
   }
 
   await page.goto(url)
@@ -168,6 +168,7 @@ async function shotArtifacts(browser) {
       .slice(1)
       .map((text) => [text.split('\n')[0], text.slice(text.indexOf('\n')).trim()]),
   )
+  /* eslint-disable no-await-in-loop -- Reuse one page for sequential document captures. */
   for (const [name, title, kind, file] of sets) {
     const source = file
       ? (await fs.readFile(path.join(evidence, file), 'utf8')).replace(/^#.*\n+/, '')
@@ -186,6 +187,7 @@ async function shotArtifacts(browser) {
     )
     await capture(page, name, 2, page.locator('article'))
   }
+  /* eslint-enable no-await-in-loop */
   const skill = await fs.readFile(path.join(fixture, 'skill', 'SKILL.md'), 'utf8')
   const excerpt = skill.split('---')[1].trim()
   const escaped = excerpt.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

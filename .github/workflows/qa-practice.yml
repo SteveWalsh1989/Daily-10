@@ -52,12 +52,13 @@ jobs:
             examples/qa-quality-bot/playwright-report/
           retention-days: 7
 
-      - name: Capture the QA practice screens
-        run: node capture-course-screenshots.mjs
       - name: Capture the Roomline walkthrough
         working-directory: .
         run: NODE_PATH="$GITHUB_WORKSPACE/examples/qa-quality-bot/node_modules" node scripts/capture-designer-screenshots.cjs
+      - name: Capture the QA practice screens
+        run: node capture-course-screenshots.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: course-screens
           path: |

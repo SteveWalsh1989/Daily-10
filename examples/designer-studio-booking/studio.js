@@ -21,7 +21,9 @@ const times = {
   '15:00': '15:00–16:00',
 }
 
-document.querySelector(isRecovery ? '#recovery-link' : '#baseline-link').setAttribute('aria-current', 'page')
+document
+  .querySelector(isRecovery ? '#recovery-link' : '#baseline-link')
+  .setAttribute('aria-current', 'page')
 view.restart.href = isRecovery ? '?version=recovery' : 'index.html'
 
 function showStatus(kind, title, detail) {
@@ -84,7 +86,12 @@ view.form.addEventListener('submit', (event) => {
 
   const time = times[slot.value]
   view.currentTime.textContent = `Fri 18 Dec, ${time}`
-  finish('Booking updated', 'Your Studio B session has a new time.', 'New time confirmed', `Studio B · Friday 18 December · ${time}`)
+  finish(
+    'Booking updated',
+    'Your Studio B session has a new time.',
+    'New time confirmed',
+    `Studio B · Friday 18 December · ${time}`,
+  )
 })
 
 view.leave.addEventListener('click', () => {
