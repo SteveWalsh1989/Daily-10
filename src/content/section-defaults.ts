@@ -14,6 +14,8 @@ export interface DaySource {
   readonly day: number
   readonly source: string
   readonly title: string
+  readonly summary: string
+  readonly featured?: boolean
   readonly estimatedMinutes: number
   readonly focus: string
   readonly reviewedAt: string

@@ -9,23 +9,19 @@ import { loadDayPreview } from '@/lib/content'
 import { accentStyle } from '@/lib/persona-style'
 
 const tipOverrides: Partial<
-  Record<string, { summary: string; promptKind: 'prompt' | 'followup'; promptIndex?: number }>
+  Record<string, { promptKind: 'prompt' | 'followup'; promptIndex?: number }>
 > = {
   'developer/give-the-smallest-useful-context': {
-    summary: 'Get a concrete next step from one small bug example.',
     promptKind: 'prompt',
   },
   'product-manager/track-open-loops': {
-    summary: 'Keep decisions, risks, and follow-ups in one place.',
     promptKind: 'followup',
   },
   'product-designer/define-good-before-critiquing': {
-    summary: 'Get design feedback you can judge against clear criteria.',
     promptKind: 'prompt',
     promptIndex: 1,
   },
   'qa/choose-stable-playwright-locators': {
-    summary: 'Make browser tests less flaky with user-facing locators.',
     promptKind: 'followup',
   },
 }
@@ -44,9 +40,7 @@ const tipControls = [
 
 const headingId = useId()
 const detailsId = useId()
-const activeTip = shallowRef<
-  (typeof tips)[number] & LessonPreview & { index: number; summary: string }
->()
+const activeTip = shallowRef<(typeof tips)[number] & LessonPreview & { index: number }>()
 const expanded = ref(false)
 const announcement = ref('')
 const loading = ref(false)
@@ -76,10 +70,8 @@ async function moveTip(direction: number): Promise<void> {
       }
       if (preview === null) continue
 
-      const [takeawayLead = preview.takeaway] = preview.takeaway.split(/(?<=[.!?])\s+/, 1)
-      const summary = override?.summary ?? takeawayLead
-      activeTip.value = { ...tip, ...preview, index, summary }
-      announcement.value = `${tip.persona.label}, Day ${tip.lesson.day}. ${tip.lesson.title}. ${summary}`
+      activeTip.value = { ...tip, ...preview, index }
+      announcement.value = `${tip.persona.label}, Day ${tip.lesson.day}. ${tip.lesson.title}. ${tip.lesson.summary}`
       return
     }
   } catch (error) {
@@ -141,7 +133,7 @@ void moveTip(1)
         <span class="text-lg leading-tight font-semibold tracking-tight">
           {{ activeTip.lesson.title }}
         </span>
-        <span class="text-fg-muted text-sm leading-snug">{{ activeTip.summary }}</span>
+        <span class="text-fg-muted text-sm leading-snug">{{ activeTip.lesson.summary }}</span>
         <span class="text-fg-muted flex items-center gap-1.5 text-xs">
           <span
             class="size-1.5 shrink-0 rounded-full"
@@ -158,7 +150,10 @@ void moveTip(1)
     </button>
 
     <div v-if="activeTip" v-show="expanded" :id="detailsId" class="px-4 pb-4 text-sm">
-      <p v-if="activeTip.takeaway !== activeTip.summary" class="text-fg-muted mb-3 max-w-prose">
+      <p
+        v-if="activeTip.takeaway !== activeTip.lesson.summary"
+        class="text-fg-muted mb-3 max-w-prose"
+      >
         {{ activeTip.takeaway }}
       </p>
       <figure class="border-border bg-surface rounded-lg border px-3 py-3 sm:px-4">
