@@ -1,44 +1,16 @@
-Last week you picked workflow ideas. Today you will scope one without building it yet. This step matters because a small useful workflow is easier to try this week than an ideal system that never reaches real use.
+Scope an auto-PRD workflow before running it. Open `evidence-and-template.md` and the v1 source list in the [practice pack](/practice/product-manager-prd.zip).
 
-Good PM tools start with a clear job: reduce a recurring drag, improve a decision, or make a review sharper.
+1. Define the inputs as the six files in v1. Define the output as a reviewable Markdown PRD with evidence, scope, acceptance checks, measurement, and open decisions.
+2. Write three failure examples: a missing source file, a stakeholder request conflicting with an approved decision, and a forecast presented as a verified result.
 
-1. Open `roadmap/claude-workflow-ideas.md`.
-2. Choose one idea.
+::: screenshot product-manager/prd-template
 
-::: prompt Paste this prompt and hit Enter
-I want to build this PM workflow tool:
-
-[paste idea]
-
-Let's scope it before building.
-
-Tell me:
-
-- The ideal version
-- The simplest useful version
-- Who uses it
-- What input it needs
-- What output it produces
-- What decisions it should not make for me
-- What could go wrong
-
-Do not build yet.
+::: prompt Define a draft workflow and its stop conditions
+Use [allowed sources and desired output] to draft a one-page workflow contract. Include when to label a claim unknown, how to surface conflicting evidence and how to keep the draft private for review. Name one observable failure that blocks sharing.
 :::
 
-3. Push for a smaller version.
-
-::: followup Follow up with this
-Cut this down to a first version I could use this week. What should be excluded for now?
-:::
-
-4. Save the build brief.
-
-::: followup Follow up with this
-Write a build brief with goal, non-goals, inputs, outputs, workflow steps, required context, and validation.
-:::
-
-You're done for the day. Tomorrow: building the first version.
+Check that missing analytics cannot turn into a guessed percentage. Save your contract beside the Day 5 standard.
 
 ::: takeaway
-Scope the workflow before the tool. The first version should be small enough to test with real work quickly.
+Define the source list, output and failure behaviour before you automate a PRD draft.
 :::

@@ -1,34 +1,11 @@
-PM days leave residue: decisions, follow-ups, changed priorities, and things you promised in passing. Today you will teach Claude to close the day cleanly. The value is a daily record that protects tomorrow's plan from memory gaps and keeps open loops current.
+Close the day by distinguishing a decision someone made from a draft someone proposed. Collect one meeting excerpt, one draft change and one open question, or use `D1` and your practice working note.
 
-1. Use "plan my day" in the morning if you can.
-2. At the end of the day, open your PM operating folder.
-3. Add a wrap-up routine.
-
-::: prompt Paste this in your local Claude workspace
-Add this instruction to my workspace instructions:
-
-When I say "wrap up my day":
-
-1. Read today's daily note and open-loops.md.
-2. Ask what actually happened if the note is sparse.
-3. Summarize what moved forward, what slipped, and what changed.
-4. Update open-loops.md.
-5. Identify the top priority for tomorrow.
-6. Save the wrap-up in today's daily note.
-
-Show me the instruction before saving it.
+::: prompt Reconcile today's decisions
+Compare [today’s changes] with [current decision log]. Give me three short groups: confirmed decisions, proposed changes and open follow-ups. For every confirmed decision, quote the short evidence phrase and name its source. Give me at most one update to prepare for tomorrow.
 :::
 
-4. Try it.
-
-::: followup Follow up with this
-Wrap up my day.
-:::
-
-5. Correct anything it misread.
-
-You're done for the day. Tomorrow: adding inbox or Slack review.
+Check authority and dates against the source before editing the log. In the practice case, manual resend is approved as a pilot. The rollout date still belongs in the open-loop list.
 
 ::: takeaway
-Bookending the day turns scattered PM work into a record Claude can learn from.
+Review the decision log after each work session so a proposal cannot become a commitment by repetition.
 :::

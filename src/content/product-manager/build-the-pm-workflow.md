@@ -1,36 +1,20 @@
-Today you will build the first version of the PM workflow you scoped yesterday. It may be a saved prompt, a command, a template, or a small local tool. Choose the simplest form that works. The goal is to prove the workflow on a real PM artifact or decision before adding structure around it.
+Generate a v1 PRD from the evidence you mapped. Use the [practice pack](/practice/product-manager-prd.zip). The project-level `auto-prd` skill reads the selected snapshot and returns Markdown in chat for review.
 
-1. Open your PM operating folder in your local Claude workspace.
-2. Paste the build brief.
+1. Open Claude Code inside the extracted folder. Check that `.claude/skills/auto-prd/SKILL.md` exists and review its instructions.
+2. Invoke `/auto-prd v1`. If the command is missing, verify the exact location and reopen Claude Code from the practice folder. [Claude Code skills reference](https://code.claude.com/docs/en/skills).
 
-::: prompt Paste this in your local Claude workspace
-Build the first version of this PM workflow:
+::: screenshot product-manager/skill-file
 
-[paste build brief]
-
-Rules:
-
-- Use the simplest form that works.
-- Do not add complexity for future use cases.
-- Keep me responsible for final decisions.
-- Show me what you plan to create before writing files.
-- Include a short usage note.
-  :::
-
-3. Review the plan.
-4. Let Claude create the workflow.
-5. Try it with one real or sanitized input.
-
-::: followup Follow up with this
-I tried the workflow with this input:
-
-[paste input and output]
-
-What is working, what is not, and what is the smallest fix?
+::: note Browser option
+Paste the text of the skill below its YAML header, replace `$ARGUMENTS` with `v1`, and paste `evidence-and-template.md` plus the six v1 evidence files with their filenames. The practice README has a complete walkthrough.
 :::
 
-You're done for the day. Tomorrow: improving it from real use.
+::: prompt Audit the first generated draft
+Check the draft using the six v1 sources. Find one fact with a strong citation, one open product decision and one statement that needs a correction. For each, show the draft sentence, the source ID and the reason.
+:::
+
+Open one cited file and verify the cited material. Check that the proposed reminders remain deferred. Save the draft as `prd-v1.md` to review tomorrow. If you’re working offline, use `reference/prd-v1.md` to practise the review.
 
 ::: takeaway
-A PM workflow tool is useful only if it survives contact with a real PM artifact or decision.
+The first auto-PRD run succeeds when another person can verify a material claim from the cited file.
 :::

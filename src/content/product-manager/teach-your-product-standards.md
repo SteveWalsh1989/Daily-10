@@ -1,42 +1,11 @@
-You do not always want generic PM best practices. You want work that matches your company's product judgment, writing style, and decision quality. Examples are useful because they turn tacit standards into reusable guidance, so future drafts start closer to what your team would actually accept.
+Save a small product-writing standard you can use on the next draft. Use the criteria from Day 1, plus the example from Day 4: “Resend queued” is visible, accurate and testable.
 
-The fastest way to teach that is with examples.
-
-1. Find three examples of PM work you respect: a crisp spec, a good decision memo, a strong launch note, or a useful roadmap update.
-2. Remove sensitive details.
-3. Paste the examples into Claude.
-
-::: prompt Paste this prompt and hit Enter
-Here are three examples of product work I think are strong. Extract the standards they imply.
-
-Look for:
-
-- How the problem is framed
-- How customer evidence is used
-- How tradeoffs are explained
-- How decisions and open questions are separated
-- How concise or detailed the writing is
-
-Example 1:
-[paste example]
-
-Example 2:
-[paste example]
-
-Example 3:
-[paste example]
+::: prompt Build a one-page PRD standard
+Use my criteria and example: [criteria and example]. Propose five checks for a one-page PRD. Require a traceable problem, explicit non-goals, observable acceptance criteria, a metric with a denominator, and open decisions with an owner. Give one short example and one review question for each check.
 :::
 
-4. Correct the extracted principles.
-
-::: followup Follow up with this
-Turn those principles into a short PM writing and decision checklist I can reuse in future prompts.
-:::
-
-5. Save the checklist.
-
-You're done for the day. Tomorrow: setting up a local Claude workspace.
+Save the checks as `prd-standard.md`. Use the queue example to test the review question for acceptance criteria. If the check would pass “works reliably”, rewrite it until a teammate could tell pass from fail.
 
 ::: takeaway
-Examples make your standards explicit. Once Claude can name them, it can draft closer to them.
+A reusable standard includes examples of what a reviewer can verify.
 :::

@@ -1,22 +1,17 @@
-Before you start, make sure you have Claude access that can handle more than a few quick messages. This setup matters because the program asks you to compare outputs, use context from your real work, and eventually build a lightweight system for planning, writing, and decision support. If access or boundaries are unclear, the later exercises become slower and harder to trust.
+You’ll follow a fictional onboarding team deciding whether workspace admins should be able to resend pending invites. By the end, you’ll have a product requirements document (PRD) with evidence a teammate can verify and a record of what changed when a new constraint arrived.
 
-A paid Claude plan works well. The free tier is fine for testing the early days, but you will quickly hit limits when comparing outputs and pasting in real context. If your company provides Claude access, use that.
+1. Open [Claude](https://claude.ai/) in the account you’re approved to use for this work. A regular chat is enough to start.
+2. [Download the PM practice pack](/practice/product-manager-prd.zip) and unzip it. Open `README.md`, then `evidence/support.md`. The source files use short IDs so you can check citations by hand.
+3. Start a new chat for the exercise and paste the text of the Support tally. If you have an approved project workspace, you can also keep the synthetic source files together there. [Claude Projects guide](https://support.claude.com/en/articles/9517075-what-are-projects).
 
-1. Sign in to claude.ai.
-2. Check whether your company already provides Claude access. If it does, use that account and follow company policy.
-3. Create a safe folder on your computer for program notes. Do not put private customer data, unreleased strategy, or sensitive financials in it.
-4. Create a short profile note:
+::: screenshot product-manager/practice-pack
 
-::: prompt Copy this into your notes
-Role: [your job title]
-Company/context: [where you work]
-Current priorities: [top 2-3 priorities]
-Recurring PM work: [roadmap, customer research, specs, stakeholder updates, launches]
-Information I should not paste into Claude: [sensitive data boundaries]
+::: prompt Check your first source
+From the Support tally, give me the population counted, the date range, and one question the source cannot answer. Cite the source ID beside each answer. Use only the text I pasted.
 :::
 
-You're done for setup. Tomorrow: asking Claude to define what good PM work looks like before it writes anything.
+Check for 12 tickets, 23–31 March, and an acknowledgment that the tally cannot tell you how many distinct admins had the issue. Save the source file alongside any useful output so you can check it again later.
 
 ::: takeaway
-Start with approved Claude access, a safe notes folder, and clear boundaries around what context you can use.
+Start with one source and confirm Claude understood what it counts.
 :::

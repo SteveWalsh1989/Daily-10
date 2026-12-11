@@ -1,33 +1,11 @@
-Not all PM work should be automated. Some work is low-leverage repetition. Some work is the craft: judgment, taste, prioritisation, influence, and decision quality. Separating the two helps you save attention without outsourcing the skills that actually make you better at the role.
+Pick a repeated task with known inputs and someone available to review the output. For the invite pilot, a single draft from a named evidence snapshot is a better-scoped exercise than a recurring flow with access to every project document.
 
-Today you will separate automation ideas from coaching tools.
-
-1. Open your PM operating folder.
-
-::: prompt Paste this in your local Claude workspace
-Based on my notes, open loops, stakeholder profiles, and preferences, suggest two lists:
-
-1. Automations - repetitive PM tasks where being 10x better would not meaningfully improve my career. Claude should reduce or remove the work.
-
-2. Coaching tools - PM skills where getting 10x better would make me much stronger. Claude should coach, pressure-test, or raise my bar rather than doing the work for me.
-
-Give me 5 in each category. For each, include value, risk, needed context, and the simplest first version.
+::: prompt Choose the first step to automate
+Here are three recurring tasks: [recurring tasks]. For each, identify the input, expected output, the hardest error to notice, and who can check it. Recommend one reversible trial that uses approved inputs and returns a draft to me.
 :::
 
-2. Pick one automation and one coaching tool that feel worth exploring.
-
-::: followup Follow up with this
-For my top picks, what context do you already have and what would you need before building anything?
-:::
-
-3. Save the list.
-
-::: followup Follow up with this
-Save this as roadmap/claude-workflow-ideas.md with columns for idea, type, value, risk, context needed, and first version.
-:::
-
-You're done for the day. Next week: building one PM workflow tool.
+For the practice case, choose PRD drafting. Ask the tool to return a draft in chat. Write down who checks facts, who settles conflicting scope and how the team will approve sharing.
 
 ::: takeaway
-Automate low-leverage repetition. Use coaching tools for the PM skills that actually raise your ceiling.
+Automate a bounded drafting task when you know what evidence the human reviewer needs.
 :::

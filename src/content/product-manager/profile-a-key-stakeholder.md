@@ -1,36 +1,11 @@
-Claude can help you prepare for conversations, but only if it knows who the person is and what they care about. A stakeholder profile makes advice more useful because it ties framing, level of detail, and likely objections to the person in front of you.
+Write a stakeholder brief from recorded evidence. Use the Sales request (`G1`) and Engineering review (`E1`) from the practice pack, or choose one approved message from a partner.
 
-Today you will create a profile for one stakeholder you work with often.
-
-1. Choose a stakeholder who is not your manager: an engineering lead, designer, sales partner, customer-success lead, data analyst, or executive.
-2. Gather safe context: recent meeting notes, public docs, or your own observations.
-3. Open your PM operating folder.
-
-::: prompt Paste this in your local Claude workspace
-Create a stakeholder profile for [name] in stakeholders/.
-
-Use the context I provide and ask me five questions that would help you coach me on working with them.
-
-The profile should cover:
-
-- What they care about
-- How they prefer to receive information
-- What they tend to challenge
-- What earns trust with them
-- What I should avoid
-
-Show me the profile before saving.
+::: prompt Describe a stakeholder's stated needs
+From [stakeholder messages], extract the stated request, its deadline if present, an explicit constraint and one question I could ask. Cite the source phrase behind each claim. Leave motive, priority and approval authority unknown unless the source states them.
 :::
 
-4. Answer the questions.
-5. Use the profile immediately.
-
-::: followup Follow up with this
-I have [a meeting / a decision / a message] with [name] about [topic]. Using their profile, help me prepare. Include likely concerns and the clearest way to frame the conversation.
-:::
-
-You're done for the day. Tomorrow: profiling your manager or senior decision-maker.
+Check the brief against the message. The Sales lead wants a demo with automatic reminders. A useful question is “Would a walkthrough of manual resend meet the demo need?” Save the wording you’d be comfortable asking directly.
 
 ::: takeaway
-Stakeholder context helps Claude move from generic advice to communication that fits the person in front of you.
+A stakeholder brief should record what someone said and what you still need to ask.
 :::

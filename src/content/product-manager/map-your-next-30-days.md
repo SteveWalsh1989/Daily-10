@@ -1,42 +1,11 @@
-You started with prompts. You now have a PM operating folder, daily routines, stakeholder profiles, weekly updates, workflow tools, and a way to improve the system. The final step is deciding what belongs in your normal PM practice after the program, so the workflow improves judgment instead of becoming another process to maintain.
+Choose one document workflow to keep and define when you’ll revisit it. Use the invite pilot review or a small product project that has approved context, a reviewer and a decision deadline.
 
-Today you will decide what continues.
+::: prompt Write a 30-day experiment
+Based on [workflow and recent review results], suggest one document to draft next, one quality measure, one time measure and one review date. State who will review it and what result would make me stop using the workflow.
+:::
 
-1. Open your PM operating folder.
-
-::: prompt Paste this in your local Claude workspace
-Based on what I built during this 30-day PM Claude program, write two lists:
-
-1. Before Claude - how my PM workflow worked before this program
-2. After Claude - how my PM workflow can work now when Claude is integrated responsibly
-
-Be specific about planning, stakeholder communication, product decisions, research, writing, open loops, and workflows.
-
-Then write a practical next-30-days roadmap:
-
-- What to keep doing daily
-- What to practice weekly
-- What workflow to improve next
-- What not to automate
-- What would prove this is improving my PM work
-  :::
-
-2. Edit the roadmap until it feels real.
-3. Turn it into a commitment.
-
-::: followup Follow up with this
-Turn this into a simple commitment:
-
-- Tomorrow I will...
-- This week I will...
-- I will stop doing...
-- I will measure progress by...
-  :::
-
-4. Put the commitment somewhere visible.
-
-Everything here should stay in service of better product judgment, clearer communication, and fewer dropped loops.
+For your first run, record the number of factual corrections after human review and the time it took to verify the evidence. Compare both after two more drafts. Save the plan with your working notes and put the review on your own calendar.
 
 ::: takeaway
-The goal is not to automate being a PM. The goal is to build a calmer, sharper workflow around your judgment.
+Keep a workflow when it makes a real decision easier to review.
 :::

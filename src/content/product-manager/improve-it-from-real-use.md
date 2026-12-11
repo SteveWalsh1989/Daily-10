@@ -1,41 +1,17 @@
-Yesterday you built a first version. Today you will improve it using your own feedback and the tool's self-review. The value comes from real usage: it shows where the workflow is too generic, where it misses judgment, and what question it should ask next time.
+Prepare a v2 PRD after the team adds a real constraint. First review your v1 using the checks in the practice README. Use `reference/prd-v1.md` if you need a baseline.
 
-Do not polish everything. Pick the highest-value improvement.
+1. Read `evidence/update.md` (`D2`). The 24-hour cooldown begins after a resend queues successfully. A failed queue request does not start it.
+2. In the same Claude Code session, tell Claude to use your reviewed v1 draft as the baseline, then invoke `/auto-prd v2`. In chat, reuse the skill instructions with `v2`, plus both the updated evidence and the v1 draft.
+3. Save the result as `prd-v2.md`. Compare the files side by side or run `diff -u prd-v1.md prd-v2.md` in the practice folder.
 
-1. Run the workflow on a real or sanitized example.
-2. Paste the output back into Claude.
+::: screenshot product-manager/revision-diff
 
-::: prompt Paste this prompt and hit Enter
-Here is the PM workflow output:
-
-[paste output]
-
-Review it critically:
-
-- What is useful?
-- What is too generic?
-- What would create stakeholder confusion?
-- What important PM judgment is missing?
-- What should the workflow ask me before producing this next time?
-
-Recommend one improvement only.
+::: prompt Review the draft against the evidence change
+For this v1-to-v2 diff, pair every material change with an exact source ID. Point out one necessary scope, acceptance or measurement change that is missing. Flag any existing decision, baseline or target that changed without new evidence.
 :::
 
-3. Add your own feedback.
-
-::: followup Follow up with this
-My feedback is:
-
-[paste your feedback]
-
-Update the recommendation. Keep it focused on the single change that would most improve real usefulness.
-:::
-
-4. Apply the improvement.
-5. Try the workflow again.
-
-You're done for the day. Tomorrow: building a feedback-drafting helper.
+Verify in `D2` that blocked attempts count separately from queued resends. Check that the baseline remains 32/80 and the uplift target remains open. If you need a worked comparison, diff the two reference drafts.
 
 ::: takeaway
-The best workflow improvements come from real usage, not imaginary future cases.
+A PRD revision should explain which evidence changed the requirements and what that means for acceptance and measurement.
 :::

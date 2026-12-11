@@ -1,35 +1,11 @@
-Today you will turn yesterday's planning flow into a repeatable instruction. The phrase "plan my day" should mean the same thing every time. Making the routine explicit saves setup time and helps Claude plan from the same inputs each morning: calendar, open loops, priority, and realistic constraints.
+Pick one outcome for today and two dependencies. For the invite pilot, try “Have a reviewable pilot scope by 4 pm”. Dependencies might be Engineering’s ineligible-invite rule and the PM’s reminder decision.
 
-1. Open your PM operating folder.
-2. Ask Claude to add a planning routine.
-
-::: prompt Paste this in your local Claude workspace
-Add this instruction to my workspace instructions:
-
-When I say "plan my day":
-
-1. Check today's calendar context, or ask me to paste it if you cannot access it.
-2. Read open-loops.md.
-3. Ask me for my top priority if it is not clear.
-4. Suggest a realistic plan around meetings.
-5. Identify one thing to cut or defer.
-6. Create or update today's daily note in daily-notes/YYYY/MM-Month/YYYY-MM-DD.md.
-7. Track the plan, top open loops, and any decisions made.
-
-Before saving, show me the instruction you will add.
+::: prompt Make a decision-focused daily plan
+I have [time available] to reach [today’s outcome]. My dependencies are [dependencies]. Give me a first 15-minute action, an explicit place to stop if a dependency is missing, and a fallback task that still moves the outcome forward.
 :::
 
-3. Approve the instruction.
-4. Try it.
-
-::: followup Follow up with this
-Plan my day.
-:::
-
-5. Give feedback until the plan feels useful.
-
-You're done for the day. Tomorrow: creating an end-of-day sweep.
+Compare the plan with your working note. The fallback could be drafting an acceptance check using the existing source, then leaving its approval open. Put one action on your own list.
 
 ::: takeaway
-Useful Claude routines are just explicit instructions for work you already repeat.
+A daily plan improves when it includes what to do if a dependency is missing.
 :::

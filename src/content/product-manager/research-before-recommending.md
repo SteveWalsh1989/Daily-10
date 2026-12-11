@@ -1,34 +1,13 @@
-PMs make better decisions when they look beyond the loudest internal opinion. Claude can help gather patterns, comparable examples, and common failure modes before you choose a path. That extra step is useful because it turns a recommendation into something you can challenge, explain, and adjust as evidence changes.
+Build an evidence table before deciding what to build. Open `support.md`, `research.md` and `sales.md` from the [practice pack](/practice/product-manager-prd.zip). Paste them into Claude with their source IDs, or use three approved sources from your own project.
 
-Today you will ask Claude to research first, then recommend.
-
-1. Pick a product decision. Use a real one if safe, or use this example: whether to require teams to adopt a new onboarding flow.
-2. Open two browser tabs.
-
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your job title] at [where you work]. We are considering a major onboarding redesign that would require existing customers to relearn part of the product. What should we do? Do not ask follow-up questions.
+::: prompt Trace the strongest claims
+From the supplied sources, build a table with Claim, Source ID, What was observed, and What remains uncertain. Include at least one source that states a request or recommendation. Separate observations from the author's interpretation. Leave missing information blank and ask one question that would change the recommendation.
 :::
 
-3. Switch to Tab 2.
+::: screenshot product-manager/evidence-comparison
 
-::: tab Tab 2
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your job title] at [where you work]. We are considering a major onboarding redesign that would require existing customers to relearn part of the product.
-
-Before recommending what to do, research the decision space. What have companies learned from major onboarding changes, what tends to go wrong, what signals should we collect, and what rollout patterns reduce risk?
-:::
-
-::: followup Follow up with this
-Now use that research to recommend an approach. Include the decision, rollout, risks, and what evidence would change your mind.
-:::
-
-4. Compare the two recommendations.
-
-You're done for the day. Tomorrow: checking Claude's output when the stakes are high.
+Compare the table to the source files. `S1` counts tickets, `R1` recounts a few interviews, and `G1` makes a demo request. Rewrite any row that turns demand for a resend button into evidence that automatic reminders work. For a live project that requires web research, verify new claims by opening the original source before adding them to the table.
 
 ::: takeaway
-Ask Claude to ground recommendations in outside patterns and failure modes before it jumps to advice.
+Keep the source and what it actually measured beside each claim.
 :::

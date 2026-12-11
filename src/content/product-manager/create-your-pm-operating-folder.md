@@ -1,34 +1,16 @@
-Today you will create a simple folder structure so Claude has somewhere to put what it learns about your work. This is not a polished knowledge base. It is a practical working folder that makes product context, decisions, stakeholders, and daily notes easier to reuse instead of rediscovering them in every chat.
+Set up a folder where a future reviewer can find the sources behind a decision. Start with the [practice pack](/practice/product-manager-prd.zip) or use a small approved project of your own.
 
-1. Open your local Claude workspace in the safe folder.
-2. Ask it to create a PM-oriented structure.
+1. Keep the source files under `evidence/`; give each a stable ID and a date. Keep drafts and working notes in an obvious location outside that folder.
+2. In your working note, add a short snapshot index with source ID, file, what it contains, and any access limits. For the practice v1 snapshot, list the six sources shown in `evidence-and-template.md`.
 
-::: prompt Paste this in your local Claude workspace
-Set up this folder as my PM operating folder with these directories:
+::: screenshot product-manager/snapshot-index
 
-- me/
-- customers/
-- stakeholders/
-- product-area/
-- research/
-- roadmap/
-- specs/
-- daily-notes/
-- decisions/
-
-Before creating anything, explain what each folder is for. Then ask me three questions that would help you create useful starter notes.
+::: prompt Check a source inventory
+Check [snapshot index] for duplicate IDs, missing dates and files with unclear scope. Return the smallest corrections. Label any gap that requires me to inspect the file.
 :::
 
-3. Answer the questions.
-4. Let Claude create the folders and starter notes.
-5. Ask it to summarize what it created.
-
-::: followup Follow up with this
-Summarize the folder structure and tell me what I should add next to make this useful without turning it into busywork.
-:::
-
-You're done for the day. Tomorrow: using voice input to capture messy context quickly.
+Open two files and confirm the IDs in their headings match your index. Leave the v2 update out of the v1 source list so you can reproduce what was known at the time.
 
 ::: takeaway
-A PM operating folder gives Claude a place to store product context, decisions, research, and daily working notes.
+A dated source inventory makes an old decision reproducible.
 :::

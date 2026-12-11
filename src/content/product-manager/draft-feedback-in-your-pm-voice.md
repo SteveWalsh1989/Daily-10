@@ -1,43 +1,11 @@
-PMs give repeated feedback on specs, designs, experiment plans, launch docs, roadmap notes, and stakeholder updates. Claude can help draft the first pass if it understands your standards and tone. This is useful because feedback quality depends on clear risk framing, directness, and separating blockers from suggestions.
+Review a failing PRD line as you would with a teammate. Try “Reminders should improve acceptance by 15 points” from a fictional early draft. Read `G1`, `A1` and `D1` before reviewing it.
 
-Today you will build a feedback helper.
-
-1. Gather two or three examples of feedback you would actually give.
-2. Paste them into Claude.
-
-::: prompt Paste this prompt and hit Enter
-I want help drafting product feedback in my voice.
-
-Here are examples of feedback I would give:
-
-Example 1:
-[paste feedback]
-
-Example 2:
-[paste feedback]
-
-Example 3:
-[paste feedback]
-
-Extract my feedback style. Cover tone, structure, directness, how I frame risk, and how I separate blockers from suggestions.
+::: prompt Draft review feedback in my voice
+Use [short style example] to rewrite my feedback on [PRD line]. State the exact concern, the evidence to check and one concrete edit. Keep the feedback constructive and ready for me to review.
 :::
 
-3. Correct the style guide.
-4. Try it on a real artifact.
-
-::: followup Follow up with this
-Using that style, draft feedback on this artifact:
-
-[paste spec, design summary, experiment plan, or launch note]
-
-Separate must-fix issues from suggestions.
-:::
-
-5. Rewrite the feedback before sending anything.
-6. Feed your rewrite back so the style improves.
-
-You're done for the day. Tomorrow: building a small PM utility.
+A useful comment is “Could we mark uplift as open? The 15-point number is a Sales suggestion in G1. A1 gives us a baseline but hasn’t measured a change.” Check that your note also keeps reminders outside the approved scope if the draft implied otherwise.
 
 ::: takeaway
-Claude can draft feedback faster, but your taste, judgment, and accountability stay in the loop.
+Give a reviewer the evidence behind the concern and a concrete edit they can make.
 :::

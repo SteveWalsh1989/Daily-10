@@ -1,39 +1,17 @@
-Tomorrow you will wrap the program. Today you will prepare a demo that shows real value without exposing sensitive company, customer, or roadmap information. The point is to show judgment, workflow, and boundaries clearly, not to impress people with private context.
+Build a two-minute demonstration using the fictional pack or another approved example. Show one source claim, a changed requirement, and the check that catches a bad draft. Rehearse locally before sharing your screen.
 
-1. Choose what to demo: daily planning, weekly update, stakeholder prep, a PM utility, or the workflow tool you built.
-2. Ask Claude to help choose.
+1. Open `evidence/update.md` and find the cooldown rule.
+2. Show that v2 added an acceptance check for a blocked repeat and a separate metric for cooldown-blocked attempts.
+3. Show the v2 structural check from Day 26 and explain that the reviewer still checks citations and owns approval.
 
-::: prompt Paste this prompt and hit Enter
-I need to demo my Claude-assisted PM workflow safely.
+::: screenshot product-manager/cooldown-check
 
-Options I could show:
-[list options]
-
-Recommend the strongest demo based on clarity, safety, PM credibility, and how easy it is to understand in five minutes.
+::: prompt Draft a two-minute PM walkthrough
+Use [source claim, changed requirement and review result] to draft a demo script with three visible steps. Mark any screenshot or source I should replace to keep customer and employee information out of the demo.
 :::
 
-3. Sanitize the demo.
-
-::: followup Follow up with this
-List every detail I should anonymize or replace before demoing: customer names, company names, roadmap items, metrics, dates, people, deal sizes, and internal project names. Suggest safe replacements.
-:::
-
-4. Draft the talk track.
-
-::: followup Follow up with this
-Draft a short talk track:
-
-- The PM problem
-- How Claude helps
-- Where I stay in the loop
-- What changed about the quality or speed of the work
-- What boundaries I keep
-  :::
-
-5. Rehearse once and cut anything that feels too broad.
-
-You're done for the day. Tomorrow: mapping your next 30 days.
+Rehearse the transition from D2 to the acceptance check. Verify filenames, tabs and alerts are safe before any live demo.
 
 ::: takeaway
-A good Claude demo shows judgment, workflow, and boundaries, not just a polished output.
+A useful demo makes it possible to see the source, the change and the review in two minutes.
 :::

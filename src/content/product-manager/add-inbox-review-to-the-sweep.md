@@ -1,34 +1,11 @@
-Many PM follow-ups live in email, Slack, Teams, Linear, Jira, or docs comments. Today you will add a lightweight communication sweep without giving Claude more access than your company allows. This is useful because scattered asks, risks, and customer signals can become tracked work instead of background anxiety.
+Try a small evidence sweep before connecting an inbox. Paste a few approved subject lines or use `S1` in the practice pack. Record the date range and which messages were included.
 
-1. Choose one channel you are allowed to use with Claude. If connectors are not approved, paste a sanitized summary.
-2. Open your PM operating folder.
-
-::: prompt Paste this prompt and hit Enter
-Review this communication context from the past 24-48 hours:
-
-[paste sanitized email, Slack, ticket, or docs-comment summary]
-
-Identify:
-
-- Messages that need a response
-- Decisions or asks I owe someone
-- Product risks or customer signals
-- Anything that should be added to open-loops.md
-
-Do not draft replies yet. First show me the list.
+::: prompt Pull product signals out of a small inbox sample
+From [approved inbox sample], identify one recurring request, one high-impact report and one uncertainty. Count messages only where the sample is explicit. Call out possible duplicates. Return a proposed note I can review before I add it to the evidence folder.
 :::
 
-3. Review the list.
-4. Add the useful items to the evening sweep.
-
-::: followup Follow up with this
-Update my "wrap up my day" routine so it includes a communication sweep. If you cannot access a channel directly, ask me to paste a summary. Add useful follow-ups to open-loops.md and important context to today's daily note.
-:::
-
-5. Try the updated wrap-up flow.
-
-You're done for the day. Next week: teaching Claude who your stakeholders are.
+For `S1`, seven tickets asked how to resend. Check that the summary says “tickets” and keeps repeat contacts possible. If a partner forwarded the same message three times, mark duplicates before reusing the tally.
 
 ::: takeaway
-Communication review is most useful when it turns scattered asks into tracked follow-ups and product context.
+An inbox sample can reveal a repeated request. Preserve the unit counted and how you selected the sample.
 :::

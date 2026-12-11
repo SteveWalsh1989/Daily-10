@@ -1,33 +1,11 @@
-Typing polished notes is slow. PM context is often messy: what a customer said, what engineering pushed back on, what leadership cares about, what you are worried about. Capturing that context while it is still fresh gives Claude better raw material than a polished summary you write days later.
+Speak for a minute about a decision you need to make or type a rough version. Use your approved voice or transcription tool only for context you can share. A practice example is “Admins are asking for a resend button. Sales wants reminders. I need to know whether the current resend job works on pending invites.”
 
-Today you will use dictation or voice input to capture raw context, then have Claude organize it.
-
-1. Open your local Claude workspace in the PM operating folder.
-2. Start voice input if your tool supports it. If not, type rough bullets.
-3. Use this prompt:
-
-::: prompt Paste this prompt, then dictate or type
-I'm going to brain-dump context about my product area. Capture the useful details and save them in the right folder.
-
-Listen for:
-
-- Product goals
-- Customer segments
-- Current risks
-- Stakeholders
-- Open decisions
-- Metrics or signals I mention
-- Things I am unsure about
-
-After I finish, show me what you plan to save before writing files.
+::: prompt Extract a decision from rough notes
+From [rough notes], extract an observation, an assumption and a decision needed. Keep my observations attributed to me until an official source corroborates them. Return one sentence I should verify against the evidence before reusing it.
 :::
 
-4. Talk for two minutes about your current product area.
-5. Review what Claude wants to save.
-6. Let it write only the notes that feel useful.
-
-You're done for the day. Tomorrow: building a reminders and open-loops list.
+Compare the response with your original note. For the example, look at `E1` to verify that the existing job can resend an eligible pending invite. Record the source ID if you add that fact to the working note.
 
 ::: takeaway
-Talking lets you capture PM context before it gets over-polished or forgotten.
+Use rough notes to surface questions, then verify the claims you keep.
 :::

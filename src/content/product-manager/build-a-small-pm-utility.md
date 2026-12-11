@@ -1,39 +1,20 @@
-Not every useful Claude build is a big workflow. Sometimes you need a small utility: a RICE calculator, release-note formatter, customer-quote tagger, roadmap table cleaner, interview-question generator, or CSV summarizer. Small utilities are valuable when they remove recurring friction without pretending to make product decisions for you.
+Run a quick structural check before reading a generated PRD line by line. Open a terminal in the [practice pack](/practice/product-manager-prd.zip) and use Node.js to run the included evaluator.
 
-Today you will build one simple utility.
+```sh
+node evaluate-prd.mjs v1 reference/prd-v1.md
+node evaluate-prd.mjs v2 reference/prd-v2.md
+```
 
-1. Ask Claude for ideas based on your work.
+::: screenshot product-manager/prd-evaluation
 
-::: prompt Paste this prompt and hit Enter
-Based on my PM work, suggest five small utility tools that would save me time.
+Run the check again with your own draft in place of the reference. Try a deliberate mistake on a copy: remove the `[G1]` citation from the conflict section. The evaluator should mark the conflict check as failed. Use the rubric in the README if you do not have Node.js.
 
-Examples:
-
-- RICE or impact-effort calculator
-- Customer quote tagger
-- Release note formatter
-- Launch checklist generator
-- Experiment readout summarizer
-
-For each idea, explain when I would use it and what input it needs.
+::: prompt Investigate one failed PRD check
+Using [failed check], [draft excerpt] and [relevant source text], propose the smallest valid correction. State whether the excerpt lacks evidence, has the wrong evidence or uses a different heading or wording. Keep facts and commitments tied to the source.
 :::
 
-2. Pick one.
-3. Ask for the simplest implementation.
-
-::: followup Follow up with this
-Build the simplest useful version. It can be a saved prompt, markdown template, spreadsheet structure, or local file workflow. Do not over-engineer it.
-:::
-
-4. Try it on real or sanitized input.
-5. Save it in a `toolkit/` folder or equivalent.
-
-::: followup Follow up with this
-Create a simple toolkit note listing this utility, when to use it, and the input it expects.
-:::
-
-You're done for the day. Tomorrow: adding a weekly improvement loop.
+Restore the correct citation, rerun and check the flagged claim by hand. A passing script checks structure. The reviewer must still read the evidence.
 
 ::: takeaway
-Small utilities are worth building when they remove friction from recurring PM chores.
+Use a structural check to find omissions and a human review to confirm accuracy.
 :::

@@ -1,35 +1,11 @@
-Teaching what you built will show you what is clear, what is fragile, and what is actually useful. Preparing a short walkthrough helps you separate the durable workflow from private habits that only make sense to you.
+Hand the workflow to a teammate with a single task: draft v1, then verify its scope conflict. Point them to the practice README, evidence snapshot and expected output.
 
-Today you will prepare a five-minute walkthrough for one teammate.
-
-1. Open your PM operating folder.
-
-::: prompt Paste this prompt and hit Enter
-Help me prepare a five-minute walkthrough of my Claude-powered PM system.
-
-I want to show:
-
-- How I plan and wrap up my day
-- How open loops are tracked
-- How stakeholder profiles improve communication
-- How my weekly update workflow works
-- One small utility or workflow I built
-
-Draft a clear, honest talk track for a teammate.
+::: prompt Draft a minimal workflow handoff
+Write a handoff for a PM who has ten minutes. Include the input files, the start command or browser equivalent, one citation to verify, an expected open decision and where to find the scoring rubric. End with what to send me if they get stuck.
 :::
 
-2. Ask for likely objections.
-
-::: followup Follow up with this
-What concerns might a thoughtful PM, designer, engineer, or manager raise? Give me direct answers that do not oversell the system.
-:::
-
-3. Show one person.
-4. Ask what they found useful and what felt risky.
-5. Save the feedback.
-
-You're done for the day. Tomorrow: preparing a clean demo.
+Use a fresh chat or ask a teammate to follow the handoff. The handoff works if someone can find `G1` and `D1` and explain why automatic reminders remain deferred. Note one place where they needed unwritten context and add it to your instructions.
 
 ::: takeaway
-If you can teach the system clearly, it is probably simple enough to keep using.
+The handoff is complete when someone can verify a claim without asking where it came from.
 :::

@@ -1,32 +1,13 @@
-Most PM work eventually has to land with someone who can approve, block, or reshape the decision. Today you will create a profile for your manager or the senior decision-maker you write for most often. This helps Claude adapt updates and asks to the person who evaluates the tradeoffs, not a generic audience.
+A person requesting a change, a person advising on it and a person approving it may have different roles. Use the Sales planning note (`G1`), Engineering review (`E1`) and Product decision log (`D1`).
 
-1. Gather one or two safe examples: feedback they gave, a decision memo they liked, a meeting note, or your own observations.
-2. Open your PM operating folder.
-
-::: prompt Paste this in your local Claude workspace
-Create a profile for my main product decision-maker in stakeholders/decision-maker.md.
-
-Based on the context I provide, write a profile that covers:
-
-- What they care about
-- How they evaluate product decisions
-- What level of detail they want
-- What risks they are sensitive to
-- What "good PM work" looks like to them
-
-Ask clarifying questions if needed. Show me the profile before saving.
+::: prompt Map decision rights for one scope choice
+Using [decision sources], identify who requested automatic reminders, who assessed feasibility, and who approved the pilot scope. Preserve the wording of disagreements and cite each source. State which decision remains open and who should resolve it.
 :::
 
-3. Review the profile. Correct anything wrong.
-4. Save it when it feels useful.
-5. Ask how to use it.
+::: screenshot product-manager/scope-conflict
 
-::: followup Follow up with this
-Based on this profile, how should I adapt roadmap updates, decision memos, and escalation notes for this person?
-:::
-
-You're done for the day. Tomorrow: building your weekly product update flow.
+Open `D1` and check who made the decision. For the practice case, manual resend is the approved pilot. Sales requested reminders, Engineering flagged a dependency, and Product deferred reminders. Preserve the conflict in your working note so a reviewer can trace why the request was deferred.
 
 ::: takeaway
-The better Claude understands the decision-maker, the better it can help you shape updates, asks, and tradeoff conversations.
+Keep requests, feasibility evidence and decisions attributed to the people who made them.
 :::

@@ -1,32 +1,14 @@
-This week is about getting better PM work out of Claude than you would get from a generic prompt. Today's technique is to ask Claude to define what excellent looks like before it drafts anything. This helps immediately because PM writing needs to make progress, risk, decisions, and asks visible instead of just sounding polished.
+Write the review criteria for a decision before asking Claude to draft it. Start with the fictional invite pilot or a similarly small approved decision from your own work.
 
-You will compare a stakeholder update written directly with one written after Claude names the quality bar.
+1. Open the practice pack’s Support tally (`S1`) and Product decision log (`D1`). Paste both into a fresh chat. For your own project, use one short evidence excerpt and one decision record.
+2. Write three criteria for a reviewable recommendation: it names the user and friction, identifies the approved scope, and leaves unresolved decisions visible.
 
-1. Open claude.ai in two browser tabs.
-
-::: tab Tab 1
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your job title] at [where you work]. Write a weekly product update for senior leadership about progress on a checkout redesign. Make it realistic. Do not ask follow-up questions.
+::: prompt Draft against a review standard
+Write a three-sentence recommendation for [product decision]. First state the criteria you will use. Cite the source beside each factual claim. Mark any scope suggestion or date that needs approval as open. At the end, point to the sentence that meets each criterion.
 :::
 
-2. Do not read the output yet. Switch to Tab 2.
-
-::: tab Tab 2
-
-::: prompt Paste this prompt and hit Enter
-I'm a [your job title] at [where you work]. Before writing a weekly product update for senior leadership, what does an excellent update need to do? Cover what leaders scan for, what creates confidence, what wastes attention, and how to make tradeoffs visible.
-:::
-
-::: followup Follow up with this
-Now write the weekly product update using that quality bar. Make it realistic and concise.
-:::
-
-3. Compare the two outputs.
-4. Notice whether the second version is clearer about progress, risk, decisions, and asks.
-
-You're done for the day. Tomorrow: giving Claude real context instead of a vague role description.
+Take one minute to compare the scope sentence with `D1`. For the example, it should say workspace admins can manually resend an invite as a limited pilot. The rollout date should remain open. Save your criteria for Day 5.
 
 ::: takeaway
-When Claude defines the quality bar first, the draft usually becomes more focused, useful, and reviewable.
+Give Claude the criteria you’ll use to accept the draft before it starts writing.
 :::
