@@ -57,8 +57,11 @@ const profiles = [
 
 async function verifyLesson(page, track, week, day, profile) {
   const name = `${track.persona} day ${day} ${profile}`
-  const response = await page.goto(`${base}/${track.persona}/week/${week}#day-${day}`)
-  assert(response?.ok(), `${name} returned HTTP ${response?.status()}`)
+  const lessonUrl = `${base}/${track.persona}/week/${week}#day-${day}`
+  const response = await page.goto(lessonUrl)
+  // Hash-only navigation has no HTTP response.
+  if (response) assert(response.ok(), `${name} returned HTTP ${response.status()}`)
+  assert.equal(page.url(), lessonUrl, name)
   const lesson = page.locator(`#day-${day}`)
   const article = lesson.locator('article.day-content')
   await article.waitFor({ state: 'visible' })
