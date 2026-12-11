@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invite resend preview</title>
+  </head>
+  <body>
+    <main>
+      <h1>Invite resend preview</h1>
+      <p>
+        Practice as a workspace admin at 09:00 UTC on 8 April. Reload to reset the invite and event
+        log.
+      </p>
+      <label for="scenario">Invite condition</label>
+      <select id="scenario">
+        <option value="eligible">Pending invite</option>
+        <option value="failed">Pending invite with queue failure</option>
+        <option value="accepted">Accepted invite</option>
+      </select>
+      <button id="resend" type="button">Resend invite</button>
+      <p role="status"></p>
+      <h2>Practice event log</h2>
+      <ol id="events"></ol>
+    </main>
+    <script src="messages.js"></script>
+    <script src="resend.js"></script>
+  </body>
+</html>
