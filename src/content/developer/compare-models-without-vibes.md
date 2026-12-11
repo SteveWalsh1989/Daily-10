@@ -14,7 +14,7 @@ Only one model available? Use the same model at two supported effort levels, or 
 ::: screenshot developer/archive-model-reference
 
 ::: bonus Try one deliberate escalation
-If {{CLAUDE_OPUS_EXAMPLE}} or another available model misses a fixture, retry it in a fresh session at a different effort while keeping everything else fixed. Record whether the specific failure disappears and whether the extra time or reported usage is worthwhile. In the Claude API, effort is set through `output_config.effort`, and the example Opus model ID is `{{CLAUDE_OPUS_API_ID}}`. [Anthropic's latest model lineup](https://platform.claude.com/docs/en/models/overview)
+If {{CLAUDE_OPUS_EXAMPLE}} or another available model misses a fixture at `medium`, try the same exercise at `high` in a fresh session if the setting is available. Record whether the specific failure disappears and whether the extra time or reported usage is worthwhile. In the Claude API, effort is set through `output_config.effort`. The model `{{CLAUDE_OPUS_API_ID}}` defaults to `medium` on the API and always uses adaptive thinking. [Anthropic's effort reference](https://platform.claude.com/docs/en/build-with-claude/effort)
 :::
 
 ::: takeaway
