@@ -10,80 +10,80 @@ The [six-lesson pilot](https://github.com/SteveWalsh1989/Daily-10/pull/2) suppli
 
 ### Setup
 
-| Day | Lesson                                                                                                 | Completion evidence                                                            |
-| --- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| 0   | [Set up your Claude coding workspace](../src/content/developer/set-up-your-claude-coding-workspace.md) | Open Claude and the practice folder. Save the command and its starting result. |
+| Day | Lesson                                                                                                 | Refresh | Completion evidence                                                            |
+| --- | ------------------------------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------ |
+| 0   | [Set up your Claude coding workspace](../src/content/developer/set-up-your-claude-coding-workspace.md) | Keep    | Open Claude and the practice folder. Save the command and its starting result. |
 
 ### Week 1 · Context and models
 
-| Day | Lesson                                                                                                         | Completion evidence                                                                                |
-| --- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 1   | [Choose the right model for the job](../src/content/developer/choose-the-right-model-for-the-job.md)           | Compare two answers against a known count and a test that can catch the bug.                       |
-| 2   | [Choose the right Claude surface](../src/content/developer/choose-the-right-claude-surface.md)                 | Use the same label brief in chat and in a repository. Verify the singular case.                    |
-| 3   | [Define good before asking for code](../src/content/developer/define-good-before-asking-for-code.md)           | Write two concrete archive acceptance checks. Try Matt Pocock’s grill-me as an interview.          |
-| 4   | [Give the smallest useful context](../src/content/developer/give-the-smallest-useful-context.md)               | Supply the minimum failing example. Compare the original answer with ayghri’s action-first format. |
-| 5   | [Research before choosing an approach](../src/content/developer/research-before-choosing-an-approach.md)       | Check the Node version and confirm how the test loads the TypeScript file.                         |
-| 6   | [Run a code-risk check](../src/content/developer/run-a-code-risk-check.md)                                     | Name one regression risk and the exact pair of inputs that can expose it.                          |
-| 7   | [Teach your code standards with examples](../src/content/developer/teach-your-code-standards-with-examples.md) | Turn an example of a descriptive test title into one reusable review rule.                         |
+| Day | Lesson                                                                                                         | Refresh | Completion evidence                                                                                |
+| --- | -------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| 1   | [Choose the right model for the job](../src/content/developer/choose-the-right-model-for-the-job.md)           | Revise  | Compare two answers against a known count and a test that can catch the bug.                       |
+| 2   | [Choose the right Claude surface](../src/content/developer/choose-the-right-claude-surface.md)                 | Revise  | Use the same label brief in chat and in a repository. Verify the singular case.                    |
+| 3   | [Define good before asking for code](../src/content/developer/define-good-before-asking-for-code.md)           | Keep    | Write two concrete archive acceptance checks. Try Matt Pocock’s grill-me as an interview.          |
+| 4   | [Give the smallest useful context](../src/content/developer/give-the-smallest-useful-context.md)               | Keep    | Supply the minimum failing example. Compare the original answer with ayghri’s action-first format. |
+| 5   | [Research before choosing an approach](../src/content/developer/research-before-choosing-an-approach.md)       | Keep    | Check the Node version and confirm how the test loads the TypeScript file.                         |
+| 6   | [Run a code-risk check](../src/content/developer/run-a-code-risk-check.md)                                     | Keep    | Name one regression risk and the exact pair of inputs that can expose it.                          |
+| 7   | [Teach your code standards with examples](../src/content/developer/teach-your-code-standards-with-examples.md) | Keep    | Turn an example of a descriptive test title into one reusable review rule.                         |
 
 ### Week 2 · Local agent workflow
 
-| Day | Lesson                                                                                                     | Completion evidence                                                               |
-| --- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| 8   | [Install Claude Code](../src/content/developer/install-claude-code.md)                                     | Start Claude Code in the intended folder and confirm the installed version.       |
-| 9   | [Set permissions and boundaries](../src/content/developer/set-permissions-and-boundaries.md)               | Inspect the Claude Code permission mode and decline a harmless unexpected write.  |
-| 10  | [Review commands before they run](../src/content/developer/review-commands-before-they-run.md)             | Explain what a proposed local check reads and approve only that command.          |
-| 11  | [Use branches and worktrees safely](../src/content/developer/use-branches-and-worktrees-safely.md)         | Verify the current branch or worktree and agree which files the session can edit. |
-| 12  | [Set up useful Claude instructions](../src/content/developer/set-up-useful-claude-instructions.md)         | Write project-level instructions and check which ones Claude loads.               |
-| 13  | [Slice the task and make one tiny edit](../src/content/developer/slice-the-task-and-make-one-tiny-edit.md) | Approve a one-file test edit and verify the updated pass count.                   |
-| 14  | [Use your first developer skill](../src/content/developer/use-your-first-developer-skill.md)               | Create a project review skill and confirm one finding against actual files.       |
+| Day | Lesson                                                                                                     | Refresh | Completion evidence                                                               |
+| --- | ---------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
+| 8   | [Install Claude Code](../src/content/developer/install-claude-code.md)                                     | Keep    | Start Claude Code in the intended folder and confirm the installed version.       |
+| 9   | [Set permissions and boundaries](../src/content/developer/set-permissions-and-boundaries.md)               | Keep    | Inspect the Claude Code permission mode and decline a harmless unexpected write.  |
+| 10  | [Review commands before they run](../src/content/developer/review-commands-before-they-run.md)             | Keep    | Explain what a proposed local check reads and approve only that command.          |
+| 11  | [Use branches and worktrees safely](../src/content/developer/use-branches-and-worktrees-safely.md)         | Revise  | Verify the current branch or worktree and agree which files the session can edit. |
+| 12  | [Set up useful Claude instructions](../src/content/developer/set-up-useful-claude-instructions.md)         | Keep    | Write project-level instructions and check which ones Claude loads.               |
+| 13  | [Slice the task and make one tiny edit](../src/content/developer/slice-the-task-and-make-one-tiny-edit.md) | Revise  | Approve a one-file test edit and verify the updated pass count.                   |
+| 14  | [Use your first developer skill](../src/content/developer/use-your-first-developer-skill.md)               | Keep    | Create a project review skill and confirm one finding against actual files.       |
 
 ### Week 3 · Debugging and verification
 
-| Day | Lesson                                                                                           | Completion evidence                                                                    |
-| --- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| 15  | [Turn an issue into a repro](../src/content/developer/turn-an-issue-into-a-repro.md)             | Reproduce how the active count stays wrong after archiving the open task.              |
-| 16  | [Debug with hypotheses](../src/content/developer/debug-with-hypotheses.md)                       | Call the counter directly to distinguish a filter defect from a UI event defect.       |
-| 17  | [Generate edge cases before tests](../src/content/developer/generate-edge-cases-before-tests.md) | Choose the smallest fixture that the old counting rule gets wrong.                     |
-| 18  | [Write the failing test first](../src/content/developer/write-the-failing-test-first.md)         | Run the added archive regression test and confirm it fails with the expected mismatch. |
-| 19  | [Make the narrow fix](../src/content/developer/make-the-narrow-fix.md)                           | Change the predicate and rerun the identical check to see it pass.                     |
-| 20  | [Refactor with guardrails](../src/content/developer/refactor-with-guardrails.md)                 | Compare the same verification on both sides of one optional predicate refactor.        |
-| 21  | [Turn the fix into a note](../src/content/developer/turn-the-fix-into-a-note.md)                 | Save a note connecting symptom, cause, change, and observed test result.               |
+| Day | Lesson                                                                                           | Refresh | Completion evidence                                                                    |
+| --- | ------------------------------------------------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------- |
+| 15  | [Turn an issue into a repro](../src/content/developer/turn-an-issue-into-a-repro.md)             | Revise  | Reproduce how the active count stays wrong after archiving the open task.              |
+| 16  | [Debug with hypotheses](../src/content/developer/debug-with-hypotheses.md)                       | Revise  | Call the counter directly to distinguish a filter defect from a UI event defect.       |
+| 17  | [Generate edge cases before tests](../src/content/developer/generate-edge-cases-before-tests.md) | Keep    | Choose the smallest fixture that the old counting rule gets wrong.                     |
+| 18  | [Write the failing test first](../src/content/developer/write-the-failing-test-first.md)         | Keep    | Run the added archive regression test and confirm it fails with the expected mismatch. |
+| 19  | [Make the narrow fix](../src/content/developer/make-the-narrow-fix.md)                           | Keep    | Change the predicate and rerun the identical check to see it pass.                     |
+| 20  | [Refactor with guardrails](../src/content/developer/refactor-with-guardrails.md)                 | Revise  | Compare the same verification on both sides of one optional predicate refactor.        |
+| 21  | [Turn the fix into a note](../src/content/developer/turn-the-fix-into-a-note.md)                 | Revise  | Save a note connecting symptom, cause, change, and observed test result.               |
 
 ### Week 4 · Review and delivery
 
-| Day | Lesson                                                                                                         | Completion evidence                                                                            |
-| --- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 22  | [Build a code review lens](../src/content/developer/build-a-code-review-lens.md)                               | Write and apply three review questions about behaviour and evidence.                           |
-| 23  | [Review your branch before others do](../src/content/developer/review-your-branch-before-others-do.md)         | Review the intended branch diff and verify a single coverage gap.                              |
-| 24  | [Clean up a Claude diff](../src/content/developer/clean-up-a-claude-diff.md)                                   | Remove one unrelated edit in a practice copy and recheck the narrower diff.                    |
-| 25  | [Write the PR before opening it](../src/content/developer/write-the-pr-before-opening-it.md)                   | Draft a PR from observed evidence and explain what native /ship and gstack can publish.        |
-| 26  | [Turn PR readiness into a reusable skill](../src/content/developer/turn-pr-readiness-into-a-reusable-skill.md) | Extend the read-only review skill to produce a PR draft when the evidence is present.          |
-| 27  | [Write a tiny decision record](../src/content/developer/write-a-tiny-decision-record.md)                       | Save one decision record and use Matt Pocock’s Wayfinder approach to map a dependent decision. |
-| 28  | [Choose what to automate](../src/content/developer/choose-what-to-automate.md)                                 | Choose a checkable automation candidate and inspect an Anthropic mod before considering it.    |
+| Day | Lesson                                                                                                         | Refresh | Completion evidence                                                                            |
+| --- | -------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| 22  | [Build a code review lens](../src/content/developer/build-a-code-review-lens.md)                               | Revise  | Write and apply three review questions about behaviour and evidence.                           |
+| 23  | [Review your branch before others do](../src/content/developer/review-your-branch-before-others-do.md)         | Revise  | Review the intended branch diff and verify a single coverage gap.                              |
+| 24  | [Clean up a Claude diff](../src/content/developer/clean-up-a-claude-diff.md)                                   | Revise  | Remove one unrelated edit in a practice copy and recheck the narrower diff.                    |
+| 25  | [Write the PR before opening it](../src/content/developer/write-the-pr-before-opening-it.md)                   | Revise  | Draft a PR from observed evidence and explain what native /ship and gstack can publish.        |
+| 26  | [Turn PR readiness into a reusable skill](../src/content/developer/turn-pr-readiness-into-a-reusable-skill.md) | Revise  | Extend the read-only review skill to produce a PR draft when the evidence is present.          |
+| 27  | [Write a tiny decision record](../src/content/developer/write-a-tiny-decision-record.md)                       | Revise  | Save one decision record and use Matt Pocock’s Wayfinder approach to map a dependent decision. |
+| 28  | [Choose what to automate](../src/content/developer/choose-what-to-automate.md)                                 | Revise  | Choose a checkable automation candidate and inspect an Anthropic mod before considering it.    |
 
 ### Week 5 · Reusable workflows
 
-| Day | Lesson                                                                                                           | Completion evidence                                                                 |
-| --- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 29  | [Scope a developer workflow tool](../src/content/developer/scope-a-developer-workflow-tool.md)                   | Turn a recurring developer task into a local input-output contract.                 |
-| 30  | [Build the first version](../src/content/developer/build-the-first-version.md)                                   | Build a minimal test-transcript helper and verify it on a complete input.           |
-| 31  | [Improve it with a self-review](../src/content/developer/improve-it-with-a-self-review.md)                       | Feed the helper an incomplete transcript and prevent a misleading success result.   |
-| 32  | [Draft code review feedback in your voice](../src/content/developer/draft-code-review-feedback-in-your-voice.md) | Draft one evidence-backed review comment in your own voice.                         |
-| 33  | [Add a weekly improvement loop](../src/content/developer/add-a-weekly-improvement-loop.md)                       | Measure one change to your routine over the next two uses.                          |
-| 34  | [Hand off context between sessions](../src/content/developer/hand-off-context-between-sessions.md)               | Test a four-line handoff in a fresh session and repair the missing context.         |
-| 35  | [Compare models without vibes](../src/content/developer/compare-models-without-vibes.md)                         | Compare models or effort levels on correctness first, then time and reported usage. |
+| Day | Lesson                                                                                                           | Refresh | Completion evidence                                                                 |
+| --- | ---------------------------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
+| 29  | [Scope a developer workflow tool](../src/content/developer/scope-a-developer-workflow-tool.md)                   | Revise  | Turn a recurring developer task into a local input-output contract.                 |
+| 30  | [Build the first version](../src/content/developer/build-the-first-version.md)                                   | Revise  | Build a minimal test-transcript helper and verify it on a complete input.           |
+| 31  | [Improve it with a self-review](../src/content/developer/improve-it-with-a-self-review.md)                       | Revise  | Feed the helper an incomplete transcript and prevent a misleading success result.   |
+| 32  | [Draft code review feedback in your voice](../src/content/developer/draft-code-review-feedback-in-your-voice.md) | Revise  | Draft one evidence-backed review comment in your own voice.                         |
+| 33  | [Add a weekly improvement loop](../src/content/developer/add-a-weekly-improvement-loop.md)                       | Revise  | Measure one change to your routine over the next two uses.                          |
+| 34  | [Hand off context between sessions](../src/content/developer/hand-off-context-between-sessions.md)               | Revise  | Test a four-line handoff in a fresh session and repair the missing context.         |
+| 35  | [Compare models without vibes](../src/content/developer/compare-models-without-vibes.md)                         | Revise  | Compare models or effort levels on correctness first, then time and reported usage. |
 
 ### Week 6 · Team practice and follow-through
 
-| Day | Lesson                                                                                                       | Completion evidence                                                                                 |
-| --- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 36  | [Use parallel Claude sessions carefully](../src/content/developer/use-parallel-claude-sessions-carefully.md) | Give parallel sessions separate ownership and name the final integration check.                     |
-| 37  | [Know when not to reach for Claude](../src/content/developer/know-when-not-to-reach-for-claude.md)           | Apply a specific stop condition to sensitive data, shared-system changes, or unverifiable outcomes. |
-| 38  | [Teach a teammate your workflow](../src/content/developer/teach-a-teammate-your-workflow.md)                 | Guide a teammate from a safe fixture to a test they can run independently.                          |
-| 39  | [Triage a CI failure with Claude](../src/content/developer/triage-a-ci-failure-with-claude.md)               | Find the first actionable assertion in CI and reproduce it locally.                                 |
-| 40  | [Prepare a clean demo](../src/content/developer/prepare-a-clean-demo.md)                                     | Rehearse a 90-second issue-to-check-to-result demo using synthetic data.                            |
-| 41  | [Map your next 30 days](../src/content/developer/map-your-next-30-days.md)                                   | Commit to one learning habit, its first real use, and one 30-day measure.                           |
+| Day | Lesson                                                                                                       | Refresh | Completion evidence                                                                                 |
+| --- | ------------------------------------------------------------------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------- |
+| 36  | [Use parallel Claude sessions carefully](../src/content/developer/use-parallel-claude-sessions-carefully.md) | Revise  | Give parallel sessions separate ownership and name the final integration check.                     |
+| 37  | [Know when not to reach for Claude](../src/content/developer/know-when-not-to-reach-for-claude.md)           | Revise  | Apply a specific stop condition to sensitive data, shared-system changes, or unverifiable outcomes. |
+| 38  | [Teach a teammate your workflow](../src/content/developer/teach-a-teammate-your-workflow.md)                 | Revise  | Guide a teammate from a safe fixture to a test they can run independently.                          |
+| 39  | [Triage a CI failure with Claude](../src/content/developer/triage-a-ci-failure-with-claude.md)               | Revise  | Find the first actionable assertion in CI and reproduce it locally.                                 |
+| 40  | [Prepare a clean demo](../src/content/developer/prepare-a-clean-demo.md)                                     | Revise  | Rehearse a 90-second issue-to-check-to-result demo using synthetic data.                            |
+| 41  | [Map your next 30 days](../src/content/developer/map-your-next-30-days.md)                                   | Revise  | Commit to one learning habit, its first real use, and one 30-day measure.                           |
 
 ## Tool references
 
