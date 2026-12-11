@@ -37,3 +37,29 @@ The track uses one fictional manual invite-resend pilot to practise evidence, de
 | 30  | Set a 30-day experiment                                         | A quality measure, a time measure and a review date    |
 
 The core build begins at Day 22. Days 23–24 produce the versioned PRDs, and Day 26 tests both the valid and intentionally flawed cases. Day 27 uses the same inputs to measure a skill change.
+
+### Week 6
+
+Turn a decision into a ticket and rehearse a reversible contribution.
+
+| Day | Practice                                              | Result to check                                                            |
+| --- | ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| 31  | Trace a product rule into the repo                    | Trace a blocked resend through the policy, message, and event log.         |
+| 32  | Make Claude interview you before you write the ticket | Resolve the meaning of sent using an interview and the recorded decisions. |
+| 33  | Split a spec into tickets someone can demonstrate     | Write demonstrable ticket slices and identify the pilot dependency.        |
+| 34  | Give Claude a PM contributor guide                    | Test contributor guidance on a wording change and a policy decision.       |
+| 35  | Recover from a change that went too far               | Restore a broad edit and verify the cooldown after a copy-only retry.      |
+| 36  | Replay what Claude changed                            | Replay the last edit and compare it with the Git diff and preview.         |
+
+### Week 7
+
+Review the preview, measure the behavior, and improve contributor guidance.
+
+| Day | Practice                                        | Result to check                                                         |
+| --- | ----------------------------------------------- | ----------------------------------------------------------------------- |
+| 37  | Make your first product-copy PR                 | Correct a queued message and attach the preview evidence to a draft PR. |
+| 38  | Catch a copy tweak that changes policy          | Find a hidden cooldown change in a two-line copy diff.                  |
+| 39  | Review a preview against one product promise    | Check success, a blocked repeat, and retry after queue failure.         |
+| 40  | Check what an analytics event really counts     | Define the metric from the events actually emitted by the preview.      |
+| 41  | Build a /ticket-check skill                     | Test a ticket-review skill against a vague request and a ready ticket.  |
+| 42  | Turn recurring PR feedback into better guidance | Improve the contributor guide using a repeated reviewer question.       |

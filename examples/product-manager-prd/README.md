@@ -4,6 +4,10 @@ This fictional case follows a workspace onboarding team from evidence gathering 
 
 When working directly from a repository checkout, copy `skill/SKILL.md` to `.claude/skills/auto-prd/SKILL.md` inside this practice folder. The download already has the skill in place.
 
+## Open the contributor preview
+
+Open `preview/index.html` in a browser. Click **Resend invite** twice to see a queued job and a blocked repeat in the event log. The starter deliberately reports the queued job as “Email delivered” for the copy-review exercise. Reload to reset the fixed practice clock and invite. To check a recovery, select **Pending invite with queue failure**, click Resend, switch to **Pending invite**, and retry without reloading.
+
 ## Start a draft
 
 ### Claude Code
