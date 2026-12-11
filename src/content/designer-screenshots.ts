@@ -32,7 +32,7 @@ export const designerScreenshots = {
     caption:
       'The capture follows keyboard verification that focus moves to the first available alternative.',
     width: 1800,
-    height: 1200,
+    height: 1374,
     displayWidth: 720,
   },
   'product-designer/new-time-confirmation': {
