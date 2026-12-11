@@ -14,6 +14,8 @@ Give me a four-week plan with one measurable outcome, one reviewer, and a stop r
 
 Write your first action, owner and date where you plan QA work. Start with a baseline you can reproduce.
 
+Use the next two weeks to challenge the pilot against known failures, starting with a [QA contributor guide](/qa/week/6#day-31). Carry the observed coverage gaps into your release recommendation.
+
 ::: takeaway
 Carry forward a workflow you can explain, rerun and improve with evidence your team trusts.
 :::

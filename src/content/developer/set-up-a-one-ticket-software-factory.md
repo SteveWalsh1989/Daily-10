@@ -6,6 +6,8 @@ Read ticket.md. Add the archived-task assertion first and run node --test task-c
 
 Have the reviewer replay the check from the practice folder. Save a blank copy of the ticket and record your hands-on minutes and corrections for the later comparison. If your team uses Factory, the same ticket can be the input to a Droid session. [Factory getting started](https://docs.factory.com/)
 
+If your ticket still has an ambiguous product term or covers several outcomes, work through the [requirements interview](/product-manager/week/6#day-32) and [ticket-slicing exercise](/product-manager/week/6#day-33) before running the factory.
+
 ::: takeaway
 A repeatable factory starts with one ticket another person can verify end to end.
 :::

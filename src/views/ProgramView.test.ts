@@ -40,7 +40,7 @@ describe('ProgramView learner navigation', () => {
       'Write the failing test first',
     )
 
-    await search.setValue('CLAUDE.md')
+    await search.setValue('Set up useful Claude instructions')
     expect(page.get('[role="status"]').text()).toBe('1 lesson found')
     const clear = page.get<HTMLButtonElement>('[aria-label="Clear search"]')
     clear.element.focus()

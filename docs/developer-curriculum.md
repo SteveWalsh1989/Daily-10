@@ -1,6 +1,6 @@
 # Software Developer curriculum
 
-The track contains 42 lessons from setup through Day 41. Most lessons take about ten minutes and finish with an artifact, decision, or check. The [practice task list](../examples/developer-task-list/README.md) is a small Vue 3 and TypeScript app with synthetic data. Learners can substitute an approved repository or use the provided examples in chat.
+The track contains 58 lessons from setup through Day 57. Most lessons take about ten minutes and finish with an artifact, decision, or check. The [practice task list](../examples/developer-task-list/README.md) is a small Vue 3 and TypeScript app with synthetic data. Learners can substitute an approved repository or use the provided examples in chat.
 
 The practice path uses two independent changes. The first fixes a singular label, so learners can see a checked edit in Week 1. The second follows an archived-task counting bug through reproduction, a failing assertion, a fix, review, and a PR draft. The last weeks turn the resulting evidence into a local utility and a repeatable workflow. Later lessons include the needed sample inputs so learners can enter without completing the full sequence.
 
@@ -84,6 +84,43 @@ The [six-lesson pilot](https://github.com/SteveWalsh1989/Daily-10/pull/2) suppli
 | 39  | [Triage a CI failure with Claude](../src/content/developer/triage-a-ci-failure-with-claude.md)               | Revise  | Find the first actionable assertion in CI and reproduce it locally.                                 |
 | 40  | [Prepare a clean demo](../src/content/developer/prepare-a-clean-demo.md)                                     | Revise  | Rehearse a 90-second issue-to-check-to-result demo using synthetic data.                            |
 | 41  | [Map your next 30 days](../src/content/developer/map-your-next-30-days.md)                                   | Revise  | Commit to one learning habit, its first real use, and one 30-day measure.                           |
+
+### Week 7
+
+Inspect tools, evaluate skills, and handle review feedback.
+
+| Day | Practice                                     | Result to check                                                              |
+| --- | -------------------------------------------- | ---------------------------------------------------------------------------- |
+| 42  | Read a skill before you install it           | Predict a skill's file and remote actions from its source.                   |
+| 43  | Try a mod for one session                    | Compare a session-only context forecast with the CLI context breakdown.      |
+| 44  | Give a skill three acceptance cases          | Evaluate one readiness skill on passing, failing, and missing evidence.      |
+| 45  | Give a reviewer the diff and the requirement | Use a fresh review session to find a counterexample to a green check.        |
+| 46  | Push back on an incorrect review comment     | Test two incoming review suggestions and reply with evidence.                |
+| 47  | Move a reliable check out of the prompt      | Prove a formatter check fails on a deliberate error and passes after repair. |
+
+### Week 8
+
+Take one ticket through the factory and coordinate independent work.
+
+| Day | Practice                                             | Result to check                                                            |
+| --- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
+| 48  | Set up a one-ticket software factory                 | Carry an archived-count ticket from a failing check to independent review. |
+| 49  | Find where your factory should stop                  | Resume an ambiguous ticket after recording the owner's decision.           |
+| 50  | Take over a half-finished agent task                 | Reconcile a handoff with the uncommitted diff and actual test result.      |
+| 51  | Use Herdr to manage two live tasks                   | Locate a waiting agent and answer it in the intended worktree.             |
+| 52  | Optional lab: Give two agents competing explanations | Compare two teammates' explanations with a single investigation.           |
+
+### Week 9
+
+Ship a reviewed change, monitor it, and measure the workflow.
+
+| Day | Practice                                    | Result to check                                                        |
+| --- | ------------------------------------------- | ---------------------------------------------------------------------- |
+| 53  | Try a shipping skill on a practice PR       | Verify one claim on the revision published by a shipping skill.        |
+| 54  | Watch a check with /loop, then stop it      | Poll a practice CI result and confirm polling stops after failure.     |
+| 55  | Run a monthly CLAUDE.md doctor              | Repair a stale instruction and retry the affected task.                |
+| 56  | Find the correction you keep typing         | Find a repeated session correction and change the step that caused it. |
+| 57  | Measure whether the factory earned its keep | Compare time, interruptions, and corrections on two small tickets.     |
 
 ## Tool references
 

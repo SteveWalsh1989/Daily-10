@@ -10,6 +10,8 @@ Help me turn the Roomline review method into one habit for my next month. Specif
 
 **Done when** you have a named project, the state to check, and a review date. Example: “At the next review, show an account recovery attempt, record the failed-code retry, and ask a teammate to reproduce it from the handoff.”
 
+Use Roomline for the next two practice weeks. Start by [mapping the files and owners for a design contribution](/product-designer/week/6#day-31), then apply that guidance to the recovery screen.
+
 ::: takeaway
 A design review habit sticks when it has a trigger, a small output, and a person who can use it.
 :::

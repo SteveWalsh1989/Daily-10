@@ -18,21 +18,29 @@ describe('sections', () => {
     expect(new Set(allDays).size).toBe(allDays.length)
   })
 
-  it('the 31-day tracks preserve the default week structure', () => {
+  it('keeps published week links when extending the default tracks', () => {
     for (const persona of ['product-manager', 'product-designer', 'qa'] as const) {
       const sections = getSections(persona)
-      expect(sections.map(({ id, title, days }) => ({ id, title, days }))).toEqual(DEFAULT_SECTIONS)
-      expect(getSectionCount(persona)).toBe(DEFAULT_SECTIONS.length)
+      const originalWeeks = sections.slice(0, DEFAULT_SECTIONS.length)
+      expect(originalWeeks.map(({ id, title, days }) => ({ id, title, days }))).toEqual(
+        DEFAULT_SECTIONS,
+      )
+      expect(getSectionCount(persona)).toBeGreaterThan(DEFAULT_SECTIONS.length)
     }
   })
 
-  it('developer sections cover the expanded day 0–41 track with no gaps or duplicates', () => {
-    const allDays = getSections('developer').flatMap((s) => s.days)
-    const expected = Array.from({ length: 42 }, (_, i) => i)
-
-    expect(getSections('developer')).not.toBe(DEFAULT_SECTIONS)
-    expect([...allDays].sort((a, b) => a - b)).toEqual(expected)
-    expect(new Set(allDays).size).toBe(allDays.length)
+  it.each(PERSONA_IDS)('places every %s markdown lesson in the learning path once', (persona) => {
+    const files = Object.keys(import.meta.glob('./*/*.md'))
+      .filter((path) => path.startsWith(`./${persona}/`))
+      .map((path) => path.slice(`./${persona}/`.length, -3))
+    expect(
+      getDaySources(persona)
+        .map((lesson) => lesson.source)
+        .sort(),
+    ).toEqual(files.sort())
+    expect(getSections(persona).flatMap((section) => section.days)).toEqual(
+      Array.from({ length: files.length }, (_, day) => day),
+    )
   })
 
   it('every persona maps days to semantic content sources', () => {

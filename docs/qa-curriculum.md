@@ -36,6 +36,31 @@ Learners test one notification-preferences flow, generate an evidence packet and
 | 29  | Explain all four outcomes and the rubric in a demo          | Synthetic capstone demonstration               |
 | 30  | Choose a bounded real-work pilot                            | Four-week plan and review measure              |
 
+### Week 6
+
+Challenge false passes, isolate state, and select meaningful tests.
+
+| Day | Practice                                          | Result to check                                                                 |
+| --- | ------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 31  | Give Claude a QA contributor guide                | Document how to reset the fixture, run one scenario, and preserve its evidence. |
+| 32  | Catch a test that passes for the wrong reason     | Prove that a green save check can miss a lost preference after reload.          |
+| 33  | Diagnose a test that only fails in company        | Reproduce a shared-state failure by changing the order of two checks.           |
+| 34  | Compare an agent's exploratory pass with your own | Replay an agent's finding and identify a path both exploratory passes missed.   |
+| 35  | Build a /test-impact skill                        | Evaluate test selection on copy, persistence, and validation changes.           |
+
+### Week 7
+
+Trace bot evidence through CLI handoffs, visual review, and release decisions.
+
+| Day | Practice                                              | Result to check                                                                  |
+| --- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 36  | Use a known failure to check a QA bot                 | Trace a seeded regression through both attempts and the bot's handoff.           |
+| 37  | Turn Claude CLI output into a checkable result        | Compare schema validation with evidence-based evaluation of a CLI response.      |
+| 38  | Review a screenshot update before accepting it        | Distinguish a copy-only baseline from one that clips the retry action.           |
+| 39  | Run a monthly flaky-test doctor                       | Verify first attempts after removing a seeded transient failure.                 |
+| 40  | Optional lab: Receive a QA event in a running session | Follow a synthetic QA event into a running session using the local demo channel. |
+| 41  | Give a release recommendation with one missing check  | Give a release recommendation that names an open recovery check.                 |
+
 ## Practice materials
 
 - Example source and portable download live at `examples/qa-quality-bot/` and `public/practice/qa-quality-bot.zip`.

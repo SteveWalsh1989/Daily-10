@@ -8,6 +8,8 @@ Approve only after you can explain the edit in one sentence. If using the sample
 
 ::: screenshot developer/zero-label-check
 
+If a practice edit grows beyond the ticket, use the [checkpoint recovery exercise](/product-manager/week/6#day-35) on a disposable copy to see which files `/rewind` restores.
+
 ::: takeaway
 A small edit is complete when you know what changed, why it is in scope, and which check passed.
 :::

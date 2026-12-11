@@ -18,6 +18,8 @@ My practice bot classifies recorded Playwright attempts and prepares a draft pro
 
 The classifier stores observations and labels. Keep the model’s draft in its own file so you can compare it against the source.
 
+Once you have a reviewed draft, [pass the same evidence through a schema-constrained CLI handoff](/qa/week/7#day-37) and compare structural and factual checks.
+
 ::: takeaway
 Separate the repeatable verdict from the drafted interpretation so each can be verified.
 :::

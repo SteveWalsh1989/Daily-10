@@ -14,6 +14,8 @@ Here are the first failing assertion and the nearby observations:
 List the strongest observed clue, the most likely category and one targeted check that would tell a product behavior apart from a locator, test-data or environment problem.
 :::
 
+To watch a longer-running check, practise [polling a fixture and cancelling the loop](/developer/week/9#day-54).
+
 ::: takeaway
 Keep the failure visible while you gather the smallest observation that distinguishes possible causes.
 :::

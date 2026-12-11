@@ -1,6 +1,6 @@
 # Product Designer curriculum
 
-The 31 existing day numbers and source slugs follow the same Roomline project. A member with a confirmed Studio B booking tries to move from 10:00 to 13:00. The selected time is taken before the change saves. The baseline traps the member behind a generic message, while the recovery variant preserves the original booking and makes the remaining alternatives available.
+The 40 lessons follow the same Roomline project. A member with a confirmed Studio B booking tries to move from 10:00 to 13:00. The selected time is taken before the change saves. The baseline traps the member behind a generic message, while the recovery variant preserves the original booking and makes the remaining alternatives available.
 
 ## Curriculum map
 
@@ -37,6 +37,29 @@ The 31 existing day numbers and source slugs follow the same Roomline project. A
 | 28  | Give a new reviewer a handoff they can use in a fresh session.                   | Practice pack, R-03, skill     |
 | 29  | Demo baseline conflict, successful retry, and cancellation using synthetic data. | S-03–S-06, R-03                |
 | 30  | Choose a real flow, its consequential state, and a review date.                  | Learner's own approved example |
+
+### Week 6
+
+Make scoped interface changes and stress them with real content.
+
+| Day | Practice                                                 | Result to check                                                            |
+| --- | -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 31  | Write a designer's CLAUDE.md for UI changes              | Test workspace guidance against a local edit and a booking-policy request. |
+| 32  | Fix the Roomline conflict message                        | Repair conflict copy and complete the recovery flow at 15:00.              |
+| 33  | Trace a Figma value to an existing token                 | Trace a rendered button colour to the existing semantic token.             |
+| 34  | Choose between a local fix and a shared component change | Find which consumers would change before choosing a CSS selector.          |
+| 35  | Harden a screen against real content                     | Verify a narrow recovery panel with long names and translated copy.        |
+
+### Week 7
+
+Reproduce review states, verify keyboard access, and check for design drift.
+
+| Day | Practice                              | Result to check                                                           |
+| --- | ------------------------------------- | ------------------------------------------------------------------------- |
+| 36  | Make a design review reproducible     | Make a before-and-after capture another reviewer can reproduce.           |
+| 37  | Review what happens to keyboard focus | Verify the keyboard focus destination after a simulated booking conflict. |
+| 38  | Build a /design-diff skill            | Use a planted narrow-screen regression to evaluate a design review skill. |
+| 39  | Run a monthly design drift check      | Compare the implemented flow with its reference and classify differences. |
 
 ## Practice materials
 

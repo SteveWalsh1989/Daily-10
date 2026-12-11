@@ -14,6 +14,8 @@ With a local copy and Claude Code 2.1.287 or later, run `claude plugin validate 
 
 ::: screenshot developer/mod-validation
 
+After inspecting the source, [try the mod for a single session](/developer/week/7#day-43) and compare the forecast with `/context`.
+
 ::: takeaway
 Start with a checkable task. Inspect a runtime extension's source and access before you choose to load it.
 :::

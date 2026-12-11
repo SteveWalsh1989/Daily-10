@@ -6,6 +6,8 @@ Based on [workflow and recent review results], suggest one document to draft nex
 
 For your first run, record the number of factual corrections after human review and the time it took to verify the evidence. Compare both after two more drafts. Save the plan with your working notes and put the review on your own calendar.
 
+Put the plan into practice by [tracing a product rule into the preview](/product-manager/week/6#day-31). Keep D1, D2, and the reviewed PRD beside the preview while you work.
+
 ::: takeaway
 Keep a workflow when it makes a real decision easier to review.
 :::

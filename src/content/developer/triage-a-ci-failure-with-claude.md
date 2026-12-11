@@ -16,6 +16,8 @@ For the sample, reproduce it with `node --test task-count.test.mjs` and the regr
 
 ::: screenshot developer/archived-task-failing-test
 
+Try the [session-scoped CI monitoring exercise](/developer/week/9#day-54) for polling, or the [optional Channels lab](/qa/week/7#day-40) to receive a synthetic result in an open session.
+
 ::: takeaway
 Follow the first actionable assertion back to a reproducible check and verify any environment difference before changing code.
 :::

@@ -2,7 +2,7 @@
 
 > Ten minutes a day to do better work with Claude.
 
-A 135-lesson practice program for Claude.ai and Claude Code. Lessons take about ten minutes and pair an exercise with a prompt you can adapt and a concrete way to check the result.
+A 183-lesson practice program for Claude.ai and Claude Code. Lessons take about ten minutes and pair an exercise with a prompt you can adapt and a concrete way to check the result.
 
 [Open The Daily 10](https://daily-10.vercel.app/) · [Browse example lessons](#tracks-and-example-lessons) · [Run locally](#run-locally)
 
@@ -18,10 +18,10 @@ Choose a track when you're ready to practise. **Day 0** walks you through the Cl
 
 | Track                                                            | Lessons | Try a lesson                                                                                                                               |
 | ---------------------------------------------------------------- | ------: | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Software Developer](https://daily-10.vercel.app/developer)      |      42 | [Write the failing test first](https://daily-10.vercel.app/developer/week/3#day-18) and catch an archived task inflating the open count.   |
-| [Product Manager](https://daily-10.vercel.app/product-manager)   |      31 | [Improve it from real use](https://daily-10.vercel.app/product-manager/week/4#day-24) and trace a PRD revision to a new product decision.  |
-| [Product Designer](https://daily-10.vercel.app/product-designer) |      31 | [Build the design workflow](https://daily-10.vercel.app/product-designer/week/4#day-23) and review Roomline with a reusable skill.         |
-| [QA](https://daily-10.vercel.app/qa)                             |      31 | [Use Playwright traces as evidence](https://daily-10.vercel.app/qa/week/2#day-11) and find where a saved preference diverges after reload. |
+| [Software Developer](https://daily-10.vercel.app/developer)      |      58 | [Write the failing test first](https://daily-10.vercel.app/developer/week/3#day-18) and catch an archived task inflating the open count.   |
+| [Product Manager](https://daily-10.vercel.app/product-manager)   |      43 | [Improve it from real use](https://daily-10.vercel.app/product-manager/week/4#day-24) and trace a PRD revision to a new product decision.  |
+| [Product Designer](https://daily-10.vercel.app/product-designer) |      40 | [Build the design workflow](https://daily-10.vercel.app/product-designer/week/4#day-23) and review Roomline with a reusable skill.         |
+| [QA](https://daily-10.vercel.app/qa)                             |      42 | [Use Playwright traces as evidence](https://daily-10.vercel.app/qa/week/2#day-11) and find where a saved preference diverges after reload. |
 
 ## Inside a Track
 
@@ -124,8 +124,8 @@ src/
 
 ## Adding content
 
-Current content covers Software Developer through Day 41, and Product Manager,
-Product Designer, and QA through Day 30. Each track can declare its own length.
+Software Developer runs through Day 57, Product Manager through Day 42,
+Product Designer through Day 39, and QA through Day 41. Counts include setup.
 Lesson display metadata lives in top-level `src/content/personas-content-*.ts`
 modules so each track can be reviewed without opening every Markdown file.
 

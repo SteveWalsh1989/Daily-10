@@ -6,6 +6,8 @@ From [branch, remote, diff and installed shipping skill], name the proposed base
 
 Run `/gstack-ship` on the intended practice remote. Inspect the resulting PR, including any edits added by the skill. Independently rerun one cited command against the PR head and compare results. Without a practice remote, rehearse locally by checking the same claim in your Day 25 PR draft.
 
+Try Superpowers’ verification-before-completion exercise locally. Run the tests on one revision, save its commit ID and result, then change the count rule on a disposable branch. The recorded result still belongs to the old revision. Rerun the same check and write the observed result beside the revision it actually tested. [Verification skill](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
+
 ::: takeaway
 Shipping evidence is useful when someone can replay it on the revision under review.
 :::
