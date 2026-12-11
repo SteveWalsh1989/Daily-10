@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CalendarDays, Check, ChevronRight, Search } from 'lucide-vue-next'
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
 import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
@@ -18,8 +18,6 @@ const progress = useProgressStore()
 const grouping = useViewModeStore()
 const search = ref('')
 const category = ref('')
-const pageSize = 6
-const limit = ref(pageSize)
 
 const track = computed(() => getPersona(props.persona))
 const lessons = computed(() => getDaySources(props.persona))
@@ -72,10 +70,6 @@ function lessonLink(lesson: DaySource): RouteLocationRaw {
     lesson.day,
   )
 }
-
-watch([search, category], () => {
-  limit.value = pageSize
-})
 </script>
 
 <template>
@@ -148,7 +142,7 @@ watch([search, category], () => {
           }}<template v-if="selectedArea"> in {{ selectedArea.title }}</template>
         </p>
         <ul class="divide-border border-border divide-y border-b" v-if="results.length">
-          <li v-for="lesson in results.slice(0, limit)" :key="lesson.day">
+          <li v-for="lesson in results" :key="lesson.day">
             <RouterLink
               :to="lessonLink(lesson)"
               class="group flex items-center justify-between gap-3 py-3.5"
@@ -179,14 +173,6 @@ watch([search, category], () => {
           </li>
         </ul>
         <p v-else class="text-fg-muted mt-4 text-sm">Try a different search or category.</p>
-        <button
-          v-if="results.length > limit"
-          type="button"
-          class="focus-label mt-2 min-h-10 text-sm font-semibold hover:underline"
-          @click="limit += pageSize"
-        >
-          Show more lessons
-        </button>
       </div>
     </div>
   </section>
