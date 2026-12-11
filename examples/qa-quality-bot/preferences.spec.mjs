@@ -1,8 +1,11 @@
 import { expect, test } from 'playwright/test'
 
+test.beforeEach(({}, testInfo) => {
+  test.skip(testInfo.project.name === 'inconclusive', 'The practice environment is marked unavailable.')
+})
+
 test('keeps the weekly summary enabled after reload', async ({ page }, testInfo) => {
   const fixture = testInfo.project.name
-  test.skip(fixture === 'inconclusive', 'The practice environment is marked unavailable.')
 
   const query = new URLSearchParams({ fixture, attempt: String(testInfo.retry) })
   await page.goto('/?' + query)
