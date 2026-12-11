@@ -47,7 +47,7 @@ interface StateInline {
  *
  *   ::: prompt   <label>     copyable prompt panel (with copy button)
  *   ::: followup <label>     follow-up prompt panel (with copy button)
- *   ::: takeaway             yellow "Key Takeaway" callout (label optional)
+ *   ::: takeaway             lesson takeaway (label optional)
  *   ::: note     <label>     branching / troubleshooting aside
  *   ::: bonus    <label>     "Take this further" optional aside
  *   ::: tab      <label>     inline divider (NOT a container — single line)
@@ -313,9 +313,38 @@ export function createMarkdown(): MarkdownIt {
   return md
 }
 
-/** Render a markdown string to HTML using the shared instance. */
+/** Keep the opening paragraph above the spread and the takeaway beside the exercise. */
 export function renderMarkdown(source: string): string {
-  return (sharedInstance ??= createMarkdown()).render(source)
+  const markdown = (sharedInstance ??= createMarkdown())
+  const environment = {}
+  const tokens = markdown.parse(source, environment)
+  const render = (part: typeof tokens) =>
+    markdown.renderer.render(part, markdown.options, environment)
+  const takeawayStart = tokens.findIndex(
+    (token) => token.level === 0 && token.type === 'container_takeaway_open',
+  )
+  if (takeawayStart === -1) return render(tokens)
+
+  const takeawayEnd =
+    tokens.findIndex(
+      (token, index) =>
+        index > takeawayStart && token.level === 0 && token.type === 'container_takeaway_close',
+    ) + 1
+  const introEnd =
+    tokens[0]?.type === 'paragraph_open'
+      ? tokens.findIndex((token) => token.type === 'paragraph_close') + 1
+      : 0
+  const intro = introEnd
+    ? `<div class="lesson-intro">${render(tokens.slice(0, introEnd))}</div>`
+    : ''
+  const takeaway = render(tokens.slice(takeawayStart, takeawayEnd))
+  const exercise = [...tokens.slice(introEnd, takeawayStart), ...tokens.slice(takeawayEnd)]
+  const firstBlock = exercise[0]
+  const heading =
+    firstBlock && !['heading_open', 'tab_divider'].includes(firstBlock.type)
+      ? '<h4>Practice</h4>'
+      : ''
+  return `${intro}<div class="lesson-spread">${takeaway}<div class="lesson-exercise">${heading}${render(exercise)}</div></div>`
 }
 
 export function extractLessonPreview(

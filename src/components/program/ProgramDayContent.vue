@@ -332,9 +332,41 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
 <style scoped>
 .day-content {
   position: relative;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
-/* Prose rhythm — kept minimal and self-contained. */
+.prose-day :deep(.lesson-intro) {
+  max-inline-size: 68ch;
+  margin-block-end: 1.5rem;
+}
+.prose-day :deep(.lesson-spread) {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+  border-block-start: 1px solid var(--color-border-strong);
+  padding-block-start: 1.5rem;
+}
+.prose-day :deep(.lesson-exercise) {
+  min-inline-size: 0;
+  max-inline-size: 68ch;
+}
+.prose-day :deep(.lesson-exercise :is(h2, h3, h4)) {
+  font: 400 clamp(1.35rem, 2.4vw, 1.85rem)/1.2 var(--lesson-serif);
+  letter-spacing: -0.025em;
+  margin-block: 1.75rem 0.65rem;
+}
+.prose-day :deep(.lesson-exercise > :first-child),
+.prose-day :deep(.lesson-intro > :first-child) {
+  margin-block-start: 0;
+}
+@media (min-width: 48rem) {
+  .prose-day :deep(.lesson-spread) {
+    grid-template-columns: var(--takeaway-width) minmax(0, 1fr);
+    gap: var(--spread-gap);
+  }
+}
 .prose-day :deep(p) {
   line-height: 1.65;
   margin-block: 0.75rem;
@@ -345,7 +377,7 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   margin-block: 0.75rem;
   padding-inline-start: 1.25rem;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 .prose-day :deep(ol) {
   list-style: decimal;
@@ -372,15 +404,18 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
 }
 .prose-day :deep(pre) {
   overflow-x: auto;
+  white-space: pre-wrap;
   margin-block: 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   background-color: var(--color-surface);
-  padding: 0.75rem;
+  padding: 1rem;
+  font-size: 0.9375rem;
 }
 .prose-day :deep(pre code) {
   border: 0;
   padding: 0;
+  font-size: inherit;
 }
 
 /* Content screenshots */
@@ -389,8 +424,8 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   margin-block: 1.5rem;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background-color: var(--color-surface);
+  border-radius: 0.375rem;
+  background-color: var(--color-page);
 }
 .prose-day :deep(.content-screenshot img) {
   display: block;
@@ -411,7 +446,6 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   margin-inline-start: 0.25rem;
 }
 
-/* Own token so dark mode stays readable against the cool prompt-block bg. */
 .prose-day :deep(.placeholder) {
   appearance: none;
   display: inline;
@@ -419,7 +453,7 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   font-size: 0.92em;
   text-align: left;
   color: var(--color-fg);
-  background-color: var(--color-placeholder);
+  background-color: var(--color-surface-2);
   border: 1px solid color-mix(in oklch, var(--color-fg-muted) 25%, transparent);
   border-radius: 4px;
   padding: 0 0.25em;
@@ -435,7 +469,7 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   border-style: dashed;
 }
 .prose-day :deep(.placeholder[data-has-value='true']) {
-  background-color: color-mix(in oklch, var(--color-placeholder) 75%, var(--color-surface) 25%);
+  background-color: var(--color-surface);
   border-color: color-mix(in oklch, var(--color-fg-muted) 40%, transparent);
   box-shadow: inset 0 -1px 0 color-mix(in oklch, var(--color-fg-muted) 35%, transparent);
 }
@@ -446,27 +480,17 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   outline: none;
 }
 
-/* Typed block shells */
 .prose-day :deep([data-block]) {
-  position: relative;
   margin-block: 1.25rem;
-  border-radius: 0.625rem;
-  border: 1px solid var(--color-border);
-  padding: 0.875rem 1rem 1rem;
 }
 .prose-day :deep([data-block] .block-label) {
-  font-size: 0.7rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-fg-muted);
-  margin-bottom: 0.5rem;
+  color: var(--color-fg);
+  margin-bottom: 0.4rem;
 }
 .prose-day :deep([data-block] .block-body) {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
+  line-height: 1.6;
 }
 .prose-day :deep([data-block] .block-body p) {
   margin-block: 0.5rem;
@@ -477,48 +501,53 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
 .prose-day :deep([data-block] .block-body p:last-child) {
   margin-bottom: 0;
 }
-
-/* Per-block backgrounds */
-.prose-day :deep([data-block='prompt']) {
-  background-color: var(--color-prompt);
+.prose-day :deep(:is(.block-prompt, .block-followup) .block-body p) {
+  white-space: pre-wrap;
 }
+
+.prose-day :deep([data-block='prompt']),
 .prose-day :deep([data-block='followup']) {
-  background-color: var(--color-followup);
+  background: var(--color-surface);
+  padding: 1rem 1.15rem;
+  border-radius: 0.375rem;
 }
 .prose-day :deep([data-block='takeaway']) {
-  background-color: var(--color-takeaway);
+  margin: 0;
 }
-.prose-day :deep([data-block='note']) {
-  background-color: var(--color-note);
-  border-left: 3px solid var(--color-border-strong);
+.prose-day :deep(.block-takeaway .block-label) {
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
 }
+.prose-day :deep(.block-takeaway .block-body) {
+  font: 400 clamp(1.25rem, 2.15vw, 1.5rem)/1.4 var(--lesson-serif);
+}
+.prose-day :deep(.block-takeaway .block-body p) {
+  line-height: inherit;
+}
+.prose-day :deep([data-block='note']),
 .prose-day :deep([data-block='bonus']) {
-  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
 }
 
 /* Prompt actions */
 .prose-day :deep(.block-actions) {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
   display: flex;
-  gap: 0.35rem;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 .prose-day :deep(.block-copy),
 .prose-day :deep(.block-save) {
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-fg-muted);
   background-color: var(--color-surface-2);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 0.25rem 0.6rem;
+  border-radius: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
   cursor: pointer;
   transition:
-    opacity 0.15s,
-    transform 0.15s,
     color 0.15s,
     border-color 0.15s,
     background-color 0.15s;
@@ -533,23 +562,14 @@ watch(activePlaceholder, (active, _previous, onCleanup) => {
   color: var(--color-fg);
   border-color: var(--color-border-strong);
 }
-.prose-day :deep([data-block]:hover .block-actions),
-.prose-day :deep([data-block]:focus-within .block-actions),
-.prose-day :deep(.block-actions[data-active-feedback='true']) {
-  opacity: 1;
-  transform: translateY(0);
-}
 .prose-day :deep(.block-copy[data-copied='true']) {
-  opacity: 1;
-  transform: translateY(0);
   color: var(--color-fg);
   border-color: var(--color-fg);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .prose-day :deep(.block-actions) {
-    opacity: 0;
-    transform: translateY(-0.2rem);
+@media (pointer: coarse) {
+  .prose-day :deep(.block-actions button) {
+    min-height: 2.75rem;
   }
 }
 

@@ -125,35 +125,53 @@ function onValueChange(value: string | string[]): void {
       :id="dayAccordionValue(day.day)"
       :key="day.day"
       :value="dayAccordionValue(day.day)"
-      class="border-border bg-surface overflow-hidden rounded-xl border"
+      class="lesson-item border-border bg-surface data-[state=open]:bg-page overflow-hidden rounded-xl border"
+      :style="{ '--lesson-accent': `var(${persona.accentVar})` }"
     >
       <AccordionHeader as-child>
         <h3 class="text-base font-medium">
           <AccordionTrigger
-            class="group hover:bg-surface-2 data-[state=open]:bg-surface-2 flex w-full items-center gap-3 px-5 py-4 text-left transition-colors"
+            class="lesson-trigger group hover:bg-surface-2 flex w-full items-center gap-3 px-5 py-4 text-left transition-colors focus-visible:outline-offset-[-3px]"
           >
-            <span
-              class="border-border-strong text-fg-muted flex size-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tracking-wide"
-              :class="{
-                'text-page border-transparent': progress.isComplete(persona.id, day.day),
-              }"
-              :style="progress.isComplete(persona.id, day.day) ? accentStyle(persona) : undefined"
-              aria-hidden="true"
-            >
-              <Check v-if="progress.isComplete(persona.id, day.day)" :size="14" />
-              <template v-else>{{ day.day }}</template>
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="text-fg block wrap-break-word">{{ day.title }}</span>
-              <span class="text-fg-muted mt-0.5 block text-xs font-normal">
-                {{ day.focus }} · ~{{ day.estimatedMinutes }} min
+            <template v-if="open === dayAccordionValue(day.day)">
+              <span class="lesson-folio">
+                <span class="lesson-day">Day {{ day.day }}</span>
+                <span class="text-fg-muted ml-auto text-sm"
+                  >{{ day.focus }} &nbsp;/&nbsp; {{ day.estimatedMinutes }} min</span
+                >
+                <Check
+                  v-if="progress.isComplete(persona.id, day.day)"
+                  :size="16"
+                  aria-label="Completed"
+                />
+                <ChevronDown :size="16" class="rotate-180" aria-hidden="true" />
               </span>
-            </span>
-            <ChevronDown
-              :size="20"
-              aria-hidden="true"
-              class="text-fg-muted shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
-            />
+              <span class="lesson-title">{{ day.title }}</span>
+            </template>
+            <template v-else>
+              <span
+                class="border-border-strong text-fg-muted flex size-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tracking-wide"
+                :class="{
+                  'text-page border-transparent': progress.isComplete(persona.id, day.day),
+                }"
+                :style="progress.isComplete(persona.id, day.day) ? accentStyle(persona) : undefined"
+                aria-hidden="true"
+              >
+                <Check v-if="progress.isComplete(persona.id, day.day)" :size="14" />
+                <template v-else>{{ day.day }}</template>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="text-fg block wrap-break-word">{{ day.title }}</span>
+                <span class="text-fg-muted mt-0.5 block text-xs font-normal">
+                  {{ day.focus }} · ~{{ day.estimatedMinutes }} min
+                </span>
+              </span>
+              <ChevronDown
+                :size="20"
+                aria-hidden="true"
+                class="text-fg-muted shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+              />
+            </template>
           </AccordionTrigger>
         </h3>
       </AccordionHeader>
@@ -161,7 +179,7 @@ function onValueChange(value: string | string[]): void {
       <AccordionContent
         class="data-[state=closed]:motion-safe:animate-accordion-up data-[state=open]:motion-safe:animate-accordion-down overflow-hidden"
       >
-        <div class="border-border border-t px-5 py-5">
+        <div class="lesson-page">
           <template v-if="isLoading(day.day)">
             <p class="text-fg-subtle text-sm">Loading…</p>
           </template>
@@ -199,9 +217,8 @@ function onValueChange(value: string | string[]): void {
             />
           </template>
 
-          <div class="mt-6 flex flex-wrap justify-end gap-2">
+          <div class="lesson-footer border-border mt-6 flex flex-wrap gap-2 border-t pt-4">
             <ProgramDayCompleteButton
-              :persona="persona"
               :day="day.day"
               :is-complete="progress.isComplete(persona.id, day.day)"
               @toggle="progress.toggle(persona.id, day.day)"
@@ -217,3 +234,45 @@ function onValueChange(value: string | string[]): void {
     </AccordionItem>
   </AccordionRoot>
 </template>
+
+<style scoped>
+.lesson-item {
+  --lesson-gutter: clamp(1rem, 4vw, 3rem);
+  --takeaway-width: 27%;
+  --spread-gap: clamp(1.75rem, 4vw, 3.75rem);
+  --lesson-serif: Georgia, 'Times New Roman', serif;
+}
+.lesson-trigger[data-state='open'] {
+  display: grid;
+  gap: 1.25rem;
+  padding: var(--lesson-gutter) var(--lesson-gutter) 0;
+  background: transparent;
+}
+.lesson-folio {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--color-border-strong);
+  padding-block-end: 0.65rem;
+}
+.lesson-day {
+  font: italic 1.25rem/1.2 var(--lesson-serif);
+  color: color-mix(in oklch, var(--lesson-accent) 45%, var(--color-fg));
+}
+.lesson-title {
+  max-inline-size: 30ch;
+  font: 400 clamp(2.15rem, 4.5vw, 3.75rem)/1.07 var(--lesson-serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.lesson-page {
+  padding: 0.85rem var(--lesson-gutter) var(--lesson-gutter);
+}
+@media (min-width: 48rem) {
+  .lesson-page:has(.lesson-spread) .lesson-footer {
+    margin-inline-start: calc(var(--takeaway-width) + var(--spread-gap));
+  }
+}
+</style>

@@ -162,6 +162,39 @@ describe('markdown — inline placeholders', () => {
 })
 
 describe('markdown — full sample day', () => {
+  it('lifts the opening paragraph and takeaway into reading order while retaining the exercise', () => {
+    const page = document.createElement('article')
+    page.innerHTML = renderMarkdown(
+      [
+        'Start with the practice file.',
+        '',
+        '### Run the check',
+        '',
+        '1. Read the result.',
+        '',
+        '::: takeaway',
+        'Keep the **evidence**.',
+        ':::',
+        '',
+        '::: followup Check the result',
+        'Explain [result].',
+        ':::',
+      ].join('\n'),
+    )
+
+    expect(page.querySelector('.lesson-intro')?.textContent.trim()).toBe(
+      'Start with the practice file.',
+    )
+    const spread = page.querySelector('.lesson-spread')
+    expect(spread?.firstElementChild?.getAttribute('data-block')).toBe('takeaway')
+    expect(spread?.querySelector('.block-takeaway strong')?.textContent).toBe('evidence')
+    const exercise = spread?.querySelector('.lesson-exercise')
+    expect(exercise?.firstElementChild?.textContent).toBe('Run the check')
+    expect(exercise?.querySelector('li')?.textContent).toBe('Read the result.')
+    expect(exercise?.querySelector('.block-followup .placeholder')).toBeTruthy()
+    expect(page.querySelectorAll('.block-takeaway')).toHaveLength(1)
+  })
+
   it('renders a complete day fixture without throwing', () => {
     const sample = [
       'This week is about prompting.',
