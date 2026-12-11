@@ -2,51 +2,60 @@
 
 > Ten minutes a day to do better work with Claude.
 
-A free, role-based practice program for Claude.ai and Claude Code. Each lesson gives you a small task, a prompt you can adapt, and something concrete to check. The site stores progress and saved prompts in your browser.
+A role-based practice program for Claude.ai and Claude Code. Lessons take about ten minutes and pair a small exercise with a prompt you can adapt and a concrete way to check the result.
 
-[Open Daily 10](https://daily-10.vercel.app/) · [Start the Software Developer track](https://daily-10.vercel.app/developer)
+[Open The Daily 10](https://daily-10.vercel.app/) · [Browse example lessons](#tracks-and-example-lessons) · [Run locally](#run-locally)
 
-| Track              | What you practise                                                                   |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| Software Developer | Scope a change, review permissions, debug with evidence, and prepare a verified PR. |
-| Product Manager    | Build research, decision, and stakeholder update workflows.                         |
-| Product Designer   | Ground critique in context and improve research, prototypes, and handoffs.          |
-| QA                 | Reproduce issues, plan risk-based coverage, and collect useful test evidence.       |
+## Start Here
 
-## Try the Developer workflow
+On the homepage, **Tip from the tracks** starts with a random lesson from one of the four tracks. Use the arrows to browse, or select **Show tip** to expand the takeaway and original lesson prompt.
 
-Use the [practice task list](examples/developer-task-list/README.md) or an approved repo of your own. The first week includes a small code change you can verify locally. In Week 3, you reproduce a bug where archived tasks inflate the active total, write a failing test, and run the same check after a one-line fix.
+![The Daily 10 homepage with the Track open loops tip expanded above the four track cards.](readme-assets/homepage-tip.png)
 
-| Try a lesson                                                                            | What to look for                                                                                                                           |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Set up the workspace](src/content/developer/set-up-your-claude-coding-workspace.md)    | Recognise the practice files and run the two starter tests.                                                                                |
-| [Define acceptance checks](src/content/developer/define-good-before-asking-for-code.md) | Use [Matt Pocock’s grill-me](https://github.com/mattpocock/skills) to turn an archive request into an observable change in the task count. |
-| [Cut response noise](src/content/developer/give-the-smallest-useful-context.md)         | Compare answers to the same bug report with [ayghri’s i-have-adhd](https://github.com/ayghri/i-have-adhd).                                 |
-| [Install Claude Code](src/content/developer/install-claude-code.md)                     | Walk through first launch and the account picker, then locate the counting rule.                                                           |
-| [Review a permission](src/content/developer/set-permissions-and-boundaries.md)          | Inspect a proposed file write, decline it, and verify the outcome.                                                                         |
-| [Create a project skill](src/content/developer/use-your-first-developer-skill.md)       | Write a review skill and find it in the project's slash-command menu.                                                                      |
+Choose a track when you're ready to practise. **Day 0** walks you through the Claude account and setup you'll need. You can also jump straight to any lesson that looks useful.
 
-**Day 9 · Decide whether a file write should run**
+## Tracks and Example Lessons
 
-<img width="687" alt="Claude Code shows the proposed contents of practice-note.txt with No selected." src="public/screenshots/developer/first-write-approval.png" />
+| Track                                                            | What you practise                                                      | Try a lesson                                                                                                                                                |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Software Developer](https://daily-10.vercel.app/developer)      | Scope changes, debug with evidence, and review code.                   | [Give the smallest useful context](https://daily-10.vercel.app/developer/week/1#day-4). Turn one small bug example into a next step and a check.            |
+| [Product Manager](https://daily-10.vercel.app/product-manager)   | Research decisions, manage follow-ups, and write stakeholder updates.  | [Track open loops](https://daily-10.vercel.app/product-manager/week/2#day-10). Give decisions, risks, and commitments one place to land.                    |
+| [Product Designer](https://daily-10.vercel.app/product-designer) | Use Claude for critique, research, prototyping, and handoff.           | [Define good before critiquing](https://daily-10.vercel.app/product-designer/week/1#day-1). Set criteria for a screen before asking for feedback.           |
+| [QA](https://daily-10.vercel.app/qa)                             | Plan risk-based coverage, reproduce issues, and collect test evidence. | [Choose stable Playwright locators](https://daily-10.vercel.app/qa/week/2#day-12). Replace brittle selectors with locators based on roles, labels, or text. |
 
-The walkthrough uses Claude Code in Manual mode with a local test provider. Declining the proposed write leaves the practice folder unchanged.
+## Inside a Track
 
-**Day 18 · Write the failing test first**
+- **Find the right lesson.** Follow the weekly path or switch to **Category** in **Settings → Program**. **Find a lesson** searches titles, topics, and tags within the current track.
+- **Practise with your own context.** Open a lesson, follow the steps, and use **Copy** to take the prompt into Claude. Select a bracketed placeholder to fill in a detail you use often.
+- **Keep your place.** Mark lessons complete to update track progress. The **Tracks** menu remembers the last week or category you visited in each track.
 
-<img width="720" alt="The archived-task regression test fails. The actual count is two, the expected count is one, and the two starter tests pass." src="public/screenshots/developer/archived-task-failing-test.png" />
+![Product Designer Week 1 with lesson search, week navigation, and a critique prompt personalised for a team onboarding app.](readme-assets/designer-lesson.png)
 
-**Day 19 · Make the narrow fix**
+## Save and Reuse Prompts
 
-<img width="720" alt="After counting only open tasks, the archived-task regression test and both starter tests pass." src="public/screenshots/developer/archived-task-passing-test.png" />
+Select **Save** on a lesson prompt to keep it in **Settings → Prompts**. Filter saved prompts by track, copy one or all visible prompts, and edit reusable placeholder values there. **Settings → Appearance** offers light, dark, and system themes.
 
-The Day 18 and 19 images show excerpts from the practice test runs. Run `node --test task-count.test.mjs` in the practice folder on Node.js 22.18 or later to try the same check.
+![Prompt settings with the track filter and saved examples from Product Manager and Product Designer.](readme-assets/saved-prompts.png)
 
-## Local development
+Progress, saved prompts, placeholder values, and preferences are stored in the browser you use.
+
+<details>
+<summary>Software Developer practice walkthrough</summary>
+
+Use the [practice task list](examples/developer-task-list/README.md) or an approved repo of your own. In Week 1, use [grill-me](https://github.com/mattpocock/skills) to define acceptance checks and [i-have-adhd](https://github.com/ayghri/i-have-adhd) to compare responses to a small bug report. The Claude Code lessons cover [installation](src/content/developer/install-claude-code.md), [reviewing a proposed file write](src/content/developer/set-permissions-and-boundaries.md), and [creating a project skill](src/content/developer/use-your-first-developer-skill.md).
+
+In Week 3, reproduce a bug where archived tasks inflate the active count, [write a failing test](src/content/developer/write-the-failing-test-first.md), then [make the narrow fix](src/content/developer/make-the-narrow-fix.md) and rerun the same check. Use `node --test task-count.test.mjs` in the practice folder with Node.js 22.18 or later.
+
+</details>
+
+## Run Locally
+
+Use Node.js 22 and pnpm 10 to match CI.
 
 ```bash
 pnpm install
 pnpm dev          # Vite at http://localhost:5173/
+pnpm format       # Prettier check
 pnpm test         # Vitest
 pnpm type-check   # vue-tsc --noEmit
 pnpm build        # production build into dist/
@@ -64,12 +73,13 @@ src/
 ├── assets/                 # Tailwind entry + design tokens
 ├── components/
 │   ├── app-shell/          # Header, footer, persona switcher, theme toggle
+│   ├── home/               # Expandable lesson tips on the homepage
 │   ├── program/             # Week/area nav, day accordion, progress, complete button
 │   └── ui/                  # Reusable primitives (UiTooltip)
 ├── composables/             # useAccordion, useDefaultWeek, useDefaultArea
 ├── content/                 # Persona registry, source maps, per-persona markdown
 ├── lib/                     # markdown.ts, content.ts (parser + day-source loader)
-├── stores/                  # Pinia stores (progress, theme, view mode, placeholders)
+├── stores/                  # Pinia stores for progress, preferences, and prompts
 └── views/                   # Home, program, and settings views
 ```
 
@@ -173,7 +183,7 @@ Every push to `main` auto-deploys. PRs get preview URLs.
 
 ## CI / Release
 
-`.github/workflows/ci.yml` runs on every push and PR targeting `main`:
+`.github/workflows/ci.yml` runs on pushes and on pull requests targeting `main`:
 
 - format / lint / type-check / test / build (Node 22, pnpm 10, cached pnpm store)
 - on push to `main` only: a `release` job tags + creates a GitHub Release with auto-generated notes
