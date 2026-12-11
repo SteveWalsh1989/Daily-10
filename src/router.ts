@@ -10,7 +10,6 @@ import { resolveDefaultWeek } from '@/composables/useDefaultWeek'
 import { isPersonaId, type PersonaId } from '@/content/personas'
 import { getAreas, getSectionCount } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
-import { useViewModeStore } from '@/stores/view-mode'
 
 const HomeView = () => import('@/views/HomeView.vue')
 const SettingsView = () => import('@/views/SettingsView.vue')
@@ -30,7 +29,7 @@ const routes: readonly RouteRecordRaw[] = [
   {
     path: '/:persona',
     name: ROUTE_NAMES.program,
-    component: ProgramView,
+    component: () => import('@/views/LessonIndexView.vue'),
     props: true,
   },
   {
@@ -82,9 +81,6 @@ function parseWeekNum(value: string): number | null {
   return Number.parseInt(value, 10)
 }
 
-// Unknown persona → home; out-of-range week / unknown area → redirect to
-// that persona's default. Bare `/:persona` is normalised to the explicit
-// week or area URL based on the persisted view-mode preference.
 router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
   const personaParam = paramAsString(to.params['persona'])
   if (personaParam === null) return true
@@ -93,24 +89,6 @@ router.beforeEach(async (to: RouteLocationNormalizedGeneric) => {
     return { name: ROUTE_NAMES.home }
   }
   const persona: PersonaId = personaParam
-
-  if (to.name === ROUTE_NAMES.program) {
-    const viewMode = useViewModeStore().mode
-    if (viewMode === 'area') {
-      const slug = await resolveDefaultAreaSlug(persona)
-      if (slug !== null) {
-        return {
-          name: ROUTE_NAMES.programArea,
-          params: { persona, areaSlug: slug },
-        }
-      }
-      // No areas — fall through to week.
-    }
-    return {
-      name: ROUTE_NAMES.programWeek,
-      params: { persona, weekNum: String(resolveDefaultWeek(persona)) },
-    }
-  }
 
   const weekParam = paramAsString(to.params['weekNum'])
   if (weekParam !== null) {

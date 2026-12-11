@@ -2,6 +2,7 @@
 import { ArrowRight } from 'lucide-vue-next'
 
 import HomeTipAccordion from '@/components/home/HomeTipAccordion.vue'
+import { getDaySources } from '@/content/day-sources'
 import { PERSONAS } from '@/content/personas'
 import { getSections } from '@/content/sections'
 import { ROUTE_NAMES } from '@/constants'
@@ -9,6 +10,10 @@ import { accentStyle } from '@/lib/persona-style'
 import { useProgressStore } from '@/stores/progress'
 
 const progress = useProgressStore()
+const tracks = PERSONAS.map((persona) => ({
+  persona,
+  example: getDaySources(persona.id).find((lesson) => lesson.featured),
+}))
 
 function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
   return getSections(personaId).reduce((sum, s) => sum + s.days.length, 0)
@@ -30,7 +35,7 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
     <HomeTipAccordion class="mt-6" />
 
     <ul role="list" class="mt-6 grid gap-4 sm:grid-cols-2">
-      <li v-for="persona in PERSONAS" :key="persona.id">
+      <li v-for="{ persona, example } in tracks" :key="persona.id">
         <RouterLink
           :to="{ name: ROUTE_NAMES.program, params: { persona: persona.id } }"
           class="group border-border bg-surface hover:border-border-strong hover:bg-surface-2 flex h-full flex-col rounded-xl border p-6 transition-colors"
@@ -49,11 +54,12 @@ function totalDaysFor(personaId: (typeof PERSONAS)[number]['id']): number {
             {{ persona.label }}
           </h2>
           <p class="text-fg-muted mt-2 text-sm">{{ persona.tagline }}</p>
+          <p v-if="example" class="text-fg-muted mt-3 text-sm">Try “{{ example.title }}”</p>
 
           <span
             class="text-fg-muted group-hover:text-fg mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium transition-colors"
           >
-            {{ progress.countComplete(persona.id) > 0 ? 'Continue' : 'Start the program' }}
+            Explore lessons
             <ArrowRight
               :size="14"
               aria-hidden="true"

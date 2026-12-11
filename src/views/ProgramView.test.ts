@@ -52,7 +52,7 @@ describe('ProgramView learner navigation', () => {
   })
 
   it('links to Week 1 after the learner completes setup', async () => {
-    const page = await openProgram('/developer/week/0')
+    const page = await openProgram('/developer/week/0#day-0')
     const complete = page
       .findAll('button')
       .find((button) => button.text() === 'Mark setup as complete')
@@ -60,5 +60,27 @@ describe('ProgramView learner navigation', () => {
 
     const next = page.get('a[href="/developer/week/1#day-1"]')
     expect(next.text()).toBe('Next lesson')
+  })
+
+  it.each(['/developer/week/1', '/developer/area/tools'])(
+    'shows the lesson titles at %s until a learner picks one',
+    async (path) => {
+      const page = await openProgram(path)
+      expect(page.findAll('button[aria-expanded="false"]').length).toBeGreaterThan(1)
+      expect(page.find('button[aria-expanded="true"]').exists()).toBe(false)
+    },
+  )
+
+  it('links from a category search to the chosen lesson', async () => {
+    const page = await openProgram('/developer')
+    await page.get('select').setValue('tools')
+    await page.get('input[type="search"]').setValue('model selection')
+    const result = page.get('a[href="/developer/area/tools#day-1"]')
+    expect(result.text()).toContain('Choose the right model for the job')
+    await result.trigger('click')
+    await flushPromises()
+    expect(page.get('#day-1 button[aria-expanded="true"]').text()).toContain(
+      'Choose the right model',
+    )
   })
 })

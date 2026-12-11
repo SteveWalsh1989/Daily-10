@@ -330,9 +330,10 @@ async function copyVisibleSavedPrompts(): Promise<void> {
           <div v-else-if="activeSectionId === 'program'" class="grid gap-4 p-5">
             <div class="border-border bg-surface grid gap-3 rounded-xl border p-4 shadow-sm">
               <div class="grid gap-1">
-                <h3 class="text-fg text-sm font-semibold">Default program view</h3>
+                <h3 class="text-fg text-sm font-semibold">Lesson grouping</h3>
                 <p class="text-fg-subtle text-sm leading-5">
-                  Choose whether a track opens by weekly path or by topic category.
+                  Choose how lessons open from All lessons in the library. The weekly plan always
+                  opens by week.
                 </p>
               </div>
               <ProgramViewModeToggle

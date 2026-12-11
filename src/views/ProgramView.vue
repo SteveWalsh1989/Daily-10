@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeft } from 'lucide-vue-next'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useRoute, type RouteLocationRaw } from 'vue-router'
 
@@ -15,11 +16,9 @@ import { listDays, searchDayMetas, type DayMeta } from '@/lib/content'
 import { accentStyle } from '@/lib/persona-style'
 import { useLastVisitedStore } from '@/stores/last-visited'
 import { useProgressStore } from '@/stores/progress'
-import { useViewModeStore, type ViewMode } from '@/stores/view-mode'
 
 const route = useRoute()
 const progress = useProgressStore()
-const viewModeStore = useViewModeStore()
 const lastVisitedStore = useLastVisitedStore()
 
 const personaId = computed<PersonaId | null>(() => {
@@ -59,12 +58,7 @@ const completedDays = computed<readonly number[]>(() =>
   personaId.value ? progress.getDays(personaId.value) : [],
 )
 
-// URL wins when explicit; store steers the default.
-const currentMode = computed<ViewMode>(() => {
-  if (route.name === ROUTE_NAMES.programArea) return 'area'
-  if (route.name === ROUTE_NAMES.programWeek) return 'week'
-  return viewModeStore.mode
-})
+const currentMode = computed(() => (route.name === ROUTE_NAMES.programArea ? 'area' : 'week'))
 
 const areas = ref<readonly Section[]>([])
 
@@ -80,8 +74,6 @@ watch(
   { immediate: true },
 )
 
-// In practice the route guard always normalises bare `/:persona` to an
-// explicit `weekNum`, so the resolveDefaultWeek branch is defensive only.
 const activeWeekIndex = computed<number>(() => {
   const param = route.params['weekNum']
   if (typeof param === 'string' && /^\d+$/.test(param)) {
@@ -238,6 +230,12 @@ function resetPersonaProgress(): void {
 
 <template>
   <section v-if="persona" class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+    <RouterLink
+      :to="{ name: ROUTE_NAMES.program, params: { persona: persona.id } }"
+      class="text-fg-muted hover:text-fg mb-4 inline-flex items-center gap-2 text-sm"
+    >
+      <ArrowLeft :size="15" aria-hidden="true" /> Lesson library
+    </RouterLink>
     <div class="flex flex-wrap items-center gap-3">
       <span aria-hidden="true" class="size-3 rounded-full" :style="accentStyle(persona)" />
       <h1 class="text-2xl font-semibold tracking-tight">
@@ -320,7 +318,8 @@ function resetPersonaProgress(): void {
       class="mt-6"
       :persona="persona"
       :days="visibleDays"
-      :default-open="!isSearching"
+      :default-open="false"
+      :sync-hash="!isSearching"
     >
       <template #completed-actions="{ day }">
         <RouterLink

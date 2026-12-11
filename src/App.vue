@@ -17,7 +17,11 @@ import AppShellHeader from '@/components/app-shell/AppShellHeader.vue'
     <div class="bg-page text-fg flex min-h-screen flex-col">
       <AppShellHeader />
       <main id="main" class="w-full flex-1" tabindex="-1">
-        <RouterView />
+        <RouterView v-slot="{ Component, route }">
+          <KeepAlive include="LessonIndexView">
+            <component :is="Component" :key="String(route.params.persona ?? route.name)" />
+          </KeepAlive>
+        </RouterView>
       </main>
       <AppShellFooter />
     </div>

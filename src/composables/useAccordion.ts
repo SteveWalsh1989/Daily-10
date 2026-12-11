@@ -41,12 +41,12 @@ export function useDayAccordion(
 
   function pickInitialDay(days: readonly number[]): string {
     if (days.length === 0) return ''
-    if (options.defaultOpen === false) return ''
 
     const hashDay = dayFromHash(route.hash)
     if (syncHash && hashDay !== null && days.includes(hashDay)) {
       return dayAccordionValue(hashDay)
     }
+    if (options.defaultOpen === false) return ''
 
     const isCompleted = options.isCompleted ?? (() => false)
     const next = days.find((d) => !isCompleted(d)) ?? days[0]
@@ -72,7 +72,10 @@ export function useDayAccordion(
     (hash) => {
       if (!syncHash) return
       const hashDay = dayFromHash(hash)
-      if (hashDay === null) return
+      if (hashDay === null) {
+        if (options.defaultOpen === false) open.value = ''
+        return
+      }
       if (!availableDays.value.includes(hashDay)) return
       open.value = dayAccordionValue(hashDay)
     },

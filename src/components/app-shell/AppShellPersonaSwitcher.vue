@@ -39,12 +39,14 @@ function goToPersona(id: PersonaId): void {
   if (id === activePersonaId.value) return
 
   const lastVisit = lastVisitedStore.getLastVisit(id)
-  if (lastVisit !== null) {
+  if (
+    (route.name === ROUTE_NAMES.programWeek || route.name === ROUTE_NAMES.programArea) &&
+    lastVisit !== null
+  ) {
     void router.push({ name: lastVisit.name, params: lastVisit.params })
     return
   }
 
-  // Bare /:persona — router guard normalises to default week/area.
   void router.push({ name: ROUTE_NAMES.program, params: { persona: id } })
 }
 </script>

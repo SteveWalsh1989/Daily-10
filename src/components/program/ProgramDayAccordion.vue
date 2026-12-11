@@ -22,10 +22,12 @@ interface Props {
   // Days in the active grouping (small list — typically 2–10).
   days: readonly DayMeta[]
   defaultOpen?: boolean
+  syncHash?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   defaultOpen: true,
+  syncHash: true,
 })
 
 defineSlots<{
@@ -37,7 +39,7 @@ const progress = useProgressStore()
 const dayNumbers = computed<readonly number[]>(() => props.days.map((d) => d.day))
 const { open, setOpen } = useDayAccordion(toRef(dayNumbers), {
   defaultOpen: props.defaultOpen,
-  syncHash: props.defaultOpen,
+  syncHash: props.syncHash,
   isCompleted: (day) => progress.isComplete(props.persona.id, day),
 })
 

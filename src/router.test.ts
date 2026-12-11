@@ -21,20 +21,18 @@ describe('router guards', () => {
     expect(router.currentRoute.value.name).toBe('settings')
   })
 
-  it('redirects bare /:persona to default week (week mode)', async () => {
+  it('opens the lesson library at the track URL', async () => {
     await router.push('/developer')
-    expect(router.currentRoute.value.name).toBe('program-week')
+    expect(router.currentRoute.value.name).toBe('program')
     expect(router.currentRoute.value.params['persona']).toBe('developer')
-    expect(router.currentRoute.value.params['weekNum']).toBe('0')
   })
 
-  it('redirects bare /:persona to default area when view mode is area', async () => {
+  it('opens the library when the saved lesson grouping is category', async () => {
     localStorage.setItem(STORAGE_KEYS.viewMode, 'area')
 
     await router.push('/qa')
-    expect(router.currentRoute.value.name).toBe('program-area')
+    expect(router.currentRoute.value.name).toBe('program')
     expect(router.currentRoute.value.params['persona']).toBe('qa')
-    expect(typeof router.currentRoute.value.params['areaSlug']).toBe('string')
   })
 
   it('redirects unknown persona to home', async () => {

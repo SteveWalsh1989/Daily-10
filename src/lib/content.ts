@@ -245,10 +245,10 @@ function includesEveryTerm(searchable: string, terms: readonly string[]): boolea
   return terms.every((term) => searchable.includes(term))
 }
 
-export function searchDayMetas(
-  metas: readonly DayMeta[],
+export function searchDayMetas<Lesson extends DayMeta & { readonly summary?: string }>(
+  metas: readonly Lesson[],
   { query, strands = [] }: DaySearchOptions,
-): readonly DayMeta[] {
+): readonly Lesson[] {
   const terms = normalizeSearchValue(query).split(/\s+/).filter(Boolean)
 
   return metas.filter((meta) => {
@@ -262,6 +262,7 @@ export function searchDayMetas(
     const searchable = normalizeSearchValue(
       [
         meta.title,
+        meta.summary ?? '',
         meta.focus,
         meta.source,
         meta.reviewedAt,
