@@ -1,0 +1,51 @@
+name: QA practice bot
+
+on:
+  pull_request:
+    paths:
+      - 'examples/qa-quality-bot/**'
+      - '.github/workflows/qa-practice.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  classify-browser-runs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: examples/qa-quality-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check scoring against labelled fixtures
+        run: node qa-bot.mjs verify
+      - name: Exercise all four browser scenarios
+        id: browser
+        continue-on-error: true
+        run: npm run browser
+      - name: Compare observed outcomes with the exercise answers
+        env:
+          BROWSER_RESULT: ${{ steps.browser.outcome }}
+        run: |
+          test "$BROWSER_RESULT" = failure  # The seeded regression must fail its assertion.
+          for scenario in pass regression flaky inconclusive; do
+            report=$(node qa-bot.mjs report "$scenario" "evidence/$scenario.json")
+            echo "$report"
+            echo "$report" | grep -Ex "Outcome +${scenario^^}"
+          done
+      - name: Keep the reports and traces for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-practice-evidence
+          path: |
+            examples/qa-quality-bot/evidence/
+            examples/qa-quality-bot/playwright-report/
+          retention-days: 7
