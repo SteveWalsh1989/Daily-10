@@ -64,7 +64,7 @@ function showConflict(slot) {
 
   showStatus('error', 'Something went wrong', 'Please try again later.')
   view.group.disabled = true
-  for (const available of view.form.querySelectorAll('input:not(:disabled)')) {
+  for (const available of view.group.querySelectorAll('input')) {
     if (available === slot) continue
     available.closest('.slot').hidden = true
   }
