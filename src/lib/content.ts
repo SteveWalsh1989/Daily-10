@@ -150,8 +150,8 @@ async function loadDayBody(personaId: PersonaId, source: string): Promise<string
 export async function loadDayPreview(
   personaId: PersonaId,
   source: string,
-  promptKind: 'prompt' | 'followup',
-  promptIndex: number,
+  promptKind?: 'prompt' | 'followup',
+  promptIndex = 0,
 ): Promise<{ takeaway: string; prompt: string } | null> {
   const body = await loadDayBody(personaId, source)
   return body === null ? null : extractLessonPreview(body, promptKind, promptIndex)

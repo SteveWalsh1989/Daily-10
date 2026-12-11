@@ -320,16 +320,18 @@ export function renderMarkdown(source: string): string {
 
 export function extractLessonPreview(
   source: string,
-  promptKind: 'prompt' | 'followup',
+  promptKind: 'prompt' | 'followup' | undefined,
   promptIndex: number,
 ): { takeaway: string; prompt: string } | null {
   const markdown = (sharedInstance ??= createMarkdown())
   const tokens = markdown.parse(source, {})
   const lines = source.split(/\r\n?|\n/)
   const takeawayRange = tokens.find((token) => token.type === 'container_takeaway_open')?.map
-  const promptRange = tokens.filter((token) => token.type === `container_${promptKind}_open`)[
-    promptIndex
-  ]?.map
+  const promptRange = tokens.filter((token) =>
+    promptKind
+      ? token.type === `container_${promptKind}_open`
+      : token.type === 'container_prompt_open' || token.type === 'container_followup_open',
+  )[promptIndex]?.map
   if (!takeawayRange || !promptRange) return null
 
   // Container ranges omit the closing fence. Keep the original line breaks and placeholders.

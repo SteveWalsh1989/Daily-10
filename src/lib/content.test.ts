@@ -148,6 +148,27 @@ describe('content — loadDayPreview', () => {
       loadDayPreview('product-manager', 'track-open-loops', 'followup', 1),
     ).resolves.toBeNull()
   })
+
+  it('previews lessons using their first available prompt, including follow-ups', async () => {
+    const firstDesignerPrompt = await loadDayPreview(
+      'product-designer',
+      'define-good-before-critiquing',
+      'prompt',
+      0,
+    )
+    expect(firstDesignerPrompt?.prompt).toBeTruthy()
+    await expect(
+      loadDayPreview('product-designer', 'define-good-before-critiquing'),
+    ).resolves.toEqual(firstDesignerPrompt)
+
+    const qaPreview = await loadDayPreview('qa', 'improve-from-failure-evidence')
+    expect(qaPreview?.takeaway).toContain('A rubric can catch a changed verdict or invented ID.')
+    expect(qaPreview?.prompt).toBeTruthy()
+
+    await expect(
+      loadDayPreview('developer', 'use-branches-and-worktrees-safely'),
+    ).resolves.toBeNull()
+  })
 })
 
 function meta(day: number, focus: string): DayMeta {
