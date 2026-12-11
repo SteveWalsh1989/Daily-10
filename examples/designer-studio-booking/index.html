@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roomline · Change a studio booking</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-width header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Roomline
+        </a>
+        <span class="workspace">West Yard Studios</span>
+      </div>
+    </header>
+    <div class="fixture-band">
+      <div class="page-width fixture-inner">
+        <span>Practice prototype</span>
+        <nav class="fixture-nav" aria-label="Prototype version">
+          <a id="baseline-link" href="index.html">Baseline</a>
+          <a id="recovery-link" href="?version=recovery">Recovery variant</a>
+        </nav>
+      </div>
+    </div>
+    <main class="page-width">
+      <div class="intro">
+        <p class="eyebrow">MY BOOKINGS <span> / </span> STUDIO B</p>
+        <h1 id="page-title" tabindex="-1">Change your booking</h1>
+        <p id="page-description">Choose a new time for your Studio B session.</p>
+      </div>
+      <div class="layout">
+        <section class="reservation" aria-labelledby="reservation-title">
+          <div class="studio-art" aria-hidden="true">
+            <div class="arch"></div>
+            <div class="floor"></div>
+            <div class="window"></div>
+            <div class="plinth"></div>
+            <div class="light"></div>
+          </div>
+          <div class="reservation-body">
+            <p class="eyebrow">CONFIRMED BOOKING</p>
+            <h2 id="reservation-title">Studio B</h2>
+            <p class="metadata">West Yard Studios · 60 minutes</p>
+            <p class="booking-time"><span aria-hidden="true">◷</span> <span id="current-time">Fri 18 Dec, 10:00–11:00</span></p>
+            <p class="booking-id">Booking RL-1042</p>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="panel-title">
+          <h2 id="panel-title" tabindex="-1">Available times</h2>
+          <p id="panel-description" class="metadata">Friday 18 December · UK time</p>
+          <div id="status" role="status" class="status" hidden></div>
+          <form id="booking-form">
+            <fieldset id="slots">
+              <legend class="screen-reader-only">Choose a new studio time</legend>
+              <label class="slot">
+                <input type="radio" name="time" value="11:00" />
+                <span>11:00–12:00</span>
+                <span class="slot-status">Available</span>
+              </label>
+              <label class="slot">
+                <input type="radio" name="time" value="13:00" />
+                <span>13:00–14:00</span>
+                <span class="slot-status">Available</span>
+              </label>
+              <label class="slot">
+                <input type="radio" name="time" value="15:00" />
+                <span>15:00–16:00</span>
+                <span class="slot-status">Available</span>
+              </label>
+            </fieldset>
+            <div class="actions">
+              <button id="leave" type="button" class="quiet">Cancel</button>
+              <button id="save" type="submit" class="primary" disabled>Save new time</button>
+            </div>
+          </form>
+          <div id="end-actions" class="actions" hidden><a class="primary" id="restart" href="index.html">Start over</a></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
