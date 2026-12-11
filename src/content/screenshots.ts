@@ -1,3 +1,5 @@
+import { pmScreenshots } from './pm-screenshots'
+import { developerExtraScreenshots } from './developer-extra-screenshots'
 interface ContentScreenshot {
   readonly src: string
   readonly alt: string
@@ -8,6 +10,8 @@ interface ContentScreenshot {
 }
 
 const SCREENSHOTS = {
+  ...pmScreenshots,
+  ...developerExtraScreenshots,
   'developer/practice-project-files': {
     src: '/screenshots/developer/practice-project-files.png',
     alt: 'A terminal lists the practice folder and its files, including App.vue and task-count.test.mjs.',
